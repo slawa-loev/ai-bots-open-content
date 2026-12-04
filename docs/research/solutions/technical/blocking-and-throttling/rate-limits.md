@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: stated
+acts_on: [polite, naive, people]
 side_effects: medium
 ---
 # Rate limits
@@ -24,9 +26,14 @@ A host caps how many requests a client may make in a time window. Platforms ship
 |------|-------|----------|
 | Specified | Platform settings, not a standard | Dataverse rate limiting guide[^dataverse-rate] |
 | Built | Yes | Dataverse tiers; Zenodo search limits; nginx `limit_req` |
-| Used by hosts | Yes. Zenodo set limits on its records search API on 25 November 2025: 30 requests per minute for everyone, at most 25 results per page for anonymous and 100 for authenticated requests. Whether DataverseNL or DANS switch the tiers on: not yet researched. | Zenodo blog, 25 November 2025[^zenodo-limits] |
-| Honoured by bots | Not applicable: limits are enforced, not requested. Zenodo says many automated systems "do not respect our rate limits and actively try to circumvent them" (January 2026). | Zenodo blog, 28 January 2026[^zenodo-jan] |
-| Works | Not alone. Zenodo reports an average of about 180 requests per second across the platform, and peaks of 250 or more in working hours, from automated systems including AI harvesters (post of 28 January 2026). It says blocking and rate limiting alone are no longer enough. | Zenodo blog, 28 January 2026[^zenodo-jan] |
+| Used by hosts | Yes, by choice. Zenodo set limits on its records search API on 25 November 2025: 30 requests per minute for everyone, at most 25 results per page for anonymous and 100 for authenticated requests. Whether DataverseNL or DANS switch the tiers on: not yet researched. | Zenodo blog, 25 November 2025[^zenodo-limits] |
+| Followed by bots | Not applicable: limits are enforced, not requested. Zenodo says many automated systems "do not respect our rate limits and actively try to circumvent them" (January 2026). | Zenodo blog, 28 January 2026[^zenodo-jan] |
+
+## Effect
+
+**Stated.** Zenodo reports an average of about 180 requests per second across the platform, and peaks of 250 or more in working hours, from automated systems including AI harvesters (post of 28 January 2026). It says blocking and rate limiting alone are no longer enough.[^zenodo-jan] No before-and-after figures for the limits themselves.
+
+Acts on: polite bots, naive bots and people. Zenodo's limit applies to everyone, and a researcher's batch script hits the same limit as a bot. Honest users are caught too. Bots that rotate addresses stay under the cap, so disguised bots are not stopped.
 
 ## Incentives
 

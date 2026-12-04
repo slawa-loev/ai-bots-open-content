@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # CC Signals (the signal)
@@ -31,8 +33,13 @@ This file covers CC Signals as something a host publishes and a bot could read. 
 | Specified | Draft (version 0.1) and being reshaped. The 13 May 2026 post says CC wants attribution to be a requirement, not only a preference. The 6 Jul 2026 post says CC is simplifying its plans and will pilot with a small group of data stewards. The 21 Sep 2026 post moves it towards a legal tool for bulk access. | CC, From signals to infrastructure, 13 May 2026[^cc-may-2026], London workshop, 6 Jul 2026[^cc-signals-london] |
 | Built | A repository and an implementations page exist. | creativecommons/cc-signals[^cc-signals-repo], implementations[^cc-implementations] |
 | Used by hosts | Not found. CC says it seeks pilot adopters (13 May 2026) and plans a pilot with a few data stewards (6 Jul 2026); no named host publishing a signal was found. CC has a $5M fundraising goal for the tooling (13 May 2026). | CC, 13 May 2026[^cc-may-2026], CC, 6 Jul 2026[^cc-signals-london] |
-| Honoured by bots | Not found. No crawler operator was found that says it reads CC Signals. CC's own reading is that labs treat conditional requests as a refusal (21 Sep 2026). | CC, 21 Sep 2026[^cc-sands] |
-| Works | Not shown. | |
+| Followed by bots | Not found. No crawler operator was found that says it reads CC Signals. CC's own reading is that labs treat conditional requests as a refusal (21 Sep 2026). | CC, 21 Sep 2026[^cc-sands] |
+
+## Effect
+
+**Undocumented.** No source shows an effect.
+
+Acts on: none. No crawler operator was found that says it reads CC Signals, and CC reports that labs treat conditional requests as a refusal.
 
 ## Incentives
 

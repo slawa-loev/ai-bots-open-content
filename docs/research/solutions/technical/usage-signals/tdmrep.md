@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # TDMRep (W3C TDM Reservation Protocol)
@@ -39,9 +41,14 @@ It can sit in HTML `<meta>`, in HTTP headers, in a robots-style file or in `/.we
 |------|-------|----------|
 | Specified | Final CG report, 10 May 2024. Not a W3C standard. | W3C report[^tdmrep-report], EDRLab[^edrlab] |
 | Built | Plain headers, meta tags and JSON. No tooling needed. | Spec[^tdmrep-report] |
-| Used by hosts | Chosen by publishers, mostly in EU publishing, plus one vendor default. The adopters list[^tdmrep-adopters] names Elsevier (`tdmrep.json`, headers and HTML metadata, with a policy), Hachette Livre ("most websites of the group's publishing houses"), Mondadori and Ouest-France, and about a dozen French entries (nine newspapers, plus Hachette Livre, Media-Participations and Cairn Info). The Finnish Publishers Association estimates 50 to 80% of Finnish trade publishers and 70% of publishers of learning material use it (the list gives this as an estimate). One independent measurement of broad host samples (Sep 2026, Florian Berger, issue #62) found a declaration on 28 of 7,282 hosts (0.38%). That sample is stratified from the Tranco list and Chrome UX Report country lists, weighted to DACH and Italy, and HTML and EPUB declarations were not checked, so it is a lower bound for presence. The earlier figure "143 of the top 250 French sites" (source not found) is dropped. No CLARIN or Dataverse repository that uses it was found (unverified absence). Elsevier Pure Portal sends `tdm-reservation: 0` by default on all eleven Dutch university portals checked, so that count is a vendor default ([The Netherlands](../../../landscape/netherlands.md)). | Adopters list[^tdmrep-adopters], survey, issue #62[^tdmrep-sample] |
-| Honoured by bots | No crawler operator was found that says it reads TDMRep. Common Crawl (13 Feb 2024) says its WARC files capture headers and HTML metadata, so users can apply TDMRep themselves, but it has no technical implementation for detecting file-based opt-outs ("one of our top priorities"; no later update found). | Common Crawl, 13 Feb 2024[^commoncrawl-optout] |
-| Works | Not shown for bots. The EUIPO Executive Briefing, 2025[^euipo] (p. 8) says "no single opt-out mechanism has emerged as the sole standard used by rights holders" and that "none of them support the actual enforcement of TDM reservation expressed". It names TDM reservation protocols among the technical measures. | |
+| Used by hosts | Yes, by choice and by vendor default. Chosen by publishers, mostly in EU publishing, plus one vendor default. The adopters list[^tdmrep-adopters] names Elsevier (`tdmrep.json`, headers and HTML metadata, with a policy), Hachette Livre ("most websites of the group's publishing houses"), Mondadori and Ouest-France, and about a dozen French entries (nine newspapers, plus Hachette Livre, Media-Participations and Cairn Info). The Finnish Publishers Association estimates 50 to 80% of Finnish trade publishers and 70% of publishers of learning material use it (the list gives this as an estimate). One independent measurement of broad host samples (Sep 2026, Florian Berger, issue #62) found a declaration on 28 of 7,282 hosts (0.38%). That sample is stratified from the Tranco list and Chrome UX Report country lists, weighted to DACH and Italy, and HTML and EPUB declarations were not checked, so it is a lower bound for presence. The earlier figure "143 of the top 250 French sites" (source not found) is dropped. No CLARIN or Dataverse repository that uses it was found (unverified absence). Elsevier Pure Portal sends `tdm-reservation: 0` by default on all eleven Dutch university portals checked, so that count is a vendor default ([The Netherlands](../../../landscape/netherlands.md)). | Adopters list[^tdmrep-adopters], survey, issue #62[^tdmrep-sample] |
+| Followed by bots | Not found. No crawler operator was found that says it reads TDMRep. Common Crawl (13 Feb 2024) says its WARC files capture headers and HTML metadata, so users can apply TDMRep themselves, but it has no technical implementation for detecting file-based opt-outs ("one of our top priorities"; no later update found). | Common Crawl, 13 Feb 2024[^commoncrawl-optout] |
+
+## Effect
+
+**Undocumented.** Not shown for bots. The EUIPO Executive Briefing, 2025[^euipo] (p. 8) says "no single opt-out mechanism has emerged as the sole standard used by rights holders" and that "none of them support the actual enforcement of TDM reservation expressed". It names TDM reservation protocols among the technical measures.
+
+Acts on: none. No crawler operator was found that says it reads TDMRep.
 
 ## Incentives
 

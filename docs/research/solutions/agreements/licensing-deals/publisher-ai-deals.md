@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: used-by-hosts
+effect: stated
+acts_on: []
 side_effects: low
 ---
 # Publisher AI deals
@@ -31,9 +33,14 @@ The reports behind the table: Inside Higher Ed on the Taylor & Francis deal[^ihe
 |------|-------|----------|
 | Specified | Each deal is a private contract | |
 | Built | Yes | Table above |
-| Used by hosts | Used by large commercial publishers (Wiley, T&F, OUP, HarperCollins). Open-access hosts: Not found | Table above |
-| Honoured by bots | Not applicable: the AI partner is a party to the contract | |
-| Works | Wiley's revenue is growing, so the deals pay. Whether the AI company's use matches the licence: Not found | Wiley results |
+| Used by hosts | Yes, by choice. Used by large commercial publishers (Wiley, T&F, OUP, HarperCollins). Open-access hosts: Not found | Table above |
+| Followed by bots | Not applicable. The AI partner is a party to the contract | |
+
+## Effect
+
+**Stated.** Wiley reports that its AI licence revenue rose from $40M to $49.1M in the year to 30 April 2026 (BusinessWire[^wiley-results], 10-K[^wiley-10k]), so the deals pay. Whether the AI company's use matches the licence: Not found.
+
+Acts on: no visitor. Each deal is a private contract between the publisher and its AI partner.
 
 ## Incentives
 - **Hosts (publishers):** income, in the range of tens of millions of dollars a year for the largest.

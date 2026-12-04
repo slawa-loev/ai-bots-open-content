@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: used-by-hosts
+effect: undocumented
+acts_on: [naive]
 side_effects: medium
 ---
 # Tarpits
@@ -22,9 +24,14 @@ A tarpit serves a scraper an endless maze of generated pages, so it wastes time 
 |------|-------|----------|
 | Specified | No | |
 | Built | Yes: Nepenthes, Iocaine. Free. | Kowatek[^kowatek] |
-| Used by hosts | By individual site owners, by choice; AI Labyrinth is opt-in for Cloudflare customers. Use at research repositories: Not found. | Kowatek, Cloudflare |
-| Honoured by bots | Not applicable | |
-| Works | Not found. The claim that it wastes scraper time and may poison data comes from tool descriptions. Cloudflare's launch post reports no measured results. | Kowatek |
+| Used by hosts | Yes, by choice, by individual site owners; AI Labyrinth is opt-in for Cloudflare customers. Use at research repositories: Not found. | Kowatek, Cloudflare |
+| Followed by bots | Not applicable | |
+
+## Effect
+
+**Undocumented.** The claim that it wastes scraper time and may poison data comes from tool descriptions. Cloudflare's launch post reports no measured results.[^kowatek]
+
+Acts on: naive bots. A site owner points scrapers at the maze after spotting them by behaviour or because they ignore robots.txt.
 
 ## Incentives
 

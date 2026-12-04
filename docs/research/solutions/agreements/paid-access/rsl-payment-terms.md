@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # RSL payment terms
@@ -27,9 +29,14 @@ The part of RSL 1.0[^rsl] that states what a bot gives in return. A `payment` el
 |------|-------|----------|
 | Specified | Yes. v1.0 became a Recommendation on 10 Dec 2025 | RSL 1.0[^rsl] |
 | Built | Little. One alpha WordPress plugin and a hosted validator; OpenRSL is announced but not public (checked 2026-10-03). Cloudflare, Akamai and Fastly are named partners, but no documentation of RSL enforcement at their edges | rsl-wp[^rsl-wp], OpenRSL[^openrsl] |
-| Used by hosts | Backing is announced, not measured. See [RSL terms](../../technical/usage-signals/rsl-terms.md#adoption). No Dutch library repository serves an RSL file or `License:` line[^probes] ([The Netherlands](../../../landscape/netherlands.md)) | [RSL terms](../../technical/usage-signals/rsl-terms.md#adoption) |
-| Honoured by bots | No AI company is named as a supporter on the RSL home page, and no crawler page mentions RSL (checked 2026-10-22) | RSL home page[^rsl-home], [crawler policies](../../rules-and-norms/codes-of-conduct/crawler-operator-policies.md) |
-| Works | Not found | |
+| Used by hosts | Not found. Backing is announced, not measured. See [RSL terms](../../technical/usage-signals/rsl-terms.md#adoption). No Dutch library repository serves an RSL file or `License:` line[^probes] ([The Netherlands](../../../landscape/netherlands.md)) | [RSL terms](../../technical/usage-signals/rsl-terms.md#adoption) |
+| Followed by bots | Not found. No AI company is named as a supporter on the RSL home page, and no crawler page mentions RSL (checked 2026-10-22) | RSL home page[^rsl-home], [crawler policies](../../rules-and-norms/codes-of-conduct/crawler-operator-policies.md) |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it brings something back.
+
+Acts on: no visitor. The spec has no force on its own, and it does not check whether a bot paid or gave credit.
 
 ## Incentives
 - **Hosts:** one file states usage, price and give-back, and CDNs back the format. Its centre of gravity is commercial media.

@@ -2,6 +2,8 @@
 control: host
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Library positions
@@ -25,9 +27,14 @@ What libraries and their bodies have said about AI access to their content and a
 |------|-------|----------|
 | Specified | ICOLC principles, endorsed by LIBER (10 Mar 2025). KB statement | Links above |
 | Built | Not applicable | |
-| Used by hosts | KB applies its statement on its own sites (robots.txt rules on Delpher and DBNL) | [Netherlands landscape](../../../landscape/netherlands.md)[^probes] |
-| Honoured by bots | Not found: no report on whether OpenAI honoured the KB's block | |
-| Works | Not found | |
+| Used by hosts | Yes, by choice. KB applies its statement on its own sites (robots.txt rules on Delpher and DBNL) | [Netherlands landscape](../../../landscape/netherlands.md)[^probes] |
+| Followed by bots | Not found: no report on whether OpenAI honoured the KB's block | |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it helps with setting the rules.
+
+Acts on: no visitors. It is a position on what libraries accept, and it stops or changes no request by itself.
 
 ## Incentives
 - **Hosts:** a shared position strengthens negotiations with publishers and sets a norm. For the KB, the split lets it supply GPT-NL and block others.

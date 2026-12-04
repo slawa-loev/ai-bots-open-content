@@ -17,11 +17,11 @@ It turns "here are the terms" into "here is your access": a pass that a client h
 
 ## Analysis
 
-**Does it work?** For people, yes: gated requests are everywhere,[^hf-gated][^zenodo-access][^dataverse-guides][^clarin] and genomics matches conditions by code.[^duo] For machines, almost nothing exists. None of the gated-request systems hands out machine tokens (a judgement from the survey, not a sourced finding). The one protocol built for crawlers, OLP, has one alpha server[^rsl-wp] and no known use by hosts or bots.[^olp-use] The dataspace protocols are built for business-to-business sharing, not crawlers (source not found).
+**What is the effect?** For people, yes: gated requests are everywhere,[^hf-gated][^zenodo-access][^dataverse-guides][^clarin] and genomics matches conditions by code.[^duo] For machines, almost nothing exists. None of the gated-request systems hands out machine tokens (a judgement from the survey, not a sourced finding). The one protocol built for crawlers, OLP, has one alpha server[^rsl-wp] and no known use by hosts or bots.[^olp-use] The dataspace protocols are built for business-to-business sharing, not crawlers (source not found).
 
 **Choice or default.** Gated requests are chosen by each host. OLP at CDNs is a named partnership[^rsl-home] without documented enforcement.[^olp-use]
 
-**Do bots honour it?** No AI crawler that calls an OLP `/token` endpoint was found. No AI company is named as reading RSL.[^olp-use]
+**Do bots follow it?** No AI crawler that calls an OLP `/token` endpoint was found. No AI company is named as reading RSL.[^olp-use]
 
 **Incentives.** Hosts gain a gate they can check themselves. Bot operators have no stated reason yet to fetch a pass: no crawler page names one.[^operator-docs] Pay-first framing in RSL fits commercial media more than open content. This is a judgement, not a measurement.
 

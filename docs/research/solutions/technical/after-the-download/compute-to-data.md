@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: used-by-hosts
+effect: stated
+acts_on: []
 side_effects: high
 ---
 # Compute to data
@@ -30,9 +32,14 @@ Examples:
 |------|-------|----------|
 | Specified | Yes for the Five Safes; SACRO-ML is a research package. | Five Safes[^five-safes]; SACRO-ML[^tre-model-release] |
 | Built | Yes. SANE, OpenSAFELY, Ocean, Flower, PySyft and NVIDIA FLARE exist. SANE is closed; OpenSAFELY is mostly open. | SANE[^sane] (checked 2026-10-22); OpenSAFELY[^opensafely] |
-| Used by hosts | Yes for sensitive data (health, statistics). Use for AI training: Not found. | |
-| Honoured by bots | Not applicable. Access is by construction, not by honouring a signal. | |
-| Works | For access control, yes. For trained models, open problems (below). | SACRO-ML[^tre-model-release] |
+| Used by hosts | Yes. For sensitive data (health, statistics). Use for AI training: Not found. | |
+| Followed by bots | Not applicable. Access is by construction, not by bots following a rule. | |
+
+## Effect
+
+**Stated.** For access control, yes. For trained models, open problems: models can reproduce training text verbatim, and exporting a model is a leak path.[^tre-model-release]
+
+Acts on: no group by behaviour. Whoever wants the data analyses it inside the environment the host runs, and outputs are checked before release.
 
 ## Incentives
 - **Hosts:** compute-to-data suits restricted language resources and sensitive data, such as personal data or under-licensed corpora. It is overkill for CC BY publications, where training is lawful anyway and the problem is load, not rights.

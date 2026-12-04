@@ -23,6 +23,7 @@ def test_load_front_matter_and_body_returns_solution_with_parsed_facts(tmp_path:
     )
     assert s.problems == ["load"]
     assert (s.control, s.effort, s.step, s.side_effects) == ("host", "config", "built", "low")
+    assert (s.effect, s.acts_on) == ("stated", ["naive"])
 
 
 def test_load_file_without_front_matter_returns_nothing(tmp_path: Path) -> None:
@@ -94,14 +95,159 @@ def test_check_step_below_furthest_yes_row_reports_inconsistency(tmp_path: Path)
 
 def test_check_step_beyond_last_row_not_marked_no_reports_inconsistency(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, front=FRONT.replace("step: built", "step: works"))
+    body = BODY.replace("| Followed by bots | Not applicable |", "| Followed by bots | No |")
+    tree(tmp_path, front=FRONT.replace("step: built", "step: used-by-hosts"), body=body)
 
     # Act
     errors = check(tmp_path)
 
     # Assert
     assert len(errors) == 1
-    assert errors[0].startswith(f"{SOLUTION}:4: step: works")
+    assert errors[0].startswith(f"{SOLUTION}:4: step: used-by-hosts")
+
+
+def test_check_step_works_reports_it_is_not_a_step(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("step: built", "step: works"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:4: step: 'works' is not one of "
+        "specified, built, used-by-hosts, followed-by-bots, none"
+    ]
+
+
+def test_check_step_honoured_by_bots_reports_it_is_not_a_step(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("step: built", "step: honoured-by-bots"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:4: step: 'honoured-by-bots' is not one of "
+        "specified, built, used-by-hosts, followed-by-bots, none"
+    ]
+
+
+def test_check_missing_effect_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("effect: stated\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:1: effect: missing"]
+
+
+def test_check_unknown_effect_reports_field(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("effect: stated", "effect: great"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:6: effect: 'great' is not one of undocumented, stated, shown, no-effect"
+    ]
+
+
+def test_check_missing_acts_on_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("acts_on: [naive]\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:1: acts_on: missing"]
+
+
+def test_check_empty_acts_on_returns_no_errors(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[naive]", "[]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
+def test_check_acts_on_several_groups_returns_no_errors(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[naive]", "[polite, disguised, people]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
+def test_check_acts_on_unknown_group_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[naive]", "[naive, robots]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:7: acts_on: 'robots' is not one of polite, naive, disguised, people"
+    ]
+
+
+def test_check_acts_on_plain_string_reports_it_is_not_a_list(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[naive]", "naive"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:7: acts_on: 'naive' is not a list"]
+
+
+def test_check_old_effect_value_reports_field(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("effect: stated", "effect: measured"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:6: effect: 'measured' is not one of undocumented, stated, shown, no-effect"
+    ]
+
+
+def test_check_effect_without_glossary_entry_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, readme=README.replace("- **Stated.** A written source says it helped.\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:6: effect: 'stated' has no glossary entry"]
+
+
+def test_check_acts_on_group_without_glossary_entry_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, readme=README.replace("- **Naive.** Bots that break the rules openly.\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:7: acts_on: 'naive' has no glossary entry"]
 
 
 def test_check_unknown_problem_anchor_reports_line(tmp_path: Path) -> None:
@@ -112,7 +258,7 @@ def test_check_unknown_problem_anchor_reports_line(tmp_path: Path) -> None:
     errors = check(tmp_path)
 
     # Assert
-    assert errors == [f"{SOLUTION}:13: problem 'nothing' is not in problems.md"]
+    assert errors == [f"{SOLUTION}:15: problem 'nothing' is not in problems.md"]
 
 
 def test_check_tool_with_control_and_effort_returns_no_errors(tmp_path: Path) -> None:
@@ -143,11 +289,16 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Control",
         "Effort",
         "Side effects",
+        "Effect",
+        "Acts on",
     ]
     assert g["Problems"]["load"] == ("Load", "The service slows down. It falls over, see cost.")
     assert g["Step"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")
     assert g["Step"]["none"] == ("None", "No row reached.")
     assert g["Control"]["needs-bots"] == ("Needs bots", "Bots too.")
+    assert g["Effect"]["undocumented"] == ("Undocumented", "Nothing in writing.")
+    assert g["Effect"]["no-effect"] == ("No effect", "A source found little or none.")
+    assert g["Acts on"]["naive"] == ("Naive", "Bots that break the rules openly.")
 
 
 def test_check_value_without_glossary_entry_reports_it(tmp_path: Path) -> None:
@@ -180,15 +331,17 @@ def test_load_adoption_row_not_applicable_lists_its_step(tmp_path: Path) -> None
     [s] = load(tmp_path)
 
     # Assert
-    assert s.not_applicable == ["honoured-by-bots"]
+    assert s.not_applicable == ["followed-by-bots"]
 
 
 def test_check_step_skips_not_applicable_row_between_reached_rows(tmp_path: Path) -> None:
     # Arrange
-    body = BODY.replace("| Used by hosts | Not found |", "| Used by hosts | Yes |").replace(
-        "| Works | Not found |", "| Works | Yes |"
+    body = (
+        BODY.replace("| Built | Yes: nginx |", "| Built | Yes |")
+        .replace("| Used by hosts | Not found |", "| Used by hosts | Not applicable |")
+        .replace("| Followed by bots | Not applicable |", "| Followed by bots | Yes |")
     )
-    tree(tmp_path, front=FRONT.replace("step: built", "step: works"), body=body)
+    tree(tmp_path, front=FRONT.replace("step: built", "step: followed-by-bots"), body=body)
 
     # Act
     errors = check(tmp_path)
@@ -199,14 +352,14 @@ def test_check_step_skips_not_applicable_row_between_reached_rows(tmp_path: Path
 
 def test_check_step_on_not_applicable_row_reports_inconsistency(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, front=FRONT.replace("step: built", "step: honoured-by-bots"))
+    tree(tmp_path, front=FRONT.replace("step: built", "step: followed-by-bots"))
 
     # Act
     errors = check(tmp_path)
 
     # Assert
     assert errors == [
-        f"{SOLUTION}:4: step: honoured-by-bots is not applicable in the Adoption table"
+        f"{SOLUTION}:4: step: followed-by-bots is not applicable in the Adoption table"
     ]
 
 

@@ -204,7 +204,7 @@ def test_build_not_applicable_row_embeds_skipped_step(tmp_path: Path) -> None:
     out = build(tmp_path / "docs", tmp_path / "out", date(2026, 10, 30), BASE)
 
     # Assert
-    assert embedded(out.read_text())["solutions"][0]["not_applicable"] == ["honoured-by-bots"]
+    assert embedded(out.read_text())["solutions"][0]["not_applicable"] == ["followed-by-bots"]
 
 
 def test_build_family_readme_names_category_embeds_it_on_solution(tmp_path: Path) -> None:
@@ -452,3 +452,70 @@ def test_build_page_overview_has_bar_per_control_sized_against_the_largest(tmp_p
     assert 'const CONTROLS = ["host", "vendor", "needs-bots"]' in html
     assert '"width:" + 100 * by[k].length / most + "%"' in html
     assert "Solutions by control, by step" in html
+
+
+def test_build_page_steps_follow_the_adoption_ladder(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'const STEPS = ["specified", "built", "used-by-hosts", "followed-by-bots"]' in html
+    assert "honoured-by-bots" not in html
+    assert '"works"' not in html
+
+
+def test_build_page_solutions_table_shows_effect_and_acts_on_with_tooltips(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'th("Effect", "Effect")' in html
+    assert 'th("Acts on", "acts-on")' in html
+    assert 'term(label(s.effect), "Effect", s.effect)' in html
+    assert 'term(label(a), "Acts on", a)' in html
+
+
+def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'const EFFECTS = ["shown", "stated", "no-effect", "undocumented"]' in html
+    assert "const effectBar = " in html
+    assert '" of " + total + " (" + Math.round(100 * n / total) + "%)"' in html
+
+
+def test_build_page_overview_gives_each_acts_on_group_its_own_bar_out_of_all(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'const ACTS_ON = ["polite", "naive", "disguised", "people"]' in html
+    assert "A solution can act on several groups" in html
+    assert "Solutions by effect and by who they act on" not in html
+
+
+def test_build_page_solutions_table_shows_empty_acts_on_as_muted_none(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'h("span", {class: "tag"}, "none")' in html
+    assert '"no visitors")' not in html

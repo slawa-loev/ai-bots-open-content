@@ -19,16 +19,16 @@ Identity splits into three questions, plus a fourth that nobody has an answer fo
 
 | Solution | Problems | Highest step reached | Where it is used |
 |----------|----------|----------------------|------------------|
-| [Web Bot Auth](web-bot-auth.md) | [Knowing who is there](../../../problems.md#knowing-who-is-there) | Honoured (signed by some operators; not by the big training crawlers as far as was found) | Cloudflare, AWS WAF and Akamai check it.[^cf-signed-agents][^aws-waf][^akamai] Google-Agent signs a subset.[^google-wba] ChatGPT agent is listed by Cloudflare as a signed agent.[^cf-signed-agents] |
+| [Web Bot Auth](web-bot-auth.md) | [Knowing who is there](../../../problems.md#knowing-who-is-there) | Followed by bots (signed by some operators; not by the big training crawlers as far as was found) | Cloudflare, AWS WAF and Akamai check it.[^cf-signed-agents][^aws-waf][^akamai] Google-Agent signs a subset.[^google-wba] ChatGPT agent is listed by Cloudflare as a signed agent.[^cf-signed-agents] |
 | [IP ranges and reverse DNS](ip-ranges-and-reverse-dns.md) | Knowing who is there | Used by hosts | Operators publish ranges. Google still tells hosts to verify Googlebot this way.[^google-wba] |
 | [Bot registries](bot-registries.md) | Knowing who is there | Used by hosts | Known Agents,[^known-agents] Cloudflare verified-bots list[^cf-verified] |
-| [Cloudflare verified bots](cloudflare-verified-bots.md) | Knowing who is there, [getting rules followed](../../../problems.md#getting-rules-followed) | Used by hosts (vendor feature) | Cloudflare customers |
-| [User-driven agents](user-driven-agents.md) | Knowing who is there, [setting the rules](../../../problems.md#setting-the-rules) | Built (separate user agents) | Anthropic,[^anthropic-bots] OpenAI,[^openai-bots] Perplexity,[^perplexity-bots] Meta[^meta-crawlers] |
+| [Cloudflare verified bots](cloudflare-verified-bots.md) | Knowing who is there, [getting rules followed](../../../problems.md#getting-rules-followed) | Followed by bots (they say so; used by hosts as a vendor feature) | Cloudflare customers |
+| [User-driven agents](user-driven-agents.md) | Knowing who is there, [setting the rules](../../../problems.md#setting-the-rules) | Followed by bots (they say so, disputed; separate user agents) | Anthropic,[^anthropic-bots] OpenAI,[^openai-bots] Perplexity,[^perplexity-bots] Meta[^meta-crawlers] |
 | [Organisation credentials](organisation-credentials.md) | Knowing who is there | Specified (building blocks); built for people only | Research and education federation, for people[^sram][^edugain] |
 
 ## Analysis
 
-**What works.** Signing is the only cryptographic check. It is final at the HTTP layer (RFC 9421),[^rfc9421] a draft at the protocol layer,[^ietf-httpsig] and checked at three big edge vendors (Cloudflare, AWS WAF, Akamai).[^cf-signed-agents][^aws-waf][^akamai] IP ranges and registries are what most hosts use today (source not found), and both are weak. The second point is a judgement based on anecdotal evidence, not a measurement.
+**What is the effect?** Signing is the only cryptographic check. It is final at the HTTP layer (RFC 9421),[^rfc9421] a draft at the protocol layer,[^ietf-httpsig] and checked at three big edge vendors (Cloudflare, AWS WAF, Akamai).[^cf-signed-agents][^aws-waf][^akamai] IP ranges and registries are what most hosts use today (source not found), and both are weak. The second point is a judgement based on anecdotal evidence, not a measurement.
 
 **By choice or by default.** Signature checking at Cloudflare, AWS and Akamai is a CDN feature. Whether hosts switch it on was not stated.[^cf-signed-agents][^aws-waf][^akamai] Registries are run by companies,[^known-agents][^cf-verified] so "known good" is a vendor's call.
 

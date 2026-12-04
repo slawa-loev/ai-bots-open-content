@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: stated
+acts_on: [polite, disguised]
 side_effects: medium
 ---
 # Published IP ranges and reverse DNS
@@ -25,9 +27,14 @@ Neither method is cryptographic. Both link a request loosely to an operator.
 |------|-------|----------|
 | Specified | Operator documentation, not a standard | Google says to verify Googlebot[^google-wba] by reverse DNS and its IP ranges. |
 | Built | Yes | Operators publish ranges as JSON files. OpenAI's bots page[^openai-bots] links range files for its crawlers (checked 2026-10-22). |
-| Used by hosts | Yes, as a method hosts and CDNs apply by choice or as a vendor default. No count of hosts found. | |
-| Honoured by bots | Not applicable. The operator publishes the ranges, and the bot does not choose to honour them. | |
-| Works | Weak, with only anecdotal evidence | No count of spoofed requests found. The closest public figure is Trakkr's[^trakkr] vendor data: 5.7% of checkable `GPTBot` requests failed verification (1 August to 14 October 2026), a different sample ([U43](../../../claims.md)). Also found: an OpenAI community thread[^openai-community] on stale GPTBot ranges and a June 2026 report of a spoofed OAI-SearchBot campaign, both anecdotal and not opened for this check. |
+| Used by hosts | Yes, by choice and by vendor default, as a method hosts and CDNs apply. No count of hosts found. | |
+| Followed by bots | Not applicable. The operator publishes the ranges, and the bot does not choose to follow them. | |
+
+## Effect
+
+**Stated.** We found no count of spoofed requests. The closest public figure is Trakkr's[^trakkr] vendor data: 5.7% of checkable `GPTBot` requests failed verification (1 August to 14 October 2026), a different sample ([U43](../../../claims.md)). Also found: an OpenAI community thread[^openai-community] on stale GPTBot ranges and a June 2026 report of a spoofed OAI-SearchBot campaign, both anecdotal and not opened for this check.
+
+Acts on: polite bots and bots that disguise themselves. A request that claims to be a known crawler is checked against the operator's own ranges, so a real crawler can be told apart from an imitator. A check by range says nothing about behaviour or purpose.
 
 ## Incentives
 

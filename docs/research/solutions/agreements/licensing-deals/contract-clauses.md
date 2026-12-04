@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # "No AI training" contract clauses
@@ -20,9 +22,14 @@ A clause in a licence or service contract that bars the other party from using t
 |------|-------|----------|
 | Specified | Yes, as standard clauses | Common Paper[^commonpaper-ai] |
 | Built | Not applicable: it is text | |
-| Used by hosts | Described as normal in contracts. How many research or open-access hosts use it: Not found. Searched 2026-10-22. Authors Alliance[^authors-alliance] (October 2025) says a site can limit AI training in its terms but calls this "unlikely to be an effective solution". A University of Edinburgh author proposes database rights instead (Kluwer Copyright Blog, September 2025[^kluwer-repositories]). | |
-| Honoured by bots | Only by contract parties. Whether anyone checks compliance: Not found. Searched 2026-10-22: no detection tool, audit right or breach case in the sources. Jisc's guidance and ICOLC both point out that clauses on user actions can be "fundamentally unenforceable" | LIBER on ICOLC[^liber-icolc] |
-| Works | Not found. Searched 2026-10-22: no study of whether the clauses change AI use. Libraries report them spreading (for example Elsevier ScienceDirect Freedom and Springer Compact deals, per a University of Turku page) | University of Turku[^utu-ai] |
+| Used by hosts | Yes, by choice. Described as normal in contracts. How many research or open-access hosts use it: Not found. Searched 2026-10-22. Authors Alliance[^authors-alliance] (October 2025) says a site can limit AI training in its terms but calls this "unlikely to be an effective solution". A University of Edinburgh author proposes database rights instead (Kluwer Copyright Blog, September 2025[^kluwer-repositories]). | |
+| Followed by bots | Not applicable. Only by contract parties. Whether anyone checks compliance: Not found. Searched 2026-10-22: no detection tool, audit right or breach case in the sources. Jisc's guidance and ICOLC both point out that clauses on user actions can be "fundamentally unenforceable" | LIBER on ICOLC[^liber-icolc] |
+
+## Effect
+
+**Undocumented.** Searched 2026-10-22: no study of whether the clauses change AI use. Libraries report them spreading (for example Elsevier ScienceDirect Freedom and Springer Compact deals, per a University of Turku page[^utu-ai]).
+
+Acts on: no visitor. A clause binds only those who signed the contract, and the text does not say which group of bots that is.
 
 ## Incentives
 - **Hosts:** a legal ground to act on a breach.

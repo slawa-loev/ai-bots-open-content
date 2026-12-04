@@ -2,6 +2,8 @@
 control: vendor
 effort: service
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Crawl-to-refer ratios
@@ -37,8 +39,13 @@ Later 2026 figures circulate on SEO and tech blogs. Their periods and values dis
 | Specified | Not applicable. It is a published measure, not a standard. | |
 | Built | Yes. Radar has published the ratio since 1 July 2025. | Cloudflare changelog[^radar-changelog] |
 | Used by hosts | Not found for open-content repositories. Cloudflare also offers a per-site version, Business Insights, which counts referrals through UTM parameters and is a different calculation. | Cloudflare Business Insights docs[^cf-business-insights] |
-| Honoured by bots | Not applicable. | |
-| Works | It describes the problem; it does not reduce it. | |
+| Followed by bots | Not applicable. | |
+
+## Effect
+
+**Undocumented.** It describes the problem; it does not reduce it.
+
+Acts on: no visitors. A ratio is a published measure, and it stops or changes no request.
 
 ## Incentives
 - **Hosts:** a ratio gives a host a number for how little referral traffic AI platforms send back. Not found: evidence of hosts using it in negotiations.

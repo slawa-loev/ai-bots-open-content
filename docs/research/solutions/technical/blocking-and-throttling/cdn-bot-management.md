@@ -2,6 +2,8 @@
 control: vendor
 effort: service
 step: used-by-hosts
+effect: shown
+acts_on: [polite, naive]
 side_effects: high
 ---
 # CDN bot management
@@ -25,9 +27,14 @@ A content delivery network (CDN) or web application firewall sits in front of th
 |------|-------|----------|
 | Specified | No standard. Vendor products. | |
 | Built | Yes: Cloudflare, Fastly, Akamai, AWS WAF Bot Control | Cloudflare blog[^cf-crawl-control], AWS blog[^aws-waf-blog] |
-| Used by hosts | Yes, largely by vendor default. Cloudflare has blocked known AI crawlers by default since July 2025, on a free tier. For Dutch repositories, see [The Netherlands](../../../landscape/netherlands.md). | MIT Technology Review[^mit-default], [Dutch library landscape](../../../landscape/netherlands.md)[^probes] |
-| Honoured by bots | Not applicable: enforced, not requested | |
-| Works | Reported by Read the Docs (below). Counter-example: BMJ. | |
+| Used by hosts | Yes, by choice and by vendor default, mostly by vendor default. Cloudflare has blocked known AI crawlers by default since July 2025, on a free tier. For Dutch repositories, see [The Netherlands](../../../landscape/netherlands.md). | MIT Technology Review[^mit-default], [Dutch library landscape](../../../landscape/netherlands.md)[^probes] |
+| Followed by bots | Not applicable: enforced, not requested | |
+
+## Effect
+
+**Shown.** Read the Docs blocked all traffic from the bots that Cloudflare lists as AI crawlers, and bandwidth for its downloadable files fell by 75%, from about 800 GB to 200 GB a day (July 2024).[^rtd] Counter-example: at BMJ, Cloudflare blocking broke internal APIs, IP-based institutional access and proxies.[^mulvany]
+
+Acts on: polite bots and naive bots. Declared crawlers get blocked unless the host allow-lists them, and undeclared ones are caught by scoring. Residential proxies weaken scoring, so disguised bots are not reliably stopped.
 
 ## Incentives
 
@@ -59,7 +66,7 @@ A content delivery network (CDN) or web application firewall sits in front of th
 [^cf-crawl-control]: [Introducing AI Crawl Control (Cloudflare)](https://blog.cloudflare.com/introducing-ai-crawl-control/). Primary. Checked 2026-10-02, not rechecked.
 [^aws-waf-blog]: [Authenticate legitimate AI agent traffic with AWS WAF Bot Control (AWS)](https://aws.amazon.com/blogs/security/authenticate-legitimate-ai-agent-traffic-with-aws-waf-bot-control/). Primary. Checked 2026-10-02, not rechecked.
 [^mit-default]: [Cloudflare will now block AI bots by default (MIT Technology Review)](https://www.technologyreview.com/2025/07/01/1119498/cloudflare-will-now-by-default-block-ai-bots-from-crawling-its-clients-websites/). Secondary. Checked 2026-10-02, not rechecked.
-[^rtd]: [AI crawlers need to be more respectful (Read the Docs)](https://about.readthedocs.com/blog/2024/07/ai-crawlers-abuse/). Primary. Checked 2026-10-02, not rechecked.
+[^rtd]: [AI crawlers need to be more respectful (Read the Docs, 25 July 2024)](https://about.readthedocs.com/blog/2024/07/ai-crawlers-abuse/). Primary. Checked 2026-12-04.
 [^mulvany]: [AI Bot traffic: a real problem, right now (Ian Mulvany, BMJ)](https://world.hey.com/ian.mulvany/ai-bot-traffic-a-real-problem-right-now-a6a513a3). Secondary. Checked 2026-10-02, not rechecked.
 [^fastly-ai-bots]: [Fastly AI Bot Management](https://www.fastly.com/products/fastly-ai-bot-management). Primary. Checked 2026-10-22.
 [^akamai-bot-manager]: [Akamai Bot Manager](https://www.akamai.com/products/bot-manager). Primary. Checked 2026-10-22.

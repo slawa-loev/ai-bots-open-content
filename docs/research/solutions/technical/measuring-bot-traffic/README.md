@@ -13,9 +13,9 @@ It helps a host see how much of its traffic is bots, and what comes back for it.
 | [Bot lists for statistics](bot-lists-for-statistics.md) | [Losing sight](../../../problems.md#losing-sight), [Knowing who is there](../../../problems.md#knowing-who-is-there) | Built | COUNTER-Bots;[^counter-bots] some repositories use shared white-lists (COAR survey, April 2025)[^coar-survey-tagteam] |
 
 ## Analysis
-- **Does it work?** Not found.[^no-agent-reporting] There is a standard for reporting agent use, but no evidence of platforms or repositories using it yet.[^no-agent-reporting] A host sees user agents and IP addresses today. Per-client, per-purpose numbers need a way to name the client.
+- **What is the effect?** Not found.[^no-agent-reporting] There is a standard for reporting agent use, but no evidence of platforms or repositories using it yet.[^no-agent-reporting] A host sees user agents and IP addresses today. Per-client, per-purpose numbers need a way to name the client.
 - **Who uses it?** IRUS (Jisc) excludes robots under COUNTER's rules; its robot policy, last updated January 2022, says nothing about agent reporting.[^irus] No COUNTER-style reporting of agent use was found.[^no-agent-reporting] No public load figures for Dutch research repositories were found either (source not found).
-- **Do bots honour it?** Not applicable. This family is host-side counting. Bots take no part.
+- **Do bots follow it?** Not applicable. This family is host-side counting. Bots take no part.
 - **Incentives:** hosts get numbers for funders and for choosing defences. Bot operators have no incentive here, and no part in it. This is a judgement, not a measurement.
 - **What is missing:** a count that separates declared agents from disguised ones. Lists catch names; disguised bots are outside them. This is a judgement, not a measurement.
 

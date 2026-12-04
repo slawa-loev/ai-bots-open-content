@@ -172,10 +172,13 @@ details.key summary{cursor:pointer;font-weight:600;padding:4px 0}
 const D = JSON.parse(document.getElementById("data").textContent);
 const G = D.glossary;
 document.getElementById("home").href = D.home;
-const STEPS = ["specified", "built", "used-by-hosts", "honoured-by-bots", "works"];
+const STEPS = ["specified", "built", "used-by-hosts", "followed-by-bots"];
 const EFFORT = ["header", "config", "service", "contract"];
 const CONTROLS = ["host", "vendor", "needs-bots"];
-const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Step", "Side effects", "Documented"];
+// Strongest evidence first; the README glossary defines each value.
+const EFFECTS = ["shown", "stated", "no-effect", "undocumented"];
+const ACTS_ON = ["polite", "naive", "disguised", "people"];
+const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Step", "Side effects", "Effect", "Acts on", "Documented"];
 const label = s => s.replace(/-/g, " ");
 // The problem whose row "How to read this" shows, and a note per marked part, in marker order.
 const SAMPLE = "cost";
@@ -183,8 +186,8 @@ const KEY_NOTES = {
   problem: () => "A problem. Hover or tap it for its meaning. When no solution reaches any step, “no solution” shows under it.",
   documented: () => "Where the problem is written down. Press it for the reason and the date it was last checked.",
   step: () => ["The bars: how far the family's furthest solution has got. Each step adds a bar:", h("span", {class: "steps-key"}, STEPS.map(s => stepBadge(s)))],
-  na: () => [h("span", {class: "ex"}, stepBadge("used-by-hosts", ["honoured-by-bots"], true)), " An orange pip: that step does not apply to the solution."],
-  top: () => [h("span", {class: "ex top"}, stepBadge("honoured-by-bots", [], true)), " A ring: the furthest step any solution reaches for this problem. On a tie, each gets one."],
+  na: () => [h("span", {class: "ex"}, stepBadge("used-by-hosts", ["followed-by-bots"], true)), " An orange pip: that step does not apply to the solution."],
+  top: () => [h("span", {class: "ex top"}, stepBadge("followed-by-bots", [], true)), " A ring: the furthest step any solution reaches for this problem. On a tie, each gets one."],
   none: () => [h("span", {class: "ex"}, h("span", {class: "nopair"})), " An orange block: the family does not address this problem."],
 };
 const solutions = D.solutions.filter(s => s.kind === "solution");
@@ -215,7 +218,7 @@ const link = s => h("a", {href: s.href}, s.title);
 const problem = id => term(names[id] || id, "Problems", id);
 
 // One colour per step (--st0 .. --st4 in the tokens): one hue, OKLCH lightness steps of 0.12 to 0.2, darker for a
-// further step in light mode and lighter in dark mode. Digits on steps 0-1 are in --ink and on steps 2-4 in --sti,
+// further step in light mode and lighter in dark mode (--st4 is spare). Digits on steps 0-1 are in --ink and on steps 2-3 in --sti,
 // at least 4.5:1 in both themes. Step 0 in light mode is pale; the bar border and the 2 px gaps outline it.
 const swatch = (i, tag, attrs, ...kids) => h(tag, {...attrs, class: i > 1 ? "sw hi" : "sw", style: "--c:var(--st" + i + ");" + (attrs.style || "")}, ...kids);
 const stepCounts = sols => STEPS.map(s => sols.filter(x => x.step === s).length);
@@ -229,6 +232,19 @@ const stepBar = (counts, noun, name, pick, digits) => {
       const p = pick && pick(i), text = label(STEPS[i]) + ": " + n + " of " + total + " " + noun + (p ? ". " + p.hint : "");
       return [swatch(i, p ? "button" : "span", {style: "flex-grow:" + n, title: text, "aria-label": text, ...(p ? {type: "button", "aria-pressed": String(p.pressed), onclick: p.press} : {role: "img"})}, digits ? String(n) : null)];
     }));
+};
+// "8 of 60 (13%)": a count with its total and share, for titles and screen readers.
+const share = (n, total) => n + " of " + total + " (" + Math.round(100 * n / total) + "%)";
+// Effect colours: evidence that it helps in the step blues (shown darkest), no effect in the warning
+// colours, undocumented in the grey of an empty pip. Digits in the second token.
+const EFFECT_COLOURS = {shown: ["st3", "sti"], stated: ["st1", "ink"], "no-effect": ["warn-bg", "warn"], undocumented: ["pip", "ink"]};
+const effectStyle = e => { const [bg, fg] = EFFECT_COLOURS[e]; return "background:var(--" + bg + ");color:var(--" + fg + ")"; };
+// One stacked bar: a segment per effect value, as wide as its count, with the count inside.
+const effectBar = () => {
+  const total = solutions.length, n = e => solutions.filter(s => s.effect === e).length;
+  return h("div", {class: "bar", role: "group", "aria-label": "Effect: " + EFFECTS.map(e => label(e) + " " + share(n(e), total)).join(", ")},
+    EFFECTS.filter(n).map(e => { const text = label(e) + ": " + share(n(e), total);
+      return h("span", {role: "img", title: text, "aria-label": text, style: "flex-grow:" + n(e) + ";" + effectStyle(e)}, String(n(e))); }));
 };
 const stepLegend = counts => h("div", {class: "sl"}, STEPS.map((s, i) => h("span", {}, swatch(i, "i", {}), term(label(s), "Step", s), counts ? " " + counts[i] : "")));
 
@@ -311,9 +327,11 @@ function hostLens() {
       h("p", {}, filter.step ? [rows.length + " of " + inView.length + " solutions at ", term(label(filter.step), "Step", filter.step), ". Press its segment again to show all."] : inView.length + " solutions in view, by step."),
       stepBar(counts, "solutions", "Solutions in view", i => { const step = STEPS[i], on = filter.step === step;
         return {pressed: on, hint: on ? "Press to show all." : "Press to show only these.", press: () => { filter.step = on ? null : step; render(); }}; }), stepLegend(counts)),
-    h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Last checked"))),
+    h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Last checked"))),
       h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, link(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
-        cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(s.effort, "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)), cell("Last checked", date(s))))))),
+        cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(s.effort, "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)),
+        cell("Effect", term(label(s.effect), "Effect", s.effect)), cell("Acts on", s.acts_on.length ? s.acts_on.flatMap((a, i) => [i ? ", " : "", term(label(a), "Acts on", a)]) : h("span", {class: "tag"}, "none")),
+        cell("Last checked", date(s))))))),
     rows.length ? null : unaddressed
       ? h("p", {}, "No solution in the research addresses this yet. ", h("a", {href: D.problems + "#" + filter.problem}, "Read about " + names[filter.problem]), ".")
       : h("p", {}, "No solution matches these filters."),
@@ -402,7 +420,18 @@ function groupLens() {
         h("div", {style: "width:" + 100 * by[k].length / most + "%"}, stepBar(stepCounts(by[k]), "solutions", label(c) + " solutions", null, true)),
         h("b", {class: "n"}, String(by[k].length)))),
       stepLegend(null),
-      h("p", {}, "Control and step are the author's ", term("judgement", "Fields", "judgement"), "."));
+      h("h3", {style: "margin-top:14px"}, "Solutions by effect"),
+      h("p", {}, "What the written evidence shows about each solution reducing its problem, out of " + solutions.length + " solutions."),
+      h("div", {class: "crow"}, term("effect", "Fields", "effect"), effectBar(), h("b", {class: "n"}, String(solutions.length))),
+      h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(label(e), "Effect", e), " " + solutions.filter(s => s.effect === e).length))),
+      h("h3", {style: "margin-top:14px"}, "Solutions by who they act on"),
+      h("p", {}, "Each bar is out of all " + solutions.length + " solutions. A solution can act on several groups, so the bars add up to more."),
+      [...ACTS_ON.map(a => [term(label(a), "Acts on", a), label(a), solutions.filter(s => s.acts_on.includes(a)).length]),
+        ["none", "none, such as contracts and licence terms", solutions.filter(s => !s.acts_on.length).length]].map(([name, text, n]) =>
+        h("div", {class: "crow"}, name, h("div", {style: "width:" + 100 * n / solutions.length + "%"},
+          h("div", {class: "bar"}, h("span", {role: "img", title: text + ": " + share(n, solutions.length), "aria-label": text + ": " + share(n, solutions.length), style: "background:var(--st2)"}))),
+          h("b", {class: "n"}, String(n)))),
+      h("p", {}, "Control, step and acts on are the author's ", term("judgement", "Fields", "judgement"), "."));
   };
   const noSolution = id => best(id) < 0 ? h("span", {class: "badge"}, h("span", {class: "gap"}, "no solution")) : null;
   // Phones: one block per problem, listing only the families that address it (the matrix is hidden below 600 px).

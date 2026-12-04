@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: specified
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # IETF aipref (Content-Usage)
@@ -47,8 +49,13 @@ Content-Usage: train-ai=n
 | Specified | Draft, not yet an RFC. The vocab draft says its contents do not reflect WG consensus. The WG milestone for sending the attach draft to the IESG was August 2026. | attach draft[^aipref-attach-editors], vocab draft[^aipref-vocab], WG page[^aipref-wg] |
 | Built | No crawler-side parser was found. Generator tools and CDN interest are unverified: the only source (a secondary directory) was not rechecked. | datalicenses.org[^datalicenses-aipref] |
 | Used by hosts | Not found. Searched 2026-10-22. No crawl-based count of hosts publishing `Content-Usage` exists in what was found. A third-party tracker rates it "Specification only" (L0): deployments "limited to the authors' own demos", as of 2026-09-02 (not an independent crawl). The same tracker dates attach `-05` to 2026-08-18 and vocab `-08` to 2026-09-14, after attach lapsed at `-04` on 2025-10-28. | Lumar agentic-readiness[^lumar-aipref] |
-| Honoured by bots | No evidence was found that any major crawler reads `Content-Usage` differently from a plain `Disallow`. No crawler page read for this research (OpenAI, Anthropic, Google, Meta, Apple, Perplexity) names it. No study measures uptake. Staff of large AI companies help write the draft; that is not a claim that their crawlers honour it. | Datatracker, attach draft[^aipref-attach] |
-| Works | Not shown. | |
+| Followed by bots | Not found. No evidence was found that any major crawler reads `Content-Usage` differently from a plain `Disallow`. No crawler page read for this research (OpenAI, Anthropic, Google, Meta, Apple, Perplexity) names it. No study measures uptake. Staff of large AI companies help write the draft; that is not a claim that their crawlers honour it. | Datatracker, attach draft[^aipref-attach] |
+
+## Effect
+
+**Undocumented.** No source shows an effect.
+
+Acts on: none. No crawler was found that reads `Content-Usage`, so no visitor is stopped or changed by it yet.
 
 ## Incentives
 

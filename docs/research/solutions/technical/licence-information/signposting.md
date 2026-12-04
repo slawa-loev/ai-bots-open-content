@@ -2,6 +2,8 @@
 control: needs-bots
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # FAIR Signposting
@@ -24,9 +26,14 @@ Typed HTTP `Link` headers on a landing page: `license`, `describedby`, `cite-as`
 |------|-------|----------|
 | Specified | Yes, a profile. | signposting.org/FAIR[^signposting] |
 | Built | Yes. The adopters page[^signposting-adopters] names Zenodo, Dataverse, Open Journal Systems, InvenioRDM, Pangaea, WorkflowHub, DSpace 7, DSpace-CRIS, Dryad, figshare, HAL Open Science and Digital Repository Ireland. | signposting.org adopters[^signposting-adopters] |
-| Used by hosts | Growing. Chosen by repository platforms (see above). Fairdata Etsin has delivered it in production since June 2026 (post of 10 Sep 2026), enabled automatically for all datasets. It deviates from the profile: licence links point to Fairdata code-list URIs, not SPDX, some datasets have more than one licence link, and there are no `item` links. In the KonsortSWD report, the GESIS FAIR score rose from 43% to 88% (LIfBi from 41% to 100%) after adoption, measured with F-UJI on FsF metrics v0.8. The page gives no measurement date and does not say whether these are overall or per-metric scores. | Fairdata Etsin[^etsin], KonsortSWD report[^konsortswd] |
-| Honoured by bots | Not found. It is built for harvesters, not for AI crawlers. | |
-| Works | For findability, yes (the GESIS figure). For AI-use terms, no: it points to a licence and metadata and does not say what use is allowed. | KonsortSWD report[^konsortswd] |
+| Used by hosts | Yes, by choice and by vendor default. Growing. Chosen by repository platforms (see above). Fairdata Etsin has delivered it in production since June 2026 (post of 10 Sep 2026), enabled automatically for all datasets. It deviates from the profile: licence links point to Fairdata code-list URIs, not SPDX, some datasets have more than one licence link, and there are no `item` links. In the KonsortSWD report, the GESIS FAIR score rose from 43% to 88% (LIfBi from 41% to 100%) after adoption, measured with F-UJI on FsF metrics v0.8. The page gives no measurement date and does not say whether these are overall or per-metric scores. | Fairdata Etsin[^etsin], KonsortSWD report[^konsortswd] |
+| Followed by bots | Not found. It is built for harvesters, not for AI crawlers. | |
+
+## Effect
+
+**Undocumented.** For the licence terms nothing in writing shows an effect: it points to a licence and metadata and does not say what use is allowed. For findability, the KonsortSWD report gives a rise of the GESIS FAIR score from 43% to 88%.[^konsortswd]
+
+Acts on: polite bots. It is built for harvesters, which read the headers to find the licence, the metadata and the files. No source says an AI crawler reads it.
 
 ## Incentives
 

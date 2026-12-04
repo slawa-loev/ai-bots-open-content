@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: used-by-hosts
+effect: stated
+acts_on: [naive, people]
 side_effects: medium
 ---
 # Proof-of-work challenges
@@ -24,8 +26,13 @@ Before the site answers, the visitor's browser must solve a small computing puzz
 | Specified | No standard; one open-source tool | TecharoHQ/anubis[^anubis] |
 | Built | Yes. MIT licence. A development build of v1.28.2 is current as of 2026-10-22 (v1.27.0 on 2026-10-03). The project calls itself "a bit of a nuclear response" and says most sites should not need it. | Anubis docs[^anubis-docs], [Dutch library landscape](../../../landscape/netherlands.md)[^dans-anubis] |
 | Used by hosts | Yes, by choice. LWN (July 2025)[^lwn-anubis] names Duke University Libraries, the Linux kernel mailing list archive, SourceHut and FFmpeg, and GNOME as an early adopter. UNESCO appears on aggregator lists only: unverified. In the Netherlands: DANS Data Stations (difficulty 2) and DataverseNL (difficulty 5)[^dans-anubis], both on nginx 1.24, with SURF running the infrastructure. | LWN[^lwn-anubis], [Dutch library landscape](../../../landscape/netherlands.md) |
-| Honoured by bots | Not applicable: a bot either solves the puzzle or is stopped. Share of bots that solve it: Not found. | |
-| Works | Duke's library pilot reported Anubis blocked over 4 million unwanted requests a day, with about 12 reports of problems in one week, mostly from disabled cookies (via LWN[^lwn-anubis]; Duke's own report not opened). Long-term effect against scrapers is uncertain, per the same article. SourceHut later moved to another tool. No independent measurement found. | |
+| Followed by bots | Not applicable: a bot either solves the puzzle or is stopped. Share of bots that solve it: Not found. | |
+
+## Effect
+
+**Stated.** Duke's library pilot reported Anubis blocked over 4 million unwanted requests a day, with about 12 reports of problems in one week, mostly from disabled cookies (via LWN[^lwn-anubis]; Duke's own report not opened). Long-term effect against scrapers is uncertain, per the same article. SourceHut later moved to another tool. No independent measurement found.
+
+Acts on: naive bots and people. Simple scrapers stop, but operators that run full browsers can pay the cost, so disguised bots are not stopped. People with cookies disabled, low-power devices, RSS readers and assistive tools are caught.
 
 ## Incentives
 

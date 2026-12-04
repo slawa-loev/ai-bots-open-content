@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Minor conventions: ai.txt, llms.txt, noai tags and opt-out registries
@@ -31,9 +33,14 @@ Community conventions with no standard body behind them.
 |------|-------|----------|
 | Specified | A convention only. DECORAIT is a research paper. | Sources above |
 | Built | Files and tags need no tooling. DECORAIT: a prototype in a paper. | arXiv:2309.14400[^decorait] |
-| Used by hosts | DeviantArt applied `noai` to all deviations. Across about 1.4 million hosts in Common Crawl (November and December 2023), 82 carried `noai`, `noimageai` or `noml` meta tags (Dinzinger et al., 2024[^dinzinger]). | DeviantArt[^deviantart] |
-| Honoured by bots | `noai`: support varies by crawler. `llms.txt`: no major lab committed. The others: not yet researched. | Sources above |
-| Works | Not shown. | |
+| Used by hosts | Yes. DeviantArt applied `noai` to all deviations. Across about 1.4 million hosts in Common Crawl (November and December 2023), 82 carried `noai`, `noimageai` or `noml` meta tags (Dinzinger et al., 2024[^dinzinger]). | DeviantArt[^deviantart] |
+| Followed by bots | Not found. `noai`: support varies by crawler. `llms.txt`: no major lab committed. The others: not yet researched. | Sources above |
+
+## Effect
+
+**Undocumented.** No source shows an effect.
+
+Acts on: polite bots. Support for `noai` varies by crawler, so some bots that say who they are may follow it. For the other conventions no bot was found that reads them.
 
 ## Incentives
 

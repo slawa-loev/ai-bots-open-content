@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: contract
-step: honoured-by-bots
+step: followed-by-bots
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # GPAI Code of Practice, copyright chapter
@@ -29,8 +31,13 @@ The code names no such "other protocol". Measure 1.3(1)(b) points to a list of "
 | Specified | Yes, final 10 July 2025 | Commission page[^gpai-signatories], code[^gpai-code-site] |
 | Built | Not applicable: it is a code | |
 | Used by hosts | Not applicable: it binds bot operators | |
-| Honoured by bots | 22 signatories commit (list below). Whether they comply is not measured: no study found. No standalone copyright-policy pages were found for Microsoft, Mistral, Aleph Alpha, Amazon or IBM | [Crawler operator policies](crawler-operator-policies.md) |
-| Works | No evidence yet | |
+| Followed by bots | Yes, they say so. 22 signatories commit (list below). Whether they comply is not measured: no study found. No standalone copyright-policy pages were found for Microsoft, Mistral, Aleph Alpha, Amazon or IBM | [Crawler operator policies](crawler-operator-policies.md) |
+
+## Effect
+
+**Undocumented.** No evidence yet.
+
+Acts on: polite bots. Signatories promise to identify their crawlers and to read and respect opt-outs.
 
 Signatories: the Commission's page[^gpai-signatories] lists 22 (as of 2026-10-22; it says the list is updated as signatures are confirmed): AI Studio Delta, Aleph Alpha, Almawave, Amazon, Anthropic, Black Forest Labs, Bria AI, Cohere, Domyn, Dweve, Fastweb, Google, IBM, LINAGORA, Microsoft, Mistral AI, Open Hippo, OpenAI, Pleias, Reflection AI, ServiceNow and WRITER. xAI signed only the Safety and Security chapter and must show compliance with the copyright duties by other adequate means. The page does not name providers that refused; that Meta did not sign is widely reported but unverified here. Earlier notes said "about 26"; the Commission list is the source used.
 

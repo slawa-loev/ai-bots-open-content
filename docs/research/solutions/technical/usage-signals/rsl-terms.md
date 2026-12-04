@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # RSL as a terms vocabulary
@@ -47,9 +49,14 @@ How the terms work:
 |------|-------|----------|
 | Specified | v1.0 Recommendation, 10 Dec 2025. Errata so far: usage and user classification vocabularies (16 Jan 2026), revalidation (19 Feb), `XBT` removed from examples because it is not an ISO 4217 code (13 May), `reporting` element (12 Jun), HTML licence association scope (18 Jul), unknown extension elements ignored (7 Aug 2026). | RSL 1.0[^rsl], errata[^rsl-errata] |
 | Built | Little tooling. A hosted validator (spec repository holds no code). `rsl-wp`, an alpha WordPress plugin (GPL, 0.0.5) that writes the RSL file and the `License:` line. OpenRSL is announced but not public: its package links lead to a sign-up form, and rslstandard.org does not mention it (checked 2026-12-01; [U32](../../../claims.md)). `rslcheck` is a Python syntax checker with 7 commits that checks against the draft, not 1.0. `fernforge/rsl-licensing` and `crawlertoll-core-js` are young libraries with few users. | validator[^rsl-home], rsl-wp[^rsl-wp], OpenRSL[^openrsl], rslcheck[^rslcheck], fernforge[^fernforge-rsl], crawlertoll-core-js[^crawlertoll] |
-| Used by hosts | The RSL home page shows 12 supporters: Akamai, Cloudflare, Creative Commons, Fastly, Internet Brands, O'Reilly Media, People, Reddit, USATCO, Vox Media, Yahoo and Ziff Davis. It gives no publisher count. The figure of more than 1,500 comes from RSL's press release of 10 December 2025[^rsl-pr] ("1500+ media organizations, brands, and technology companies worldwide now endorse RSL"). It is self-reported, with no counting method ([U54](../../../claims.md)); the site lists 12. Backing is announced, not measured use, and it is not shown whether any host chose it over a vendor default. Little proven use was found. No use in research data was found. For Dutch library repositories, see [The Netherlands](../../../landscape/netherlands.md). No documentation for RSL at the Cloudflare, Akamai or Fastly edges was found. | RSL home page[^rsl-home], RSL press release[^rsl-pr], MediaCopilot[^mediacopilot-rsl] |
-| Honoured by bots | None found. No AI company is named as reading RSL or calling a licence server. No crawler page read for this research (OpenAI, Anthropic, Google, Meta, Apple, Perplexity) names it. No study measures uptake. The only direct evidence would come from logs: a real host with an RSL file and a `License:` line, watching which crawlers fetch the file. | RSL home page[^rsl-home], checked 2026-10-22: no AI company named |
-| Works | Not shown. | |
+| Used by hosts | Not found. The RSL home page shows 12 supporters: Akamai, Cloudflare, Creative Commons, Fastly, Internet Brands, O'Reilly Media, People, Reddit, USATCO, Vox Media, Yahoo and Ziff Davis. It gives no publisher count. The figure of more than 1,500 comes from RSL's press release of 10 December 2025[^rsl-pr] ("1500+ media organizations, brands, and technology companies worldwide now endorse RSL"). It is self-reported, with no counting method ([U54](../../../claims.md)); the site lists 12. Backing is announced, not measured use, and it is not shown whether any host chose it over a vendor default. Little proven use was found. No use in research data was found. For Dutch library repositories, see [The Netherlands](../../../landscape/netherlands.md). No documentation for RSL at the Cloudflare, Akamai or Fastly edges was found. | RSL home page[^rsl-home], RSL press release[^rsl-pr], MediaCopilot[^mediacopilot-rsl] |
+| Followed by bots | Not found. No AI company is named as reading RSL or calling a licence server. No crawler page read for this research (OpenAI, Anthropic, Google, Meta, Apple, Perplexity) names it. No study measures uptake. The only direct evidence would come from logs: a real host with an RSL file and a `License:` line, watching which crawlers fetch the file. | RSL home page[^rsl-home], checked 2026-10-22: no AI company named |
+
+## Effect
+
+**Undocumented.** No source shows an effect.
+
+Acts on: none. No AI company is named as reading RSL or calling a licence server.
 
 ## RSL against ODRL
 

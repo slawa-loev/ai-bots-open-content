@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Access records
@@ -27,8 +29,13 @@ Records that prove later what was allowed, to whom, and under which terms. They 
 | Specified | Yes. Consent Receipt 1.0 (2017); ISO/IEC TS 27560:2023; Rekor; Certificate Transparency. | Kantara[^kantara]; Rekor[^rekor]; RFC 6962[^rfc6962] |
 | Built | Yes. Certificate Transparency logs hold "2,563,437,540 certificates" logged since 2013 (figure on its site when read, 2026-10-22). Rekor has a public instance at rekor.sigstore.dev with a stated availability objective of 99.5%. | Certificate Transparency[^ct]; Sigstore docs[^rekor] |
 | Used by hosts | Not found for repositories of open content. Both logs serve other fields (web certificates, software signing). | |
-| Honoured by bots | Not applicable. Records are kept by the data holder. | |
-| Works | For proving what was allowed, yes in principle. Not for proving what the requester did. Not found in this setting. | |
+| Followed by bots | Not applicable. Records are kept by the data holder. | |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it gets rules followed in this setting. In principle a record can prove what was allowed, but not what the requester did.
+
+Acts on: no visitor. The data holder keeps the record, and a log proves what the holder allowed and told the requester.
 
 ## Incentives
 - **Hosts:** a record that strengthens later disputes and complaints under the AI Act. Cost: Not found.

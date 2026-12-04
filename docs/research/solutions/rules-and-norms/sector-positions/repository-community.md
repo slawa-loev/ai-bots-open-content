@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Repository community: COAR
@@ -25,8 +27,13 @@ Repositories already swap blocking rules informally, an early form of a shared b
 | Specified | Advice on a website; no standard | Dealing with Bots[^coar-dwb] |
 | Built | The site is live; it states no launch date. The pilot was announced in January 2026; no sign it started (site checked 2026-12-01) | COAR, 19 Jan 2026[^coar-pilot] |
 | Used by hosts | Not found: no count of repositories applying the advice | |
-| Honoured by bots | Not applicable | |
-| Works | Not found | |
+| Followed by bots | Not applicable | |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it reduces load.
+
+Acts on: no visitors. The site is advice to hosts, and it stops or changes no request by itself.
 
 ## Incentives
 - **Hosts:** a shared answer to a common load problem.

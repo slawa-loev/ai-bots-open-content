@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Bot lists for statistics
@@ -26,9 +28,14 @@ To count bot traffic, a host needs a list of which user agents and addresses are
 |------|-------|----------|
 | Specified | Partly. COUNTER's robot rules are specified; the lists are community or vendor files. | COUNTER 7.8[^counter-78] |
 | Built | Yes. | COUNTER-Bots[^counter-bots]; Known Agents[^known-agents] |
-| Used by hosts | Some repositories use shared white-lists (COAR survey, April 2025, 66 respondents, as reported by COAR). COUNTER-Bots is meant for any COUNTER-reporting platform; how many use it is Not found. | COAR survey report[^coar-survey-tagteam] |
-| Honoured by bots | Not applicable for counting. | |
-| Works | Not found. Lists catch declared bots; disguised bots are outside them. | |
+| Used by hosts | Yes, by choice. Some repositories use shared white-lists (COAR survey, April 2025, 66 respondents, as reported by COAR). COUNTER-Bots is meant for any COUNTER-reporting platform; how many use it is Not found. | COAR survey report[^coar-survey-tagteam] |
+| Followed by bots | Not applicable for counting. | |
+
+## Effect
+
+**Undocumented.** Lists catch declared bots; disguised bots are outside them.
+
+Acts on: polite bots. A list matches the names bots declare, so it recognises bots that say who they are.
 
 ## Incentives
 - **Hosts:** a ready list saves each host from keeping its own. Not found beyond that.

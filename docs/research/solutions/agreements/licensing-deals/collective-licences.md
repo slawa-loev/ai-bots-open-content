@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Collective licences
@@ -24,9 +26,14 @@ A collecting society or similar body licenses many rights holders' content for A
 |------|-------|----------|
 | Specified | CCC: a published licence. RSL Collective: the RSL spec | CCC release[^ccc], RSL 1.0[^rsl] |
 | Built | CCC licence: live. RSL Collective: little tooling (see [RSL payment terms](../paid-access/rsl-payment-terms.md)) | Same |
-| Used by hosts | Reaches UNL and UKB members through the higher-education licence. Whether those institutions chose the AI part: Not found. The CCC page[^ccc] could not be opened on 2026-10-22, so the scope of the AI rights (internal use only, as the title says) rests on the title | CCC release |
-| Honoured by bots | CCC: Not found, no AI developer named in what could be opened (the CCC page returned 403). RSL Collective: no AI company named | RSL press release[^rsl-collective-pr] |
-| Works | Not found | |
+| Used by hosts | Yes. Reaches UNL and UKB members through the higher-education licence. Whether those institutions chose the AI part: Not found. The CCC page[^ccc] could not be opened on 2026-10-22, so the scope of the AI rights (internal use only, as the title says) rests on the title | CCC release |
+| Followed by bots | Not found. CCC: no AI developer named in what could be opened (the CCC page returned 403). RSL Collective: no AI company named | RSL press release[^rsl-collective-pr] |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it brings something back.
+
+Acts on: no visitor. A collective licence is a package that an AI developer takes, and the text says nothing about it changing what any group of visitors does.
 
 ## Incentives
 - **Hosts:** income without negotiating each deal.

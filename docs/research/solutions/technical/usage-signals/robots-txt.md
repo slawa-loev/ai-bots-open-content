@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: header
-step: honoured-by-bots
+step: followed-by-bots
+effect: stated
+acts_on: [polite]
 side_effects: low
 ---
 # robots.txt and AI crawler names
@@ -50,9 +52,14 @@ Google's page[^google-crawlers] calls `Google-Extended` "a standalone product to
 |------|-------|----------|
 | Specified | Yes. RFC 9309. | RFC 9309[^rfc9309]. RFC 9309 section 2.4 says not to use a cached copy for more than 24 hours. |
 | Built | Yes. Every crawler and web server handles it. Generators write AI rules. | RunCloud[^runcloud], DataImpulse[^dataimpulse] |
-| Used by hosts | Yes, widely. Chosen by hosts, and written by vendor tools. A Cloudflare network analysis[^technologychecker] (September 2026 update, secondary) is titled "Publishers Now Block Training Bots and Allow Answering Bots". Its numbers were not read. Dutch repositories: [The Netherlands](../../../landscape/netherlands.md). | Consent in Crisis[^consent-crisis] (2023 to 2024): 5%+ of all C4 tokens and 28%+ of the most actively maintained, critical sources became fully restricted. The abstract does not say these two figures come from robots.txt alone, so they are not attributed to it. An older "more than 25%" figure has no source that could be confirmed and is dropped. |
-| Honoured by bots | Said by operators, partly measured. Every crawler page read for this research (OpenAI, Anthropic, Google, Meta, Apple, Perplexity) names robots.txt user agents as the control. The [GPAI Code of Practice](../../rules-and-norms/codes-of-conduct/gpai-code-of-practice.md) commits signatories to follow RFC 9309. Common Crawl[^cc-about] respects it, but an opt-out only affects future crawls. | arXiv:2505.21733[^arxiv-robots]: AI crawlers follow robots.txt inconsistently. |
-| Works | Partly. It stops the crawlers that read it. It does not stop the others. | GLAM-E Lab[^glame] (June 2025): over 90% of surveyed heritage institutions saw aggressive bot traffic; no sign that licences changed bot behaviour. |
+| Used by hosts | Yes, by choice and by vendor default. Widely: chosen by hosts, and written by vendor tools. A Cloudflare network analysis[^technologychecker] (September 2026 update, secondary) is titled "Publishers Now Block Training Bots and Allow Answering Bots". Its numbers were not read. Dutch repositories: [The Netherlands](../../../landscape/netherlands.md). | Consent in Crisis[^consent-crisis] (2023 to 2024): 5%+ of all C4 tokens and 28%+ of the most actively maintained, critical sources became fully restricted. The abstract does not say these two figures come from robots.txt alone, so they are not attributed to it. An older "more than 25%" figure has no source that could be confirmed and is dropped. |
+| Followed by bots | Yes, they say so. Partly measured. Every crawler page read for this research (OpenAI, Anthropic, Google, Meta, Apple, Perplexity) names robots.txt user agents as the control. The [GPAI Code of Practice](../../rules-and-norms/codes-of-conduct/gpai-code-of-practice.md) commits signatories to follow RFC 9309. Common Crawl[^cc-about] respects it, but an opt-out only affects future crawls. | arXiv:2505.21733[^arxiv-robots]: AI crawlers follow robots.txt inconsistently. |
+
+## Effect
+
+**Stated.** It stops the crawlers that read it and does not stop the others.
+
+Acts on: polite bots. Every crawler page read for this research names robots.txt user agents as the control, so the bots that say who they are and follow the rules are the ones it changes.
 
 ## Incentives
 
@@ -69,6 +76,7 @@ Google's page[^google-crawlers] calls `Google-Extended` "a standalone product to
 - Sites' terms of service and robots.txt often contradict each other, and 45% of C4 is restricted by terms of service (Consent in Crisis[^consent-crisis]).
 - The EUIPO Executive Briefing, 2025[^euipo] (pp. 7-8) reports "a prevailing consensus amongst stakeholders that it is not optimal as a TDM opt-out mechanism and serves more as a temporary solution", mainly because of limited granularity and use-specificity, the need for intermediation by website managers, unenforceability and voluntary disclosure of scraper identities.
 - No retroactive effect.
+- GLAM-E Lab (June 2025) found over 90% of surveyed heritage institutions saw aggressive bot traffic and no sign that licences changed bot behaviour.[^glame]
 
 ## Related
 

@@ -2,6 +2,8 @@
 control: needs-bots
 effort: service
 step: built
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Organisation credentials and research federation
@@ -28,9 +30,14 @@ Claims that matter legally and would ideally be checked by machine include: "thi
 |------|-------|----------|
 | Specified | Yes, for the building blocks | VC 2.0, OpenID4VCI 1.0, OpenID4VP 1.0, HAIP 1.0, OpenID Federation 1.0 (above). OpenID4VP 1.0 is Final too. |
 | Built | Yes for people. Not for machines. | SRAM offers an Organisation API (with unit-scoped tokens), user application tokens, SCIM tokens and PAM web-login tokens. These manage collaborations and log in to tools. None lets a researcher register a crawler or pipeline as a machine client under their own name. |
-| Used by hosts | For people, yes, in research and education (eduGAIN figures above). For bots, no use found. | Searched 2026-10-22. |
-| Honoured by bots | Not applicable. | Bot operators often have no institutional login. Whether they would want one: not found. |
-| Works | Not found for bots. | Searched 2026-10-22. |
+| Used by hosts | Not found for bots. For people, yes, in research and education (eduGAIN figures above). | Searched 2026-10-22. |
+| Followed by bots | Not applicable. | Bot operators often have no institutional login. Whether they would want one: not found. |
+
+## Effect
+
+**Undocumented.** Not found for bots. Searched 2026-10-22.
+
+Acts on: polite bots. A checked organisation lets a host tie a bot to an accountable party, but only a bot that holds a credential can be checked. Nobody issues credentials for a machine client today.
 
 ## Incentives
 

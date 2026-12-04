@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: service
-step: honoured-by-bots
+step: followed-by-bots
+effect: undocumented
+acts_on: [polite, disguised]
 side_effects: low
 ---
 # Web Bot Auth (signed requests)
@@ -41,9 +43,14 @@ It does not address the other parts of that problem. See Limits.
 |------|-------|----------|
 | Specified | Yes, as an IETF draft on top of a final RFC | The IETF `webbotauth` working group charter was approved on 23 Oct 2025[^webbotauth-wg]. Its use cases name AI training crawlers and AI agents acting for users. The milestones for Apr and Aug 2026 were missed. The protocol was adopted as draft-ietf-webbotauth-httpsig-protocol-00[^ietf-httpsig] on 1 Sep 2026. Related drafts cover a key registry, use cases, an anonymous variant and hosted key directories. RFC 9421 itself is final. |
 | Built | Yes | cloudflare/web-bot-auth[^cf-wba-repo] (TypeScript and Rust, Apache-2.0, not audited), Go libraries (WebDecoy/web-bot-auth[^webdecoy]) and pyauth/http-message-signatures[^pyauth-httpsig] (PyPI 2.0.1), as of 2026-10-03. |
-| Used by hosts | By vendor feature, at three big edge vendors. No count of hosts that switched it on was found. It is a vendor default feature, not a host choice, as far as the vendors say. | Cloudflare (blog of 28 Aug 2025), AWS WAF (Nov 2025) and Akamai (blog of 10 Nov 2025) check signatures (see below). Fastly: not found. Vercel, Zuplo and EdgeOne also appear in search results, not opened. As of 2026-10-22. |
-| Honoured by bots | They say so, for a few operators and some of their traffic. The big training crawlers do not sign, as far as was found. | See "Who signs" below. No independent measurement of how much signed traffic exists was found. |
-| Works | Not found. No measurement of false accepts or rejects, or of spoofing against it, was found. | Searched 2026-10-22. |
+| Used by hosts | Yes, by vendor default. By vendor feature, at three big edge vendors. No count of hosts that switched it on was found. It is a vendor default feature, not a host choice, as far as the vendors say. | Cloudflare (blog of 28 Aug 2025), AWS WAF (Nov 2025) and Akamai (blog of 10 Nov 2025) check signatures (see below). Fastly: not found. Vercel, Zuplo and EdgeOne also appear in search results, not opened. As of 2026-10-22. |
+| Followed by bots | Yes, they say so, for a few operators and some of their traffic. The big training crawlers do not sign, as far as was found. | See "Who signs" below. No independent measurement of how much signed traffic exists was found. |
+
+## Effect
+
+**Undocumented.** No measurement of false accepts or rejects, or of spoofing against it, was found. Searched 2026-10-22.
+
+Acts on: polite bots and bots that disguise themselves. A signing crawler proves it is the real one, so a host can tell it from an imitator. A key and a domain cost nothing, so a signature alone earns no trust, and it says who a bot is, not whether it behaves.
 
 ### Who signs
 

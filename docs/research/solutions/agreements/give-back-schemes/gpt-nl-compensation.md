@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # GPT-NL compensation tracks
@@ -30,9 +32,14 @@ GPT-NL relies on opt-in agreements, not on the DSM Art. 3 and 4 exceptions. That
 |------|-------|----------|
 | Specified | Yes: Annex 6 | Annex 6[^annex6] |
 | Built | The first release went to launch customers in February 2026 (reports name five launch customers, from ministries to financial institutions). A general-availability date is not on TNO's page (checked 2026-10-22); earlier notes said wider licensing in the second half of 2026, from a secondary source | Computer Weekly[^gptnl-release], TNO[^gpt-nl] |
-| Used by hosts | KB and NDP Nieuwsmedia members contribute. Which track each picked: not found | KB[^kb-gptnl], TNO[^tno-gptnl] |
-| Honoured by bots | Not applicable: the contributors deal with one model builder | |
-| Works | Too early: revenue sharing starts when the model earns. No revenue or payout figures found (2026-10-22) | |
+| Used by hosts | Yes, by choice. KB and NDP Nieuwsmedia members contribute. Which track each picked: not found | KB[^kb-gptnl], TNO[^tno-gptnl] |
+| Followed by bots | Not applicable. The contributors deal with one model builder | |
+
+## Effect
+
+**Undocumented.** Too early: revenue sharing starts when the model earns. No revenue or payout figures found (2026-10-22).
+
+Acts on: no visitor. Contributors agree terms with one model builder, and the scheme changes nothing for other bots.
 
 ## Incentives
 - **Hosts:** a choice between no compensation, a share and a fee, plus a licence discount (the model back at a lower price).

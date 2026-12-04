@@ -30,8 +30,7 @@ README = """# Research
 1. **Specified.** A written spec.
 2. **Built.** Working code.
 3. **Used by hosts.** Sites run it.
-4. **Honoured by bots.** Bots act on it.
-5. **Works.** Evidence it helps.
+4. **Followed by bots.** Bots act on it.
 
 ## Fields the site reads
 
@@ -59,10 +58,24 @@ README = """# Research
 
 - **Low.** Rarely noticed.
 
+### Effect
+
+- **Undocumented.** Nothing in writing.
+- **Stated.** A written source says it helped.
+- **Shown.** Before and after figures.
+- **No effect.** A source found little or none.
+
+### Acts on
+
+- **Polite.** Bots that follow the rules.
+- **Naive.** Bots that break the rules openly.
+- **Disguised.** Bots that look like people.
+- **People.** Humans in browsers.
+
 ## How to cite
 """
 
-FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\n---\n"
+FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\n---\n"
 
 BODY = """# Rate limits
 
@@ -79,8 +92,7 @@ Family: [Blocking and throttling](README.md) · Last checked: 2026-10-22
 | Specified | No | |
 | Built | Yes: nginx | |
 | Used by hosts | Not found | |
-| Honoured by bots | Not applicable | |
-| Works | Not found | |
+| Followed by bots | Not applicable | |
 """
 
 SOLUTION = "research/solutions/rate-limits.md"

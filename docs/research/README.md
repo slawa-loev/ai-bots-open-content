@@ -109,17 +109,16 @@ Every solution file, by name. Add a row when you add a file.
 
 ## The adoption ladder
 
-Every solution file rates the solution on five steps. They are separate on purpose: much of what is called "adoption" is a vendor default that a host never chose, and many signals are published by hosts but read by no bot.
+Every solution file rates the solution on four steps. They are separate on purpose: much of what is called "adoption" is a vendor default that a host never chose, and many signals are published by hosts but read by no bot. Whether the solution reduces the problem is a separate question, answered by the Effect field below.
 
 1. **Specified.** There is a written spec, rule or offer.
 2. **Built.** Working code or a product exists.
-3. **Used by hosts.** Sites, repositories or CDNs publish or run it. Say whether by choice or by vendor default.
-4. **Honoured by bots.** Bot operators act on it. Separate "they say so" (their documentation) from "it was measured".
-5. **Works.** There is evidence that it reduces the problem it targets.
+3. **Used by hosts.** Sites, repositories or CDNs publish or run it.
+4. **Followed by bots.** Bot operators act on it. The row says "Not applicable" for defences that the repository enforces itself, such as blocking, because no bot has to follow them. The ladder of such a solution is complete at step 3.
 
 ## Fields the site reads
 
-The front matter of a solution file holds four fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
+The front matter of a solution file holds six fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
 
 ### Fields
 
@@ -128,6 +127,8 @@ The front matter of a solution file holds four fields that the generated site pa
 - **Effort.** The cheapest thing a host must do to use the solution.
 - **Step.** The furthest row of the Adoption table that the solution reaches.
 - **Side effects.** The harm the solution does to honest users, such as researchers' scripts.
+- **Effect.** Whether there is evidence that the solution reduces the problem it targets.
+- **Acts on.** Which visitors the solution stops or changes.
 
 ### Control
 
@@ -151,6 +152,26 @@ The front matter of a solution file holds four fields that the generated site pa
 - **Low.** Honest users rarely notice it.
 - **Medium.** Some honest users are caught, and the host has to tune it.
 - **High.** Many honest users are caught, or the harm is wide.
+
+### Effect
+
+The problem a solution targets is the first one listed under its "Problems it addresses". For a licensing deal that can be payment, not load.
+
+Who says it does not matter; what the evidence shows does.
+
+- **Undocumented.** Nothing is written down. Something said only in meetings or in conversation does not count, though the text may mention it.
+- **Stated.** A written source says it helped, or counts what it blocked, but gives no figures for the problem itself. A count of blocked requests shows the solution is active, not how much load it took away. The working group's own document is a written source.
+- **Shown.** There are figures for the problem itself, such as bandwidth, requests or server load, from before and after. Anyone may have taken them, the operator included, because nobody else sees a repository's traffic.
+- **No effect.** A source looked and found little or no effect.
+
+### Acts on
+
+The groups are defined by behaviour. Whether a visitor is welcome is a judgement each repository makes, so it is not a value here. The field is a list, and it is empty when the solution acts on no visitor, as with a contract or a give-back scheme. Like Control and Effort, it is a judgement drafted from the file's text, so list a group only when the text supports it. The Side effects text says which of these groups a repository usually welcomes and what the solution does to them.
+
+- **Polite.** Bots that say who they are and follow the rules.
+- **Naive.** Bots that break the rules and do nothing to hide it. Researchers' own scripts are usually naive bots.
+- **Disguised.** Bots that break the rules and hide what they are, posing as a person with a browser or as a polite bot (a fake Googlebot, say).
+- **People.** Humans in browsers, including those with cookies off, assistive technology or old browsers.
 
 ### Documented
 Each problem in [problems.md](problems.md) carries one of these tags in its line "Where it is documented", with a reason. The tag counts only what is written down: a publication, a ruling or a recorded measurement. A complaint from a repository team that nobody has written up doesn't count yet, and the tag says nothing about how common the problem is. The line ends with "Last checked" and a date: the most recent date on which a source behind the line was checked (the "Checked" date in the source's footnote, here or in the page the line links to). Other sources behind the line may have been checked earlier. The site marks the date as stale when it is more than six months old.
@@ -195,12 +216,16 @@ Links to [problems.md](../../../problems.md#<anchor>).
 | Specified | | |
 | Built | | |
 | Used by hosts | | |
-| Honoured by bots | | |
-| Works | | |
+| Followed by bots | | |
+
+## Effect
+**Undocumented.**, **Stated.**, **Shown.** or **No effect.**, then the evidence and its footnotes.
+
+Acts on: the visitor groups it acts on, in words, with the reason.
 
 ## Incentives
 - **Hosts:** why they would use it, or not.
-- **Bot operators:** why they would honour it, or not.
+- **Bot operators:** why they would follow it, or not.
 
 ## Limits and side effects
 
@@ -211,6 +236,13 @@ Other solutions in this and other families.
 
 [^slug]: Footnote definitions, one per source.
 ```
+
+### Filling in the Adoption table
+
+Open the State cell with one of these phrases, then give the facts.
+
+- Used by hosts: `Yes, by choice.`, `Yes, by vendor default.`, `Yes, by choice and by vendor default.`, `Not found.` or `Not applicable.`
+- Followed by bots: `Yes, they say so.` (the operators' documentation), `Yes, measured.`, `Not applicable.` or `Not found.` Keep any longer explanation after the opening.
 
 ### Family README
 
@@ -223,7 +255,7 @@ Category: [<category>](../README.md) · Last checked: YYYY-MM-DD
 ## Solutions
 | Solution | Problems | Highest step reached | Where it is used |
 ## Analysis
-Does the family work? Who uses it, by choice or default? Do bots honour it? What are the incentives on each side? What is missing?
+Does the family reduce the problem? Who uses it, by choice or default? Do bots follow it? What are the incentives on each side? What is missing?
 ## For the gateway
 What the family means for the gateway design in [doc 09](../../../../gateway/09-target-architecture.md). Short. Directions across families are compared in [directions](../../../../report/directions.md).
 ## Further reading

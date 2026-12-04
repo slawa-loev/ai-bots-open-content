@@ -10,7 +10,7 @@ A host offers the content in bulk, in a form that is cheap to serve and easy to 
 
 | Solution | Problems | Highest step reached | Where it is used |
 |----------|----------|----------------------|------------------|
-| [Data dumps](data-dumps.md) | [Load](../../../problems.md#load), [Cost](../../../problems.md#cost) | Works only together with blocking or a paid tier (Wikimedia). Did not stop scraping at Project Gutenberg.[^hellman] | Wikimedia, OpenAlex, Crossref, arXiv, Project Gutenberg, OAPEN, Common Crawl, CORE (see [data dumps](data-dumps.md) for sources) |
+| [Data dumps](data-dumps.md) | [Load](../../../problems.md#load), [Cost](../../../problems.md#cost) | Used by hosts. Reduced scraping only together with blocking or a paid tier (Wikimedia). Did not stop scraping at Project Gutenberg.[^hellman] | Wikimedia, OpenAlex, Crossref, arXiv, Project Gutenberg, OAPEN, Common Crawl, CORE (see [data dumps](data-dumps.md) for sources) |
 | [Harvesting protocols](harvesting-protocols.md) | [Load](../../../problems.md#load), [No clean route](../../../problems.md#no-clean-route) | Used by hosts | OAI-PMH nearly everywhere (source not found); ResourceSync in DSpace and OJS[^openaire-rs] |
 | [Mirror networks](mirror-networks.md) | [Load](../../../problems.md#load), [No clean route](../../../problems.md#no-clean-route) | Used by hosts (for preservation, not for serving bots) | LOCKSS,[^lockss] Software Heritage,[^swh-mirrors] Wikimedia mirrors,[^wikimedia-mirrors] Academic Torrents[^academic-torrents] |
 | [Ready-made corpora](ready-made-corpora.md) | [No clean route](../../../problems.md#no-clean-route) | Built | Common Pile,[^common-pile] Common Corpus,[^common-corpus] Institutional Books,[^institutional-books] BigScience ROOTS[^roots] |
@@ -21,7 +21,7 @@ A host offers the content in bulk, in a form that is cheap to serve and easy to 
 
 - Project Gutenberg offers its files through "one click on a file in its feeds directory", and bots still make "a million requests". OAPEN was taken down "for a day or two".[^hellman]
 - Wikimedia is the one case with reported success. It combines discouraging scraping, free dumps and a [paid Enterprise tier](../../agreements/give-back-schemes/wikimedia-enterprise.md).[^wikimedia-crawlers][^wmf-2026][^siliconangle] Read the Docs, which reports a cut by blocking,[^rtd] had no dump (see [CDN bot management](../blocking-and-throttling/cdn-bot-management.md)) (source not found for "had no dump"). "Success" here is a reading of the reports, not a measurement.
-- So a bulk route works when it comes with blocking ([blocking and throttling](../blocking-and-throttling/README.md)) or a managed tier.
+- So a bulk route reduced scraping only where it came with blocking ([blocking and throttling](../blocking-and-throttling/README.md)) or a managed tier.
 
 **By choice or default.** Hosts choose to publish dumps. Bots that already crawl the human site often keep doing so (Gutenberg). Whether any bot operator switched from crawling to a dump: Not found.[^no-switch]
 

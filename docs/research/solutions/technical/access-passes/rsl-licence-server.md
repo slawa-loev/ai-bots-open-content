@@ -2,6 +2,8 @@
 control: needs-bots
 effort: service
 step: built
+effect: undocumented
+acts_on: [polite]
 side_effects: medium
 ---
 # RSL licence server (Open License Protocol)
@@ -32,9 +34,14 @@ The content server expects `Authorization: License <token>`. It answers `401` (n
 |------|-------|----------|
 | Specified | Yes | RSL 1.0 became a Recommendation on 10 Dec 2025[^gigazine-rsl] (the date comes from a secondary report from the next day, and The Register[^register-rsl] is dated 10 Dec 2025; it was not found on a primary page). The `<reporting>` element was added on 12 Jun 2026 (errata[^rsl-errata]). |
 | Built | Barely | One open-source server: rsl-wp[^rsl-wp], a GPL WordPress plugin, alpha 0.0.5 (116 commits, checked 2026-10-22). Its sample token header shows HS256 with a shared secret in `wp-config.php`, so tokens are not bound to a key. Its README marks `/key` "not implemented". OpenRSL[^openrsl] is announced but not public as of 2026-10-22: it describes an Apache-2.0 toolkit with an OLP server, and says the repository "goes public at launch". rslstandard.org does not mention OpenRSL (checked 2026-12-01; [U32](../../../claims.md)). The IAB Tech Lab trusted-server PR #650[^iab-trusted-server] is an open draft pull request for RSL enforcement at the edge. It has been open since 22 Apr 2026, had changes requested on 30 Apr and 7 May, and was marked draft on 13 Aug 2026. It is a design spec, with OLP token support as a later phase. Apart from the PoC in this repository, no open OLP server was found with key-bound tokens (as of 2026-10-22). |
-| Used by hosts | No use found | No research repository is known to use it. No Dutch library repository serves a `License:` line[^probes] ([The Netherlands](../../../landscape/netherlands.md)). Cloudflare, Akamai and Fastly are listed as supporters on rslstandard.org[^rsl-home] (2026-10-22), but no documentation for RSL enforcement at their edges was found. Whether they enforce it by host choice or by default: not found. |
-| Honoured by bots | No sign | On rslstandard.org[^rsl-home] the supporters are CDNs and publishers (Akamai, Cloudflare, Fastly, Creative Commons, Reddit, Yahoo, Ziff Davis and others). No AI company is named as supporting RSL, reading it or calling a licence server. The page does not say who calls a licence server. No crawler that calls `/token` was found. This is what was found, not proof that none does. |
-| Works | Not found. | The only direct evidence would be logs from a real host with an RSL file and a `License:` line, showing which crawlers fetch the file or call `/token`. |
+| Used by hosts | Not found. No use found | No research repository is known to use it. No Dutch library repository serves a `License:` line[^probes] ([The Netherlands](../../../landscape/netherlands.md)). Cloudflare, Akamai and Fastly are listed as supporters on rslstandard.org[^rsl-home] (2026-10-22), but no documentation for RSL enforcement at their edges was found. Whether they enforce it by host choice or by default: not found. |
+| Followed by bots | Not found. No sign | On rslstandard.org[^rsl-home] the supporters are CDNs and publishers (Akamai, Cloudflare, Fastly, Creative Commons, Reddit, Yahoo, Ziff Davis and others). No AI company is named as supporting RSL, reading it or calling a licence server. The page does not say who calls a licence server. No crawler that calls `/token` was found. This is what was found, not proof that none does. |
+
+## Effect
+
+**Undocumented.** The only direct evidence would be logs from a real host with an RSL file and a `License:` line, showing which crawlers fetch the file or call `/token`.
+
+Acts on: polite bots. Where a token is required, only a bot that says who it is and follows the rules will fetch one. A bot that ignores RSL meets no gate unless a CDN enforces one at the edge.
 
 ## Incentives
 

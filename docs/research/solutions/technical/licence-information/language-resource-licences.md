@@ -2,6 +2,8 @@
 control: host
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: [people]
 side_effects: low
 ---
 # Language resource licences
@@ -31,9 +33,14 @@ Licence schemes and helpers used for language data and text corpora.
 |------|-------|----------|
 | Specified | Yes. CLARIN categories, ELRA licences, DALICC library. | Links above |
 | Built | Yes. Wizards and a calculator exist. | Links above |
-| Used by hosts | Sector norm in language-data infrastructures (CLARIN centres such as Kielipankki). Human-facing. No count found. | Kielipankki[^kielipankki] |
-| Honoured by bots | Not found. | |
-| Works | The audit above found the metadata inconsistent. | arXiv:2310.16787[^dpi] |
+| Used by hosts | Yes. Sector norm in language-data infrastructures (CLARIN centres such as Kielipankki). Human-facing. No count found. | Kielipankki[^kielipankki] |
+| Followed by bots | Not found. | |
+
+## Effect
+
+**Undocumented.** No source measures what these licences change. The audit above found the metadata inconsistent on popular dataset hosting sites.[^dpi]
+
+Acts on: people. The categories are human-facing and give users a one-glance answer. For restricted (RES) resources, users authenticate and send an application.
 
 ## Incentives
 

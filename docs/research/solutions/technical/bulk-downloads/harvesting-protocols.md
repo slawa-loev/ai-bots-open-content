@@ -2,6 +2,8 @@
 control: needs-bots
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Harvesting protocols
@@ -24,9 +26,14 @@ Protocols that let a harvester copy a repository's records or files in an orderl
 |------|-------|----------|
 | Specified | Yes. All have written specs. | Table below |
 | Built | Yes | Table below |
-| Used by hosts | OAI-PMH nearly everywhere. ResourceSync and Signposting in DSpace, DSpace-CRIS and OJS. Dataverse, Pure and EPrints: Not found. | OpenAIRE[^openaire-rs] |
-| Honoured by bots | OAI-PMH is used by aggregators. Whether AI crawlers use any of these protocols: Not found. | |
-| Works | No evidence on bot load found. Searched 2026-10-22. The only data is on speed: in tests over 357 repositories OAI-PMH harvested 30-520 records/s and ResourceSync about 4 records/s with existing code (CORE, 2018, full paper not found). | CORE blog[^core-dumps] |
+| Used by hosts | Yes. OAI-PMH nearly everywhere. ResourceSync and Signposting in DSpace, DSpace-CRIS and OJS. Dataverse, Pure and EPrints: Not found. | OpenAIRE[^openaire-rs] |
+| Followed by bots | Not found. OAI-PMH is used by aggregators. Whether AI crawlers use any of these protocols: Not found. | |
+
+## Effect
+
+**Undocumented.** No evidence on bot load found. Searched 2026-10-22. The only data is on speed: in tests over 357 repositories OAI-PMH harvested 30-520 records/s and ResourceSync about 4 records/s with existing code (CORE, 2018, full paper not found).[^core-dumps]
+
+Acts on: polite bots. OAI-PMH is used by aggregators. Whether AI crawlers use any of these protocols: not found.
 
 ## Incentives
 

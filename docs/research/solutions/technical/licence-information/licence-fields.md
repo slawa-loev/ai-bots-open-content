@@ -2,6 +2,8 @@
 control: needs-bots
 effort: config
 step: used-by-hosts
+effect: no-effect
+acts_on: []
 side_effects: low
 ---
 # Licence fields in scholarly infrastructure
@@ -31,9 +33,14 @@ Fields on records that say under which licence a work or dataset is shared. A to
 |------|-------|----------|
 | Specified | Yes, in each schema. | Links above |
 | Built | Yes. Registries and repositories carry the fields. | Links above |
-| Used by hosts | The fields exist and repositories carry them, but no count was found of how many DataCite or Crossref records fill them in. Not found. DataCite shows per-repository licence charts and counts a missing licence as "unknown" (DataCite support[^datacite-licence-source], seen only in a search summary). Crossref's TDM licence use is not measured here; its click-through service ended with 2 publishers (below). The Data Provenance Initiative reports licence omission of 70%+ and error rates of 50%+ on popular dataset hosting sites. The mapping from DCAT-AP to schema.org is published. | DCAT-AP to schema.org[^dcat-schema-mapping], Data Provenance Initiative, arXiv:2310.16787[^dpi] |
-| Honoured by bots | Not found. Searched 2026-10-22. No source says an AI crawler reads these fields. | |
-| Works | Weak. GLAM-E Lab[^glame] (June 2025) found no sign that bots behave differently for openly licensed collections. The Data Provenance Initiative[^dpi-nature] found licence metadata deeply inconsistent across more than 1,800 text datasets ([language resource licences](language-resource-licences.md)). | |
+| Used by hosts | Yes. The fields exist and repositories carry them, but no count was found of how many DataCite or Crossref records fill them in. Not found. DataCite shows per-repository licence charts and counts a missing licence as "unknown" (DataCite support[^datacite-licence-source], seen only in a search summary). Crossref's TDM licence use is not measured here; its click-through service ended with 2 publishers (below). The Data Provenance Initiative reports licence omission of 70%+ and error rates of 50%+ on popular dataset hosting sites. The mapping from DCAT-AP to schema.org is published. | DCAT-AP to schema.org[^dcat-schema-mapping], Data Provenance Initiative, arXiv:2310.16787[^dpi] |
+| Followed by bots | Not found. Searched 2026-10-22. No source says an AI crawler reads these fields. | |
+
+## Effect
+
+**No effect.** GLAM-E Lab[^glame] (June 2025) found no sign that bots behave differently for openly licensed collections. The Data Provenance Initiative[^dpi-nature] found licence metadata deeply inconsistent across more than 1,800 text datasets ([language resource licences](language-resource-licences.md)).
+
+Acts on: no visitor. No source says an AI crawler reads these fields, and the fields give a human reader the answer without stopping anyone.
 
 ## Incentives
 

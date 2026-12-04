@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: [naive]
 side_effects: high
 ---
 # IP blocking
@@ -24,8 +26,13 @@ A host blocks requests from address ranges that scrapers use, most often the ran
 | Specified | No | |
 | Built | Yes: firewalls, web servers, CDNs | |
 | Used by hosts | Yes, by choice, as a last resort. SourceHut blocked whole Google Cloud and Azure ranges in 2025. | The Register[^sourcehut-register], SourceHut blog[^sourcehut-users] |
-| Honoured by bots | Not applicable | |
-| Works | Not against residential proxies | See [README](README.md#analysis) |
+| Followed by bots | Not applicable | |
+
+## Effect
+
+**Undocumented.** It does not stop scrapers on residential proxies (see [README](README.md#analysis)).
+
+Acts on: naive bots that run from cloud address ranges. Scrapers that rotate cloud addresses are caught and those that use home connections are not.
 
 ## Incentives
 

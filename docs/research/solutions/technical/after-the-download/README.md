@@ -21,7 +21,7 @@ This split is a judgement made for this research, not a measurement.
 | 3. Instead of release (compute to data) | TRE perimeter, output checks | The TRE operator | [Compute to data](compute-to-data.md) |
 | 4. After the fact | Logs, receipts, detection of training use, legal complaints | Host (logs), rights holder (detection), regulator (complaints) | [Training detection](training-detection.md), [Access records](access-records.md) |
 
-The moments are a judgement made for this research. Moment 1 is solid ground. Tokens, scoped grants and review decide what a requester can get. A licence server that requires a token in the `Authorization` header works the same way. It only works where the host or broker controls the channel, and it says nothing about later use.
+The moments are a judgement made for this research. Moment 1 is solid ground. Tokens, scoped grants and review decide what a requester can get. A licence server that requires a token in the `Authorization` header acts the same way. It applies only where the host or broker controls the channel, and it says nothing about later use.
 
 ## Solutions
 | Solution | Problems | Highest step reached | Where it is used |
@@ -71,9 +71,9 @@ Once a model has been trained, revoking a licence cannot be turned into a checke
 | Insider in a TRE | Five Safes people and setting controls;[^five-safes] in-TRE audit | Mitigated, not removed |
 
 ## Analysis
-- **Does the family work?** For the gate and for TRE-only access, yes. For use after release, no technical method found works against an unwilling trainer.[^duan][^ertan][^edc-patterns] After-the-fact detection is a deterrent and a source of evidence, not a control a host can promise.
+- **What is the effect?** For the gate and for TRE-only access, yes. For use after release, no technical method found stops an unwilling trainer.[^duan][^ertan][^edc-patterns] After-the-fact detection is a deterrent and a source of evidence, not a control a host can promise.
 - **Who uses it?** TREs and dataspaces are used for sensitive data among cooperating partners.[^sane][^connector-survey] Use for open content: Not found.[^no-open-content-use]
-- **Do bots honour it?** Not applicable. These measures do not rely on bots honouring a signal.
+- **Do bots follow it?** Not applicable. These measures do not rely on bots following a rule.
 - **Incentives:** hosts get evidence and, with TREs, control. For bot operators: Not found. The host side is a judgement, not a measurement.
 - **What is missing:** a credible way to enforce "no training" outside a TRE, and checks on exported models.
 

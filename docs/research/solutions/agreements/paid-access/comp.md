@@ -2,6 +2,8 @@
 control: needs-bots
 effort: service
 step: specified
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # IAB Tech Lab Content Monetization Protocols (CoMP)
@@ -21,8 +23,13 @@ A set of protocols from the IAB Tech Lab for "pay before you crawl". Publishers 
 | Specified | Yes, v1 final on 2026-04-28 (earlier notes said 2026-03-10, which was the start of public comment) | IAB Tech Lab[^iab-comp] |
 | Built | Not found: the page names no live implementation. It says a marketplace is "expected to develop" | IAB Tech Lab[^iab-comp] |
 | Used by hosts | Not found | |
-| Honoured by bots | Not found | |
-| Works | Not found | |
+| Followed by bots | Not found. | |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it reduces cost.
+
+Acts on: bots that pay. The spec defines the requests a licensed AI system makes to a content owner. It does not block anything.
 
 ## Incentives
 - **Hosts:** ad-funded publishers get a price list that AI systems are meant to follow.

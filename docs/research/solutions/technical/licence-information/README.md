@@ -34,7 +34,7 @@ ODRL is a policy language, not a solution a host adopts on its own. It sits behi
 
 ## Analysis
 
-**Does it work?** For people, yes: the fields give a human or a registry an answer. For AI use, there is no evidence. GLAM-E Lab (June 2025) found no sign that bots behave differently for openly licensed collections.[^glame] The Data Provenance Initiative audited more than 1,800 text datasets and reports licence omission of 70%+ and error rates of 50%+ on popular hosting sites.[^dpi]
+**What is the effect?** For people, the fields give a human or a registry an answer. For AI use, there is no evidence of an effect. GLAM-E Lab (June 2025) found no sign that bots behave differently for openly licensed collections.[^glame] The Data Provenance Initiative audited more than 1,800 text datasets and reports licence omission of 70%+ and error rates of 50%+ on popular hosting sites.[^dpi]
 
 **Who uses it?** Registries, repositories and conferences, by norm or rule. Whether bots read it: no source says so (source not found).
 

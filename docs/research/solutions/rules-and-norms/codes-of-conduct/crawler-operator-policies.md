@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: header
-step: honoured-by-bots
+step: followed-by-bots
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Crawler operator policies
@@ -41,9 +43,14 @@ Others in the same check:
 |------|-------|----------|
 | Specified | Each operator documents its own crawlers | Table above |
 | Built | Not applicable | |
-| Used by hosts | Hosts block or allow operators by robots.txt name. Not measured here | |
-| Honoured by bots | Operators say robots.txt (and, for Apple, Amazon and Bing, some page-level tags). Anthropic reports that it recognises an aipref-based "no AI training" signal (since 30 Oct 2026; untested, [U62](../../../claims.md)). None says it reads RSL, Content-Signal or TDMRep. Common Crawl says it cannot yet detect TDMRep and similar. Measured behaviour: inconsistent | arXiv:2505.21733[^arxiv-robots] |
-| Works | Not found beyond the study | |
+| Used by hosts | Yes, by choice. Hosts block or allow operators by robots.txt name. Not measured here | |
+| Followed by bots | Yes, they say so. Operators say robots.txt (and, for Apple, Amazon and Bing, some page-level tags). Anthropic reports that it recognises an aipref-based "no AI training" signal (since 30 Oct 2026; untested, [U62](../../../claims.md)). None says it reads RSL, Content-Signal or TDMRep. Common Crawl says it cannot yet detect TDMRep and similar. Measured behaviour: inconsistent | arXiv:2505.21733[^arxiv-robots] |
+
+## Effect
+
+**Undocumented.** Not found beyond the study, which finds that AI crawlers follow robots.txt inconsistently.[^arxiv-robots]
+
+Acts on: polite bots. An operator that publishes a policy says who its crawlers are and which rules they follow.
 
 ## Incentives
 - **Hosts:** a clear name per purpose lets them block training and allow search.

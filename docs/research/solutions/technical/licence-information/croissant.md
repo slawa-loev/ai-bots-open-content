@@ -2,6 +2,8 @@
 control: needs-bots
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Croissant and responsible-AI metadata
@@ -23,9 +25,14 @@ Croissant is a metadata format for machine-learning datasets. It extends schema.
 |------|-------|----------|
 | Specified | Yes. Version 1.1. | spec[^croissant-spec] |
 | Built | Yes. The Croissant repository's integrations list names Kaggle and Hugging Face (both embed Croissant JSON-LD in dataset pages), OpenML (a Croissant button), TFDS, CKAN (from ckanext-dcat 2.3.0), Dataverse (an export addon) and Datasets Search. Hugging Face generates it automatically for every Hub dataset that can be converted to Parquet. | mlcommons/croissant[^croissant-integrations], Hugging Face docs[^hf-croissant] |
-| Used by hosts | Hugging Face generates it for hosts as a default. The NeurIPS 2026 datasets track requires authors to provide a Croissant file with core and minimal Responsible AI fields, and failing to do so may be grounds for rejection. That is a conference rule, not a host choice. | NeurIPS 2026 hosting guidelines[^neurips] |
-| Honoured by bots | Not found. | |
-| Works | Not shown. | |
+| Used by hosts | Yes, by vendor default. Hugging Face generates it for hosts as a default. The NeurIPS 2026 datasets track requires authors to provide a Croissant file with core and minimal Responsible AI fields, and failing to do so may be grounds for rejection. That is a conference rule, not a host choice. | NeurIPS 2026 hosting guidelines[^neurips] |
+| Followed by bots | Not found. | |
+
+## Effect
+
+**Undocumented.** Nothing in writing shows an effect.
+
+Acts on: no visitor. We found no source that says a bot reads these fields.
 
 ## Incentives
 

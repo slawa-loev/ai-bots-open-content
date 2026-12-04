@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: built
+effect: no-effect
+acts_on: []
 side_effects: low
 ---
 # Training detection
@@ -32,8 +34,13 @@ Methods that try to show, after the fact, that a model was trained on a document
 | Specified | Research methods, not standards. | The papers above |
 | Built | Yes, as research code and, for OLMoTrace, a live tool: available in the Ai2 Playground[^olmotrace-blog] since 9 April 2025 for OLMo 2 32B, OLMo 2 13B and OLMoE 1B 7B. Glaze and Nightshade are tools for artists. | OLMoTrace[^olmotrace]; Nightshade[^nightshade] |
 | Used by hosts | Not found for repositories of open text and data. No court ruling or complaint that relied on membership inference was found (as of 2026-10-22). The Ertan preprint notes that the 2025 *Bartz v. Anthropic* ruling rested on documents and company admissions, not on technical analysis of the model. | Ertan et al.[^ertan] |
-| Honoured by bots | Not applicable. These methods act on trained models, not on bot behaviour. | |
-| Works | Weakly. Membership inference is barely better than random on modern LLMs. Dataset inference and data watermarks are stronger but have conditions. | Papers in the table |
+| Followed by bots | Not applicable. These methods act on trained models, not on bot behaviour. | |
+
+## Effect
+
+**No effect.** Membership inference is barely better than random on modern LLMs: on Pile-trained models from 160M to 12B parameters, attacks "barely outperform random guessing for most settings" (Duan et al., COLM 2024[^duan]). Dataset inference and data watermarks are stronger but have conditions.
+
+Acts on: no visitor. These methods examine trained models after release, and they say nothing about bot behaviour.
 
 ## Incentives
 - **Hosts:** evidence for complaints and legal claims. Data watermarks must be inserted before release, which changes the published data. Cost and take-up by hosts: Not found.

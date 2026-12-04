@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # AI-specific licences
@@ -29,9 +31,14 @@ Licences written with model and dataset use in mind.
 |------|-------|----------|
 | Specified | Yes, each as a licence text. | Links above |
 | Built | Yes. Licence texts and a Hugging Face tag. No tooling tracks adherence to behavioural-use clauses. | arXiv:2505.22287[^arxiv-behavioral-tracking] |
-| Used by hosts | OpenRAIL: has a Hugging Face licence tag, which hosts choose per dataset. The datasets were not counted. The others: not found. | Hugging Face[^hf-openrail] |
-| Honoured by bots | Not found. | |
-| Works | Not shown. The clauses are not tracked. | arXiv:2505.22287[^arxiv-behavioral-tracking] |
+| Used by hosts | Yes, by choice. OpenRAIL: has a Hugging Face licence tag, which hosts choose per dataset. The datasets were not counted. The others: not found. | Hugging Face[^hf-openrail] |
+| Followed by bots | Not found. | |
+
+## Effect
+
+**Undocumented.** Nothing in writing shows an effect. The clauses are not tracked: no tool checks whether behavioural-use clauses are followed.[^arxiv-behavioral-tracking]
+
+Acts on: no visitor. The clauses are licence text and nothing checks them.
 
 ## Incentives
 

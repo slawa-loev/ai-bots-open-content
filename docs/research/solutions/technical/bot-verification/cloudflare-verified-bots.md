@@ -1,7 +1,9 @@
 ---
 control: vendor
 effort: config
-step: used-by-hosts
+step: followed-by-bots
+effect: undocumented
+acts_on: [polite, disguised]
 side_effects: medium
 ---
 # Cloudflare verified bots (BotBase)
@@ -36,9 +38,14 @@ Site owners classify verified bots by behaviour (for example Search, Agent, Trai
 |------|-------|----------|
 | Specified | No. Vendor documentation. | The Cloudflare docs above. |
 | Built | Yes | Running at Cloudflare. |
-| Used by hosts | By vendor feature for Cloudflare customers. The page does not state the current default, and says verified bots were historically excluded from default bot configurations. | The docs give no total number of verified bots or customers using the rules (checked 2026-10-22). |
-| Honoured by bots | Operators apply to be listed, so they accept the two bars. How many is not stated. | Cloudflare docs. A figure of "19 verified AI agents, 84%" is unverified: see [user-driven-agents.md](user-driven-agents.md). |
-| Works | Not found. No independent measurement of how well the listing separates good from bad bots. | Searched 2026-10-22. |
+| Used by hosts | Yes. By vendor feature for Cloudflare customers. The page does not state the current default, and says verified bots were historically excluded from default bot configurations. | The docs give no total number of verified bots or customers using the rules (checked 2026-10-22). |
+| Followed by bots | Yes, they say so. Operators apply to be listed, so they accept the two bars. How many is not stated. | Cloudflare docs. A figure of "19 verified AI agents, 84%" is unverified: see [user-driven-agents.md](user-driven-agents.md). |
+
+## Effect
+
+**Undocumented.** No independent measurement of how well the listing separates good from bad bots. Searched 2026-10-22.
+
+Acts on: polite bots and bots that disguise themselves. Operators that meet the two bars are listed and let through, and a breach removes a service from the allowlist, for example an IP set not used only by the service. Verification confirms the operator, not each end user.
 
 ## Incentives
 

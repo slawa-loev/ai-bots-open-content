@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite, disguised]
 side_effects: low
 ---
 # Bot registries
@@ -28,9 +30,14 @@ Two registries are in use:
 |------|-------|----------|
 | Specified | No. Each list has its own format. | |
 | Built | Yes | Known Agents and Cloudflare's list, above. |
-| Used by hosts | Yes. By choice for Known Agents users. By vendor default for Cloudflare customers. | No counts of hosts found for either (searched 2026-10-22). |
-| Honoured by bots | Not applicable. The registry is a host-side tool. | |
-| Works | Not found. No measurement of how accurate either list is. | Searched 2026-10-22. |
+| Used by hosts | Yes, by choice and by vendor default. By choice for Known Agents users. By vendor default for Cloudflare customers. | No counts of hosts found for either (searched 2026-10-22). |
+| Followed by bots | Not applicable. The registry is a host-side tool. | |
+
+## Effect
+
+**Undocumented.** No measurement of how accurate either list is. Searched 2026-10-22.
+
+Acts on: polite bots and bots that disguise themselves. A host cross-checks a claimed identity against the list, so it can tell a bot that says who it is from an impostor using a listed bot's name. A list of names says nothing about behaviour.
 
 ## Incentives
 

@@ -2,6 +2,8 @@
 control: host
 effort: service
 step: specified
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # COUNTER agent metrics
@@ -25,8 +27,13 @@ IRUS, the usage statistics service of Jisc for UK repositories, has a policy on 
 | Specified | Yes | COUNTER best practice on AI usage[^counter-ai] adds `Access_Method: Agent` and five AI metric types (release 5.1.1, guidance of April 2026, updated 30 June 2026); best practice on AI usage[^counter-ai] |
 | Built | Not found: any platform or repository reporting `Access_Method: Agent`. CASRAI's guide[^casrai-counter] names none (checked 2026-12-01). IRUS applies COUNTER's robot exclusion rules only. | CASRAI[^casrai-counter], IRUS robot policy[^irus], last updated January 2022 |
 | Used by hosts | Not found. Searched 2026-10-22. | No COUNTER-style reporting of agent use by Dutch repositories, or anywhere else, was found as of 2026-10-22. |
-| Honoured by bots | Not applicable. This is the host's own reporting; bots take no part. | |
-| Works | Not found. Searched 2026-10-22. | |
+| Followed by bots | Not applicable. This is the host's own reporting; bots take no part. | |
+
+## Effect
+
+**Undocumented.** Searched 2026-10-22.
+
+Acts on: no visitors. It is the host's own reporting, and it counts agent use without stopping or changing any request.
 
 ## Incentives
 - **Hosts:** a repository gets numbers on agent use that it lacks today, and can report them in the format its funders and publishers already know. A repository sees user agents and IP addresses; per-client, per-purpose numbers need something that names the client, such as a token. Cost to hosts: Not found.

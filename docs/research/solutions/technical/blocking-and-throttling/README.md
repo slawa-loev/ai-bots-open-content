@@ -10,10 +10,10 @@ These are the defences a host runs at its edge or in front of its site to limit 
 
 | Solution | Problems | Highest step reached | Where it is used |
 |----------|----------|----------------------|------------------|
-| [Rate limits](rate-limits.md) | [Load](../../../problems.md#load) | Works only as a baseline (Zenodo: not enough alone)[^zenodo-jan] | Dataverse,[^dataverse-rate] Zenodo[^zenodo-limits] |
+| [Rate limits](rate-limits.md) | [Load](../../../problems.md#load) | Used by hosts (Zenodo: not enough alone)[^zenodo-jan] | Dataverse,[^dataverse-rate] Zenodo[^zenodo-limits] |
 | [Proof-of-work challenges](proof-of-work-challenges.md) | [Load](../../../problems.md#load), [Caught in the net](../../../problems.md#caught-in-the-net) | Used by hosts, by choice | GNOME, kernel.org lists, FFmpeg, Duke archives,[^lwn-anubis] UNESCO (unverified, aggregator lists only), DANS Data Stations, DataverseNL[^dutch-landscape] |
-| [Tarpits](tarpits.md) | [Load](../../../problems.md#load) | Built | Individual site owners[^kowatek] |
-| [CDN bot management](cdn-bot-management.md) | [Load](../../../problems.md#load), [Cost](../../../problems.md#cost), [Caught in the net](../../../problems.md#caught-in-the-net) | Works (Read the Docs reports a 75% cut),[^rtd] with collateral damage (BMJ)[^mulvany] | Cloudflare customers by vendor default;[^mit-default] AWS WAF;[^aws-waf-blog] Elsevier Pure portals[^dutch-landscape] |
+| [Tarpits](tarpits.md) | [Load](../../../problems.md#load) | Used by hosts | Individual site owners[^kowatek] |
+| [CDN bot management](cdn-bot-management.md) | [Load](../../../problems.md#load), [Cost](../../../problems.md#cost), [Caught in the net](../../../problems.md#caught-in-the-net) | Used by hosts (Read the Docs reports a 75% cut),[^rtd] with collateral damage (BMJ)[^mulvany] | Cloudflare customers by vendor default;[^mit-default] AWS WAF;[^aws-waf-blog] Elsevier Pure portals[^dutch-landscape] |
 | [IP blocking](ip-blocking.md) | [Load](../../../problems.md#load), [Caught in the net](../../../problems.md#caught-in-the-net) | Used by hosts, by choice | SourceHut[^sourcehut-register] |
 | [Making the site cheaper to crawl](site-design.md) | [Cost](../../../problems.md#cost) | Used by hosts | Pure Portal,[^pure] Wikimedia[^wikimedia-crawlers] |
 
@@ -32,7 +32,7 @@ These are the defences a host runs at its edge or in front of its site to limit 
 | Rate limits | A researcher's batch script (a judgement, not a measurement) |
 | Blocking AI crawlers by name | The Internet Archive: more than 340 local news outlets limit its crawlers over concern that AI companies take their content from the Archive (Nieman Lab, May 2026, cited in the Archive's own FAQ)[^nieman-ia][^ia-faq] |
 
-**Does it work?** Some defences have reported results (Read the Docs). COAR's guidance site says there is "no silver bullet".[^coar-dwb] Whether bots honour the defences is not the question here, because a defence does not ask them to. Bots dodge the weaker ones (Zenodo reports bots that dodge limits).[^zenodo-jan]
+**What is the effect?** Read the Docs reports a cut in bandwidth (see [CDN bot management](cdn-bot-management.md)). COAR's guidance site says there is "no silver bullet".[^coar-dwb] Whether bots follow the defences is not the question here, because a defence does not ask them to. Bots dodge the weaker ones (Zenodo reports bots that dodge limits).[^zenodo-jan]
 
 **By choice or by default.** Cloudflare's block of known AI crawlers is a vendor default.[^mit-default] Dutch university Pure portals sit behind Cloudflare, and [the edge belongs to Elsevier, not the library](../../../landscape/netherlands.md).[^dutch-landscape] Anubis at DANS is a repository team's own choice.[^dutch-landscape]
 

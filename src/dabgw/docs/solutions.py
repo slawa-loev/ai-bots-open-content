@@ -2,7 +2,8 @@
 
 Run as ``python -m dabgw.docs.solutions docs``. A file is read when it starts with a ``---``
 YAML block. The block holds only judgements (``control``, ``effort``, ``step``, ``side_effects``,
-and ``kind: tool`` for tools such as Peil). Facts come from the body: the ``# `` title, the
+``effect``, ``acts_on`` and ``kind: tool`` for tools such as Peil). ``acts_on`` is a list that may
+be empty. Facts come from the body: the ``# `` title, the
 "Family:" link, the "Last checked:" (or "Date updated:") date and the problem links under
 "Problems it addresses" (anchors into ``research/problems.md``).
 
@@ -26,20 +27,21 @@ import yaml
 CHOICES = {
     "control": ("host", "vendor", "needs-bots"),
     "effort": ("header", "config", "service", "contract"),
-    "step": ("specified", "built", "used-by-hosts", "honoured-by-bots", "works", "none"),
+    "step": ("specified", "built", "used-by-hosts", "followed-by-bots", "none"),
     "side_effects": ("low", "medium", "high"),
+    "effect": ("undocumented", "stated", "shown", "no-effect"),
+    "acts_on": ("polite", "naive", "disguised", "people"),
     "kind": ("solution", "tool"),
 }
 REQUIRED = {
-    "solution": ("control", "effort", "step", "side_effects"),
+    "solution": ("control", "effort", "step", "side_effects", "effect", "acts_on"),
     "tool": ("control", "effort"),
 }
 ROWS = {
     "Specified": "specified",
     "Built": "built",
     "Used by hosts": "used-by-hosts",
-    "Honoured by bots": "honoured-by-bots",
-    "Works": "works",
+    "Followed by bots": "followed-by-bots",
 }
 NOT_APPLICABLE = "Not applicable"
 PROBLEM_LINK = re.compile(r"\]\([./]*problems\.md#([\w-]+)\)")
@@ -62,6 +64,8 @@ class Solution:
     effort: str = ""
     step: str = ""
     side_effects: str = ""
+    effect: str = ""
+    acts_on: list[str] = field(default_factory=list)
     not_applicable: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
@@ -227,7 +231,9 @@ def _read(rel: str, text: str, gloss: Glossary) -> Solution | None:
     }
     s = Solution(rel, "", "", None, [])
     for k, v in front.items():
-        if k in CHOICES:
+        if k == "acts_on":
+            s.acts_on = [str(a) for a in v] if isinstance(v, list) else []
+        elif k in CHOICES:
             setattr(s, k, str(v))
     rows, problem_lines = _facts(s, body, offset)
     s.problems = [a for _, a in problem_lines]
@@ -252,6 +258,8 @@ def _errors(
     for name in REQUIRED[s.kind]:
         if name not in front:
             errors.append(f"{rel}:1: {name}: missing")
+        elif name == "acts_on":
+            errors += _acts_on_errors(rel, front[name], keys[name])
         elif (value := getattr(s, name)) not in CHOICES[name]:
             allowed = ", ".join(CHOICES[name])
             errors.append(f"{rel}:{keys[name]}: {name}: {value!r} is not one of {allowed}")
@@ -265,13 +273,28 @@ def _errors(
     return errors
 
 
-def _gloss_errors(rel: str, s: Solution, keys: dict[str, int], gloss: Glossary) -> list[str]:
+def _acts_on_errors(rel: str, value: object, line: int) -> list[str]:
+    if not isinstance(value, list):
+        return [f"{rel}:{line}: acts_on: {value!r} is not a list"]
+    allowed = ", ".join(CHOICES["acts_on"])
     return [
-        f"{rel}:{keys[f]}: {f}: {getattr(s, f)!r} has no glossary entry"
-        for f in REQUIRED.get(s.kind, ())
-        if getattr(s, f) in CHOICES[f]
-        and getattr(s, f) not in gloss.get(f.replace("_", " ").capitalize(), {})
+        f"{rel}:{line}: acts_on: {v!r} is not one of {allowed}"
+        for v in value
+        if v not in CHOICES["acts_on"]
     ]
+
+
+def _gloss_errors(rel: str, s: Solution, keys: dict[str, int], gloss: Glossary) -> list[str]:
+    errors = []
+    for f in REQUIRED.get(s.kind, ()):
+        known = gloss.get(f.replace("_", " ").capitalize(), {})
+        values = s.acts_on if f == "acts_on" else [getattr(s, f)]
+        errors += [
+            f"{rel}:{keys[f]}: {f}: {v!r} has no glossary entry"
+            for v in values
+            if v in CHOICES[f] and v not in known
+        ]
+    return errors
 
 
 def _step_errors(rel: str, s: Solution, keys: dict[str, int], rows: dict[str, str]) -> list[str]:

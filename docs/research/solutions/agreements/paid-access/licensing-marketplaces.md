@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: contract
-step: honoured-by-bots
+step: followed-by-bots
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Licensing marketplaces
@@ -20,9 +22,14 @@ Companies that sit between publishers and AI developers, meter use and pay publi
 |------|-------|----------|
 | Specified | Each runs its own terms. No shared standard | |
 | Built | Yes. ProRata closed a $40 million Series B and launched Gist Answers[^prorata-b] in September 2025 (press release; the page returned 403 on 2026-10-22). TollBit reports H1 2026 figures from its network: 22 billion AI bot scrapes detected and 2.6 billion bots sent to its bot paywall. Microsoft announced its Publisher Content Marketplace in February 2026, for grounding and display, not training | TollBit[^tollbit], Microsoft Advertising[^msft-pcm] |
-| Used by hosts | Microsoft PCM was co-designed with AP, Business Insider, Condé Nast, Hearst, People Inc, USA TODAY Co. and Vox Media. TollBit and ProRata publish no current count of publishers (TollBit's page shows a broken counter) | Same; ProRata[^prorata] |
-| Honoured by bots | Microsoft Copilot is the first buyer on PCM, and Yahoo is onboarding as a demand partner. For TollBit and ProRata: Not found | Microsoft Advertising[^msft-pcm] |
-| Works | Not found: no independent figures on payments made | |
+| Used by hosts | Yes, by choice. Microsoft PCM was co-designed with AP, Business Insider, Condé Nast, Hearst, People Inc, USA TODAY Co. and Vox Media. TollBit and ProRata publish no current count of publishers (TollBit's page shows a broken counter) | Same; ProRata[^prorata] |
+| Followed by bots | Yes, they say so. Microsoft Copilot is the first buyer on PCM, and Yahoo is onboarding as a demand partner. For TollBit and ProRata: Not found | Microsoft Advertising[^msft-pcm] |
+
+## Effect
+
+**Undocumented.** Not found: no independent figures on payments made.
+
+Acts on: bots that pay. Microsoft Copilot is the first buyer on PCM, and ProRata pays publishers by their share of contribution to answers.
 
 ## Incentives
 - **Hosts:** a way to be paid without a deal of their own.

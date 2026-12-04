@@ -2,6 +2,8 @@
 control: needs-bots
 effort: service
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Signals embedded in the file (IPTC and C2PA/CAWG)
@@ -27,9 +29,14 @@ Signals written inside the file, not at the server. They travel with a copy.
 |------|-------|----------|
 | Specified | C2PA 2.2 is the current spec read for this research. IPTC has best-practice guidance. | C2PA 2.2[^c2pa-spec], IPTC[^iptc-optout] |
 | Built | The assertion is defined in the CAI docs. They name no tool that writes it, so growth in tooling cannot be shown (unverified). | CAI docs[^cai-assertions] |
-| Used by hosts | Some. IPTC's own tracker reports `plus:DataMining` declared on 15 of 505 sampled publishers (3.0%), 38 sampled images in all. The page gives no sampling date and the method is on a separate page that was not read. No count found for the C2PA assertion. Searched 2026-10-22. | IPTC Metawatch[^iptc-plus] |
-| Honoured by bots | Not found. Searched 2026-10-22. Common Crawl (13 Feb 2024) says it does not currently detect C2PA among other opt-out initiatives. | Common Crawl, 13 Feb 2024[^commoncrawl-optout] |
-| Works | Not shown. | |
+| Used by hosts | Yes. IPTC's own tracker reports `plus:DataMining` declared on 15 of 505 sampled publishers (3.0%), 38 sampled images in all. The page gives no sampling date and the method is on a separate page that was not read. No count found for the C2PA assertion. Searched 2026-10-22. | IPTC Metawatch[^iptc-plus] |
+| Followed by bots | Not found. Searched 2026-10-22. Common Crawl (13 Feb 2024) says it does not currently detect C2PA among other opt-out initiatives. | Common Crawl, 13 Feb 2024[^commoncrawl-optout] |
+
+## Effect
+
+**Undocumented.** No source shows an effect.
+
+Acts on: none. No bot was found that reads the signals inside a file, and Common Crawl says it does not currently detect C2PA.
 
 ## Incentives
 

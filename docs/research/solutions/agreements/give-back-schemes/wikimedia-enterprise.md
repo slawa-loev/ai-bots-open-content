@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: contract
-step: honoured-by-bots
+step: followed-by-bots
+effect: stated
+acts_on: [polite]
 side_effects: low
 ---
 # Wikimedia Enterprise
@@ -22,9 +24,14 @@ A paid service from the Wikimedia Foundation for big users of Wikipedia data. Th
 |------|-------|----------|
 | Specified | Yes: a documented service | Meta-Wiki[^wme-meta], FAQ[^wme-faq] |
 | Built | Yes | Same |
-| Used by hosts | Wikimedia runs it by choice | Same |
-| Honoured by bots | Nine AI and search companies are named as partners (see above), as of January 2026. The rest of the AI crawl: Not found. In July 2026 the Foundation said it "has begun rate-limiting large-scale reusers" | The Register[^register], Wikimedia Foundation[^wmf-2026] |
-| Works | The Foundation says "it's working" and that Enterprise "has fully repaid its initial investment" (its own claim, 16 Jul 2026). It reports no measured drop in scraping and no load figures. Wikimedia and Read the Docs (by blocking) are the only cases with reported success that were found | Wikimedia Foundation[^wmf-2026] |
+| Used by hosts | Yes, by choice. Wikimedia runs it | Same |
+| Followed by bots | Yes, they say so. Nine AI and search companies are named as partners (see above), as of January 2026. The rest of the AI crawl: Not found. In July 2026 the Foundation said it "has begun rate-limiting large-scale reusers" | The Register[^register], Wikimedia Foundation[^wmf-2026] |
+
+## Effect
+
+**Stated.** The Foundation says "it's working" and that Enterprise "has fully repaid its initial investment" (its own claim, 16 Jul 2026[^wmf-2026]). It reports no measured drop in scraping and no load figures. Wikimedia and Read the Docs (by blocking) are the only cases with reported success that were found.
+
+Acts on: bots that take the paid service. The nine named partners pay for the API, and the Foundation urges AI firms to stop scraping and use it. Whether scrapers that do not pay behave differently is not reported.
 
 ## Incentives
 - **Hosts:** money for the largest users, free access for everyone else.

@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Hosting a mirror as give-back
@@ -21,9 +23,14 @@ A user gives back bandwidth and hosting in kind, by running a mirror of the data
 |------|-------|----------|
 | Specified | Informal: a list of mirrors | Wikimedia mirrors page[^wmf-dumps] |
 | Built | Yes | Same |
-| Used by hosts | Wikimedia. Others: Not found | Same |
-| Honoured by bots | Not found: no AI company is listed as a mirror operator | Same |
-| Works | Not found: some mirrors are stale (Clarkson: "may have stale data as of 2026-03-13", per the mirrors page[^wmf-dumps]) | Same |
+| Used by hosts | Yes, by choice. Wikimedia. Others: Not found | Same |
+| Followed by bots | Not found. No AI company is listed as a mirror operator | Same |
+
+## Effect
+
+**Undocumented.** Not found: some mirrors are stale (Clarkson: "may have stale data as of 2026-03-13", per the mirrors page[^wmf-dumps]).
+
+Acts on: no visitor. A mirror is a second copy of the data on independent servers, and the page says nothing about it changing what any group of visitors does.
 
 ## Incentives
 - **Hosts:** less download load on their own servers, and a copy that survives them.

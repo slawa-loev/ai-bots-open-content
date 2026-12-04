@@ -2,6 +2,8 @@
 control: needs-bots
 effort: service
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: medium
 ---
 # Usage control
@@ -25,9 +27,14 @@ Usage control tries to enforce rules while data is in use on someone else's mach
 |------|-------|----------|
 | Specified | Yes. UCON model; IDS usage control and clearing house specifications; attestation in TDX, SEV-SNP and GPU CC mode. | Links above |
 | Built | Yes. Dataspace connectors, GPU attestation tooling (for example go-nvtrust[^go-nvtrust]). | Connector survey[^connector-survey] |
-| Used by hosts | Among dataspace partners. Use by repositories of open content, or against AI crawlers: Not found (searched 2026-10-22). A 2026 paper says current usage policies mostly work at connector level and proposes, as research, an LLM front end for policy enforcement. | DAVE, arXiv:2602.17413[^dave] (from search results, not opened) |
-| Honoured by bots | Not applicable. These are enforced by the stack, and only where the consumer runs it. | |
-| Works | Not for an unwilling trainer. Review finds no agreed enforceable policy patterns in EDC. | arXiv:2309.11289[^edc-patterns] |
+| Used by hosts | Yes. Among dataspace partners. Use by repositories of open content, or against AI crawlers: Not found (searched 2026-10-22). A 2026 paper says current usage policies mostly work at connector level and proposes, as research, an LLM front end for policy enforcement. | DAVE, arXiv:2602.17413[^dave] (from search results, not opened) |
+| Followed by bots | Not applicable. These are enforced by the stack, and only where the consumer runs it. | |
+
+## Effect
+
+**Undocumented.** We found no written source showing that it gets rules followed, and it does not apply to an unwilling trainer. Review finds no agreed enforceable policy patterns in EDC.[^edc-patterns]
+
+Acts on: polite bots. The stack enforces the rules, and only where the consumer runs it, so it applies to cooperating parties that agree to run it.
 
 ## Incentives
 - **Hosts:** a way to release restricted data to a partner and still check what environment it goes into. Cost and uptake: Not found.

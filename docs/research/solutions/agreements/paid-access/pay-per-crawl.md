@@ -2,6 +2,8 @@
 control: vendor
 effort: service
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: medium
 ---
 # Pay per crawl (Cloudflare)
@@ -21,9 +23,14 @@ Cloudflare's service that lets a site charge AI crawlers per request. A crawler 
 |------|-------|----------|
 | Specified | Cloudflare's own interface, not an open standard | Cloudflare blog[^cf-ppc] |
 | Built | Yes, a closed Cloudflare product with per-use pricing | Changelog, 2025-07-01[^cf-ppc-changelog] |
-| Used by hosts | Closed beta; Cloudflare gives no count of participating sites. A secondary source reports over 1 billion 402 responses a day (as of 2026), which mixes sites that chose it with default blocking. Stack Overflow is a named participant | Docs[^ppc], leadgen-economy[^leadgen], Stack Overflow[^stackoverflow-ppc] |
-| Honoured by bots | Not found: no count of AI companies that pay. Cloudflare's 1 July 2026 report says more than 50 publisher-AI agreements have been signed since 2023 (not tied to pay per crawl) | Cloudflare report, 2026-07-01[^cf-report] |
-| Works | Not found. Searched 2026-10-22: no published payout totals, no count of paying AI companies and no independent measure of the effect on crawler load or publisher income. Cloudflare itself moved in July 2026 from charging per crawl to a "Pay Per Use" model, which suggests per-crawl pricing was not enough (a reading made for this research, not Cloudflare's statement) | Cloudflare, 2026-07-01[^cf-july] |
+| Used by hosts | Yes, by choice and by vendor default. Closed beta; Cloudflare gives no count of participating sites. A secondary source reports over 1 billion 402 responses a day (as of 2026), which mixes sites that chose it with default blocking. Stack Overflow is a named participant | Docs[^ppc], leadgen-economy[^leadgen], Stack Overflow[^stackoverflow-ppc] |
+| Followed by bots | Not found. No count of AI companies that pay. Cloudflare's 1 July 2026 report says more than 50 publisher-AI agreements have been signed since 2023 (not tied to pay per crawl) | Cloudflare report, 2026-07-01[^cf-report] |
+
+## Effect
+
+**Undocumented.** Searched 2026-10-22: no published payout totals, no count of paying AI companies and no independent measure of the effect on crawler load or publisher income. Cloudflare itself moved in July 2026 from charging per crawl to a "Pay Per Use" model, which suggests per-crawl pricing was not enough (a reading made for this research, not Cloudflare's statement[^cf-july]).
+
+Acts on: bots that pay. A crawler that has not paid gets a 402 answer, so it pays or loses access to sites behind Cloudflare.
 
 ## Incentives
 - **Hosts:** a price for each crawl, set by the host, and a block for crawlers that do not pay. From 15 September 2026, new domains were to get a default block of Training and Agent crawlers on pages that show ads (Cloudflare, 2026-07-01[^cf-july]). Cloudflare's own pages conflict on this; see Limits.

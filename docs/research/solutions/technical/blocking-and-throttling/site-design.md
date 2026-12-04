@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Making the site cheaper to crawl
@@ -30,9 +32,14 @@ Instead of keeping bots out, the host changes the site so that each crawl costs 
 |------|-------|----------|
 | Specified | Guidance only | COAR discoverability guide[^coar-discoverability] |
 | Built | Yes, platform by platform | Below |
-| Used by hosts | Some. Pure: Cloudflare, robots.txt and TDMRep, plus an update timestamp. DSpace 7/8 and EPrints: no platform-specific guidance found. | Pure Help Center[^pure] |
-| Honoured by bots | Not found. Searched 2026-10-22. | |
-| Works | No measured result for these design changes found. Searched 2026-10-22. COAR's Dealing with Bots site says there is "no silver bullet". Wikimedia's finding shows where the cost sits. | COAR Dealing with Bots[^coar-dwb], below |
+| Used by hosts | Yes. Pure: Cloudflare, robots.txt and TDMRep, plus an update timestamp. DSpace 7/8 and EPrints: no platform-specific guidance found. | Pure Help Center[^pure] |
+| Followed by bots | Not found. Searched 2026-10-22. | |
+
+## Effect
+
+**Undocumented.** No measured result for these design changes found. Searched 2026-10-22. COAR's Dealing with Bots site says there is "no silver bullet".[^coar-dwb] Wikimedia's finding shows where the cost is (see Limits and side effects below).
+
+Acts on: polite bots. A well-behaved harvester needs fewer requests when the site offers cheaper routes. A bot that crawls HTML ignores a static export, so naive and disguised bots are not changed.
 
 ## Incentives
 

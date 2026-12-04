@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # SCOSS and pooled funds
@@ -22,9 +24,14 @@ Invest in Open Infrastructure (IOI) runs coordinated funding, an annual State of
 |------|-------|----------|
 | Specified | Yes: funding calls | SCOSS[^scoss] |
 | Built | Yes | Same |
-| Used by hosts | Yes: institutions fund the listed infrastructures. Amounts raised: Not found (the page lists targets only) | SCOSS[^scoss] |
-| Honoured by bots | Not found: no AI company pays into SCOSS or IOI | |
-| Works | Not found | |
+| Used by hosts | Yes, by choice. Institutions fund the listed infrastructures. Amounts raised: Not found (the page lists targets only) | SCOSS[^scoss] |
+| Followed by bots | Not found. No AI company pays into SCOSS or IOI | |
+
+## Effect
+
+**Undocumented.** The SCOSS page lists funding targets, not amounts raised.
+
+Acts on: no visitor. Institutions fund infrastructure, and no AI company pays into it.
 
 ## Incentives
 - **Hosts:** pooled, shared funding for infrastructure they depend on.

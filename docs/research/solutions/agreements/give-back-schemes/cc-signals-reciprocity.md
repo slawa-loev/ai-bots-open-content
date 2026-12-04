@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # CC Signals as a give-back scheme
@@ -21,13 +23,18 @@ A Creative Commons framework (not a licence), announced in June 2025[^cc-intro],
 |------|-------|----------|
 | Specified | Yes, as a framework | CC[^cc-intro] |
 | Built | Code and implementations are listed | creativecommons/cc-signals[^cc-signals-repo], implementations[^cc-implementations] |
-| Used by hosts | Pilots only; CC was still seeking pilot adopters in May 2026. No adoption figures | CC, May 2026[^cc-may-2026] |
-| Honoured by bots | Not found | |
-| Works | Not found | |
+| Used by hosts | Not found. Pilots only; CC was still seeking pilot adopters in May 2026. No adoption figures | CC, May 2026[^cc-may-2026] |
+| Followed by bots | Not found. | |
+
+## Effect
+
+**Undocumented.** In May 2026 CC said the framework was still in the design phase.[^cc-may-2026]
+
+Acts on: no visitor. It is a framework for what a user gives back (credit, contribution, openness) and changes no bot's request.
 
 ## Incentives
 - **Hosts:** a way to ask for credit or contribution without a payment model. The values are close to those of the open-science sector.
-- **Bot operators:** CC says it is seeking input from AI developers on which signal elements matter. Not found: any operator that has agreed to honour them.
+- **Bot operators:** CC says it is seeking input from AI developers on which signal elements matter. Not found: any operator that has agreed to follow them.
 
 ## Limits and side effects
 - It has no legal weight in the EU yet.

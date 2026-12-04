@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: specified
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Publisher positions
@@ -23,8 +25,13 @@ What the publishers' association STM has said about AI use of its members' conte
 | Specified | The statement (10 Jul 2024). The guidance is not yet written | Links above |
 | Built | Not applicable | |
 | Used by hosts | Not found: which members follow it | |
-| Honoured by bots | Not found | |
-| Works | Not found | |
+| Followed by bots | Not found | |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it helps with setting the rules.
+
+Acts on: no visitors. It is a statement for licensing talks, and it stops or changes no request.
 
 ## Incentives
 - **Hosts (publishers):** a shared line in licensing talks, where the money in [publisher AI deals](../../agreements/licensing-deals/publisher-ai-deals.md) is at stake.

@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: medium
 ---
 # Requester pays and metered access
@@ -24,9 +26,14 @@ Two ways to make large users cover the cost they cause.
 |------|-------|----------|
 | Specified | Yes: documented by each host | arXiv[^arxiv-s3], OpenAlex[^openalex-snapshot] |
 | Built | Yes | Same |
-| Used by hosts | arXiv and OpenAlex, by their own choice | Same |
-| Honoured by bots | Not found: neither page mentions AI companies or says who pays | Same |
-| Works | Not found | |
+| Used by hosts | Yes, by choice. arXiv and OpenAlex | Same |
+| Followed by bots | Not found. Neither page mentions AI companies or says who pays | Same |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it reduces cost.
+
+Acts on: no group by behaviour. Both charge whoever takes the bulk data or uses the keyed API, and the page does not say which kind of bot that is.
 
 ## Incentives
 - **Hosts:** the cost moves to those who cause it, and open data stays free.

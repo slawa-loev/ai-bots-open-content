@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: built
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Ready-made corpora
@@ -23,8 +25,13 @@ Researchers and non-profits have already built training corpora from text that i
 | Specified | No shared standard. Each corpus sets its own sourcing rule. | |
 | Built | Yes | Below |
 | Used by hosts | Not applicable. Repositories are the source, not the user. Which repositories feed them: not yet researched. | |
-| Honoured by bots | Not found: no evidence on whether AI developers prefer these corpora to crawling. | |
-| Works | Not found. Searched 2026-10-22. | |
+| Followed by bots | Not found. No evidence on whether AI developers prefer these corpora to crawling. | |
+
+## Effect
+
+**Undocumented.** Searched 2026-10-22.
+
+Acts on: no visitor. A bot operator who takes one of these corpora does not need to crawl a repository, but we found no evidence on whether AI developers prefer them to crawling.
 
 ## Incentives
 

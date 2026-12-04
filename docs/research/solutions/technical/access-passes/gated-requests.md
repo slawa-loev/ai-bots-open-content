@@ -2,6 +2,8 @@
 control: host
 effort: config
 step: used-by-hosts
+effect: undocumented
+acts_on: [people]
 side_effects: medium
 ---
 # Gated requests (request, review, download)
@@ -36,9 +38,14 @@ CLARIAH-NL, the Dutch part of CLARIN, uses the same SURFconext and SRAM login ra
 |------|-------|----------|
 | Specified | By platform, not as a shared standard | Each platform's documentation, above. |
 | Built | Yes | All of the examples are in running use. |
-| Used by hosts | Yes. By choice, per dataset or collection. | Hugging Face, Zenodo, Dataverse, CLARIN, ELRA, LDC. |
-| Honoured by bots | Not applicable. These flows assume a human clicks "request". Hugging Face is used for AI data in practice. | |
-| Works | Not found. | Searched 2026-10-22. |
+| Used by hosts | Yes, by choice. Per dataset or collection. | Hugging Face, Zenodo, Dataverse, CLARIN, ELRA, LDC. |
+| Followed by bots | Not applicable. These flows assume a human clicks "request". Hugging Face is used for AI data in practice. | |
+
+## Effect
+
+**Undocumented.** Searched 2026-10-22.
+
+Acts on: people. A person fills in a form and waits for approval before the download opens.
 
 **None of these hands out machine tokens.** They all assume a human fills in a form. Approval opens a download for that person, not a credential a program can present.
 

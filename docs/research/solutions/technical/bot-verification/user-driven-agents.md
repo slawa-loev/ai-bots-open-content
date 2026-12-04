@@ -1,7 +1,9 @@
 ---
 control: needs-bots
 effort: header
-step: built
+step: followed-by-bots
+effect: undocumented
+acts_on: [polite]
 side_effects: low
 ---
 # Telling user-driven agents from crawlers
@@ -36,8 +38,13 @@ The operator pages are Anthropic[^anthropic-bots], OpenAI[^openai-bots] and Perp
 | Specified | No. Only operator documentation. Signed agents use [Web Bot Auth](web-bot-auth.md). | Operator pages above. |
 | Built | Yes. Separate user agents exist at four operators. | Table above. |
 | Used by hosts | Not found. No count of hosts that treat these agents differently from crawlers. | Searched 2026-10-22. Cloudflare lists intermediary agents as verified bots, see [cloudflare-verified-bots.md](cloudflare-verified-bots.md). |
-| Honoured by bots | Disputed. Operators say so themselves: OpenAI, Perplexity and Meta say user-driven fetches may ignore robots.txt. Anthropic says its bots honour it. | Table above. Not measured independently. |
-| Works | No proof exists. | See the next section. |
+| Followed by bots | Yes, they say so. Disputed: OpenAI, Perplexity and Meta say user-driven fetches may ignore robots.txt. Anthropic says its bots follow it. | Table above. Not measured independently. |
+
+## Effect
+
+**Undocumented.** No proof exists.
+
+Acts on: polite bots. Four operators publish separate user agents for fetches made for a user, so a host can tell these agents from crawlers. No protocol proves that a human asked for a given fetch.
 
 ## Incentives
 

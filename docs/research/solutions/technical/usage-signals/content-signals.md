@@ -2,6 +2,8 @@
 control: needs-bots
 effort: header
 step: used-by-hosts
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Cloudflare Content Signals
@@ -35,9 +37,14 @@ Only the site-wide form is documented. The policy text[^cf-signals] says the sig
 |------|-------|----------|
 | Specified | Yes, by Cloudflare. A vendor policy, not a standard body. | Cloudflare, Content Signals Policy[^cf-signals] |
 | Built | Yes. A dashboard setting. Plain text in robots.txt. | Cloudflare announcement[^cf-announcement] |
-| Used by hosts | Cloudflare says over 3.8 million domains use its managed robots.txt, for which it serves `Content-Signal: search=yes, ai-train=no` and no `ai-input` value (count given at the announcement; no newer figure found). That is a vendor default, not a choice by each host. No independent measurement of what share of all sites publish the line was found. On the Dutch repositories checked, none sent it ([The Netherlands](../../../landscape/netherlands.md)). | Announcement[^cf-announcement] |
-| Honoured by bots | No crawler operator was found that says it reads it. Cloudflare itself says "Some companies might simply ignore them", calls the signals preferences and not technical countermeasures, and recommends WAF rules and bot management next to it. Google's John Mueller said in a reply on Reddit (r/TechSEO), read via Search Engine Roundtable, 6 Jul 2026[^ser-content-signals], not on Reddit itself, that the directive has "no effects whatsoever for any crawler or LLM" (secondary report of an informal reply, not an official Google statement; [U56](../../../claims.md)). Common Crawl says it has no technical implementation for detecting many opt-out initiatives. | Cloudflare policy[^cf-signals], Common Crawl, 13 Feb 2024[^commoncrawl-optout] (it does not name Content Signals, which came later), Search Engine Roundtable[^sert] |
-| Works | Not shown. | |
+| Used by hosts | Yes, by vendor default. Cloudflare says over 3.8 million domains use its managed robots.txt, for which it serves `Content-Signal: search=yes, ai-train=no` and no `ai-input` value (count given at the announcement; no newer figure found). That is a vendor default, not a choice by each host. No independent measurement of what share of all sites publish the line was found. On the Dutch repositories checked, none sent it ([The Netherlands](../../../landscape/netherlands.md)). | Announcement[^cf-announcement] |
+| Followed by bots | Not found. No crawler operator was found that says it reads it. Cloudflare itself says "Some companies might simply ignore them", calls the signals preferences and not technical countermeasures, and recommends WAF rules and bot management next to it. Google's John Mueller said in a reply on Reddit (r/TechSEO), read via Search Engine Roundtable, 6 Jul 2026[^ser-content-signals], not on Reddit itself, that the directive has "no effects whatsoever for any crawler or LLM" (secondary report of an informal reply, not an official Google statement; [U56](../../../claims.md)). Common Crawl says it has no technical implementation for detecting many opt-out initiatives. | Cloudflare policy[^cf-signals], Common Crawl, 13 Feb 2024[^commoncrawl-optout] (it does not name Content Signals, which came later), Search Engine Roundtable[^sert] |
+
+## Effect
+
+**Undocumented.** No source shows an effect.
+
+Acts on: none. No crawler operator was found that says it reads the line, and Cloudflare itself says "Some companies might simply ignore them".
 
 ## Incentives
 

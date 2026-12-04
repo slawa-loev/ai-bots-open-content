@@ -2,6 +2,8 @@
 control: needs-bots
 effort: contract
 step: specified
+effect: undocumented
+acts_on: []
 side_effects: low
 ---
 # Creative Commons position
@@ -23,8 +25,13 @@ Earlier notes said CC calls restrictive licence changes "a premature overcorrect
 | Specified | A position in blog posts; CC Signals still being redesigned | CC, 2026[^cc-sands] |
 | Built | Not applicable | |
 | Used by hosts | Not found: no adoption figures for CC Signals; CC is running surveys of licensor sentiment | CC, 2026[^cc-sands] |
-| Honoured by bots | Not found | |
-| Works | Not found | |
+| Followed by bots | Not found | |
+
+## Effect
+
+**Undocumented.** We found no written source on whether it helps with setting the rules.
+
+Acts on: no visitors. It is a position paper that asks AI developers for attribution and give-back as a norm, and it stops or changes no request.
 
 ## Incentives
 - **Hosts:** a way to ask for credit and contribution without closing access.
