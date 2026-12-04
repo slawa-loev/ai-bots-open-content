@@ -1,0 +1,18 @@
+[
+  {
+    "location": "/files/dvnl-cc-by/",
+    "tdm-reservation": 0
+  },
+  {
+    "location": "/files/open-data/",
+    "tdm-reservation": 0
+  },
+  {
+    "location": "/files/green-oa/",
+    "tdm-reservation": 1
+  },
+  {
+    "location": "/files/dvnl-cc0/",
+    "tdm-reservation": 0
+  }
+]

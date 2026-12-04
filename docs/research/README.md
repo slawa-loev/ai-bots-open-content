@@ -1,0 +1,240 @@
+# Research: bots, open content and what can be done about them
+
+Date updated: 2026-12-02
+
+This folder surveys the problems AI bots cause for hosts of open content, the solutions that exist, and whether anyone uses them. It is background for the [gateway design](../gateway/README.md) and the [report](../report/), and it does not depend on it: solution files describe the landscape, not DAB.
+
+## How the folder is built
+
+| Part | What it holds |
+|------|---------------|
+| [problems.md](problems.md) | The problems, who has them, and the evidence |
+| [stakeholders.md](stakeholders.md) | Who wants what, and why: hosts, bot operators, go-betweens, regulators |
+| [gap-analysis.md](gap-analysis.md) | Problems against solution families: what exists, what is used, by whom, and what is missing |
+| [claims.md](claims.md) | Claims not yet verified (U1–U62), with a status per claim |
+| [solutions/](solutions/) | One folder per category, one folder per family, one file per solution |
+| [landscape/](landscape/) | Offerings that bundle several solutions, and regional surveys (the Netherlands) |
+| [context/](context/) | Law that limits or shapes the solutions. Not legal advice. |
+
+[Directions](../report/directions.md) compares directions that could act on the gaps, the current gateway among them.
+
+### Solutions
+
+| Category | Family | Main problems |
+|----------|--------|---------------|
+| [Technical](solutions/technical/) | [Usage signals](solutions/technical/usage-signals/) | Setting the rules |
+| | [Licence information](solutions/technical/licence-information/) | Setting the rules, no clean route |
+| | [Bot verification](solutions/technical/bot-verification/) | Knowing who is there |
+| | [Access passes](solutions/technical/access-passes/) | Getting rules followed, knowing who is there |
+| | [Blocking and throttling](solutions/technical/blocking-and-throttling/) | Load, cost |
+| | [Bulk downloads](solutions/technical/bulk-downloads/) | Load, cost, no clean route |
+| | [Measuring bot traffic](solutions/technical/measuring-bot-traffic/) | Losing sight |
+| | [After the download](solutions/technical/after-the-download/) | Getting rules followed |
+| [Agreements](solutions/agreements/) | [Paid access](solutions/agreements/paid-access/) | Cost, nothing comes back |
+| | [Licensing deals](solutions/agreements/licensing-deals/) | Nothing comes back, no clean route |
+| | [Give-back schemes](solutions/agreements/give-back-schemes/) | Nothing comes back |
+| [Rules and norms](solutions/rules-and-norms/) | [Codes of conduct](solutions/rules-and-norms/codes-of-conduct/) | Getting rules followed |
+| | [Sector positions](solutions/rules-and-norms/sector-positions/) | Setting the rules |
+
+A solution that spans families has a file in each. Each file works out the aspect its family is about, and only names and links the other aspects. Example: RSL has a terms file in usage signals, a licence-server file in access passes, and a payment-terms file in paid access.
+
+A file is for something a host or bot operator could adopt. Building blocks that nobody adopts on their own, such as ODRL, OAuth or HTTP Message Signatures, get a side note in the family README where they are used.
+
+### A–Z
+
+Every solution file, by name. Add a row when you add a file.
+
+| Solution | Family |
+|----------|--------|
+| [Access records](solutions/technical/after-the-download/access-records.md) | [After the download](solutions/technical/after-the-download/) |
+| [AI-specific licences](solutions/technical/licence-information/ai-specific-licences.md) | [Licence information](solutions/technical/licence-information/) |
+| [Bot lists for statistics](solutions/technical/measuring-bot-traffic/bot-lists-for-statistics.md) | [Measuring bot traffic](solutions/technical/measuring-bot-traffic/) |
+| [Bot registries](solutions/technical/bot-verification/bot-registries.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [CC Signals (the signal)](solutions/technical/usage-signals/cc-signals.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [CC Signals as a give-back scheme](solutions/agreements/give-back-schemes/cc-signals-reciprocity.md) | [Give-back schemes](solutions/agreements/give-back-schemes/) |
+| [CDN bot management](solutions/technical/blocking-and-throttling/cdn-bot-management.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
+| [Cloudflare Content Signals](solutions/technical/usage-signals/content-signals.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [Cloudflare verified bots (BotBase)](solutions/technical/bot-verification/cloudflare-verified-bots.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [Collective licences](solutions/agreements/licensing-deals/collective-licences.md) | [Licensing deals](solutions/agreements/licensing-deals/) |
+| [Compute to data](solutions/technical/after-the-download/compute-to-data.md) | [After the download](solutions/technical/after-the-download/) |
+| [COUNTER agent metrics](solutions/technical/measuring-bot-traffic/counter-agent-metrics.md) | [Measuring bot traffic](solutions/technical/measuring-bot-traffic/) |
+| [Crawl-to-refer ratios](solutions/technical/measuring-bot-traffic/crawl-to-refer-ratios.md) | [Measuring bot traffic](solutions/technical/measuring-bot-traffic/) |
+| [Crawler operator policies](solutions/rules-and-norms/codes-of-conduct/crawler-operator-policies.md) | [Codes of conduct](solutions/rules-and-norms/codes-of-conduct/) |
+| [Creative Commons position](solutions/rules-and-norms/sector-positions/creative-commons-position.md) | [Sector positions](solutions/rules-and-norms/sector-positions/) |
+| [Croissant and responsible-AI metadata](solutions/technical/licence-information/croissant.md) | [Licence information](solutions/technical/licence-information/) |
+| [Data dumps](solutions/technical/bulk-downloads/data-dumps.md) | [Bulk downloads](solutions/technical/bulk-downloads/) |
+| [Dataspace connectors (Dataspace Protocol and EDC)](solutions/technical/access-passes/dataspace-connectors.md) | [Access passes](solutions/technical/access-passes/) |
+| [FAIR Signposting](solutions/technical/licence-information/signposting.md) | [Licence information](solutions/technical/licence-information/) |
+| [Gated requests (request, review, download)](solutions/technical/access-passes/gated-requests.md) | [Access passes](solutions/technical/access-passes/) |
+| [GPAI Code of Practice, copyright chapter](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md) | [Codes of conduct](solutions/rules-and-norms/codes-of-conduct/) |
+| [GPT-NL compensation tracks](solutions/agreements/give-back-schemes/gpt-nl-compensation.md) | [Give-back schemes](solutions/agreements/give-back-schemes/) |
+| [Harvesting protocols](solutions/technical/bulk-downloads/harvesting-protocols.md) | [Bulk downloads](solutions/technical/bulk-downloads/) |
+| [Hosting a mirror as give-back](solutions/agreements/give-back-schemes/in-kind-mirrors.md) | [Give-back schemes](solutions/agreements/give-back-schemes/) |
+| [IAB Tech Lab Content Monetization Protocols (CoMP)](solutions/agreements/paid-access/comp.md) | [Paid access](solutions/agreements/paid-access/) |
+| [IETF aipref (Content-Usage)](solutions/technical/usage-signals/aipref.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [IP blocking](solutions/technical/blocking-and-throttling/ip-blocking.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
+| [Language resource licences](solutions/technical/licence-information/language-resource-licences.md) | [Licence information](solutions/technical/licence-information/) |
+| [Library positions](solutions/rules-and-norms/sector-positions/library-positions.md) | [Sector positions](solutions/rules-and-norms/sector-positions/) |
+| [Licence fields in scholarly infrastructure](solutions/technical/licence-information/licence-fields.md) | [Licence information](solutions/technical/licence-information/) |
+| [Licensing marketplaces](solutions/agreements/paid-access/licensing-marketplaces.md) | [Paid access](solutions/agreements/paid-access/) |
+| [Making the site cheaper to crawl](solutions/technical/blocking-and-throttling/site-design.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
+| [Minor conventions: ai.txt, llms.txt, noai tags and opt-out registries](solutions/technical/usage-signals/minor-conventions.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [Mirror networks](solutions/technical/bulk-downloads/mirror-networks.md) | [Bulk downloads](solutions/technical/bulk-downloads/) |
+| ["No AI training" contract clauses](solutions/agreements/licensing-deals/contract-clauses.md) | [Licensing deals](solutions/agreements/licensing-deals/) |
+| [Organisation credentials and research federation](solutions/technical/bot-verification/organisation-credentials.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [Pay per crawl (Cloudflare)](solutions/agreements/paid-access/pay-per-crawl.md) | [Paid access](solutions/agreements/paid-access/) |
+| [Proof-of-work challenges](solutions/technical/blocking-and-throttling/proof-of-work-challenges.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
+| [Published IP ranges and reverse DNS](solutions/technical/bot-verification/ip-ranges-and-reverse-dns.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [Publisher AI deals](solutions/agreements/licensing-deals/publisher-ai-deals.md) | [Licensing deals](solutions/agreements/licensing-deals/) |
+| [Publisher positions](solutions/rules-and-norms/sector-positions/publisher-positions.md) | [Sector positions](solutions/rules-and-norms/sector-positions/) |
+| [Rate limits](solutions/technical/blocking-and-throttling/rate-limits.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
+| [Ready-made corpora](solutions/technical/bulk-downloads/ready-made-corpora.md) | [Bulk downloads](solutions/technical/bulk-downloads/) |
+| [Repository community: COAR](solutions/rules-and-norms/sector-positions/repository-community.md) | [Sector positions](solutions/rules-and-norms/sector-positions/) |
+| [Requester pays and metered access](solutions/agreements/give-back-schemes/requester-pays-and-metered-api.md) | [Give-back schemes](solutions/agreements/give-back-schemes/) |
+| [robots.txt and AI crawler names](solutions/technical/usage-signals/robots-txt.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [RSL as a terms vocabulary](solutions/technical/usage-signals/rsl-terms.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [RSL licence server (Open License Protocol)](solutions/technical/access-passes/rsl-licence-server.md) | [Access passes](solutions/technical/access-passes/) |
+| [RSL payment terms](solutions/agreements/paid-access/rsl-payment-terms.md) | [Paid access](solutions/agreements/paid-access/) |
+| [SCOSS and pooled funds](solutions/agreements/give-back-schemes/scoss-funds.md) | [Give-back schemes](solutions/agreements/give-back-schemes/) |
+| [Signals embedded in the file (IPTC and C2PA/CAWG)](solutions/technical/usage-signals/embedded-signals.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [Tarpits](solutions/technical/blocking-and-throttling/tarpits.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
+| [TDMRep (W3C TDM Reservation Protocol)](solutions/technical/usage-signals/tdmrep.md) | [Usage signals](solutions/technical/usage-signals/) |
+| [Telling user-driven agents from crawlers](solutions/technical/bot-verification/user-driven-agents.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [Training detection](solutions/technical/after-the-download/training-detection.md) | [After the download](solutions/technical/after-the-download/) |
+| [Usage control](solutions/technical/after-the-download/usage-control.md) | [After the download](solutions/technical/after-the-download/) |
+| [Use-condition matching (GA4GH DUO, Passports and DURI)](solutions/technical/access-passes/use-condition-matching.md) | [Access passes](solutions/technical/access-passes/) |
+| [Web Bot Auth (signed requests)](solutions/technical/bot-verification/web-bot-auth.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [Wikimedia Enterprise](solutions/agreements/give-back-schemes/wikimedia-enterprise.md) | [Give-back schemes](solutions/agreements/give-back-schemes/) |
+| [x402 (Coinbase)](solutions/agreements/paid-access/x402.md) | [Paid access](solutions/agreements/paid-access/) |
+
+## The adoption ladder
+
+Every solution file rates the solution on five steps. They are separate on purpose: much of what is called "adoption" is a vendor default that a host never chose, and many signals are published by hosts but read by no bot.
+
+1. **Specified.** There is a written spec, rule or offer.
+2. **Built.** Working code or a product exists.
+3. **Used by hosts.** Sites, repositories or CDNs publish or run it. Say whether by choice or by vendor default.
+4. **Honoured by bots.** Bot operators act on it. Separate "they say so" (their documentation) from "it was measured".
+5. **Works.** There is evidence that it reduces the problem it targets.
+
+## Fields the site reads
+
+The front matter of a solution file holds four fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
+
+### Fields
+
+- **Judgement.** The author drafted this field from the file's text; the sources do not state it, and it is still to be reviewed.
+- **Control.** Who has to act for the solution to work.
+- **Effort.** The cheapest thing a host must do to use the solution.
+- **Step.** The furthest row of the Adoption table that the solution reaches.
+- **Side effects.** The harm the solution does to honest users, such as researchers' scripts.
+
+### Control
+
+- **Host.** The host can do it alone.
+- **Vendor.** A vendor, such as a CDN, has to provide it.
+- **Needs bots.** Bot operators have to act as well.
+
+### Effort
+
+- **Header.** Send an HTTP header or add a line to a file such as robots.txt.
+- **Config.** Change a setting in the platform or the web server.
+- **Service.** Run or buy a service or tool.
+- **Contract.** Sign an agreement or join a network.
+
+### Step
+
+- **None.** No row of the Adoption table is reached yet.
+
+### Side effects
+
+- **Low.** Honest users rarely notice it.
+- **Medium.** Some honest users are caught, and the host has to tune it.
+- **High.** Many honest users are caught, or the harm is wide.
+
+### Documented
+Each problem in [problems.md](problems.md) carries one of these tags in its line "Where it is documented", with a reason. The tag counts only what is written down: a publication, a ruling or a recorded measurement. A complaint from a repository team that nobody has written up doesn't count yet, and the tag says nothing about how common the problem is. The line ends with "Last checked" and a date: the most recent date on which a source behind the line was checked (the "Checked" date in the source's footnote, here or in the page the line links to). Other sources behind the line may have been checked earlier. The site marks the date as stale when it is more than six months old.
+- **In the Netherlands.** At least one documented case or measurement is Dutch.
+- **Outside the Netherlands only.** The documented cases come from other countries.
+- **Not documented.** No instance of the problem is documented. It rests on what the law or the technology allows.
+
+## How to cite
+
+- **One home per fact.** Each fact is stated and sourced in one file, its home: the solution file for a fact about that solution, [netherlands.md](landscape/netherlands.md) for a fact about Dutch hosts and organisations, [context/](context/) for law, [problems.md](problems.md) for evidence of a problem. Other files make their point in a few words and link to the home. They do not repeat the figure or its footnote, so a changed figure is changed in one place.
+- **Footnote at the claim.** Put a footnote marker after the words that make the claim, for example `Cloudflare reported[^cf-perplexity] that …`. Prefer the primary source: the spec, the judgment, the operator's own page, the study.
+- **One definition per source**, at the end of the file, with its kind and the date it was last checked:
+  `[^slug]: [Title (publisher, date)](url). Primary. Checked 2026-10-22.`
+  Kinds: primary, secondary (news, blogs, law-firm notes), study, observation (probes for this research), vendor (a seller about its own product). If the date is unknown, write "Date checked not recorded."
+- **Same source, same slug.** A slug names one URL in every file. Before adding a source, search `docs/` for its URL and reuse the slug and definition found there. Slugs are short, lowercase, with hyphens: `cf-radar`, `rfc9309`.
+- **Observations** with no URL say what was checked and when, and link to where the results are recorded, for example `[^probes]: Robots.txt and response headers, a few requests per host, 2026-10-03. Observation. Recorded in [the Netherlands](…).`
+- **Not found** is a footnote too, so a gap is as traceable as a source: `[^x]: Not found. Searched 2026-10-22. Recorded in [<file>](…).` See [gap-analysis.md](gap-analysis.md).
+- **Links between docs** stay inline links, not footnotes.
+- **Further reading** lists sources that are relevant but not behind a specific claim, as a plain list with inline links.
+- **Unverified claims** say so in the text ("unverified") and go on the list in [claims.md](claims.md).
+- Numbers and dates carry the source's date. Say "as of" when a figure will change.
+
+## Templates
+
+### Solution file
+
+```markdown
+# <Plain name>
+
+Family: [<family>](README.md) · Last checked: YYYY-MM-DD
+Also in: [<other family file>](../<family>/<file>.md) (<aspect>)
+
+## What it is
+Two to five sentences. Plain words.
+
+## Problems it addresses
+Links to [problems.md](../../../problems.md#<anchor>).
+
+## Adoption
+| Step | State | Evidence |
+|------|-------|----------|
+| Specified | | |
+| Built | | |
+| Used by hosts | | |
+| Honoured by bots | | |
+| Works | | |
+
+## Incentives
+- **Hosts:** why they would use it, or not.
+- **Bot operators:** why they would honour it, or not.
+
+## Limits and side effects
+
+## Related
+Other solutions in this and other families.
+
+## Further reading
+
+[^slug]: Footnote definitions, one per source.
+```
+
+### Family README
+
+```markdown
+# <Family>
+
+Category: [<category>](../README.md) · Last checked: YYYY-MM-DD
+
+## What this family does
+## Solutions
+| Solution | Problems | Highest step reached | Where it is used |
+## Analysis
+Does the family work? Who uses it, by choice or default? Do bots honour it? What are the incentives on each side? What is missing?
+## For the gateway
+What the family means for the gateway design in [doc 09](../../../../gateway/09-target-architecture.md). Short. Directions across families are compared in [directions](../../../../report/directions.md).
+## Further reading
+
+[^slug]: Footnote definitions, one per source.
+```
+
+## Problem anchors
+
+Link to problems with these anchors in [problems.md](problems.md): `#load`, `#cost`, `#setting-the-rules`, `#getting-rules-followed`, `#knowing-who-is-there`, `#losing-sight`, `#nothing-comes-back`, `#no-clean-route`, `#caught-in-the-net`, `#gatekeeping`, `#personal-data`.
+
+## History
+
+Until 2026-10-22 this folder held survey docs 02–07 and 13, organised by research track, and one shared `sources.md`. Their content now lives in the files above.

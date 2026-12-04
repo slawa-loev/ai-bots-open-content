@@ -1,0 +1,45 @@
+# Publish the docs site (`just docs-build`: MkDocs pages, the atlas and the gateway replay) on GitHub Pages.
+# Runs on each push to main and when started by hand (Actions tab, "Run workflow").
+# Needs Settings > Pages > Source: GitHub Actions.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only the public repo has Pages; the private one skips this.
+    if: github.repository == 'slawa-loev/ai-bots-open-content'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Third-party actions pinned to a commit (the tag they were at when this was written).
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3
+      - run: uv sync
+      - run: just docs-build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: var/site/mkdocs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

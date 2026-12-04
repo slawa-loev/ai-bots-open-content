@@ -1,0 +1,8 @@
+# Bulk channels the gateway's directory knows. A collection is offered on a
+# channel when one of its RSL <alternate> URLs starts with the channel's base_url.
+# Tokens for a channel carry its audience.
+- id: surf
+  name: SURF bulk channel
+  operator: SURF
+  base_url: http://bulk:8000
+  audience: urn:dabgw:network:surf

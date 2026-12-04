@@ -1,0 +1,9 @@
+# Robots.txt of a made-up repository, for the Peil sample
+User-agent: GPTBot
+User-agent: Bytespider
+User-agent: CCBot
+Disallow: /
+
+User-agent: *
+Disallow: /search
+Disallow: /api/access/datafile/

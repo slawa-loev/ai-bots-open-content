@@ -1,0 +1,17 @@
+Copyright 2026 SURF
+
+The documentation in this repository is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0). This covers the files in
+docs/ and in fixtures/, except fixtures/dataversenl/.
+
+You may share and adapt the material for any purpose, including commercially,
+if you give appropriate credit, link to the licence and say if you made
+changes. The full legal text is at
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+The files in fixtures/dataversenl/ are copies of datasets from DataverseNL.
+They keep the licences of their authors (CC0 1.0 or CC BY 4.0). See
+fixtures/dataversenl/ATTRIBUTION.md.
+
+The source code is licensed separately under the Apache License 2.0. See the
+LICENSE file.

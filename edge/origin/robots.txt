@@ -1,0 +1,16 @@
+# Generated from the licence terms by `just signals`. Do not edit.
+#
+# Toy Repository: the terms for automated use are in the RSL file below.
+# Registration is free and immediate. Bots with a DAB token get a higher rate
+# here, and openly licensed collections are available in bulk (see the
+# gateway's /directory). Content-Signal, Content-Usage and
+# /.well-known/tdmrep.json give the gist.
+License: http://gateway:8000/rsl/toy-repo.xml
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Content-Usage: /files/open-data/ train-ai=y, ai-use=y, search=y
+Content-Usage: /files/green-oa/ train-ai=n, ai-use=y, search=y
+Content-Usage: /files/dvnl-cc0/ train-ai=y, ai-use=y, search=y
+Content-Usage: /files/dvnl-cc-by/ train-ai=y, ai-use=y, search=y
+Allow: /

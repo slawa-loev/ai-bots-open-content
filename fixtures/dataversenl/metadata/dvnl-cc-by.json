@@ -1,0 +1,39 @@
+{
+  "provider": "toy-repo",
+  "collection": "dvnl-cc-by",
+  "title": "DataverseNL datasets under CC BY 4.0",
+  "items": [
+    {
+      "pid": "doi:10.34894/BZJTPM",
+      "path": "/files/dvnl-cc-by/BZJTPM/2026_Rehlmeyer_Data.xlsx",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 584397,
+      "sha256": "f7a149e82db9157a0b88f520dbd3c90f20235ad099a905348398d735588a8b41",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": "2026-10-01T00:00:00Z",
+      "upstream": {
+        "dataset": "doi:10.34894/BZJTPM",
+        "url": "https://dataverse.nl/api/access/datafile/615488",
+        "name": "2026_Rehlmeyer_Data.xlsx",
+        "checksum_type": "SHA-1",
+        "checksum": "6f7c3034c2984139d74d8ee17c3b85afcea3f6f2"
+      }
+    },
+    {
+      "pid": "doi:10.34894/AX95AR",
+      "path": "/files/dvnl-cc-by/AX95AR/Polain_et_al_Statistic_report.docx",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size": 662401,
+      "sha256": "3b008e4f37e8972425636be6443e1eb0275ba309baf1d935869af12bbd46deb6",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": "2026-10-01T00:00:00Z",
+      "upstream": {
+        "dataset": "doi:10.34894/AX95AR",
+        "url": "https://dataverse.nl/api/access/datafile/458371",
+        "name": "Polain et al_Statistic report.docx",
+        "checksum_type": "SHA-1",
+        "checksum": "09cda798d775a33d9ab8c523776f394f4b5f7c4b"
+      }
+    }
+  ]
+}

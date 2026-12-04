@@ -1,0 +1,230 @@
+# DAB gateway PoC stack. See docs/gateway/10-poc-path.md, "Setup".
+name: dab-gateway-poc
+
+services:
+  # One-shot job: writes fixture files and metadata into the origin volume.
+  fixtures:
+    build: .
+    image: dab-gateway-poc:latest
+    # Generated collections, then the committed DataverseNL snapshot (M3b), then
+    # the licence map the edge reads (one licence per item).
+    command:
+      - sh
+      - -c
+      - >-
+        python -m dabgw.origin.fixtures fixtures/collections.yaml /srv/origin &&
+        cp -R fixtures/dataversenl/files fixtures/dataversenl/metadata /srv/origin/ &&
+        python -m dabgw.origin.licences /srv/origin
+    volumes:
+      - origin-data:/srv/origin
+
+  # Toy origin repository behind an nginx edge: one port per edge rule
+  # (8080 allow, 8081 throttle, 8082 block). See edge/nginx/conf.d/edge.conf.
+  origin:
+    image: nginx:alpine
+    depends_on:
+      fixtures:
+        condition: service_completed_successfully
+      verifier:
+        condition: service_healthy
+    volumes:
+      - origin-data:/srv/origin:ro
+      - ./edge/origin/robots.txt:/srv/static/robots.txt:ro
+      - ./edge/origin/tdmrep.json:/srv/static/.well-known/tdmrep.json:ro
+      - ./edge/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./edge/nginx/snippets:/etc/nginx/snippets:ro
+      - ./var/log/origin:/var/log/origin
+      # Redirect maps from the harvest; `just harvest` reloads nginx to read them.
+      - edge-redirects:/etc/nginx/redirects:ro
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      - "8082:8082"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz/ready"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # DAB gateway: RSL terms (M2a), bot check-in and issuer JWKS (M2b), OLP (M2c),
+  # directory and usage reports (M3). Signs with the key in var/keys
+  # (`just keys`); takes reports from channels whose secret is in
+  # var/keys/channel.env. The admin endpoints take the token in
+  # var/keys/admin.env (`just keys`).
+  gateway:
+    image: dab-gateway-poc:latest
+    env_file: [var/keys/channel.env, var/keys/admin.env]
+    depends_on:
+      fixtures:
+        condition: service_completed_successfully
+    command: ["uvicorn", "dabgw.gateway.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DABGW_TERMS_DIR: /app/fixtures/terms
+      DABGW_CHANNELS_FILE: /app/fixtures/channels.yaml
+      DABGW_ISSUER: http://gateway:8000
+      DABGW_SIGNING_KEY_FILE: /keys/issuer.key.pem
+      DABGW_SIGNING_KID: issuer-1
+    volumes:
+      - ./var/keys/issuer.key.pem:/keys/issuer.key.pem:ro
+    ports:
+      - "8100:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # Edge verifier: nginx's auth_request target. Loads the gateway's published
+  # JWKS once at start, so it waits for the gateway. Polls the gateway's
+  # revocation list every 10 s (F4).
+  verifier:
+    image: dab-gateway-poc:latest
+    depends_on:
+      gateway:
+        condition: service_healthy
+    command: ["uvicorn", "dabgw.verifier.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      DABGW_ISSUER: http://gateway:8000
+      DABGW_AUDIENCE: urn:dabgw:network:surf
+      DABGW_PROVIDER: toy-repo
+      DABGW_ISSUER_JWKS_URL: http://gateway:8000/.well-known/jwks.json
+      DABGW_REVOCATIONS_URL: http://gateway:8000/revocations
+      DABGW_REVOCATIONS_INTERVAL_SECONDS: "10"
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz')"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # One-shot job: the SURF bulk channel harvests what the directory offers on it
+  # into the bulk-data volume, leaving out taken-down items. `just up` runs it
+  # once; `just harvest` again. It also writes the edge's redirect maps (declared
+  # bots without a token are sent to the channel's copy) into edge-redirects.
+  harvest:
+    image: dab-gateway-poc:latest
+    profiles: [jobs]
+    depends_on:
+      origin:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+    entrypoint: ["python", "-m", "dabgw.bulk.harvest", "--directory", "http://gateway:8000/directory", "--channel", "surf", "--store", "/srv/bulk", "--takedowns", "http://gateway:8000/takedowns", "--redirects", "/srv/redirects"]
+    volumes:
+      - bulk-data:/srv/bulk
+      - edge-redirects:/srv/redirects
+
+  # SURF bulk channel app: serves what the harvest put in the bulk-data volume.
+  # Manifests and single files are open; change feeds need a token bound to
+  # the bot's key, with the network audience. Reports usage to the gateway every 2 s
+  # and polls its revocation list every 10 s (F4) and its takedown feed every
+  # 5 s (F5). Reached through the `bulk` proxy, not directly.
+  bulk-app:
+    image: dab-gateway-poc:latest
+    env_file: var/keys/channel.env
+    depends_on:
+      gateway:
+        condition: service_healthy
+    command: ["uvicorn", "dabgw.bulk.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DABGW_ISSUER: http://gateway:8000
+      DABGW_AUDIENCE: urn:dabgw:network:surf
+      DABGW_ISSUER_JWKS_URL: http://gateway:8000/.well-known/jwks.json
+      DABGW_BULK_STORE: /srv/bulk
+      DABGW_REPORTS_URL: http://gateway:8000/reports
+      DABGW_REPORT_INTERVAL_SECONDS: "2"
+      DABGW_REVOCATIONS_URL: http://gateway:8000/revocations
+      DABGW_REVOCATIONS_INTERVAL_SECONDS: "10"
+      DABGW_TAKEDOWNS_URL: http://gateway:8000/takedowns
+      DABGW_TAKEDOWNS_INTERVAL_SECONDS: "5"
+    volumes:
+      - bulk-data:/srv/bulk
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # Proxy in front of the channel app, as SURF's own proxy or CDN would be. It
+  # rate limits requests without a token (edge/channel/channel.conf) and keeps
+  # the name bulk:8000 that channels.yaml, the RSL alternates and bots use.
+  bulk:
+    image: nginx:alpine
+    depends_on:
+      bulk-app:
+        condition: service_healthy
+    volumes:
+      - ./edge/channel/channel.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8090:8000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # The crawler operator's web site. Publishes the crawler's public key set at
+  # http://crawler.example.org/jwks.json, which the gateway fetches at check-in.
+  crawler-site:
+    image: dab-gateway-poc:latest
+    command: ["python", "-m", "http.server", "80", "--directory", "/srv/site"]
+    volumes:
+      - ./var/keys/crawler.jwks.json:/srv/site/jwks.json:ro
+    networks:
+      default:
+        aliases: [crawler.example.org]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1/jwks.json')"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  # Scenario S1 crawler. Not started by `up`; run it with `just crawl`.
+  crawler:
+    image: dab-gateway-poc:latest
+    profiles: [bots]
+    entrypoint: ["python", "-m", "dabgw.bots.checked_in"]
+    depends_on:
+      origin:
+        condition: service_healthy
+      crawler-site:
+        condition: service_healthy
+    volumes:
+      - ./var/keys/crawler.key.pem:/keys/crawler.key.pem:ro
+      # `just trace` and `just step` keep steps.jsonl and session.json here.
+      - ./var/trace:/trace
+
+  # Gateway viewer at http://localhost:8095: both bots replayed side by side,
+  # and the provider's view. Not started by `up`; start it with `just viewer`.
+  # Open on localhost only: it fetches what it is asked to.
+  viewer:
+    image: dab-gateway-poc:latest
+    profiles: [viewer]
+    command: ["uvicorn", "dabgw.bots.viewer:create_app", "--factory", "--host", "0.0.0.0", "--port", "8095"]
+    environment:
+      DABGW_TERMS_DIR: /app/fixtures/terms
+      DABGW_BOT_KEY_FILE: /keys/crawler.key.pem
+    depends_on:
+      origin:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+      bulk:
+        condition: service_healthy
+      crawler-site:
+        condition: service_healthy
+    volumes:
+      - ./var/keys/crawler.key.pem:/keys/crawler.key.pem:ro
+    ports:
+      - "127.0.0.1:8095:8095"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8095/healthz')"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+volumes:
+  origin-data:
+  bulk-data:
+  edge-redirects:

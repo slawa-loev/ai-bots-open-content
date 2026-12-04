@@ -1,0 +1,30 @@
+# Fixture collections for the toy origin repository.
+#
+# open-data: openly licensed datasets. The licence allows copying, so the
+#   bulk channel may mirror these (scenarios S1, S2, S3, S5).
+#   Item 38 carries its own, non-open licence (CC BY-NC): the channel leaves
+#   it out and the edge does not redirect it, although the collection is open.
+# green-oa: accepted manuscripts that are free to read but carry no reuse
+#   licence. They stay at the origin; the bulk channel must refuse them (S4).
+#
+# PIDs use 10.5072, the DOI prefix reserved for testing.
+provider: toy-repo
+pid_prefix: "doi:10.5072/FK2/"
+modified: "2026-10-01T00:00:00Z"
+collections:
+  - id: open-data
+    title: Open research datasets (CC BY 4.0)
+    licence: https://creativecommons.org/licenses/by/4.0/
+    item_licences:
+      38: https://creativecommons.org/licenses/by-nc/4.0/
+    items: 40
+    item_size: 16384
+    media_type: text/csv
+    extension: csv
+  - id: green-oa
+    title: Green open access manuscripts (free to read, no reuse licence)
+    licence: null
+    items: 10
+    item_size: 8192
+    media_type: text/plain
+    extension: txt

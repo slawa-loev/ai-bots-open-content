@@ -1,0 +1,75 @@
+# Licence terms of the toy repository for automated use, per collection.
+# The gateway publishes them as RSL 1.0 at /rsl/toy-repo.xml.
+#
+# These are demo terms, not advice. `url` is a path on the origin, matched like
+# a robots.txt rule. `mirrorable` says whether the bulk channel may copy the
+# collection; it is allowed only for CC0, CC BY and CC BY-SA. Top-level x- keys
+# only hold YAML anchors.
+provider: toy-repo
+name: Toy Repository
+# OLP licence server; /token, /introspect and /key sit below it.
+server: http://gateway:8000/olp/toy-repo
+# The repository itself. Harvesters and the directory use it.
+origin: http://origin:8080
+copyright:
+  holder: Toy Repository and its depositors
+  type: organization
+  contact_url: http://gateway:8000/providers/toy-repo
+x-receipts: &receipts
+  - type: telemetry
+    profile: urn:dabgw:profile:usage-receipt:0
+    endpoint: http://gateway:8000/reports
+collections:
+  - id: open-data
+    url: /files/open-data/
+    licence: https://creativecommons.org/licenses/by/4.0/
+    mirrorable: true
+    # The SURF bulk channel's copy, under the same licence (RSL <alternate>).
+    alternates:
+      - url: http://bulk:8000/toy-repo/open-data/manifest.json
+        type: application/json
+    # M4: what a bot can give back (not in RSL; see the directory).
+    giveback:
+      - id: curation-fund
+        kind: contribution
+        description: Contribute to the repository's curation fund, in proportion to use.
+    licences:
+      - permits: {usage: [all]}
+        payment: {type: attribution, standard: "https://creativecommons.org/licenses/by/4.0/"}
+        reporting: *receipts
+  - id: green-oa
+    url: /files/green-oa/
+    licence: null
+    mirrorable: false
+    licences:
+      - permits: {usage: [search, ai-index, ai-input]}
+        prohibits: {usage: [ai-train]}
+        payment: {type: free}
+        reporting: *receipts
+  # M3b: real DataverseNL datasets, copied with their licence (fixtures/dataversenl/).
+  - id: dvnl-cc0
+    url: /files/dvnl-cc0/
+    licence: https://creativecommons.org/publicdomain/zero/1.0/
+    mirrorable: true
+    alternates:
+      - url: http://bulk:8000/toy-repo/dvnl-cc0/manifest.json
+        type: application/json
+    licences:
+      - permits: {usage: [all]}
+        payment: {type: free}
+        reporting: *receipts
+  - id: dvnl-cc-by
+    url: /files/dvnl-cc-by/
+    licence: https://creativecommons.org/licenses/by/4.0/
+    mirrorable: true
+    alternates:
+      - url: http://bulk:8000/toy-repo/dvnl-cc-by/manifest.json
+        type: application/json
+    giveback:
+      - id: share-back
+        kind: in-kind
+        description: Deposit cleaned or derived datasets back in DataverseNL, with provenance.
+    licences:
+      - permits: {usage: [all]}
+        payment: {type: attribution, standard: "https://creativecommons.org/licenses/by/4.0/"}
+        reporting: *receipts

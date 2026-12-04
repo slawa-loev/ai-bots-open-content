@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway viewer</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #66665f; --line: #deded8;
+  --accent: #1f5fbf; --ok: #1e7a3a; --warn: #a15c00; --bad: #b3261e; --code: #f0f0eb;
+  --ok-soft: #e6f3ea; --accent-soft: #e7eefa; --warn-soft: #fbf0e0; --bad-soft: #fbe9e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --text: #ececea; --muted: #a3a39c; --line: #34342f;
+    --accent: #7fb0ff; --ok: #6fcf8a; --warn: #f0b45a; --bad: #ff8a80; --code: #2a2a27;
+    --ok-soft: #1f3326; --accent-soft: #1d2a40; --warn-soft: #3a2c17; --bad-soft: #3d2120;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 16px 8px; max-width: 1280px; margin: 0 auto; }
+h1 { margin: 0; font-size: 22px; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 900px; }
+main { display: flex; flex-direction: column; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 8px 16px 40px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+h2 { margin: 0 0 4px; font-size: 16px; }
+h3 { font-size: 13px; margin: 8px 0 0; color: var(--muted); font-weight: 600; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 2px; }
+label.check { display: flex; gap: 6px; align-items: center; color: var(--text); font-size: 14px; }
+select, input[type=number] { width: 100%; padding: 6px 8px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+button { font: inherit; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--panel); }
+button.quiet { background: transparent; color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+code, pre, .mono { font-family: ui-monospace, Menlo, monospace; }
+pre { background: var(--code); padding: 8px 10px; border-radius: 6px; overflow: auto; max-height: 320px;
+  font-size: 12.5px; line-height: 1.45; margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+details { margin-top: 6px; }
+summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+[hidden] { display: none !important; }
+nav.tabs { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+nav.tabs button { background: transparent; color: var(--accent); }
+nav.tabs button[aria-selected="true"] { background: var(--accent); color: var(--panel); }
+.controls { display: grid; gap: 4px 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+.pair { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 1000px) { .pair { grid-template-columns: 1fr; } }
+
+/* Outcome colours: served, sent elsewhere, slowed down, refused. */
+.ok { --c: var(--ok); --soft: var(--ok-soft); }
+.elsewhere { --c: var(--accent); --soft: var(--accent-soft); }
+.slow { --c: var(--warn); --soft: var(--warn-soft); }
+.refused { --c: var(--bad); --soft: var(--bad-soft); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.legend span::before, .story .n::before { content: ""; display: inline-block; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--c, var(--muted)); margin-right: 5px; vertical-align: -1px; }
+
+/* Player */
+.player { position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.player select { width: auto; }
+.player .progress { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+/* A bot's stage: four places and a dot that travels to the one that answers. */
+.tagline { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; }
+.stations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.station { border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px; text-align: center;
+  transition: border-color .2s, background .2s, opacity .2s; }
+.station .icon { font-size: 24px; line-height: 1.2; }
+.station .name { font-weight: 600; font-size: 13px; }
+.station .tally { font-size: 12px; color: var(--muted); min-height: 3.2em; line-height: 1.35; }
+.station .tally b { color: var(--text); font-variant-numeric: tabular-nums; }
+.stage.busy .station:not(.active):not(.home) { opacity: .55; }
+.station.active { border-color: var(--c); background: var(--soft); }
+.track { position: relative; height: 22px; margin: 4px 0 2px; }
+.track::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 10px; border-top: 2px dashed var(--line); }
+.beam { position: absolute; top: 9px; height: 4px; border-radius: 2px; background: var(--c, var(--muted)); opacity: 0; transition: opacity .2s; }
+.beam.on { opacity: .45; }
+.dot { position: absolute; top: 3px; left: calc(12.5% - 8px); width: 16px; height: 16px; border-radius: 50%;
+  background: var(--c, var(--muted)); box-shadow: 0 0 0 3px var(--panel); }
+.caption { border-left: 4px solid var(--c, var(--line)); background: var(--soft, transparent); border-radius: 0 6px 6px 0;
+  padding: 8px 10px; min-height: 64px; }
+.caption .sentence { font-size: 16px; font-weight: 600; margin: 0; }
+.caption .facts { margin: 2px 0 0; }
+.facts { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.key { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.key li { padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.key li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
+
+/* The story so far, newest at the bottom. */
+.story { list-style: none; margin: 10px 0 0; padding: 0; max-height: 440px; overflow: auto;
+  border-top: 1px solid var(--line); }
+.story > li { display: grid; grid-template-columns: 34px 1fr; gap: 4px; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+.story > li.latest { background: var(--soft); animation: flash 1s ease-out; }
+@keyframes flash { from { background: var(--soft); outline: 2px solid var(--c); outline-offset: -2px; } }
+.story .n { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.story p { margin: 0; }
+.err { color: var(--bad); font-weight: 600; }
+
+/* Provider */
+.watch li { margin: 4px 0; }
+.watch .plus { font-weight: 700; font-variant-numeric: tabular-nums; }
+.scroll { max-height: 480px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+th, td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { font-weight: 600; }
+.verdict.good { color: var(--ok); } .verdict.bad { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .story > li.latest { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gateway viewer</h1>
+  <p>Two bots fetch the same collection from a repository. One checks in at the DAB gateway and gets a pass;
+     the other behaves as AI crawlers do today. Watch where each request goes and what comes back,
+     then see what the repository's owner is told.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="bots">Bots</button>
+    <button role="tab" data-tab="provider">Provider</button>
+  </nav>
+</header>
+
+<main id="tab-bots">
+  <section>
+    <h2>Set up the run</h2>
+    <div class="controls">
+      <div><label for="origin">The repository's rule for bots without a pass</label><select id="origin"></select></div>
+      <div><label for="collection">Collection</label><select id="collection"></select></div>
+      <div><label for="limit">Files at most</label><input id="limit" type="number" min="1" max="100" value="5"></div>
+      <div><label for="agent">The other bot calls itself</label><select id="agent"></select></div>
+    </div>
+    <label class="check"><input id="giveback" type="checkbox"> The checked-in bot also promises to give something back (S2)</label>
+    <div class="row">
+      <button id="run-both">Run both bots</button>
+      <button class="quiet" id="run-checked_in">Only the checked-in bot</button>
+      <button class="quiet" id="run-not_checked_in">Only the other bot</button>
+    </div>
+    <p class="note">Under every rule, an AI bot without a pass that asks for a file the SURF bulk copy holds is sent there instead.
+      The bots run on the server first and the page then replays what they did. Both run from this viewer's one address,
+      so under throttle and block they share the repository's limit for that address.</p>
+    <details><summary>Run the same in a terminal</summary><pre id="commands"></pre></details>
+  </section>
+
+  <section class="player">
+    <button id="play">Pause</button>
+    <button class="quiet" id="next">Next step</button>
+    <button class="quiet" id="all">Show all</button>
+    <select id="speed" aria-label="Replay speed">
+      <option value="1600">Slow</option><option value="900" selected>Normal</option><option value="350">Fast</option>
+    </select>
+    <span class="legend"><span class="ok">served</span><span class="elsewhere">sent elsewhere</span>
+      <span class="slow">told to slow down</span><span class="refused">refused</span></span>
+    <span class="progress" id="progress">Choose a rule and run the bots. Keys: → next step, space play or pause.</span>
+  </section>
+
+  <div class="pair">
+    <section id="bot-checked_in"></section>
+    <section id="bot-not_checked_in"></section>
+  </div>
+
+  <section>
+    <h2>What the provider is told about this run</h2>
+    <ul class="watch" id="watch"><li class="note">Run the bots first.</li></ul>
+    <p class="note" id="watch-note"></p>
+    <div class="row"><button class="quiet" data-goto="provider">Open the provider's full view</button></div>
+  </section>
+</main>
+
+<main id="tab-provider" hidden>
+  <section>
+    <div class="controls">
+      <div><label for="p-provider">Provider</label><select id="p-provider"></select></div>
+      <div><button id="p-refresh">Refresh</button></div>
+    </div>
+    <p class="verdict" id="p-check"></p>
+    <p class="note">Checked as <code>just statement</code> does: the ledger's hash chain, then the statement recomputed from the ledger.
+      The SURF bulk copy reports downloads every few seconds. This view refreshes itself every 3 seconds. <span id="p-updated"></span></p>
+  </section>
+  <section><h2>Checked-in bots (verified by their passes)</h2><div class="scroll" id="p-lines"></div></section>
+  <section><h2>Without a pass (names are claims, not checked)</h2><div class="scroll" id="p-without"></div></section>
+  <div class="pair">
+    <section><h2>Recent ledger entries</h2><div class="scroll" id="p-ledger"></div></section>
+    <section><h2>Takedowns</h2><div class="scroll" id="p-takedowns"></div></section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let options = null;
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const child of children) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+const show = (value) => (typeof value === "string" ? value : JSON.stringify(value, null, 2));
+
+async function api(path, body) {
+  const init = body === undefined ? {} :
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const response = await fetch(path, init);
+  return { ok: response.ok, data: await response.json() };
+}
+
+// Hashes, key thumbprints and IDs are long; the first characters are enough to tell them apart.
+function short(value) {
+  const text = typeof value === "object" ? JSON.stringify(value) : String(value);
+  return text.length > 24 ? `${text.slice(0, 19)}…` : text;
+}
+
+// --- What a request was and how it went, in plain words -------------------------
+
+const RULES = {
+  allow: "Allow: bots without a pass are served",
+  throttle: "Throttle: requests without a pass are slowed down",
+  block: "Block: AI bots without a pass are refused",
+};
+const PLACES = [
+  { icon: "🤖", name: "Bot" },
+  { icon: "🏛️", name: "Repository" },
+  { icon: "🛂", name: "DAB gateway" },
+  { icon: "📦", name: "SURF bulk copy" },
+];
+const PLACE_NAMES = ["the bot", "the repository", "the DAB gateway", "the SURF bulk copy"];
+const BOTS = {
+  checked_in: { title: "Checked-in bot",
+    tagline: "Reads the licence terms, checks in at the DAB gateway and shows its pass with every request." },
+  not_checked_in: { title: "Bot that does not check in",
+    tagline: "Does what AI crawlers do today: reads robots.txt, follows links and redirects, never checks in." },
+};
+
+function place(row) {
+  if (row.host.startsWith("gateway")) return 2;
+  if (row.host.startsWith("bulk")) return 3;
+  return 1;
+}
+
+function kind(row) {
+  const path = new URL(row.url).pathname;
+  const kinds = [[/\/robots\.txt$/, "robots"], [/^\/rsl\//, "rsl"], [/^\/metadata\//, "metadata"],
+    [/\/register$/, "register"], [/\/directory$/, "directory"], [/\/commitments$/, "commitment"],
+    [/\/token$/, "token"], [/\/manifest\.json$/, "manifest"], [/\/changes\.json$/, "changes"], [/\/$/, "folder"]];
+  const found = kinds.find(([pattern]) => pattern.test(path));
+  return found ? found[1] : "file";
+}
+
+function outcome(row) {
+  if (row.status < 300) return "ok";
+  if (row.status < 400) return "elsewhere";
+  if (row.status === 429) return "slow";
+  return "refused";
+}
+
+const header = (headers, name) => (headers || {})[name.toLowerCase()];
+
+const FIXED = {
+  rsl: "Reads the repository's licence terms, published by the DAB gateway.",
+  metadata: "Gets the list of files in the collection.",
+  register: "Checks in at the DAB gateway: who it is, who runs it, and where to find its public key.",
+  directory: "Looks up what it can give back for this collection.",
+  commitment: "Promises to give something back. The gateway writes the promise in its ledger.",
+  token: "Accepts the terms and gets a pass (licence token). The pass works only together with the bot's own key.",
+  manifest: "Asks the SURF bulk copy which files of the collection it holds.",
+  changes: "Asks the SURF bulk copy what has changed in the collection.",
+};
+
+function failure(row) {
+  if (row.status === 429) return "Told to slow down: too many requests.";
+  if (row.status === 404) return "Not found.";
+  if (row.status >= 500) return `Something went wrong (${row.status}).`;
+  return "Refused.";
+}
+
+function sentence(row, bot) {
+  const k = kind(row);
+  const where = PLACE_NAMES[place(row)];
+  const good = row.status < 400;
+  if (k === "robots") {
+    if (!good) return `Asks for the repository's house rules (robots.txt). ${failure(row)}`;
+    return bot === "checked_in"
+      ? "Reads the repository's house rules (robots.txt) and finds the link to its licence terms."
+      : "Reads the repository's house rules (robots.txt), only to see which folders it may visit.";
+  }
+  if (k === "folder") {
+    if (good) return "Opens the collection's folder page and collects the links to the files.";
+    if (row.status === 403) return "Tries to open the collection's folder page. Refused: the repository blocks AI bots without a pass.";
+    return `Tries to open the collection's folder page. ${failure(row)}`;
+  }
+  if (k === "file") {
+    if (row.status === 302) return "Asks the repository for a file. The repository sends it to the SURF bulk copy instead.";
+    if (good) return `Gets a file from ${where}, ${row.token ? "showing its pass" : "without a pass"}.`;
+    if (row.status === 429) return `Asks ${where} for a file and is told to slow down: too many requests without a pass.`;
+    if (row.status === 401 || row.status === 403) return `Asks ${where} for a file. Refused: no valid pass.`;
+    return `Asks ${where} for a file. ${failure(row)}`;
+  }
+  const text = FIXED[k] || `${row.method} ${new URL(row.url).pathname}`;
+  return good ? text : `${text} ${failure(row)}`;
+}
+
+function facts(row) {
+  const url = new URL(row.url);
+  const parts = [`${row.method} ${url.host}${url.pathname}`, `${row.status}`,
+    row.token ? "licence token + DPoP proof" : "no token"];
+  if (row.lane) parts.push(`lane: ${row.lane}`);
+  return parts.join(" · ");
+}
+
+const clock = (seconds) => new Date(seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+// The one or two things worth seeing in this answer, shown without opening anything.
+function keyFacts(row, bot, seen) {
+  const k = kind(row);
+  const body = row.response && row.response.body;
+  const headers = row.response ? row.response.headers : {};
+  const lines = [];
+  if (k === "robots" && typeof body === "string") {
+    const licence = body.split("\n").find((line) => /^license:/i.test(line.trim()));
+    if (licence) lines.push(bot === "checked_in" ? licence.trim() : `It ignores the line "${licence.trim()}".`);
+  }
+  if (k === "register" && body && body.client_id) lines.push(`Client ID: ${body.client_id}`);
+  if (k === "commitment" && body && body.id) lines.push(`Promise ${short(body.id)}${body.offer ? ` for "${body.offer}"` : ""}`);
+  const claims = row.decoded && row.decoded.licence_token && row.decoded.licence_token.claims;
+  if (k === "token" && claims) {
+    lines.push(`Pass for ${(claims.collections || []).join(", ")}, valid until ${clock(claims.exp)}`);
+    if (claims.cnf) lines.push(`Works only with the key whose thumbprint is ${short(claims.cnf.jkt)}`);
+  }
+  if (k === "file" && row.status < 300 && row.token && !seen.has("proof")) {
+    seen.add("proof");
+    lines.push("Each file request carries the pass and a fresh signature from the bot's key (DPoP proof), so a copied pass is no use to anyone else.");
+  }
+  if (row.status === 302 && row.location) lines.push(`Sent to ${row.location}`);
+  if (k === "file" && row.status < 300 && !row.token) {
+    const from = place(row);
+    if (from === 3 && !seen.has("bulk")) {
+      seen.add("bulk");
+      lines.push("The SURF bulk copy reports this download to the gateway, under the name the bot gives itself. Nobody checks that name.");
+    }
+    if (from === 1 && !seen.has("repo")) {
+      seen.add("repo");
+      lines.push("The repository does not report this download to the gateway. Only its own log has it.");
+    }
+  }
+  if (row.status >= 400 && /directory/.test(header(headers, "link") || "")) {
+    lines.push("The answer points to the DAB directory, where the bot could find a way in.");
+  }
+  const retry = header(headers, "retry-after");
+  if (row.status === 429 && retry) lines.push(`Asked to wait ${retry} s before trying again.`);
+  return lines;
+}
+
+function headersBlock(title, headers) {
+  const lines = Object.entries(headers || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
+  return [el("h3", {}, title), el("pre", {}, lines || "(none)")];
+}
+
+function raw(row) {
+  const parts = [
+    el("h3", {}, "Request"), el("pre", {}, `${row.method} ${row.url}`),
+    ...headersBlock("Request headers", row.request.headers),
+    row.request.body !== null ? el("pre", {}, show(row.request.body)) : null,
+    el("h3", {}, `Response ${row.status}`),
+    ...headersBlock("Response headers", row.response.headers),
+    el("h3", {}, "Response body"), el("pre", {}, row.response.body === null ? "(none)" : show(row.response.body)),
+  ];
+  for (const [name, jwt] of Object.entries(row.decoded || {})) {
+    const title = name === "licence_token" ? "Licence token, decoded (signature not checked here)" : "DPoP key proof, decoded";
+    parts.push(el("h3", {}, title), el("pre", {}, show(jwt)));
+  }
+  return el("details", {}, el("summary", {}, "Raw request and response"), ...parts);
+}
+
+// --- One column per bot: stage, caption, story ---------------------------------
+
+const columns = {};
+
+function buildColumn(bot) {
+  const box = $(`bot-${bot}`);
+  const stations = PLACES.map((p, i) => el("div", { class: i === 0 ? "station home" : "station" },
+    el("div", { class: "icon", "aria-hidden": "true" }, p.icon),
+    el("div", { class: "name" }, i === 0 ? "This bot" : p.name),
+    el("div", { class: "tally" }, "–")));
+  const dot = el("div", { class: "dot" });
+  const beam = el("div", { class: "beam" });
+  const sentenceEl = el("p", { class: "sentence" }, "Not run yet.");
+  const factsEl = el("p", { class: "facts mono" });
+  const caption = el("div", { class: "caption" }, sentenceEl, factsEl);
+  const story = el("ol", { class: "story" });
+  const sub = el("p", { class: "note" });
+  const stage = el("div", { class: "stage" }, el("div", { class: "stations" }, ...stations),
+    el("div", { class: "track" }, beam, dot));
+  box.replaceChildren(el("h2", {}, BOTS[bot].title), el("p", { class: "tagline" }, BOTS[bot].tagline),
+    stage, caption, sub, story);
+  columns[bot] = { bot, stage, stations, dot, beam, caption, sentenceEl, factsEl, story, sub,
+    rows: null, shown: 0, pending: false, seen: new Set(), answer: null };
+}
+
+function resetColumn(col, text) {
+  Object.assign(col, { rows: null, shown: 0, pending: false, seen: new Set(), answer: null });
+  col.story.replaceChildren();
+  col.sub.replaceChildren();
+  col.caption.className = "caption";
+  col.sentenceEl.textContent = text;
+  col.factsEl.textContent = "";
+  col.stage.classList.remove("busy");
+  col.beam.className = "beam";
+  col.dot.className = "dot";
+  for (const s of col.stations) { s.className = s.classList.contains("home") ? "station home" : "station"; }
+  tally(col);
+}
+
+function tally(col) {
+  const rows = (col.rows || []).slice(0, col.shown);
+  const at = (i) => rows.filter((r) => place(r) === i);
+  const files = (list, test) => list.filter((r) => kind(r) === "file" && test(r)).length;
+  const lines = (pairs) => pairs.filter(([n]) => n).map(([n, text]) => el("div", {}, el("b", {}, n), ` ${text}`));
+  const repo = at(1), gateway = at(2), bulk = at(3);
+  const did = (list, k) => list.some((r) => kind(r) === k && r.status < 300);
+  const asked = (list) => [list.length, list.length === 1 ? "request" : "requests"];
+  const tallies = [
+    lines([asked(rows)]),
+    lines([asked(repo), [files(repo, (r) => r.status < 300), "files served"], [files(repo, (r) => r.status === 302), "sent elsewhere"],
+      [repo.filter((r) => r.status === 429).length, "slowed down"],
+      [repo.filter((r) => r.status === 401 || r.status === 403).length, "refused"]]),
+    [...lines([asked(gateway)]), did(gateway, "rsl") && el("div", {}, "terms read"), did(gateway, "register") && el("div", {}, "checked in"),
+      did(gateway, "commitment") && el("div", {}, "promise recorded"), did(gateway, "token") && el("div", {}, "pass issued")].filter(Boolean),
+    lines([asked(bulk), [files(bulk, (r) => r.status < 300), "files served"],
+      [bulk.filter((r) => r.status >= 400).length, "refused"]]),
+  ];
+  col.stations.forEach((s, i) => {
+    const box = s.querySelector(".tally");
+    box.replaceChildren(...(tallies[i].length ? tallies[i] : ["–"]));
+  });
+}
+
+async function travel(col, row, duration) {
+  const target = place(row);
+  const to = `calc(${12.5 + 25 * target}% - 8px)`, from = "calc(12.5% - 8px)";
+  const out = outcome(row);
+  col.stage.classList.add("busy");
+  col.stations.forEach((s, i) => { if (i) s.className = i === target ? `station active ${out}` : "station"; });
+  col.beam.style.left = "12.5%";
+  col.beam.style.width = `${25 * target}%`;
+  col.beam.className = `beam on ${out}`;
+  col.dot.getAnimations().forEach((a) => a.cancel());
+  if (still || !duration) { col.dot.className = `dot ${out}`; return; }
+  col.dot.className = "dot";
+  try {
+    await col.dot.animate([{ left: from }, { left: to }], { duration: duration * 0.42, easing: "ease-in-out" }).finished;
+    col.dot.className = `dot ${out}`;
+    await col.dot.animate([{ left: to }, { left: from }], { duration: duration * 0.42, easing: "ease-in-out" }).finished;
+  } catch (_) { /* cancelled by the next step or "Show all" */ }
+}
+
+function storyItem(col, row, number) {
+  const out = outcome(row);
+  const key = keyFacts(row, col.bot, col.seen);
+  return el("li", { class: `${out} latest` },
+    el("span", { class: "n" }, number),
+    el("div", {},
+      el("p", {}, sentence(row, col.bot)),
+      el("p", { class: "facts mono" }, facts(row)),
+      key.length ? el("ul", { class: "key" }, ...key.map((line) => el("li", {}, line))) : null,
+      raw(row)));
+}
+
+function reveal(col, animate) {
+  const row = col.rows[col.shown];
+  col.shown += 1;
+  const previous = col.story.querySelector("li.latest");
+  if (previous) previous.classList.remove("latest");
+  const item = storyItem(col, row, col.shown);
+  col.story.append(item);
+  col.story.scrollTop = col.story.scrollHeight;
+  col.caption.className = `caption ${outcome(row)}`;
+  col.sentenceEl.textContent = `${col.shown}. ${sentence(row, col.bot)}`;
+  col.factsEl.textContent = facts(row);
+  tally(col);
+  travel(col, row, animate ? speed() : 0);
+  if (col.shown === col.rows.length) finish(col);
+}
+
+function finish(col) {
+  const answer = col.answer;
+  if (answer.error) col.sub.replaceChildren(el("span", { class: "err" }, `The bot stopped: ${answer.error}`));
+  else if (!col.rows.length) col.sub.replaceChildren("The bot sent no requests.");
+  else col.sub.replaceChildren(`Done: ${col.rows.length} requests.`);
+}
+
+// --- Replay -------------------------------------------------------------------------
+
+let playing = false;
+let timer = null;
+const speed = () => Number($("speed").value);
+const active = () => Object.values(columns).filter((c) => c.pending || (c.rows && c.shown < c.rows.length));
+
+function progress() {
+  const parts = Object.values(columns).filter((c) => c.rows || c.pending)
+    .map((c) => `${BOTS[c.bot].title}: ${c.pending ? "running…" : `step ${c.shown} of ${c.rows.length}`}`);
+  $("progress").textContent = parts.join(" · ") || "Choose a rule and run the bots.";
+}
+
+function setPlaying(on) {
+  playing = on;
+  clearTimeout(timer);
+  $("play").textContent = on ? "Pause" : "Play";
+  if (on) tick();
+}
+
+function advance(animate) {
+  for (const col of Object.values(columns)) {
+    if (col.rows && col.shown < col.rows.length) reveal(col, animate);
+  }
+  progress();
+}
+
+function tick() {
+  if (!playing) return;
+  advance(true);
+  if (!active().length) { setPlaying(false); return; }
+  timer = setTimeout(tick, speed());
+}
+
+function showAll() {
+  setPlaying(false);
+  for (const col of Object.values(columns)) {
+    while (col.rows && col.shown < col.rows.length) reveal(col, false);
+  }
+  progress();
+}
+
+function commands() {
+  const origin = new URL($("origin").value);
+  const collection = $("collection").value, limit = $("limit").value;
+  const agent = $("agent").value.replace(/'/g, "");
+  $("commands").textContent = [
+    `just crawl ${origin.port} ${collection} --limit ${limit}${$("giveback").checked ? " --giveback" : ""}`,
+    `just not-checked-in ${origin.port} ${collection} --limit ${limit} --user-agent '${agent}'`,
+    "just statement toy-repo",
+  ].join("\n");
+}
+
+async function runBots(bots) {
+  const buttons = document.querySelectorAll("[id^=run-]");
+  buttons.forEach((b) => { b.disabled = true; });
+  for (const bot of Object.keys(columns)) {
+    resetColumn(columns[bot], bots.includes(bot) ? "Waiting for the bot to run…" : "Not run this time.");
+  }
+  for (const bot of bots) columns[bot].pending = true;
+  await watchStart();
+  setPlaying(true);
+  const body = { origin: $("origin").value, collection: $("collection").value, limit: Number($("limit").value),
+    user_agent: $("agent").value, giveback: $("giveback").checked };
+  for (const bot of bots) {
+    const col = columns[bot];
+    col.sentenceEl.textContent = "The bot is running on the server; the replay starts when it is done…";
+    const { ok, data } = await api("/api/run", { ...body, bot });
+    col.pending = false;
+    col.answer = ok ? data : { error: show(data), requests: [] };
+    col.rows = col.answer.requests;
+    if (!col.rows.length) finish(col);
+    if (!playing) progress();
+  }
+  buttons.forEach((b) => { b.disabled = false; });
+  watchFor(20000);
+}
+
+// --- What the provider is told -------------------------------------------------------
+
+let before = null;
+let watchTimer = null;
+
+function statementLines(statement) {
+  const lines = new Map();
+  for (const l of statement.lines) {
+    lines.set(`c|${l.client_id}|${l.collection}`, { files: l.files, tokens: l.tokens,
+      who: `${l.bot || "A bot"} (${l.client_id})`, collection: l.collection, verified: true });
+  }
+  for (const l of statement.without_token) {
+    lines.set(`w|${l.collection}|${l.declared_agent}`, { files: l.files, tokens: 0,
+      who: l.declared_agent ? `a bot calling itself ${l.declared_agent}` : "a bot that names no AI bot",
+      collection: l.collection, verified: false });
+  }
+  return lines;
+}
+
+async function statementNow() {
+  const provider = options.providers[0];
+  const { ok, data } = await api(`/api/provider/${encodeURIComponent(provider)}`);
+  return ok ? statementLines(data.statement) : null;
+}
+
+async function watchStart() {
+  clearTimeout(watchTimer);
+  before = await statementNow();
+  $("watch").replaceChildren(el("li", { class: "note" }, "Nothing yet."));
+  $("watch-note").textContent = "";
+}
+
+function repoNote() {
+  const notes = [];
+  for (const col of Object.values(columns)) {
+    const rows = (col.rows || []).filter((r) => kind(r) === "file" && r.status < 300 && place(r) === 1);
+    if (!rows.length) continue;
+    const pass = rows.some((r) => r.token);
+    notes.push(`The ${BOTS[col.bot].title.toLowerCase()} got ${rows.length} files from the repository itself. ` +
+      `The repository does not report downloads to the gateway, so ${pass ? "the provider sees the pass that was issued, not the files" : "the provider is not told about them"}.`);
+  }
+  return notes.join(" ");
+}
+
+async function watchFor(ms) {
+  const until = Date.now() + ms;
+  const poll = async () => {
+    const now = await statementNow();
+    if (now && before) {
+      const items = [];
+      for (const [key, line] of now) {
+        const old = before.get(key) || { files: 0, tokens: 0 };
+        const files = line.files - old.files, tokens = line.tokens - old.tokens;
+        if (!files && !tokens) continue;
+        const what = [files && `${files} file${files === 1 ? "" : "s"}`, tokens && `${tokens} pass${tokens === 1 ? "" : "es"} issued`]
+          .filter(Boolean).join(", ");
+        items.push(el("li", { class: line.verified ? "ok" : "slow" },
+          el("span", { class: "plus" }, `+ ${what}`), ` for ${line.who}, collection ${line.collection}. `,
+          el("span", { class: "note" }, line.verified ? "Verified: the gateway issued the pass." : "Not verified: anyone can send that name.")));
+      }
+      const waiting = Date.now() < until;
+      $("watch").replaceChildren(...(items.length ? items :
+        [el("li", { class: "note" }, waiting ? "Nothing yet. The SURF bulk copy reports downloads every few seconds…" : "Nothing was reported for this run.")]));
+      $("watch-note").textContent = repoNote();
+    }
+    if (Date.now() < until) watchTimer = setTimeout(poll, 2000);
+  };
+  await poll();
+}
+
+// --- Provider tab ----------------------------------------------------------------------
+
+function table(headings, rows, empty) {
+  if (!rows.length) return el("p", { class: "note" }, empty);
+  return el("table", {},
+    el("thead", {}, el("tr", {}, ...headings.map((h) => el("th", {}, h)))),
+    el("tbody", {}, ...rows.map((cells) => el("tr", {}, ...cells.map((c) =>
+      el("td", typeof c === "number" ? { class: "num" } : {}, c ?? "–"))))));
+}
+
+const shortData = (data) => Object.entries(data || {}).map(([k, v]) => `${k}=${short(v)}`).join("  ");
+
+async function loadProvider() {
+  const provider = $("p-provider").value;
+  if (!provider) return;
+  const { ok, data } = await api(`/api/provider/${encodeURIComponent(provider)}`);
+  const check = $("p-check");
+  $("p-updated").textContent = `Updated ${new Date().toLocaleTimeString()}.`;
+  if (!ok) { check.className = "verdict bad"; check.textContent = data.error || "The gateway did not answer."; return; }
+  const statement = data.statement;
+  check.className = `verdict ${data.check ? "bad" : "good"}`;
+  check.textContent = data.check
+    ? data.check
+    : `The statement follows from the ledger up to entry ${statement.head_seq} (ledger: ${data.ledger.entries} entries, chain intact).`;
+  $("p-lines").replaceChildren(table(
+    ["bot", "client ID", "collection", "passes", "files", "bytes", "terms", "give-back"],
+    statement.lines.map((l) => [l.bot, l.client_id, l.collection, l.tokens, l.files, l.bytes,
+      l.terms_versions.map(short).join(", "), l.giveback.map((g) => `${g.offer}${g.fulfilled ? " (fulfilled)" : ""}`).join(", ")]),
+    "No checked-in bot has used this provider's content yet."));
+  $("p-without").replaceChildren(table(
+    ["declared AI bot", "collection", "files", "bytes"],
+    statement.without_token.map((l) => [l.declared_agent || "no AI bot named", l.collection, l.files, l.bytes]),
+    "The SURF bulk copy has not served this provider's files to anyone without a pass."));
+  $("p-ledger").replaceChildren(table(
+    ["#", "kind", "client ID", "data"],
+    data.ledger.recent.slice().reverse().map((e) => [e.seq, e.kind, e.client_id, shortData(e.data)]),
+    "The ledger is empty."));
+  $("p-takedowns").replaceChildren(table(
+    ["#", "path", "reason", "confirmed by"],
+    data.takedowns.map((t) => [t.seq, t.path, t.reason,
+      t.confirmations.map((c) => `${c.channel} after ${c.seconds.toFixed(1)} s`).join(", ") || "not yet"]),
+    "No takedowns."));
+}
+
+function selectTab(name) {
+  for (const button of document.querySelectorAll("nav.tabs button")) {
+    button.setAttribute("aria-selected", String(button.dataset.tab === name));
+  }
+  for (const tab of ["bots", "provider"]) $(`tab-${tab}`).hidden = tab !== name;
+  try { localStorage.setItem("viewer-tab", name); } catch (_) { /* no storage */ }
+  if (name === "provider") loadProvider();
+}
+
+// --- Start -------------------------------------------------------------------------------
+
+async function init() {
+  options = (await api("/api/options")).data;
+  for (const button of document.querySelectorAll("nav.tabs button")) button.onclick = () => selectTab(button.dataset.tab);
+  for (const button of document.querySelectorAll("[data-goto]")) button.onclick = () => selectTab(button.dataset.goto);
+  $("origin").replaceChildren(...options.origins.map((o) =>
+    el("option", { value: o.url }, `${RULES[o.rule] || o.rule} (port ${new URL(o.url).port})`)));
+  $("collection").replaceChildren(...options.collections.map((c) => el("option", { value: c }, c)));
+  $("agent").replaceChildren(...options.user_agents.map((a) => el("option", { value: a.value }, a.label)));
+  $("p-provider").replaceChildren(...options.providers.map((p) => el("option", { value: p }, p)));
+  for (const id of ["origin", "collection", "limit", "agent", "giveback"]) $(id).addEventListener("change", commands);
+  commands();
+  for (const bot of Object.keys(BOTS)) buildColumn(bot);
+  $("run-both").onclick = () => runBots(["checked_in", "not_checked_in"]);
+  $("run-checked_in").onclick = () => runBots(["checked_in"]);
+  $("run-not_checked_in").onclick = () => runBots(["not_checked_in"]);
+  $("play").onclick = () => setPlaying(!playing && active().length > 0);
+  $("next").onclick = () => { setPlaying(false); advance(true); };
+  $("all").onclick = showAll;
+  $("p-refresh").onclick = loadProvider;
+  setPlaying(false);
+  document.addEventListener("keydown", (event) => {
+    if (["INPUT", "SELECT", "BUTTON", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (event.key === "ArrowRight") { event.preventDefault(); $("next").click(); }
+    if (event.key === " ") { event.preventDefault(); $("play").click(); }
+  });
+  setInterval(() => { if (!$("tab-provider").hidden) loadProvider(); }, 3000);
+  let tab = "bots";
+  try { tab = localStorage.getItem("viewer-tab") || tab; } catch (_) { /* no storage */ }
+  selectTab(["bots", "provider"].includes(tab) ? tab : "bots");
+}
+
+init().catch((error) => { $("progress").textContent = `Could not load the viewer: ${error}`; });
+</script>
+</body>
+</html>

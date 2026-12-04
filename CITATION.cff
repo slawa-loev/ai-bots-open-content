@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "DAB gateway PoC"
+type: software
+authors:
+  - name: "SURF"
+license: Apache-2.0
+repository-code: "https://github.com/slawa-loev/ai-bots-open-content"
+abstract: "Report, research, Peil and a gateway proof of concept for bot and AI access to Dutch academic output."

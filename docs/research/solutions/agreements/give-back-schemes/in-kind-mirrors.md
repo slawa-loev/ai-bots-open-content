@@ -1,0 +1,39 @@
+---
+control: needs-bots
+effort: contract
+step: used-by-hosts
+side_effects: low
+---
+# Hosting a mirror as give-back
+
+Family: [Give-back schemes](README.md) · Last checked: 2026-10-22
+Also in: [Bulk downloads](../../technical/bulk-downloads/README.md) (mirrors as a channel)
+
+## What it is
+A user gives back bandwidth and hosting in kind, by running a mirror of the data. The example in the sources is the list of Wikimedia dump mirrors[^wmf-dumps] (the old dumps.wikimedia.org address now redirects there). Mirrors are run by volunteers on independent servers, "similar to the GNU/Linux .iso mirror sites": Your.org, C3SL (Brazil), Umeå University, Scatter, Clarkson University, PDApps and one unnamed hoster. They need about 9 to 35 TB. The Internet Archive copy "seem[s] to be unmaintained".
+
+## Problems it addresses
+- [Cost](../../../problems.md#cost): the mirror carries load the host would carry.
+- [Nothing comes back](../../../problems.md#nothing-comes-back).
+
+## Adoption
+| Step | State | Evidence |
+|------|-------|----------|
+| Specified | Informal: a list of mirrors | Wikimedia mirrors page[^wmf-dumps] |
+| Built | Yes | Same |
+| Used by hosts | Wikimedia. Others: Not found | Same |
+| Honoured by bots | Not found: no AI company is listed as a mirror operator | Same |
+| Works | Not found: some mirrors are stale (Clarkson: "may have stale data as of 2026-03-13", per the mirrors page[^wmf-dumps]) | Same |
+
+## Incentives
+- **Hosts:** less download load on their own servers, and a copy that survives them.
+- **Bot operators:** not addressed. The page asks for volunteers with resources, not for a payment in kind from AI users.
+
+## Limits and side effects
+The mirror must follow the host's rules on takedown and licence. 
+
+## Related
+- [Wikimedia Enterprise](wikimedia-enterprise.md).
+- [Requester pays and metered access](requester-pays-and-metered-api.md).
+
+[^wmf-dumps]: [Wikimedia dump mirrors](https://meta.wikimedia.org/wiki/Mirroring_Wikimedia_project_XML_dumps) (the old dumps.wikimedia.org address now redirects there). Mirrors are run by volunteers on independent servers, "similar to the GNU/Linux .iso mirror sites": Your.org, C3SL (Brazil), Umeå University, Scatter, Clarkson University, PDApps and one unnamed hoster. They need about 9 to 35 TB. The Internet Archive copy "seem[s] to be unmaintained". Primary. Checked 2026-10-22.

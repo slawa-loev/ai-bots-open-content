@@ -1,0 +1,168 @@
+/* Peil in the browser (docs/peil/browser.md). Colours come from MkDocs Material, so both schemes work. */
+.peil {
+  --peil-page: var(--md-accent-fg-color);
+  --peil-file: var(--md-default-fg-color--light);
+  --peil-oai: var(--md-default-fg-color--lighter);
+  margin: 1.5em 0;
+}
+.peil-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  align-items: center;
+  padding: 1.6em 1em;
+  border: 2px dashed var(--md-default-fg-color--lighter);
+  border-radius: 0.4rem;
+  text-align: center;
+  cursor: pointer;
+}
+.peil-drop:hover,
+.peil-drop.over,
+.peil-drop:focus-within {
+  border-color: var(--peil-page);
+  background: var(--md-code-bg-color);
+}
+.peil-drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.peil-files {
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+.peil-options label {
+  display: block;
+  margin: 0.6em 0;
+  font-size: 0.8rem;
+}
+.peil-options input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 40em;
+  padding: 0.3em 0.5em;
+  font-family: var(--md-code-font-family);
+  color: inherit;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+}
+.peil-status {
+  min-height: 1.4em;
+  margin: 0.3em 0;
+}
+.peil-status.error {
+  color: var(--md-typeset-a-color);
+  font-weight: 700;
+}
+.peil progress {
+  width: 100%;
+  accent-color: var(--peil-page);
+}
+.peil-scroll {
+  overflow-x: auto;
+}
+.peil-bar {
+  display: flex;
+  min-width: 8rem;
+  height: 0.9rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background: var(--md-default-fg-color--lightest);
+}
+.peil-bar span:nth-child(1) { background: var(--peil-page); }
+.peil-bar span:nth-child(2) { background: var(--peil-file); }
+.peil-bar span:nth-child(3) { background: var(--peil-oai); }
+.peil-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.2em;
+  margin: 0.4em 0;
+  font-size: 0.8rem;
+}
+.peil-legend i {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.3em;
+  border-radius: 0.15em;
+}
+.peil-share {
+  font-weight: 700;
+}
+.peil-sharebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+}
+.peil td:first-child {
+  white-space: nowrap;
+}
+.peil-result pre {
+  max-height: 24rem;
+  overflow: auto;
+}
+.peil .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .peil table:not([class]) td,
+.md-typeset .peil table:not([class]) th {
+  padding: 0.6em 0.7em;
+}
+/* Behaviour bars in the bots table: a count over a thin bar of its share of the bot's requests. */
+.peil {
+  --peil-bad: #9a4a00;
+  --peil-good: var(--md-accent-fg-color);
+}
+[data-md-color-scheme="slate"] .peil {
+  --peil-bad: #f0b36b;
+}
+.peil-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15em;
+}
+.peil-track {
+  display: block;
+  width: 3.5rem;
+  height: 0.3rem;
+  overflow: hidden;
+  border-radius: 0.15rem;
+  background: var(--md-default-fg-color--lightest);
+}
+.peil-fill {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+}
+.peil-fill.peil-bad { background: var(--peil-bad); }
+.peil-fill.peil-good { background: var(--peil-good); }
+.peil-unmeasured {
+  color: var(--md-default-fg-color--light);
+}
+.peil-fill[hidden] { display: none; }
+/* Sparklines in the visitors table: requests per day of one class. */
+.peil-spark {
+  display: block;
+  width: 4.5rem;
+  min-width: 4.5rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--peil-page);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.peil-spark polyline {
+  vector-effect: non-scaling-stroke;
+}
+/* Material gives every header a minimum width of 5rem. The extra column would push the table
+   past the narrow content column, so here the headers take what their text needs. */
+.md-typeset .peil .peil-daily table:not([class]) th {
+  min-width: 0;
+}

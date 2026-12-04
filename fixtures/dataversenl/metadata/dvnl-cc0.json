@@ -1,0 +1,39 @@
+{
+  "provider": "toy-repo",
+  "collection": "dvnl-cc0",
+  "title": "DataverseNL datasets under CC0 1.0",
+  "items": [
+    {
+      "pid": "doi:10.34894/UKFQIN",
+      "path": "/files/dvnl-cc0/UKFQIN/Suplementary_material.pdf",
+      "media_type": "application/pdf",
+      "size": 470566,
+      "sha256": "82ff5fdc981cd9f2550059b29038b0bc3871a1ccdd96e135d7a00f9b3c6cc060",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": "2026-04-10T00:00:00Z",
+      "upstream": {
+        "dataset": "doi:10.34894/UKFQIN",
+        "url": "https://dataverse.nl/api/access/datafile/616530",
+        "name": "Suplementary material.pdf",
+        "checksum_type": "SHA-1",
+        "checksum": "d35e539a6b86f2bcc59d13dade005db2995ad7c3"
+      }
+    },
+    {
+      "pid": "doi:10.34894/W5IA98",
+      "path": "/files/dvnl-cc0/W5IA98/README_Metadata_Sarkis_HA_May2025.txt",
+      "media_type": "text/plain",
+      "size": 2757,
+      "sha256": "264a44f33482308f17fd9a7fe6369541c81a8d029de7408a9fc51bd8b72e7789",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": "2025-05-27T00:00:00Z",
+      "upstream": {
+        "dataset": "doi:10.34894/W5IA98",
+        "url": "https://dataverse.nl/api/access/datafile/485365",
+        "name": "README_Metadata_Sarkis_HA_May2025.txt",
+        "checksum_type": "SHA-1",
+        "checksum": "bf9cbebdac8bfa05502fb294403d079f3b42a9f4"
+      }
+    }
+  ]
+}
