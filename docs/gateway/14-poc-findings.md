@@ -95,7 +95,8 @@ One gap runs the other way. RSL's `ai-index` has no counterpart in the simpler s
 - **Who is behind a bot.** Check-in proves the same key each time, not who the operator is.
 - **User-driven agents.** An assistant fetching one paper for one person was not tested.
 - **More than one bulk operator.** None of the stretch goals were built: a second channel, Web Bot Auth (a report item), ResourceSync, COUNTER reports.
-- **Production security.** Known gaps include check-in fetching any URL a bot names (no block on private addresses), and the ledger, reports and lists being open to anyone.
+- **Production security.** Known gaps include the ledger, reports and lists being open to anyone. The check-in fetch of a bot's JWKS is mitigated: it only fetches from an allowlist of hosts, refuses IP addresses, credentials and non-http(s) schemes, and follows no redirects. What remains: the allowlist checks names, not the addresses they resolve to (DNS rebinding of a listed name), and the PoC allows HTTP ([10](10-poc-path.md), "SSRF guard on check-in").
+- **Fixed: reports with a token skipped the directory check.** The gateway checked that a channel is listed for the provider and collection only on receipts without a token. A channel could report usage with a real token for a collection it does not serve. Every receipt now gets that check first; a report with such a receipt is refused whole (400 `invalid_request`) and nothing is stored.
 
 ## What the PoC answers
 
@@ -116,8 +117,8 @@ One gap runs the other way. RSL's `ai-index` has no counterpart in the simpler s
 From the known gaps in [10](10-poc-path.md), what a pilot with one real repository would need first:
 
 1. **Keep state.** Ledger, issued tokens, terms versions, revocations and takedowns in Postgres. Publish the ledger's head hash somewhere the gateway does not control.
-2. **Close the security gaps.** Block private addresses in the check-in fetch. Limit the ledger, reports and lists to the parties they concern.
-3. **One place for rates. Done.** Rates live in the nginx config only, and DAB hands out none (see [edge/README.md](../../edge/README.md)).
+2. **Close the security gaps.** Resolve and check the address of the check-in fetch, not only the name (the host allowlist is in place), and use HTTPS. Limit the ledger, reports and lists to the parties they concern.
+3. **One place for rates. Done.** Rates live in the nginx config only, and DAB hands out none (see [edge/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md)).
 4. **Finer revocation.** Revoke one token, not only a whole bot, and allow an un-revoke, recorded in the ledger.
 5. **Takedowns in the terms.** One line in the terms, for the working group to word (W7 in [11](11-open-questions-risks-and-decisions.md)), plus the takedown feed that already exists. No gating and no confirmations. The line can't undo training, and the legal basis for validly CC BY items is open (L4 in [11](11-open-questions-risks-and-decisions.md)).
 6. **One real edge and one real bot operator.** Put the verifier, or a CDN rule that does the same, in front of one repository, and ask one operator to check in. Doc 13 lists who to ask.

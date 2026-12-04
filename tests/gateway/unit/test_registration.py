@@ -50,7 +50,31 @@ def test_register_valid_request_returns_credentials(service, bot_key):
 def test_register_jwks_url_off_domain_raises(service):
     # Act / Assert
     with pytest.raises(RegistrationError, match="domain"):
-        service.register(_request(jwks_url="http://elsewhere.net/jwks.json"))
+        service.register(_request(operator_domain="other.org"))
+
+
+@pytest.mark.parametrize("host", ["169.254.169.254", "127.0.0.1", "localhost", "gateway", "origin"])
+def test_register_internal_host_never_fetched_raises(service, fetcher, host):
+    # Arrange: the operator domain matches the URL, so only the allowlist can refuse
+    request = _request(operator_domain=host, jwks_url=f"http://{host}/latest/meta-data/")
+
+    # Act / Assert
+    with pytest.raises(RegistrationError, match="not allowed"):
+        service.register(request)
+    assert fetcher.calls == 0
+
+
+def test_register_host_on_configured_allowlist_succeeds(fetcher, ledger):
+    # Arrange
+    service = RegistrationService(
+        fetcher, ledger=ledger, allowed_jwks_hosts=frozenset({"bots.example.net"})
+    )
+    request = _request(
+        operator_domain="bots.example.net", jwks_url="https://bots.example.net/jwks.json"
+    )
+
+    # Act / Assert
+    assert service.register(request).client_id.startswith("bot-")
 
 
 def test_register_unreachable_jwks_raises(service, fetcher):

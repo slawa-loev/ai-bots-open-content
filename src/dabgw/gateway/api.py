@@ -411,7 +411,11 @@ def create_app(*, jwks_fetcher: JwksFetcher | None = None) -> FastAPI:
     registry = TermsRegistry.from_directory(config.terms_dir)
     signing_key = load_private_key(config.signing_key_file)
     ledger = Ledger()
-    registration = RegistrationService(jwks_fetcher or HttpJwksFetcher(), ledger=ledger)
+    registration = RegistrationService(
+        jwks_fetcher or HttpJwksFetcher(),
+        ledger=ledger,
+        allowed_jwks_hosts=config.jwks_allowed_hosts,
+    )
     signer = Signer(key=signing_key, kid=config.signing_kid, issuer=config.issuer)
     giveback = GiveBackService(registry, registration, ledger)
     licensing = LicensingService(

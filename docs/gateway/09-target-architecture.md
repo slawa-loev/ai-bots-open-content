@@ -53,7 +53,7 @@ A bot is in one of two states.
 
 Notes:
 
-- **Rates live in each edge's nginx config, not in DAB.** The PoC's edge keeps one zone for the token lane, keyed by bot ID (25 requests a second, bursts of 50). Requests without a token are limited per address (20 a second under allow, 2 a second under throttle and block). Each repository sets its own numbers ([edge kit readme](../../edge/README.md)).
+- **Rates live in each edge's nginx config, not in DAB.** The PoC's edge keeps one zone for the token lane, keyed by bot ID (25 requests a second, bursts of 50). Requests without a token are limited per address (20 a second under allow, 2 a second under throttle and block). Each repository sets its own numbers ([edge kit readme](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md)).
 - **Give-back earns nothing technical.** A bot's give-back (payment, compute, attribution) is recorded in the ledger and shows in the statements per provider. It does not change the rate or the feeds a bot gets. The PoC first had tiers and levels; they were collapsed into these two states ([tracker](direction.md)).
 - **Research organisations under Art. 3** need no give-back. Their mining right does not depend on it (Art. 7). They can still choose to contribute.
 - **A bot that only signs, without checking in, is not checked in.** A state for that would reward throwaway domains, which cost nothing ([bot verification](../research/solutions/technical/bot-verification/README.md)).

@@ -15,6 +15,10 @@
     Unset means no channels.
 ``DABGW_TOKEN_LIFETIME_SECONDS``
     How long a licence token is valid. Default 14400 (4 hours).
+``DABGW_JWKS_ALLOWED_HOSTS``
+    Comma-separated hosts (and their subdomains) that check-in may fetch a bot's
+    JWKS from. Default ``crawler.example.org``, the demo crawler. IP addresses
+    are always refused. This is the SSRF guard; see ``jwks_url_allowed``.
 """
 
 import os
@@ -22,6 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dabgw.gateway.application.licensing import DEFAULT_TOKEN_LIFETIME_SECONDS
+from dabgw.gateway.domain.bots import DEFAULT_JWKS_HOSTS
 
 
 @dataclass(frozen=True)
@@ -35,6 +40,7 @@ class GatewayConfig:
     admin_token: str | None = None
     channels_file: Path | None = None
     token_lifetime_seconds: int = DEFAULT_TOKEN_LIFETIME_SECONDS
+    jwks_allowed_hosts: frozenset[str] = DEFAULT_JWKS_HOSTS
 
 
 def _require(name: str) -> str:
@@ -47,6 +53,7 @@ def _require(name: str) -> str:
 def load_config() -> GatewayConfig:
     """Build the config from the environment. Raises RuntimeError if a variable is missing."""
     channels_file = os.environ.get("DABGW_CHANNELS_FILE")
+    jwks_hosts = os.environ.get("DABGW_JWKS_ALLOWED_HOSTS")
     return GatewayConfig(
         terms_dir=Path(_require("DABGW_TERMS_DIR")),
         issuer=_require("DABGW_ISSUER"),
@@ -57,4 +64,9 @@ def load_config() -> GatewayConfig:
         token_lifetime_seconds=int(
             os.environ.get("DABGW_TOKEN_LIFETIME_SECONDS", DEFAULT_TOKEN_LIFETIME_SECONDS)
         ),
+        jwks_allowed_hosts=frozenset(
+            host.strip().lower() for host in jwks_hosts.split(",") if host.strip()
+        )
+        if jwks_hosts
+        else DEFAULT_JWKS_HOSTS,
     )

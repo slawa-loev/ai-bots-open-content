@@ -2,7 +2,7 @@
 
 import pytest
 
-from dabgw.gateway.domain.bots import operator_owns_url
+from dabgw.gateway.domain.bots import jwks_url_allowed, operator_owns_url
 
 
 @pytest.mark.parametrize(
@@ -21,3 +21,35 @@ from dabgw.gateway.domain.bots import operator_owns_url
 )
 def test_operator_owns_url_matches_domain_and_subdomains(domain, url, expected):
     assert operator_owns_url(domain, url) is expected
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("http://crawler.example.org/jwks.json", True),
+        ("https://keys.crawler.example.org/jwks.json", True),
+        ("http://CRAWLER.example.org:8010/jwks.json", True),
+        ("http://evil.net/jwks.json", False),
+        ("http://crawler.example.org.evil.net/jwks.json", False),
+        ("http://localhost/jwks.json", False),
+        ("http://127.0.0.1/jwks.json", False),
+        ("http://[::1]/jwks.json", False),
+        ("http://169.254.169.254/latest/meta-data/", False),
+        ("ftp://crawler.example.org/jwks.json", False),
+        ("file:///etc/passwd", False),
+        ("http://user:pw@crawler.example.org/jwks.json", False),
+        ("http://:pw@crawler.example.org/jwks.json", False),
+    ],
+)
+def test_jwks_url_allowed_checks_scheme_credentials_and_host(url, expected):
+    # Act / Assert
+    assert jwks_url_allowed(url, frozenset({"crawler.example.org"})) is expected
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "169.254.169.254", "::1", "10.0.0.5"])
+def test_jwks_url_allowed_ip_literal_on_allowlist_is_refused(host):
+    # Arrange: an operator mistake in the allowlist must not open internal addresses
+    url = f"http://[{host}]/x" if ":" in host else f"http://{host}/x"
+
+    # Act / Assert
+    assert jwks_url_allowed(url, frozenset({host})) is False

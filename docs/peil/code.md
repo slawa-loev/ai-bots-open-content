@@ -4,7 +4,7 @@ Status: built on `feat/recon-1-logs` (log report) and `feat/recon-2-identity` (I
 
 ## Short version
 
-`dabgw.peil` reads a host's access logs and prints one JSON report. The report covers which bots visit, how much they take, whether they sign requests or send `From`, whether they keep to robots.txt, and whether their claimed name matches the addresses their operator publishes. The design and the questions behind it are in [Peil design](design.md). The guide for hosts is [edge/peil/README.md](../../edge/peil/README.md).
+`dabgw.peil` reads a host's access logs and prints one JSON report. The report covers which bots visit, how much they take, whether they sign requests or send `From`, whether they keep to robots.txt, and whether their claimed name matches the addresses their operator publishes. The design and the questions behind it are in [Peil design](design.md). The guide for hosts is [edge/peil/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md).
 
 The kit is meant to be handed to hosts, so it stands alone:
 
@@ -16,12 +16,12 @@ The kit is meant to be handed to hosts, so it stands alone:
 
 | File | What it does |
 |---|---|
-| [src/dabgw/peil/report.py](../../src/dabgw/peil/report.py) | Parses log lines, classifies User-Agents, keeps running totals, prints the report |
-| [src/dabgw/peil/ranges.py](../../src/dabgw/peil/ranges.py) | Downloads bots' published IP ranges; loads them and checks an address against them |
-| [edge/peil/nginx-log.conf](../../edge/peil/nginx-log.conf) | `log_format peil` for nginx |
-| [edge/peil/apache-log.conf](../../edge/peil/apache-log.conf) | `LogFormat ... peil` for Apache 2.4.13 or later |
-| [edge/peil/README.md](../../edge/peil/README.md) | Steps for hosts, what the report holds, limits |
-| [tests/peil/](../../tests/peil/) | Unit tests for both modules |
+| [src/dabgw/peil/report.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/peil/report.py) | Parses log lines, classifies User-Agents, keeps running totals, prints the report |
+| [src/dabgw/peil/ranges.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/peil/ranges.py) | Downloads bots' published IP ranges; loads them and checks an address against them |
+| [edge/peil/nginx-log.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/nginx-log.conf) | `log_format peil` for nginx |
+| [edge/peil/apache-log.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/apache-log.conf) | `LogFormat ... peil` for Apache 2.4.13 or later |
+| [edge/peil/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md) | Steps for hosts, what the report holds, limits |
+| [tests/peil/](https://github.com/slawa-loev/ai-bots-open-content/tree/main/tests/peil) | Unit tests for both modules |
 
 `just peil ...` runs the report and `just peil-ranges [DIR]` fetches the ranges (default `var/peil/ranges`, which git ignores).
 
@@ -125,8 +125,8 @@ Access logs hold IP addresses, and `From` can hold an email address. Both can be
 
 Tests follow Arrange–Act–Assert, names as subject_condition_outcome, mocks only at the network boundary.
 
-- [test_report.py](../../tests/peil/test_report.py): parsing of combined, nginx and Apache lines; classification; each counter; nulls when a check is off; privacy; `main()` over plain and `.gz` logs.
-- [test_ranges.py](../../tests/peil/test_ranges.py): range loading and checks for IPv4 and IPv6; download through an injected `opener`; partial failure; the https rule; `main()` exit code, with `urllib.request.urlopen` replaced.
+- [test_report.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/tests/peil/test_report.py): parsing of combined, nginx and Apache lines; classification; each counter; nulls when a check is off; privacy; `main()` over plain and `.gz` logs.
+- [test_ranges.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/tests/peil/test_ranges.py): range loading and checks for IPv4 and IPv6; download through an injected `opener`; partial failure; the https rule; `main()` exit code, with `urllib.request.urlopen` replaced.
 
 The log formats were also checked by hand against real `nginx:alpine` and `httpd:2.4` containers, and the range check against the real downloaded files. This is not automated.
 

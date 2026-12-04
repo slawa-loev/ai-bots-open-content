@@ -18,6 +18,20 @@ def test_load_config_missing_variable_raises(monkeypatch, name):
         load_config()
 
 
+def test_load_config_jwks_hosts_default_is_demo_crawler_and_env_overrides(monkeypatch):
+    # Arrange
+    monkeypatch.setenv("DABGW_TERMS_DIR", "x")
+    monkeypatch.setenv("DABGW_ISSUER", "http://gateway:8000")
+    monkeypatch.setenv("DABGW_SIGNING_KEY_FILE", "y")
+    monkeypatch.delenv("DABGW_JWKS_ALLOWED_HOSTS", raising=False)
+    default = load_config().jwks_allowed_hosts
+    monkeypatch.setenv("DABGW_JWKS_ALLOWED_HOSTS", "a.example.net, B.example.org")
+
+    # Act / Assert
+    assert default == frozenset({"crawler.example.org"})
+    assert load_config().jwks_allowed_hosts == frozenset({"a.example.net", "b.example.org"})
+
+
 def test_load_config_token_lifetime_defaults_to_four_hours(monkeypatch):
     # Arrange
     monkeypatch.setenv("DABGW_TERMS_DIR", "x")

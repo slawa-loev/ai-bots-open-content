@@ -82,7 +82,7 @@ flowchart LR
 
 ## The edge
 
-The origin's nginx config is in [edge/nginx/conf.d/edge.conf](../../edge/nginx/conf.d/edge.conf) and [edge/nginx/snippets/front.conf](../../edge/nginx/snippets/front.conf).
+The origin's nginx config is in [edge/nginx/conf.d/edge.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/nginx/conf.d/edge.conf) and [edge/nginx/snippets/front.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/nginx/snippets/front.conf).
 
 **Front servers.** Ports 8080, 8081 and 8082 serve the same content. Each sets `$edge_rule` (allow, throttle or block), so scenario S3 can run under each rule side by side. The redirect applies under every rule.
 
@@ -144,9 +144,9 @@ The access log is JSON lines in `var/log/origin/access.log`: status, URI, user a
 
 | Data | Source | Read by |
 |---|---|---|
-| Licence terms per collection | [fixtures/terms/toy-repo.yaml](../../fixtures/terms/toy-repo.yaml); the S5 change in [fixtures/terms-variants/](../../fixtures/terms-variants) | gateway (renders RSL, builds the directory), `just signals`, viewer (collection list) |
-| Bulk channels | [fixtures/channels.yaml](../../fixtures/channels.yaml) | gateway (directory, report secrets) |
-| robots.txt and tdmrep.json | [edge/origin/](../../edge/origin), generated from the terms by `just signals` | origin (served as static files) |
+| Licence terms per collection | [fixtures/terms/toy-repo.yaml](https://github.com/slawa-loev/ai-bots-open-content/blob/main/fixtures/terms/toy-repo.yaml); the S5 change in [fixtures/terms-variants/](https://github.com/slawa-loev/ai-bots-open-content/tree/main/fixtures/terms-variants) | gateway (renders RSL, builds the directory), `just signals`, viewer (collection list) |
+| Bulk channels | [fixtures/channels.yaml](https://github.com/slawa-loev/ai-bots-open-content/blob/main/fixtures/channels.yaml) | gateway (directory, report secrets) |
+| robots.txt and tdmrep.json | [edge/origin/](https://github.com/slawa-loev/ai-bots-open-content/tree/main/edge/origin), generated from the terms by `just signals` | origin (served as static files) |
 | Generated collections | `fixtures/collections.yaml`, through the `fixtures` job | origin (`origin-data` volume) |
 | Real DataverseNL files | `fixtures/dataversenl/`, a fixed snapshot (2026-10-02) | origin (`origin-data` volume) |
 | Bulk snapshot | the harvest job; the bulk channel removes taken-down items | bulk channel (`bulk-data` volume) |
@@ -197,7 +197,7 @@ These are PoC shortcuts. Each is a decision to revisit before a pilot; see [doc 
 - **One provider.** Only `toy-repo` has terms. The verifier and the edge's redirect include are set for it.
 - **The harvest uses the origin's public URLs, without a token.** This stands in for an agreement with the repository (in practice OAI-PMH or ResourceSync).
 - **Receipts can be lost.** The channel holds unsent receipts in memory and loses them if it dies. Downloads without a token are not counted at all.
-- **The redirect covers files the channel holds, for declared bots only.** A browser or a disguised bot is not redirected. Limits per network (IPv4 /24, IPv6 /48) are advice in [edge/README.md](../../edge/README.md), not built.
+- **The redirect covers files the channel holds, for declared bots only.** A browser or a disguised bot is not redirected. Limits per network (IPv4 /24, IPv6 /48) are advice in [edge/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md), not built.
 - **The viewer has no login.** It is published on localhost only. Its two bots share one address at the edge.
 - **The ledger is open.** Anyone can read `GET /ledger`. Its hash chain shows tampering but does not prevent it, and the head hash is not published anywhere else.
 - **Give-back moves no money.** A commitment and its fulfilment are only recorded. They earn nothing technical.

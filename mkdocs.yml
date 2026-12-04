@@ -1,4 +1,4 @@
-site_name: DAB gateway PoC
+site_name: AI bots and open content
 docs_dir: docs
 site_dir: var/site/mkdocs
 use_directory_urls: false

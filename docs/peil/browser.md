@@ -4,7 +4,7 @@ Date updated: 2026-12-03
 
 Drop an access log here and [Peil](README.md) reports on it in this tab. Nothing is uploaded: your browser reads the log and builds the report, and neither leaves your computer. The page loads Python (Pyodide, about 10 MB) from jsDelivr and the Peil code from this site. That is all it fetches.
 
-It works on the standard nginx or Apache access log, with no setup. If you want the extra columns (signed requests, `From`, conditional requests), [set up the `peil` log format](../../edge/peil/README.md) on your server first.
+It works on the standard nginx or Apache access log, with no setup. If you want the extra columns (signed requests, `From`, conditional requests), [set up the `peil` log format](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md) on your server first.
 
 The report is the one `just peil` prints. Here it also shows how many of the successful requests of each kind of visitor go to pages. A large part of the trouble is page scraping, and this is where it shows in your own log.
 
@@ -40,7 +40,7 @@ If the log covers two days or more, a small line per kind of visitor shows its r
 
 ## What it reads
 
-Access logs of nginx or Apache in the combined format, or in the `peil` format, which adds the headers bots identify themselves with. The [edge/peil kit](../../edge/peil/README.md) has the log format for both servers. Lines that do not parse are counted and left out. The counts for signed requests, `From` and conditional requests mean something only for `peil` lines. In the bots table, a thin bar under the count of denied and conditional requests shows its share of that bot's requests. A dash means not measured, for example no robots.txt given or a combined log; it is not a zero.
+Access logs of nginx or Apache in the combined format, or in the `peil` format, which adds the headers bots identify themselves with. The [edge/peil kit](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md) has the log format for both servers. Lines that do not parse are counted and left out. The counts for signed requests, `From` and conditional requests mean something only for `peil` lines. In the bots table, a thin bar under the count of denied and conditional requests shows its share of that bot's requests. A dash means not measured, for example no robots.txt given or a combined log; it is not a zero.
 
 ### What the lines look like
 

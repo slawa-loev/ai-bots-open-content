@@ -17,7 +17,7 @@ The code is in `dabgw.peil` and the host guide in `edge/peil/`.
 
 ## How to run
 
-To try it without installing anything, [drop an access log into your browser](browser.md). Nothing is uploaded. To run it on the server, follow the [guide for hosts](../../edge/peil/README.md). In this repository:
+To try it without installing anything, [drop an access log into your browser](browser.md). Nothing is uploaded. To run it on the server, follow the [guide for hosts](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md). In this repository:
 
 ```bash
 just peil /path/to/access.log* --robots robots.txt

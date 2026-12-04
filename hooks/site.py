@@ -1,6 +1,7 @@
 """MkDocs hooks for the docs site (see `just docs-build`).
 
 - Put a link to atlas.html (written after the build) first in the nav.
+- Order the part sections as docs/README.md does: report, research, peil, gateway, then the rest.
 - Point relative folder links (`solutions/`, as GitHub renders them) at the folder's
   README.md, so MkDocs turns them into that folder's index.html.
 - Zip the Peil modules into peil/peil-kit.zip, which the in-browser page peil/browser.html loads.
@@ -20,8 +21,18 @@ from dabgw.docs.replay import page
 FOLDER_LINK = re.compile(r"\]\((?![a-z]+:|#|/)([^)\s]*/)(#[^)\s]*)?\)")
 
 
+PART_ORDER = ["Report", "Research", "Peil", "Gateway"]
+
+
 def on_nav(nav, config, files):  # type: ignore[no-untyped-def]
     nav.items.insert(0, Link("Atlas", "atlas.html"))
+    # Pages and links first, then the four parts, then the other sections (archive, guides)
+    nav.items.sort(
+        key=lambda item: (
+            item.is_section,
+            PART_ORDER.index(item.title) if item.title in PART_ORDER else len(PART_ORDER),
+        )
+    )
     return nav
 
 

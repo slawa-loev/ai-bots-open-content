@@ -22,7 +22,12 @@ from datetime import UTC, datetime
 from dabgw.crypto.keys import Jwk, jwk_thumbprint
 from dabgw.gateway.application.ledger import Ledger
 from dabgw.gateway.application.ports import JwksFetcher, JwksFetchError
-from dabgw.gateway.domain.bots import BotRecord, operator_owns_url
+from dabgw.gateway.domain.bots import (
+    DEFAULT_JWKS_HOSTS,
+    BotRecord,
+    jwks_url_allowed,
+    operator_owns_url,
+)
 from dabgw.spec.revocations import RevokedBot
 
 
@@ -72,8 +77,10 @@ class RegistrationService:
         fetcher: JwksFetcher,
         *,
         ledger: Ledger,
+        allowed_jwks_hosts: frozenset[str] = DEFAULT_JWKS_HOSTS,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
+        self._allowed_jwks_hosts = allowed_jwks_hosts
         self._bots: dict[str, BotRecord] = {}
         self._fetcher = fetcher
         self._ledger = ledger
@@ -84,6 +91,8 @@ class RegistrationService:
         for name in ("name", "contact"):
             if not getattr(request, name).strip():
                 raise RegistrationError(f"{name} must not be blank")
+        if not jwks_url_allowed(request.jwks_url, self._allowed_jwks_hosts):
+            raise RegistrationError("jwks_url host is not allowed")
         if not operator_owns_url(request.operator_domain, request.jwks_url):
             raise RegistrationError("jwks_url must be on the operator domain")
         thumbprints = self._fetch_thumbprints(request.jwks_url)

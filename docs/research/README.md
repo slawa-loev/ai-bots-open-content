@@ -2,7 +2,7 @@
 
 Date updated: 2026-12-02
 
-This folder surveys the problems AI bots cause for hosts of open content, the solutions that exist, and whether anyone uses them. It is background for the [gateway design](../gateway/README.md) and the [report](../report/), and it does not depend on it: solution files describe the landscape, not DAB.
+This folder surveys the problems AI bots cause for hosts of open content, the solutions that exist, and whether anyone uses them. It is background for the [gateway design](../gateway/README.md) and the [report](../report/report.md), and it does not depend on it: solution files describe the landscape, not DAB.
 
 ## How the folder is built
 

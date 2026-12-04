@@ -58,23 +58,23 @@ On hold as well: channel stages 3 and 4, and the change feed per level (W5, W11)
 
 ### P6 · Network-wide tokens
 
-- One audience for the network, `urn:dabgw:network:surf` ([tokens.py](../../src/dabgw/spec/tokens.py), `NETWORK_AUDIENCE`).
+- One audience for the network, `urn:dabgw:network:surf` ([tokens.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/spec/tokens.py), `NETWORK_AUDIENCE`).
 - The `collections` claim names collections as `provider/collection`. Every edge accepts the token, but it still opens only its own provider's files.
-- Lifetime is the setting `DABGW_TOKEN_LIFETIME_SECONDS`, default 4 hours ([config.py](../../src/dabgw/gateway/config.py), [licensing.py](../../src/dabgw/gateway/application/licensing.py)).
+- Lifetime is the setting `DABGW_TOKEN_LIFETIME_SECONDS`, default 4 hours ([config.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/gateway/config.py), [licensing.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/gateway/application/licensing.py)).
 - Revocation polling is unchanged, so a longer token does not slow revocation down.
 
 ### P8 · Redirect to the channel
 
-- The harvest writes a per-provider nginx map from mirrorable file paths to channel URLs, as `<provider>/<channel>.map` ([harvest.py](../../src/dabgw/bulk/harvest.py), [domain.py](../../src/dabgw/bulk/domain.py)). Each edge includes only its own provider's folder, so another provider's map cannot redirect its files (`a254b95`).
-- The edge answers declared AI bots without a token with a 302 to the channel copy, under every edge rule ([edge.conf](../../edge/nginx/conf.d/edge.conf)). The token lane, browsers and disguised bots are not redirected.
-- The channel serves single files without a token. It counts them per declared AI bot (see below) but does not gate them. An nginx proxy limits it to 5 r/s with a burst of 20 ([channel.conf](../../edge/channel/channel.conf)). Responses carry `Link: <origin URL>; rel="canonical"`, and removed items return 410.
-- Demo scene S6 runs a bot that does not check in and crawls as AI crawlers do today ([not_checked_in.py](../../src/dabgw/bots/not_checked_in.py)). Under allow, the origin served 1 of 40 files (the one the channel does not hold). The channel served 21, then its limit answered 429. Under block the edge refuses the folder page too, so a bot that follows links finds nothing to redirect. The channel's limit is an open question in [doc 10](10-poc-path.md#open-gaps).
+- The harvest writes a per-provider nginx map from mirrorable file paths to channel URLs, as `<provider>/<channel>.map` ([harvest.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/bulk/harvest.py), [domain.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/bulk/domain.py)). Each edge includes only its own provider's folder, so another provider's map cannot redirect its files (`a254b95`).
+- The edge answers declared AI bots without a token with a 302 to the channel copy, under every edge rule ([edge.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/nginx/conf.d/edge.conf)). The token lane, browsers and disguised bots are not redirected.
+- The channel serves single files without a token. It counts them per declared AI bot (see below) but does not gate them. An nginx proxy limits it to 5 r/s with a burst of 20 ([channel.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/channel/channel.conf)). Responses carry `Link: <origin URL>; rel="canonical"`, and removed items return 410.
+- Demo scene S6 runs a bot that does not check in and crawls as AI crawlers do today ([not_checked_in.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/bots/not_checked_in.py)). Under allow, the origin served 1 of 40 files (the one the channel does not hold). The channel served 21, then its limit answered 429. Under block the edge refuses the folder page too, so a bot that follows links finds nothing to redirect. The channel's limit is an open question in [doc 10](10-poc-path.md#open-gaps).
 
 ### Downloads without a token
 
-- The channel counts each file it serves without a token, per provider, collection and the AI bot the User-Agent declares ([agents.py](../../src/dabgw/spec/agents.py), [usage.py](../../src/dabgw/bulk/application/usage.py)). Browsers and undeclared bots fall in one group with no name.
-- A receipt without a token has no `client_id` and no `token_jti`, and carries `declared_agent` ([receipts.py](../../src/dabgw/spec/receipts.py)). Receipts with a token are unchanged.
-- The gateway records these receipts in the ledger as `usage.unverified`, with no bot ID ([reporting.py](../../src/dabgw/gateway/application/reporting.py)). `GET /reports` lists them under `without_token`, and statements under `without_token` lines ([statements.py](../../src/dabgw/spec/statements.py)).
+- The channel counts each file it serves without a token, per provider, collection and the AI bot the User-Agent declares ([agents.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/spec/agents.py), [usage.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/bulk/application/usage.py)). Browsers and undeclared bots fall in one group with no name.
+- A receipt without a token has no `client_id` and no `token_jti`, and carries `declared_agent` ([receipts.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/spec/receipts.py)). Receipts with a token are unchanged.
+- The gateway records these receipts in the ledger as `usage.unverified`, with no bot ID ([reporting.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/gateway/application/reporting.py)). `GET /reports` lists them under `without_token`, and statements under `without_token` lines ([statements.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/spec/statements.py)).
 - A User-Agent is a claim (F2, F3), so these counts are labelled unverified and never join a checked-in bot's line. They show how much redirected traffic the channel carries, not who it was.
 
 ## Dropped ideas

@@ -27,7 +27,12 @@ def service(ledger):
         )
         for jti, client_id in [("tok-1", "bot-1"), ("tok-2", "bot-2")]
     }
-    served = {("surf", "toy-repo", "open-data")}
+    served = {
+        ("surf", "toy-repo", "open-data"),
+        # served, so a receipt for these reaches the token check
+        ("surf", "toy-repo", "green-oa"),
+        ("surf", "other-repo", "open-data"),
+    }
     return ReportingService(
         ChannelAuthenticator({"surf": "channel-secret"}),
         issued.get,
@@ -209,7 +214,7 @@ def test_accept_receipt_without_token_from_another_channel_is_refused(service):
     assert (error.status, error.error) == (400, "invalid_request")
 
 
-@pytest.mark.parametrize("overrides", [{"provider": "other-repo"}, {"collection": "green-oa"}])
+@pytest.mark.parametrize("overrides", [{"provider": "unlisted-repo"}, {"collection": "unlisted"}])
 def test_accept_receipt_without_token_for_collection_channel_does_not_serve_is_refused(
     service, overrides
 ):
@@ -220,6 +225,70 @@ def test_accept_receipt_without_token_for_collection_channel_does_not_serve_is_r
     assert (error.status, error.error) == (400, "invalid_request")
     assert "does not serve" in error.description
     assert service.totals_without_token() == []
+
+
+@pytest.fixture
+def narrow_service(ledger):
+    """A channel the directory lists for no collection, with tokens that name the one below."""
+    token = IssuedToken(
+        jti="tok-1",
+        provider="toy-repo",
+        client_id="bot-1",
+        collection_id="open-data",
+        license_xml="<license/>",
+    )
+    return ReportingService(
+        ChannelAuthenticator({"surf": "channel-secret"}),
+        {"tok-1": token}.get,
+        serves=lambda *key: False,
+        ledger=ledger,
+    )
+
+
+def test_accept_receipt_with_token_for_provider_channel_does_not_serve_is_refused(narrow_service):
+    # Act: the token is genuine, but the directory does not list the channel for it
+    error = _refusal(lambda: narrow_service.accept(SURF, _report(_receipt())))
+
+    # Assert
+    assert (error.status, error.error) == (400, "invalid_request")
+    assert "does not serve" in error.description
+    assert narrow_service.totals() == []
+
+
+def test_accept_receipt_with_token_for_collection_channel_serves_is_counted(service):
+    # Act
+    outcome = service.accept(SURF, _report(_receipt()))
+
+    # Assert
+    assert outcome.accepted == 1
+    assert service.totals()[0].files_served == 2
+
+
+def test_accept_receipt_with_token_for_other_collection_channel_does_not_serve_is_refused(ledger):
+    # Arrange: the channel serves open-data; the token and receipt both name green-oa
+    token = IssuedToken(
+        jti="tok-g",
+        provider="toy-repo",
+        client_id="bot-1",
+        collection_id="green-oa",
+        license_xml="<license/>",
+    )
+    service = ReportingService(
+        ChannelAuthenticator({"surf": "channel-secret"}),
+        {"tok-g": token}.get,
+        serves=lambda *key: key == ("surf", "toy-repo", "open-data"),
+        ledger=ledger,
+    )
+
+    # Act
+    error = _refusal(
+        lambda: service.accept(SURF, _report(_receipt(token_jti="tok-g", collection="green-oa")))
+    )
+
+    # Assert
+    assert (error.status, error.error) == (400, "invalid_request")
+    assert "does not serve" in error.description
+    assert service.totals() == []
 
 
 def test_totals_without_token_group_per_declared_agent_and_undeclared_comes_last_apart(service):

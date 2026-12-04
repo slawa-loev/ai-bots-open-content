@@ -380,7 +380,7 @@ def test_build_page_host_lens_has_pressable_step_bar_that_filters_the_table(tmp_
 
     # Assert
     assert "const stepBar = " in html
-    assert "filter.step = filter.step === step ? null : step" in html
+    assert "filter.step = on ? null : step" in html
     assert "s.step === filter.step" in html
 
 
@@ -398,7 +398,9 @@ def test_build_page_step_bar_states_its_numbers_in_text_and_loads_no_library(
     assert "<script src" not in html
 
 
-def test_build_page_working_group_overview_has_square_per_problem_by_group(tmp_path: Path) -> None:
+def test_build_page_working_group_overview_sums_up_problems_and_links_those_without_solution(
+    tmp_path: Path,
+) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -406,9 +408,23 @@ def test_build_page_working_group_overview_has_square_per_problem_by_group(tmp_p
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'D.problem_groups.map(g => h("div", {class: "orow"' in html
-    assert '"no solution"' in html
-    assert "data-problem" in html
+    assert '" have a solution, "' in html
+    assert "goTo(p.id)" in html
+    assert "const furthest = " not in html
+
+
+def test_build_page_overview_stacks_steps_with_counts_and_a_legend(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'stepBar(stepCounts(by[k]), "solutions", label(c) + " solutions", null, true)' in html
+    assert "stepLegend(null)" in html
+    assert 'class: i > 1 ? "sw hi" : "sw"' in html
+    assert 'h("div", {class: "cs"' not in html
 
 
 def test_build_page_overview_keeps_matrix_rows_free_of_new_content(tmp_path: Path) -> None:
@@ -434,5 +450,5 @@ def test_build_page_overview_has_bar_per_control_sized_against_the_largest(tmp_p
 
     # Assert
     assert 'const CONTROLS = ["host", "vendor", "needs-bots"]' in html
-    assert "CONTROLS.map(c =>" in html
+    assert '"width:" + 100 * by[k].length / most + "%"' in html
     assert "Solutions by control, by step" in html

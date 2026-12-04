@@ -18,7 +18,7 @@ The gateway asks a bot to check in, accept terms and carry a token. That is a ne
 - **Where identity is needed at crawl time, signed requests would fit better than tokens.** Web Bot Auth (RFC 9421) lets every worker sign its own requests with a key published on the operator's domain, so the crawler keeps no state per site. It is recommended in the report but not built. A signature says who the operator is, not whether it behaves.
 - **Cooperative harvesters are where the PoC fits best.** They will check in once and keep a little state.
 - **User-driven agents are the best fit for interaction.** Their traffic is small, comes in sessions and is already authenticated. An MCP server or a plain API with OAuth fits them. This is out of scope for the PoC and gets one paragraph in the report.
-- **Aggressive scrapers ignore all of it.** Only defences at the edge reach them. The PoC's limit for bots without a token counts per IP address, which a scraper spread over many addresses gets around. The edge kit advises limits per network ([edge/README.md](../../edge/README.md)); it is advice, not built. Once polite traffic is redirected or carries tokens, the remaining traffic can be throttled harder without hurting anyone legitimate.
+- **Aggressive scrapers ignore all of it.** Only defences at the edge reach them. The PoC's limit for bots without a token counts per IP address, which a scraper spread over many addresses gets around. The edge kit advises limits per network ([edge/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md)); it is advice, not built. Once polite traffic is redirected or carries tokens, the remaining traffic can be throttled harder without hurting anyone legitimate.
 - **Which group causes the load is not known.** A pilot should measure the split on one real repository before the design is tuned to any one group.
 
 ## Why crawling at scale resists negotiation
@@ -36,12 +36,12 @@ Any negotiation breaks that. If one worker gets something from a site, such as a
 | robots.txt per host | Yes, up to 24 h | Yes, unchanged | No, each worker can fetch its own |
 | Client ID and secret (from check-in) | No | Once per operator | Yes, every worker that asks for tokens |
 | Private key | No | On every worker that fetches files | Yes, or one key per worker, each listed in the operator's JWKS |
-| Token | No | One for the whole network (audience `urn:dabgw:network:surf`, [tokens.py](../../src/dabgw/spec/tokens.py)). It opens only the collections of its own provider and lasts 4 hours by default ([licensing.py](../../src/dabgw/gateway/application/licensing.py)). | Yes, or each worker fetches its own |
+| Token | No | One for the whole network (audience `urn:dabgw:network:surf`, [tokens.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/spec/tokens.py)). It opens only the collections of its own provider and lasts 4 hours by default ([licensing.py](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/gateway/application/licensing.py)). | Yes, or each worker fetches its own |
 | Proof per request | No | A fresh DPoP proof signed for each request, valid 60 seconds | No, local CPU only |
 
 The edge also keeps state:
 
-- **Replay cache:** a list of recently seen proof IDs. It lives in memory, one per verifier, so several verifier instances would need a shared store ([dpop.py:34](../../src/dabgw/crypto/dpop.py#L34)).
+- **Replay cache:** a list of recently seen proof IDs. It lives in memory, one per verifier, so several verifier instances would need a shared store ([dpop.py:34](https://github.com/slawa-loev/ai-bots-open-content/blob/main/src/dabgw/crypto/dpop.py#L34)).
 - **Rate counters:** nginx counts each bot's requests in shared memory, separately on each nginx server.
 - **Revocation list:** polled from the gateway every 10 seconds. Longer tokens do not slow revocation down.
 
@@ -90,7 +90,7 @@ Even a crawler that could keep the state needs a reason to. Dutch academic repos
   - challenges;
   - a CDN's bot scoring.
   None of the gateway's cooperative parts reach them.
-- **In the PoC:** demo F2 showed a disguised bot gets 6 of 20 files before the limit stops it. That was from one IP address. The default lane counts requests per address ([edge.conf](../../edge/nginx/conf.d/edge.conf)), so a scraper using 100 addresses gets 100 allowances.
+- **In the PoC:** demo F2 showed a disguised bot gets 6 of 20 files before the limit stops it. That was from one IP address. The default lane counts requests per address ([edge.conf](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/nginx/conf.d/edge.conf)), so a scraper using 100 addresses gets 100 allowances.
 
 ### C. Cooperative harvesters
 
@@ -175,7 +175,7 @@ The items P1–P11. The [direction tracker](direction.md) is the live table; thi
 |------|--------|----------|
 | P1 | Web Bot Auth as the crawl-time lane (groups A and C) | **Report.** Recommended, not built. See "What a signature would tell the edge". |
 | P2 | A fleet scene (N workers by M repositories) | **Dropped.** The state problem is argued above, with arithmetic, and needs no scene. |
-| P3 | Limits per network, not per address (group B) | **Advice** in the edge kit ([edge/README.md](../../edge/README.md)): IPv4 /24 and IPv6 /48. Not built; no scene. |
+| P3 | Limits per network, not per address (group B) | **Advice** in the edge kit ([edge/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md)): IPv4 /24 and IPv6 /48. Not built; no scene. |
 | P4 | Takedowns reach bots | **Report.** One line in the terms for the working group to word (W7), plus the existing takedown feed. No gating, no confirmations. It can't undo training, and it is a declared term, not a gated one ([after the download](../research/solutions/technical/after-the-download/README.md)). |
 | P5 | An agent path (group D): an MCP server or API with OAuth | **Out of scope.** One paragraph in the report. |
 | P6 | One network-wide token valid for hours | **Built.** One audience, `provider/collection` claims, 4 hours by default. Revocation is not slower, because edges poll the list (F4 in [14](14-poc-findings.md)). |

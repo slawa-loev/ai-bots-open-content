@@ -102,6 +102,18 @@ def test_check_bare_external_link_in_prose_reports_link(tmp_path: Path) -> None:
     assert errors == ["a.md:1: external link outside a footnote: https://example.org/x"]
 
 
+def test_check_link_to_own_repository_in_prose_is_allowed(tmp_path: Path) -> None:
+    # Arrange
+    url = "https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md"
+    write(tmp_path, "a.md", f"See [edge]({url}).\n")
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
 def test_check_external_link_in_further_reading_is_allowed(tmp_path: Path) -> None:
     # Arrange
     write(tmp_path, "a.md", "## Further reading\n\n- [x](https://example.org/x)\n")

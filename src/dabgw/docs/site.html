@@ -1,9 +1,9 @@
 <title>Bot Access Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--bg:#f1f4f6;--surface:#fafbfc;--ink:#16222b;--muted:#53636f;--line:#cbd5dc;--accent:#1b5d78;--accent-ink:#fff;--pip:#c3ced6;--warn:#9a4a00;--warn-bg:#fbe9d6;--na:#d9731a;--na-bg:#fbd9b5;--s-bg:#d0e3ee;--s-ink:#0f2a38;--ring:#0b2f40;--st0:#6995a6;--st1:#437990;--st2:#2b6882;--st3:#18546c;--st4:#123d4e;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181e;--surface:#16212a;--ink:#e3eaef;--muted:#93a3af;--line:#2a3945;--accent:#6bb7d6;--accent-ink:#0b1318;--pip:#33444f;--warn:#f0b36b;--warn-bg:#3a2a14;--na:#f0a050;--na-bg:#6b4318;--s-bg:#1e3d4f;--s-ink:#f1f7fb;--ring:#bfe6f5;--st0:#457589;--st1:#5089a0;--st2:#5c9db8;--st3:#69b4d2;--st4:#8dc7df;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10181e;--surface:#16212a;--ink:#e3eaef;--muted:#93a3af;--line:#2a3945;--accent:#6bb7d6;--accent-ink:#0b1318;--pip:#33444f;--warn:#f0b36b;--warn-bg:#3a2a14;--na:#f0a050;--na-bg:#6b4318;--s-bg:#1e3d4f;--s-ink:#f1f7fb;--ring:#bfe6f5;--st0:#457589;--st1:#5089a0;--st2:#5c9db8;--st3:#69b4d2;--st4:#8dc7df;color-scheme:dark}
+:root{--bg:#f1f4f6;--surface:#fafbfc;--ink:#16222b;--muted:#53636f;--line:#cbd5dc;--accent:#1b5d78;--accent-ink:#fff;--pip:#c3ced6;--warn:#9a4a00;--warn-bg:#fbe9d6;--na:#d9731a;--na-bg:#fbd9b5;--s-bg:#d0e3ee;--s-ink:#0f2a38;--ring:#0b2f40;--st0:#b1e8fe;--st1:#60bbde;--st2:#0f7c9c;--st3:#01576f;--st4:#013343;--sti:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181e;--surface:#16212a;--ink:#e3eaef;--muted:#93a3af;--line:#2a3945;--accent:#6bb7d6;--accent-ink:#0b1318;--pip:#33444f;--warn:#f0b36b;--warn-bg:#3a2a14;--na:#f0a050;--na-bg:#6b4318;--s-bg:#1e3d4f;--s-ink:#f1f7fb;--ring:#bfe6f5;--st0:#00475b;--st1:#036e8b;--st2:#48a5c7;--st3:#74cff2;--st4:#d1f1ff;--sti:#10181e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181e;--surface:#16212a;--ink:#e3eaef;--muted:#93a3af;--line:#2a3945;--accent:#6bb7d6;--accent-ink:#0b1318;--pip:#33444f;--warn:#f0b36b;--warn-bg:#3a2a14;--na:#f0a050;--na-bg:#6b4318;--s-bg:#1e3d4f;--s-ink:#f1f7fb;--ring:#bfe6f5;--st0:#00475b;--st1:#036e8b;--st2:#48a5c7;--st3:#74cff2;--st4:#d1f1ff;--sti:#10181e;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{position:relative;max-width:1200px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -107,31 +107,28 @@ details.key summary{cursor:pointer;font-weight:600;padding:4px 0}
 .key-notes .mk{margin:1px 0 0}
 .steps-key{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .key-body>p{flex-basis:100%;margin:0;font-size:.85rem;color:var(--muted)}
-.sw{background:var(--c);color:var(--accent-ink)}
-.sw.s0{color:var(--s-ink)}
+.sw{background:var(--c);color:var(--ink)}
+.sw.hi{color:var(--sti)}
 .chart{margin:0 0 12px}
 .chart p{margin:0 0 4px;font-size:.85rem}
 .bar{display:flex;height:14px;overflow:hidden;border:1px solid var(--line)}
-.bar>*{flex:1 1 0;min-width:0;padding:0;border:0;box-shadow:inset -1px 0 var(--surface)}
+.bar>*{flex:1 1 0;min-width:6px;padding:0;border:0;box-shadow:inset -2px 0 var(--surface)}
 .bar button{cursor:pointer}
 .bar:has([aria-pressed="true"])>:not([aria-pressed="true"]){filter:grayscale(1)}
 .bar [aria-pressed="true"]{outline:2px solid var(--ring);outline-offset:-2px}
 .sl{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px;font-size:.8rem;color:var(--muted)}
 .sl .sw{display:inline-block;width:10px;height:10px;margin-right:5px;box-shadow:inset 0 0 0 1px var(--line)}
-.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:12px 32px;background:var(--surface);border:1px solid var(--line);padding:10px 12px;margin:0 0 12px}
-.ov>.sl,.ov>p{grid-column:1/-1;margin:0}
-.ov>p{font-size:.85rem;color:var(--muted)}
-.ov h3{margin:0 0 8px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.orow{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.orow .who{flex:0 0 6rem}
-.sqs{display:flex;flex-wrap:wrap;gap:3px}
-.sq{width:16px;height:16px;padding:0;border:0;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
-.crow{display:grid;grid-template-columns:6rem 1fr 2rem;align-items:center;gap:8px;margin-bottom:6px;font-size:.85rem}
+.ov{background:var(--surface);border:1px solid var(--line);padding:10px 12px;margin:0 0 12px}
+.ov p{margin:0 0 10px;font-size:.85rem;color:var(--muted)}
+.ov p.osum{font-size:.95rem;color:var(--ink)}
+.ov p:last-child{margin:10px 0 0}
+.ov h3{margin:0 0 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.crow{display:grid;grid-template-columns:6rem 1fr 2rem;align-items:center;gap:8px;min-height:22px;margin-bottom:6px;font-size:.85rem}
+.crow>div{min-width:min-content}
 .crow .bar{height:18px}
-.crow .bar>*{font:600 .7rem/16px system-ui,sans-serif;text-align:center;overflow:hidden}
+.crow .bar>*{min-width:calc(2ch + 6px);font:600 .7rem/16px system-ui,sans-serif;text-align:center}
 .crow b{font-weight:600}
-.sq.nopair{width:16px;height:16px;box-shadow:inset 0 0 0 1.5px var(--na)}
-@media (max-width:599.98px){.bar{height:20px}.sq{width:22px;height:22px}.sq.nopair{width:22px;height:22px}}
+@media (max-width:599.98px){.bar{height:20px}}
 @media (max-width:599.98px){
 .scroll:has(.mx),.mx-lead{display:none}
 .pv{display:block}
@@ -217,20 +214,20 @@ const date = s => s.last_checked ? h("span", {class: "n" + (s.stale ? " stale" :
 const link = s => h("a", {href: s.href}, s.title);
 const problem = id => term(names[id] || id, "Problems", id);
 
-// One colour per step (--st0 .. --st4 in the tokens): a ramp that darkens in light mode and brightens in dark mode,
-// so step 0 stays 3:1 against the surface and the digits stay 4.5:1 (dark text on step 0 in light mode, light text in dark mode; the reverse on steps 1-4).
-const swatch = (i, tag, attrs, ...kids) => h(tag, {...attrs, class: ["sw", i === 0 && "s0", attrs.class].filter(Boolean).join(" "), style: "--c:var(--st" + i + ");" + (attrs.style || "")}, ...kids);
+// One colour per step (--st0 .. --st4 in the tokens): one hue, OKLCH lightness steps of 0.12 to 0.2, darker for a
+// further step in light mode and lighter in dark mode. Digits on steps 0-1 are in --ink and on steps 2-4 in --sti,
+// at least 4.5:1 in both themes. Step 0 in light mode is pale; the bar border and the 2 px gaps outline it.
+const swatch = (i, tag, attrs, ...kids) => h(tag, {...attrs, class: i > 1 ? "sw hi" : "sw", style: "--c:var(--st" + i + ");" + (attrs.style || "")}, ...kids);
 const stepCounts = sols => STEPS.map(s => sols.filter(x => x.step === s).length);
-// A stacked bar of solutions: one segment per step, as wide as its count (a step with none has no segment).
-// With `press`, each segment is a button that sets or clears the step filter.
-// A segment shows its count when it has at least `labelFrom` solutions; every count is in the titles.
-const stepBar = (sols, name, press, labelFrom) => {
-  const counts = stepCounts(sols);
-  return h("div", {class: "bar", role: "group", "aria-label": name + ": " + STEPS.map((s, i) => label(s) + " " + counts[i]).join(", ")},
-    STEPS.flatMap((step, i) => {
-      if (!counts[i]) return [];
-      const text = label(step) + ": " + counts[i] + " of " + sols.length + (press ? (filter.step === step ? ". Press to show all." : ". Press to show only these.") : "");
-      return [swatch(i, press ? "button" : "span", {style: "flex-grow:" + counts[i], title: text, ...(press ? {type: "button", "aria-label": text, "aria-pressed": String(filter.step === step), onclick: () => { filter.step = filter.step === step ? null : step; render(); }} : {role: "img", "aria-label": text})}, counts[i] >= labelFrom ? String(counts[i]) : null)];
+// A stacked bar: one segment per step, as wide as its count (a step with none has no segment), with the count inside
+// if `digits`. With `pick`, each segment is a button: pick(i) gives whether it is pressed, the hint and what pressing does.
+const stepBar = (counts, noun, name, pick, digits) => {
+  const total = counts.reduce((a, b) => a + b, 0);
+  return h("div", {class: "bar", role: "group", "aria-label": name + ": " + counts.map((n, i) => label(STEPS[i]) + " " + n).join(", ")},
+    counts.flatMap((n, i) => {
+      if (!n) return [];
+      const p = pick && pick(i), text = label(STEPS[i]) + ": " + n + " of " + total + " " + noun + (p ? ". " + p.hint : "");
+      return [swatch(i, p ? "button" : "span", {style: "flex-grow:" + n, title: text, "aria-label": text, ...(p ? {type: "button", "aria-pressed": String(p.pressed), onclick: p.press} : {role: "img"})}, digits ? String(n) : null)];
     }));
 };
 const stepLegend = counts => h("div", {class: "sl"}, STEPS.map((s, i) => h("span", {}, swatch(i, "i", {}), term(label(s), "Step", s), counts ? " " + counts[i] : "")));
@@ -312,7 +309,8 @@ function hostLens() {
     h("div", {class: "filters"}, problemChips(), chips("Control", CONTROLS, "control", c => ({text: label(c), group: "Control", key: c}))),
     h("div", {class: "chart"},
       h("p", {}, filter.step ? [rows.length + " of " + inView.length + " solutions at ", term(label(filter.step), "Step", filter.step), ". Press its segment again to show all."] : inView.length + " solutions in view, by step."),
-      stepBar(inView, "Solutions in view", true), stepLegend(counts)),
+      stepBar(counts, "solutions", "Solutions in view", i => { const step = STEPS[i], on = filter.step === step;
+        return {pressed: on, hint: on ? "Press to show all." : "Press to show only these.", press: () => { filter.step = on ? null : step; render(); }}; }), stepLegend(counts)),
     h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Last checked"))),
       h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, link(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
         cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(s.effort, "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)), cell("Last checked", date(s))))))),
@@ -388,23 +386,23 @@ function groupLens() {
   }
   // Phones show blocks and wider screens the matrix; scroll to whichever row is on screen.
   const goTo = id => [...document.querySelectorAll('[data-problem="' + CSS.escape(id) + '"]')].find(e => e.offsetParent)?.scrollIntoView({block: "center"});
-  // Overview: one square per problem in a row per group, coloured by the furthest step any solution reaches.
+  // Overview: one line on how far the problems have got, naming those with no solution as links to their rows,
+  // then per control a stacked bar of its solutions by step, sized against the largest control, with the total after it.
   const overview = () => {
-    const most = Math.max(...CONTROLS.map(c => solutions.filter(s => s.control === c).length));
-    const square = id => {
-      const b = best(id), text = (names[id] || id) + ": " + (b < 0 ? "no solution" : label(STEPS[b]));
-      const attrs = {type: "button", title: text, "aria-label": text, onclick: () => goTo(id)};
-      return b < 0 ? h("button", {...attrs, class: "sq nopair"}) : swatch(b, "button", {...attrs, class: "sq"});
-    };
+    const bests = problems.map(p => best(p.id)), top = Math.max(...bests), none = problems.filter(p => best(p.id) < 0);
+    const sum = [problems.length + " problems: " + (problems.length - none.length) + " have a solution, " + bests.filter(b => b === top).length + " of them ", term(label(STEPS[top]), "Step", STEPS[top]),
+      ...(none.length ? ["; ", h("span", {class: "gap"}, none.length + (none.length === 1 ? " has" : " have") + " none"), ": ",
+        ...none.flatMap((p, i) => [i ? ", " : "", h("a", {href: "#working-group", onclick: e => { e.preventDefault(); goTo(p.id); }}, p.name)])] : []), "."];
+    const by = CONTROLS.map(c => solutions.filter(s => s.control === c)), most = Math.max(...by.map(s => s.length));
     return h("div", {class: "ov"},
-      h("section", {}, h("h3", {}, "Problems, furthest step reached"),
-        D.problem_groups.map(g => h("div", {class: "orow", role: "group", "aria-label": g.name},
-          h("span", {class: "who"}, term(g.name, "Problem groups", g.key)), h("div", {class: "sqs"}, g.problems.map(square))))),
-      h("section", {}, h("h3", {}, "Solutions by control, by step"),
-        CONTROLS.map(c => { const sols = solutions.filter(s => s.control === c);
-          return h("div", {class: "crow"}, term(label(c), "Control", c),
-            h("div", {style: "width:" + 100 * sols.length / most + "%"}, stepBar(sols, label(c) + " solutions", false, Math.ceil(most * .06))), h("b", {class: "n"}, String(sols.length))); })),
-      stepLegend(), h("p", {}, "Press a square to go to its row. Orange: no solution. Control and step are the author's ", term("judgement", "Fields", "judgement"), "."));
+      h("p", {class: "osum"}, sum),
+      h("h3", {}, "Solutions by control, by step"),
+      h("p", {}, "How far each solution has got, counted by who has to act."),
+      CONTROLS.map((c, k) => h("div", {class: "crow"}, term(label(c), "Control", c),
+        h("div", {style: "width:" + 100 * by[k].length / most + "%"}, stepBar(stepCounts(by[k]), "solutions", label(c) + " solutions", null, true)),
+        h("b", {class: "n"}, String(by[k].length)))),
+      stepLegend(null),
+      h("p", {}, "Control and step are the author's ", term("judgement", "Fields", "judgement"), "."));
   };
   const noSolution = id => best(id) < 0 ? h("span", {class: "badge"}, h("span", {class: "gap"}, "no solution")) : null;
   // Phones: one block per problem, listing only the families that address it (the matrix is hidden below 600 px).

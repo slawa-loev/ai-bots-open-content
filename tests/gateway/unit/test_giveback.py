@@ -17,7 +17,9 @@ TERMS_DIR = Path(__file__).parents[3] / "fixtures" / "terms"
 @pytest.fixture
 def registration(ledger):
     return RegistrationService(
-        FakeJwksFetcher([public_jwk(generate_key(), kid="k1")]), ledger=ledger
+        FakeJwksFetcher([public_jwk(generate_key(), kid="k1")]),
+        ledger=ledger,
+        allowed_jwks_hosts=frozenset({"lab.example.org"}),
     )
 
 

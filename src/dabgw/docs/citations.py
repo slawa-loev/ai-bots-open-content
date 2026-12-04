@@ -2,8 +2,9 @@
 
 Run as ``python -m dabgw.docs.citations docs``. Rules: no "References" section is left;
 each ``[^slug]:`` definition is unique, names a kind and is cited; each cited slug is defined
-in the same file; external links in prose only appear under "Further reading" (code spans and
-fenced blocks are ignored; ``archive/`` and ``guides/`` are skipped); slug and URL map one to
+in the same file; external links in prose only appear under "Further reading" (links to this
+project's own repository are code links and allowed; code spans and fenced blocks are ignored;
+``archive/`` and ``guides/`` are skipped); slug and URL map one to
 one across all files.
 """
 
@@ -14,6 +15,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 SKIP = ("archive/", "guides/")
+REPO_URL = "https://github.com/slawa-loev/ai-bots-open-content/"
 LINK = re.compile(r"(?<!!)\[([^\]]*)\]\((https?://[^)\s]+)\)")
 DEF = re.compile(r"^\[\^([\w.-]+)\]:\s*(.*)$")
 REF = re.compile(r"\[\^([\w.-]+)\]")
@@ -67,6 +69,7 @@ def _check_file(rel: str, text: str, slug_url: Index, url_slug: Index) -> list[s
             errors += [
                 f"{rel}:{n}: external link outside a footnote: {url}"
                 for _, url in LINK.findall(prose)
+                if not url.startswith(REPO_URL)
             ]
     errors += [f"{rel}: [^{s}] has no definition" for s in sorted(refs - defs.keys())]
     errors += [f"{rel}:{defs[s]}: [^{s}] is not cited" for s in sorted(defs.keys() - refs)]

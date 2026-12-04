@@ -5,12 +5,12 @@ report only if every receipt in it holds up:
 
 - the channel's ID and secret are right (else 401 ``invalid_client``);
 - each receipt names that channel;
+- each receipt names a provider and collection the directory lists the channel for;
 - each receipt with a token names a token this gateway issued, for the same
   bot, provider and collection.
 
 A receipt without a token counts files served to whoever asked, grouped by the
-AI bot the User-Agent declared. No token ties it to a collection, so it must
-name one the directory lists the channel for. The declared bot is a claim, so
+AI bot the User-Agent declared. The declared bot is a claim, so
 the gateway records it as
 ``usage.unverified`` with no bot, and reports it apart from checked-in bots
 (``without_token`` in ``GET /reports``, a ``without_token`` line in statements).
@@ -75,9 +75,9 @@ class ReportingService:
     def _problem(self, channel: str, receipt: UsageReceipt) -> str | None:
         if receipt.channel != channel:
             return f"is from channel {receipt.channel}"
+        if not self._serves(channel, receipt.provider, receipt.collection):
+            return f"names a collection channel {channel} does not serve"
         if receipt.token_jti is None:
-            if not self._serves(channel, receipt.provider, receipt.collection):
-                return f"names a collection channel {channel} does not serve"
             return None
         token = self._issued_token(receipt.token_jti)
         if token is None:
