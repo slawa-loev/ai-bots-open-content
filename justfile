@@ -26,12 +26,12 @@ docs-check:
 site base="https://github.com/slawa-loev/ai-bots-open-content/blob/main/":
     uv run python -m dabgw.docs.site docs var/site --base-url {{base}}
 
-# Build the MkDocs site into var/site/mkdocs: abbreviations from the glossary, then pages, then the atlas with links to those pages
+# Build the MkDocs site into var/site/mkdocs: abbreviations from the glossary, then pages, then the overview with links to those pages
 docs-build:
     uv run python -m dabgw.docs.site docs var/site --site-links --abbreviations var/site/abbreviations.md
     uv run mkdocs build
-    # The atlas is a page body (an Artifact gets its skeleton on publish); give it its own head here
-    { printf '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'; cat var/site/index.html; } > var/site/mkdocs/atlas.html
+    # The overview is a page body (an Artifact gets its skeleton on publish); give it its own head here
+    { printf '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'; cat var/site/index.html; } > var/site/mkdocs/overview.html
 
 # Serve the built MkDocs site at http://localhost:8000 (run `just docs-build` first)
 docs-serve:

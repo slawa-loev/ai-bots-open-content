@@ -1,6 +1,6 @@
 """MkDocs hooks for the docs site (see `just docs-build`).
 
-- Put a link to atlas.html, labelled "Problems and Solutions" (written after the build), first in the nav.
+- Put a link to overview.html, labelled "Problems and Solutions" (written after the build), first in the nav.
 - Order the part sections as docs/README.md does: report, research, peil, gateway, then the rest.
 - Point relative folder links (`solutions/`, as GitHub renders them) at the folder's
   README.md, so MkDocs turns them into that folder's index.html.
@@ -25,7 +25,7 @@ PART_ORDER = ["Report", "Research", "Peil", "Gateway"]
 
 
 def on_nav(nav, config, files):  # type: ignore[no-untyped-def]
-    nav.items.insert(0, Link("Problems and Solutions", "atlas.html"))
+    nav.items.insert(0, Link("Problems and Solutions", "overview.html"))
     # Pages and links first, then the four parts, then the other sections (archive, guides)
     nav.items.sort(
         key=lambda item: (

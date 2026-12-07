@@ -1,4 +1,4 @@
-# Publish the docs site (`just docs-build`: MkDocs pages, the atlas and the gateway replay) on GitHub Pages.
+# Publish the docs site (`just docs-build`: MkDocs pages, the overview and the gateway replay) on GitHub Pages.
 # Runs on each push to main and when started by hand (Actions tab, "Run workflow").
 # Needs Settings > Pages > Source: GitHub Actions.
 name: pages

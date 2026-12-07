@@ -639,7 +639,7 @@ def test_nav_hook_labels_first_link_problems_and_solutions() -> None:
     hook.on_nav(nav, None, None)
 
     # Assert
-    assert (nav.items[0].title, nav.items[0].url) == ("Problems and Solutions", "atlas.html")
+    assert (nav.items[0].title, nav.items[0].url) == ("Problems and Solutions", "overview.html")
 
 
 def test_build_page_phone_block_family_name_is_a_button_that_toggles_the_family(
