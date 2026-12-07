@@ -507,6 +507,7 @@ function groupLens() {
 // claims, gateway items and practices come from D.follow_up (dabgw.docs.followup), each linked to its source.
 function followUpLens() {
   const F = D.follow_up, L = F.links;
+  const OWNERS = {team: "Team", platform: "Platform", vendor: "Vendor", sector: "Sector"};
   const list = (items, empty) => items.length ? items.flatMap((x, i) => [i ? ", " : "", x]) : [h("span", {class: "tag"}, empty)];
   const table = (heads, rows) => h("div", {class: "scroll"}, h("table", {class: "sol fu"}, h("thead", {}, h("tr", {}, heads.map(t => th(t)))), h("tbody", {}, rows)));
   const byEnd = SCENARIOS.map(n => [n, solutions.filter(s => s.scenarios.includes(n))]);
@@ -534,10 +535,9 @@ function followUpLens() {
     table(["Item", "Status", "Reason"], F.gateway.map(r => row(r, "item", "Reason", "reason"))),
     h("h2", {}, "Change practices under each direction"),
     h("p", {class: "lead"}, "Repository teams already run their sites in ways that bots affect, such as robots.txt, allow-lists and OAI-PMH harvesting. A direction is something SURF could do to carry out one of the working group's decisions, and the ",
-      h("a", {href: L.practices}, "practices table"), " marks what each of the " + F.practices.length + " directions does to each practice. Once the working group chooses a direction, each practice that needs work under it is a project for the repository teams, the people who build the platform or the vendor. A practice that is lost is a cost to weigh before choosing."),
-    table(["Direction", "Needs work", "Lost"], F.practices.map(d => h("tr", {}, h("td", {}, h("a", {href: d.href}, d.direction + ". " + d.name)),
-      cell("Needs work", [h("b", {class: "n"}, String(d.needs_work.length)), " ", ...list(d.needs_work, "")]),
-      cell("Lost", [h("b", {class: "n"}, String(d.lost.length)), " ", ...list(d.lost, "")])))),
+      h("a", {href: L.practices}, "practices table"), " marks what each of the " + F.practices.length + " directions does to each practice. Once the working group chooses a direction, each practice that needs work under it is a project. The columns say who does it: the repository team, the people who build the platform, the vendor (Elsevier for the Pure Portals), or SURF or the sector as a whole. A practice that needs two of them is listed under both."),
+    table(["Direction", ...Object.keys(OWNERS).map(o => OWNERS[o])], F.practices.map(d => h("tr", {}, h("td", {}, h("a", {href: d.href}, d.direction + ". " + d.name)),
+      Object.keys(OWNERS).map(o => cell(OWNERS[o], [h("b", {class: "n"}, String(d.needs_work[o].length)), " ", ...list(d.needs_work[o], "")]))))),
   ];
 }
 

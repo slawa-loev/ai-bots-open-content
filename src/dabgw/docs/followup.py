@@ -4,7 +4,7 @@
 evidence per end state from the solutions themselves; this module adds three sources, and raises
 ``ValueError`` when a table it reads is missing:
 
-- per direction, the practices that "need work" or are "lost" in the practices table;
+- per direction and owner, the practices that need work in the practices table;
 - the rows of the claims list that are open or partly checked;
 - the items of the gateway direction tracker that are recommended in the report, advice or on hold.
 
@@ -27,6 +27,8 @@ PRACTICES_SECTION = "\n## Practices under each direction\n"
 DIRECTION = re.compile(r"^### ([A-Z])\. (.+)$", re.M)
 OPEN_CLAIMS = ("Open", "Partly checked")
 OPEN_ITEMS = ("Report", "Advice", "On hold")
+OWNERS = ("team", "platform", "vendor", "sector")
+NO_WORK = ("stays", "n/a")
 
 
 def _text(cell: str) -> str:
@@ -58,8 +60,18 @@ def _table(text: str, header: str, path: str) -> tuple[list[str], list[list[str]
     return _tables(text, header, path)[0]
 
 
+def _owners(value: str, practice: str) -> list[str]:
+    """Return who does the work a cell names: none for ``NO_WORK``, else one or more ``OWNERS``."""
+    if value in NO_WORK:
+        return []
+    owners = [o.strip() for o in value.split(",")]
+    if not set(owners) <= set(OWNERS):
+        raise ValueError(f"{PRACTICES_FILE}: {practice}: unknown value {value!r}")
+    return owners
+
+
 def _practices(docs: Path, link: Callable[[str], str]) -> list[dict[str, object]]:
-    """Return per direction the practices that need work or are lost.
+    """Return per direction and owner the practices that need work.
 
     The section can hold several tables, each with some of the directions as columns; they are
     joined on the practice name and must list the same practices.
@@ -80,13 +92,13 @@ def _practices(docs: Path, link: Callable[[str], str]) -> list[dict[str, object]
         if letter not in names:
             raise ValueError(f"{DIRECTIONS_FILE}: no heading '### {letter}. ...'")
         heading = f"{letter}. {names[letter]}"
+        owners = {p: _owners(values[p], p) for p in practices}
         found.append(
             {
                 "direction": letter,
                 "name": names[letter],
                 "href": link(DIRECTIONS_FILE) + f"#{_key(heading)}",
-                "needs_work": [p for p in practices if values[p] == "needs work"],
-                "lost": [p for p in practices if values[p] == "lost"],
+                "needs_work": {o: [p for p in practices if o in owners[p]] for o in OWNERS},
             }
         )
     missing = sorted(names.keys() - columns.keys())

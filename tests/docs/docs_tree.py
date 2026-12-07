@@ -154,12 +154,12 @@ PRACTICES = """# Practices
 | Practice | A |
 |---|---|
 | Rate limits | stays |
-| Allow-lists | lost |
+| Allow-lists | n/a |
 
 | Practice | B |
 |---|---|
-| Rate limits | needs work |
-| Allow-lists | needs work |
+| Rate limits | team, sector |
+| Allow-lists | team |
 
 Notes.
 

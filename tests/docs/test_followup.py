@@ -12,7 +12,7 @@ def link(path: str) -> str:
     return f"https://example.org/docs/{path}"
 
 
-def test_data_practices_lists_needs_work_and_lost_per_direction(tmp_path: Path) -> None:
+def test_data_practices_lists_needs_work_per_direction_and_owner(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path)
 
@@ -25,17 +25,33 @@ def test_data_practices_lists_needs_work_and_lost_per_direction(tmp_path: Path) 
             "direction": "A",
             "name": "Measure first",
             "href": "https://example.org/docs/report/directions.md#a-measure-first",
-            "needs_work": [],
-            "lost": ["Allow-lists"],
+            "needs_work": {"team": [], "platform": [], "vendor": [], "sector": []},
         },
         {
             "direction": "B",
             "name": "A way in for research crawlers",
             "href": "https://example.org/docs/report/directions.md#b-a-way-in-for-research-crawlers",
-            "needs_work": ["Rate limits", "Allow-lists"],
-            "lost": [],
+            "needs_work": {
+                "team": ["Rate limits", "Allow-lists"],
+                "platform": [],
+                "vendor": [],
+                "sector": ["Rate limits"],
+            },
         },
     ]
+
+
+@pytest.mark.parametrize("value", ["needs work", "lost", "team, SURF"])
+def test_data_practices_unknown_cell_value_raises_value_error(tmp_path: Path, value: str) -> None:
+    # Arrange
+    tree(
+        tmp_path,
+        practices=PRACTICES.replace("| Allow-lists | team |", f"| Allow-lists | {value} |"),
+    )
+
+    # Act / Assert
+    with pytest.raises(ValueError, match="Allow-lists"):
+        data(tmp_path, link)
 
 
 def test_data_practices_without_table_raises_value_error(tmp_path: Path) -> None:
@@ -73,7 +89,7 @@ def test_data_practices_tables_with_different_practices_raises_value_error(
     # Arrange
     tree(
         tmp_path,
-        practices=PRACTICES.replace("| Allow-lists | needs work |", "| Allow lists | needs work |"),
+        practices=PRACTICES.replace("| Allow-lists | team |", "| Allow lists | team |"),
     )
 
     # Act / Assert

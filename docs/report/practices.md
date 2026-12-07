@@ -29,29 +29,33 @@ Several of these defences were chosen by the platform or the vendor ([the decisi
 
 ## Practices under each direction
 
-Each cell takes one of four values:
+Each cell says whether the practice goes on as it is, or who has to change it or add to it:
 
 - **stays**: the practice goes on as it is.
-- **needs work**: the practice goes on, and the repository team, the people who build the platform or the vendor has to change it or add to it.
-- **lost**: the practice ends, for everyone or for some of the people or bots who use it today.
+- **team**: the repository team changes it.
+- **platform**: the people who build the platform change it in the platform's own code, such as the projects behind Dataverse and DSpace.
+- **vendor**: the vendor that runs the platform changes it, such as Elsevier for the Pure Portals.
+- **sector**: SURF or the sector as a whole changes it, through a shared service or a sector agreement.
 - **n/a**: the direction cannot act on the practice where it is found today.
 
-We checked every cell against the description of the direction in [directions](directions.md#the-directions) and the research it links. A cell says "stays" where nothing in the direction changes the practice. The notes below the tables give the reason where it is not obvious and its source, and list the cells that are our judgement. The other cells follow from the description of the direction and the sources linked.
+A cell can name more than one of team, platform, vendor and sector. Each of these cells is a project once the working group chooses the direction.
+
+We checked every cell against the description of the direction in [directions](directions.md#the-directions) and the research it links. A cell says "stays" where nothing in the direction changes the practice. Who does the work is our judgement in every cell. A cell names whoever has to change the practice itself, so a shared service that the change depends on, such as the register of direction B, does not count. The notes below the tables give the reason where it is not obvious and its source, and list the cells that are our judgement. The other cells follow from the description of the direction and the sources linked.
 
 The letters stand for the directions: A [measure first](directions.md#a-measure-first), B [a way in for research crawlers](directions.md#b-a-way-in-for-research-crawlers), C [bot-robust platform defaults](directions.md#c-bot-robust-platform-defaults), D [shared defence that spares research](directions.md#d-shared-defence-that-spares-research), E [policy and standards](directions.md#e-policy-and-standards), F [collective give-back negotiation](directions.md#f-collective-give-back-negotiation) and G [the current gateway](directions.md#g-the-current-gateway). The table comes in two parts, A to D and E to G, so that it fits the page.
 
 | Practice | A | B | C | D |
 |---|---|---|---|---|
-| Open item pages and full text | stays | stays | needs work | stays |
-| Faceted search and browsing | stays | stays | needs work | stays |
-| OAI-PMH harvesting | stays | stays | needs work | needs work |
-| APIs and links for machines | stays | needs work | needs work | needs work |
-| Bulk downloads | stays | stays | needs work | stays |
-| robots.txt | stays | stays | needs work | stays |
-| Allow-lists | stays | needs work | stays | needs work |
-| Challenges and block pages | stays | needs work | stays | needs work |
-| Rate limits | stays | needs work | needs work | needs work |
-| A vendor's edge | needs work | needs work | needs work | n/a |
+| Open item pages and full text | stays | stays | platform | stays |
+| Faceted search and browsing | stays | stays | platform | stays |
+| OAI-PMH harvesting | stays | stays | platform | sector |
+| APIs and links for machines | stays | team | platform | sector |
+| Bulk downloads | stays | stays | platform | stays |
+| robots.txt | stays | stays | platform | stays |
+| Allow-lists | stays | team | stays | team, sector |
+| Challenges and block pages | stays | team | stays | sector |
+| Rate limits | stays | team | platform | sector |
+| A vendor's edge | vendor | vendor | vendor | n/a |
 | Statements of rights | stays | stays | stays | stays |
 | Supply by agreement | stays | stays | stays | stays |
 | Usage statistics | stays | stays | stays | stays |
@@ -61,16 +65,16 @@ The letters stand for the directions: A [measure first](directions.md#a-measure-
 | Open item pages and full text | stays | stays | stays |
 | Faceted search and browsing | stays | stays | stays |
 | OAI-PMH harvesting | stays | stays | stays |
-| APIs and links for machines | stays | needs work | stays |
-| Bulk downloads | stays | needs work | needs work |
-| robots.txt | needs work | stays | needs work |
-| Allow-lists | stays | stays | needs work |
-| Challenges and block pages | stays | stays | needs work |
-| Rate limits | stays | needs work | needs work |
-| A vendor's edge | needs work | stays | n/a |
-| Statements of rights | needs work | stays | needs work |
-| Supply by agreement | stays | needs work | stays |
-| Usage statistics | needs work | stays | stays |
+| APIs and links for machines | stays | team | stays |
+| Bulk downloads | stays | sector | sector |
+| robots.txt | team | stays | team |
+| Allow-lists | stays | stays | team |
+| Challenges and block pages | stays | stays | team |
+| Rate limits | stays | team | team |
+| A vendor's edge | vendor | stays | n/a |
+| Statements of rights | team, sector | stays | team, sector |
+| Supply by agreement | stays | team, sector | stays |
+| Usage statistics | platform | stays | stays |
 
 Notes on the rows:
 
@@ -80,11 +84,11 @@ Notes on the rows:
 - **APIs and links for machines.** Direction C offers machine endpoints ([C](directions.md#c-bot-robust-platform-defaults)). Direction B would give registered clients higher limits, direction D has to stay generous on the API while it is strict on pages ([site design](../research/solutions/technical/blocking-and-throttling/site-design.md)), and the feeds of direction F could run on the API. Our judgement: B, D, F.
 - **Bulk downloads.** Direction C publishes dumps, direction G adds its bulk channel and direction F adds one if its tier includes a bulk route ([directions](directions.md#the-directions)). A repository may only dump what it may pass on, so Taverne copies may be left out ([data dumps](../research/solutions/technical/bulk-downloads/data-dumps.md)). The shared defence among the scenarios also has bulk mirrors for known partners ([shared defence](scenarios-from-research.md#shared-defence)), but direction D is only its shared monitoring and edge ([D](directions.md#d-shared-defence-that-spares-research)), so bulk downloads stay under D.
 - **robots.txt.** Direction G adds an RSL `License:` line ([the Netherlands](../research/landscape/netherlands.md#what-is-not-there)), and its design asks repositories to disallow search and facet pages for bots ([09](../gateway/09-target-architecture.md#how-a-bot-meets-dab-robotstxt-and-the-edge)). Direction E's work on opt-out protocols may add lines, such as those of aipref ([E](directions.md#e-policy-and-standards)). Platforms under direction C can ship files that tell crawlers to skip search and filter parameters, as the group's document suggests. Where a robots.txt file denies every crawler but a list, directions B and D change it to let research crawlers in, and we count that under allow-lists. Elsewhere they leave robots.txt as it is, because they act at the edge. Our judgement: B, C, D, E.
-- **Allow-lists.** Directions B and D let research crawlers past a list that today asks them to stay out ([B](directions.md#b-a-way-in-for-research-crawlers), [D](directions.md#d-shared-defence-that-spares-research)). Direction G admits bots that check in. Our judgement: G.
+- **Allow-lists.** Directions B and D let research crawlers past a list that today asks them to stay out ([B](directions.md#b-a-way-in-for-research-crawlers), [D](directions.md#d-shared-defence-that-spares-research)). Direction G admits bots that check in. Under direction B the repository team changes its own list. Under direction D the shared edge admits the crawlers, and the repository team still opens the list in its robots.txt. Our judgement: G.
 - **Challenges and block pages.** Directions B and G let registered or checked-in bots past the challenge ([B](directions.md#b-a-way-in-for-research-crawlers), [the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). At DANS an honest bot passes Anubis today, so this matters there only if the rules get stricter. Direction D replaces or tunes each repository's own challenge. Direction C leaves the challenges in place, because disguised scrapers may still find the expensive paths ([C](directions.md#c-bot-robust-platform-defaults)). Our judgement: D.
 - **Rate limits.** Direction G gives bots that check in a better rate ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). Direction B would do the same for registered clients, direction C would switch platform limits such as Dataverse's tiers on by default ([rate limits](../research/solutions/technical/blocking-and-throttling/rate-limits.md)), and direction D sets limits at the shared edge. Direction F cites Wikimedia Enterprise, and in July 2026 the Wikimedia Foundation said it "has begun rate-limiting large-scale reusers" next to that paid tier ([Wikimedia Enterprise](../research/solutions/agreements/give-back-schemes/wikimedia-enterprise.md)). Operators would pay only for service, since they can already crawl open content ([F](directions.md#f-collective-give-back-negotiation)), so a sector tier needs limits on the website that make the tier worth taking. Our judgement: B, C, D, F.
 - **A vendor's edge.** For the Pure Portals direction A needs Elsevier to fill in the report, and direction C goes through UKB asking Elsevier ([what happens without a choice](directions.md#what-happens-without-a-choice), [C](directions.md#c-bot-robust-platform-defaults)). Direction B needs Elsevier to admit registered clients. Direction E's reservations and opt-out lines have effect on the Pure Portals only if Elsevier changes their TDM setting, which is a vendor-only setting ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). The shared edge of direction D and the edge tool of direction G cannot go in front of an edge that Elsevier runs. Our judgement: B, D, G.
-- **Statements of rights.** Direction E works towards reservations that the Commission and the courts accept, and direction G publishes terms per use in RSL ([E](directions.md#e-policy-and-standards), [G](directions.md#g-the-current-gateway)). For the Pure Portals both need Elsevier, because the TDM setting is the vendor's ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). Direction F sells a service and leaves the statements as they are, because research organisations may mine under DSM Art. 3 and a contract cannot override that, so the deal may never charge for the right ([F](directions.md#f-collective-give-back-negotiation)).
+- **Statements of rights.** Direction E works towards reservations that the Commission and the courts accept, and direction G publishes terms per use in RSL ([E](directions.md#e-policy-and-standards), [G](directions.md#g-the-current-gateway)). Under direction E the sector writes its statement on AI reuse and the repository team states its reservations. Under direction G the repository team sets its terms and the shared terms registry publishes them. For the Pure Portals both need Elsevier, because the TDM setting is the vendor's ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). Direction F sells a service and leaves the statements as they are, because research organisations may mine under DSM Art. 3 and a contract cannot override that, so the deal may never charge for the right ([F](directions.md#f-collective-give-back-negotiation)).
 - **Supply by agreement.** Direction F negotiates for the sector as one party, so the KB's own agreement has to fit next to a sector deal. Our judgement: F.
 - **Usage statistics.** Direction E takes up COUNTER's agent metrics, which count AI use instead of leaving it out ([E](directions.md#e-policy-and-standards), [COUNTER agent metrics](../research/solutions/technical/measuring-bot-traffic/counter-agent-metrics.md)). Direction G's ledger records what bots that check in take, in a report for each provider. The counts for authors and funders leave robots out as before, and people are not redirected to the bulk channel, so those counts stay ([09](../gateway/09-target-architecture.md#how-a-bot-meets-dab-robotstxt-and-the-edge)). Our judgement: G.
 
@@ -94,4 +98,6 @@ Direction A changes no practice, apart from asking Elsevier for figures on the P
 
 Direction C changes the most rows, because item pages, faceted search, harvesting, APIs and bulk downloads all come with the platform, and direction C changes the platform. Directions B, D and G change the defences, so that some bots get past allow-lists, challenges and rate limits. They differ in who decides which bots: the research federation under direction B, a sector operator such as SURF under direction D, and whether a bot checks in under direction G. Direction F changes rate limits too, though to slow bots down: large reusers outside its tier get a lower rate on the website, as at Wikimedia. For the Pure Portals every direction that acts on them needs Elsevier: A for the figures, B to admit registered clients, C through UKB and E for the TDM setting. Directions E and G are the only ones that change statements of rights, and with them the rights to use the content ([comparison](directions.md#comparison)).
 
-No cell says "lost". None of the directions changes availability ([comparison](directions.md#comparison)), so none takes a practice away from the people or bots who use it. Practices are lost under the decision Federation login, which shuts out people outside the academic federation, and in the end state selective supply, where content goes only to parties with an agreement ([where each decision leads](report.md#where-each-decision-leads)). Neither is one of the directions.
+Who does the work differs by direction. Under direction C it is the people who build the platforms, and under direction D the sector, which runs the shared edge. Under directions B and G it is mostly the repository teams, which change their own lists, challenges and limits, though the bulk channel of direction G is a shared service. Direction F needs the repository teams and the sector, and direction E needs the repository teams, the platforms, Elsevier and the sector.
+
+None of the directions changes availability ([comparison](directions.md#comparison)), so none takes a practice away from the people or bots who use it. Practices are lost under the decision Federation login, which shuts out people outside the academic federation, and in the end state selective supply, where content goes only to parties with an agreement ([where each decision leads](report.md#where-each-decision-leads)). Neither is one of the directions.
