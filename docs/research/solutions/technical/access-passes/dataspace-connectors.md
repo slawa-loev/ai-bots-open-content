@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights, service]
 side_effects: medium
 ---
 # Dataspace connectors (Dataspace Protocol and EDC)
@@ -63,6 +64,8 @@ It is built for business-to-business sharing, not for bots.
 **Undocumented.** Searched 2026-10-22.
 
 Acts on: no visitor. Two parties agree terms and the provider checks a signed agreement at transfer. It is built for business-to-business sharing, so it does not stop or change anyone who visits a repository.
+
+Openness: rights and service. Rights: the two parties agree terms for the data. Service: the provider checks a signed agreement before it transfers the data. Availability stays as it is.
 
 ## Incentives
 

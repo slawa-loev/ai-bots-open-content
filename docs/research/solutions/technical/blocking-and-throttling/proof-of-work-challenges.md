@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: stated
 acts_on: [naive, people]
+openness: [service]
 side_effects: medium
 ---
 # Proof-of-work challenges
@@ -33,6 +34,8 @@ Before the site answers, the visitor's browser must solve a small computing puzz
 **Stated.** Duke's library pilot reported Anubis blocked over 4 million unwanted requests a day, with about 12 reports of problems in one week, mostly from disabled cookies (via LWN[^lwn-anubis]; Duke's own report not opened). Long-term effect against scrapers is uncertain, per the same article. SourceHut later moved to another tool. No independent measurement found.
 
 Acts on: naive bots and people. Simple scrapers stop, but operators that run full browsers can pay the cost, so disguised bots are not stopped. People with cookies disabled, low-power devices, RSS readers and assistive tools are caught.
+
+Openness: service. A client must finish a computing task before the server answers it. Rights and availability stay as they are.
 
 ## Incentives
 

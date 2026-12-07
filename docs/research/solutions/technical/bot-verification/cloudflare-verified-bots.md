@@ -4,6 +4,7 @@ effort: config
 step: followed-by-bots
 effect: undocumented
 acts_on: [polite, disguised]
+openness: []
 side_effects: medium
 ---
 # Cloudflare verified bots (BotBase)
@@ -46,6 +47,8 @@ Site owners classify verified bots by behaviour (for example Search, Agent, Trai
 **Undocumented.** No independent measurement of how well the listing separates good from bad bots. Searched 2026-10-22.
 
 Acts on: polite bots and bots that disguise themselves. Operators that meet the two bars are listed and let through, and a breach removes a service from the allowlist, for example an IP set not used only by the service. Verification confirms the operator, not each end user.
+
+Openness: none. The listing only confirms who an operator is. Any limit comes from the blocking rule that uses the list.
 
 ## Incentives
 

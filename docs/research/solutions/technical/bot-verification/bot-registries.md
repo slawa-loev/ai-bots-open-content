@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: undocumented
 acts_on: [polite, disguised]
+openness: []
 side_effects: low
 ---
 # Bot registries
@@ -38,6 +39,8 @@ Two registries are in use:
 **Undocumented.** No measurement of how accurate either list is. Searched 2026-10-22.
 
 Acts on: polite bots and bots that disguise themselves. A host cross-checks a claimed identity against the list, so it can tell a bot that says who it is from an impostor using a listed bot's name. A list of names says nothing about behaviour.
+
+Openness: none. A list of names only helps check who a bot is. Any limit comes from the blocking rule that uses the list.
 
 ## Incentives
 

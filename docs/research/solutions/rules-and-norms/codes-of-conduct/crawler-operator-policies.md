@@ -4,6 +4,7 @@ effort: header
 step: followed-by-bots
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Crawler operator policies
@@ -51,6 +52,8 @@ Others in the same check:
 **Undocumented.** Not found beyond the study, which finds that AI crawlers follow robots.txt inconsistently.[^arxiv-robots]
 
 Acts on: polite bots. An operator that publishes a policy says who its crawlers are and which rules they follow.
+
+Openness: none. A policy says who an operator's crawlers are and which rules they follow, and it limits nothing itself.
 
 ## Incentives
 - **Hosts:** a clear name per purpose lets them block training and allow search.

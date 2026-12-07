@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: stated
 acts_on: [polite, disguised]
+openness: []
 side_effects: medium
 ---
 # Published IP ranges and reverse DNS
@@ -35,6 +36,8 @@ Neither method is cryptographic. Both link a request loosely to an operator.
 **Stated.** We found no count of spoofed requests. The closest public figure is Trakkr's[^trakkr] vendor data: 5.7% of checkable `GPTBot` requests failed verification (1 August to 14 October 2026), a different sample ([U43](../../../claims.md)). Also found: an OpenAI community thread[^openai-community] on stale GPTBot ranges and a June 2026 report of a spoofed OAI-SearchBot campaign, both anecdotal and not opened for this check.
 
 Acts on: polite bots and bots that disguise themselves. A request that claims to be a known crawler is checked against the operator's own ranges, so a real crawler can be told apart from an imitator. A check by range says nothing about behaviour or purpose.
+
+Openness: none. A check by range only shows whether a bot is who it claims to be. Any limit comes from the blocking rule that uses the identity.
 
 ## Incentives
 

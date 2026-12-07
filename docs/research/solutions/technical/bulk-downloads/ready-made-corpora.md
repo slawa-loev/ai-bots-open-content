@@ -4,6 +4,7 @@ effort: contract
 step: built
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Ready-made corpora
@@ -32,6 +33,8 @@ Researchers and non-profits have already built training corpora from text that i
 **Undocumented.** Searched 2026-10-22.
 
 Acts on: no visitor. A bot operator who takes one of these corpora does not need to crawl a repository, but we found no evidence on whether AI developers prefer them to crawling.
+
+Openness: none. A corpus adds a route to the content and limits nothing.
 
 ## Incentives
 

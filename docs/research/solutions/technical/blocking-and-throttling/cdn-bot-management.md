@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: shown
 acts_on: [polite, naive]
+openness: [service]
 side_effects: high
 ---
 # CDN bot management
@@ -35,6 +36,8 @@ A content delivery network (CDN) or web application firewall sits in front of th
 **Shown.** Read the Docs blocked all traffic from the bots that Cloudflare lists as AI crawlers, and bandwidth for its downloadable files fell by 75%, from about 800 GB to 200 GB a day (July 2024).[^rtd] Counter-example: at BMJ, Cloudflare blocking broke internal APIs, IP-based institutional access and proxies.[^mulvany]
 
 Acts on: polite bots and naive bots. Declared crawlers get blocked unless the host allow-lists them, and undeclared ones are caught by scoring. Residential proxies weaken scoring, so disguised bots are not reliably stopped.
+
+Openness: service. The edge blocks declared AI crawlers and bots caught by scoring, so the server answers fewer clients. Rights and availability stay as they are.
 
 ## Incentives
 

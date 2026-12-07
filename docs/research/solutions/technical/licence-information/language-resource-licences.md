@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: [people]
+openness: [rights]
 side_effects: low
 ---
 # Language resource licences
@@ -41,6 +42,8 @@ Licence schemes and helpers used for language data and text corpora.
 **Undocumented.** No source measures what these licences change. The audit above found the metadata inconsistent on popular dataset hosting sites.[^dpi]
 
 Acts on: people. The categories are human-facing and give users a one-glance answer. For restricted (RES) resources, users authenticate and send an application.
+
+Openness: rights. The licence categories set what users may do with a resource, and restricted ones need an application. The server still answers as before.
 
 ## Incentives
 

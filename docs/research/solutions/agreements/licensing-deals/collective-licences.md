@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # Collective licences
@@ -34,6 +35,8 @@ A collecting society or similar body licenses many rights holders' content for A
 **Undocumented.** We found no written source on whether it brings something back.
 
 Acts on: no visitor. A collective licence is a package that an AI developer takes, and the text says nothing about it changing what any group of visitors does.
+
+Openness: rights. A collective licence is a package of terms that an AI developer takes to use the content. The server still answers as before.
 
 ## Incentives
 - **Hosts:** income without negotiating each deal.

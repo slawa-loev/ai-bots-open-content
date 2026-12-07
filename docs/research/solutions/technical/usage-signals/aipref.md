@@ -4,6 +4,7 @@ effort: header
 step: specified
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # IETF aipref (Content-Usage)
@@ -56,6 +57,8 @@ Content-Usage: train-ai=n
 **Undocumented.** No source shows an effect.
 
 Acts on: none. No crawler was found that reads `Content-Usage`, so no visitor is stopped or changed by it yet.
+
+Openness: rights. The `Content-Usage` header states what use of the content is allowed. The server still answers as before.
 
 ## Incentives
 

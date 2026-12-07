@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # FAIR Signposting
@@ -34,6 +35,8 @@ Typed HTTP `Link` headers on a landing page: `license`, `describedby`, `cite-as`
 **Undocumented.** For the licence terms nothing in writing shows an effect: it points to a licence and metadata and does not say what use is allowed. For findability, the KonsortSWD report gives a rise of the GESIS FAIR score from 43% to 88%.[^konsortswd]
 
 Acts on: polite bots. It is built for harvesters, which read the headers to find the licence, the metadata and the files. No source says an AI crawler reads it.
+
+Openness: none. It points to the licence, the metadata and the files in headers, and it sets no terms and no limits.
 
 ## Incentives
 

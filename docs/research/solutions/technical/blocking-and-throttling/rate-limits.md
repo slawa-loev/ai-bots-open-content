@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: stated
 acts_on: [polite, naive, people]
+openness: [service]
 side_effects: medium
 ---
 # Rate limits
@@ -34,6 +35,8 @@ A host caps how many requests a client may make in a time window. Platforms ship
 **Stated.** Zenodo reports an average of about 180 requests per second across the platform, and peaks of 250 or more in working hours, from automated systems including AI harvesters (post of 28 January 2026). It says blocking and rate limiting alone are no longer enough.[^zenodo-jan] No before-and-after figures for the limits themselves.
 
 Acts on: polite bots, naive bots and people. Zenodo's limit applies to everyone, and a researcher's batch script hits the same limit as a bot. Honest users are caught too. Bots that rotate addresses stay under the cap, so disguised bots are not stopped.
+
+Openness: service. The server answers only up to a set number of requests, for bots and people alike. Rights and availability stay as they are.
 
 ## Incentives
 

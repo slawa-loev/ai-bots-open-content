@@ -4,6 +4,7 @@ effort: header
 step: built
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # CC Signals (the signal)
@@ -40,6 +41,8 @@ This file covers CC Signals as something a host publishes and a bot could read. 
 **Undocumented.** No source shows an effect.
 
 Acts on: none. No crawler operator was found that says it reads CC Signals, and CC reports that labs treat conditional requests as a refusal.
+
+Openness: rights. It states conditions on how the content may be used. The server still answers as before.
 
 ## Incentives
 

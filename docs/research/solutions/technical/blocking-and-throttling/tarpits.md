@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: undocumented
 acts_on: [naive]
+openness: [service]
 side_effects: medium
 ---
 # Tarpits
@@ -32,6 +33,8 @@ A tarpit serves a scraper an endless maze of generated pages, so it wastes time 
 **Undocumented.** The claim that it wastes scraper time and may poison data comes from tool descriptions. Cloudflare's launch post reports no measured results.[^kowatek]
 
 Acts on: naive bots. A site owner points scrapers at the maze after spotting them by behaviour or because they ignore robots.txt.
+
+Openness: service. Scrapers spotted by their behaviour are sent into a maze instead of getting the content. Rights and availability stay as they are.
 
 ## Incentives
 

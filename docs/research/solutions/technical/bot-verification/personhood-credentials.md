@@ -4,6 +4,7 @@ effort: service
 step: specified
 effect: undocumented
 acts_on: [naive, disguised, people]
+openness: []
 side_effects: high
 ---
 # Personhood credentials
@@ -49,6 +50,8 @@ It does not close [gap 3](../../../gap-analysis.md#the-gaps) on its own, because
 **Undocumented.** No use was found, so there is no result to report.
 
 Acts on naive and disguised bots, which cannot get a credential, and on people, who meet a step before they read.
+
+Openness: none. It only checks that a user is a person. Any limit comes from the blocking rule that uses the check.
 
 ## Incentives
 

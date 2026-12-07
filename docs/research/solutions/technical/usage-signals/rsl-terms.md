@@ -4,6 +4,7 @@ effort: header
 step: built
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # RSL as a terms vocabulary
@@ -57,6 +58,8 @@ How the terms work:
 **Undocumented.** No source shows an effect.
 
 Acts on: none. No AI company is named as reading RSL or calling a licence server.
+
+Openness: rights. It is a vocabulary for the terms of use of the content. The server still answers as before.
 
 ## RSL against ODRL
 

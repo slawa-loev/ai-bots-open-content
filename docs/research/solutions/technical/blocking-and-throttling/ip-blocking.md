@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: [naive]
+openness: [service]
 side_effects: high
 ---
 # IP blocking
@@ -33,6 +34,8 @@ A host blocks requests from address ranges that scrapers use, most often the ran
 **Undocumented.** It does not stop scrapers on residential proxies (see [README](README.md#analysis)).
 
 Acts on: naive bots that run from cloud address ranges. Scrapers that rotate cloud addresses are caught and those that use home connections are not.
+
+Openness: service. Requests from blocked address ranges get no answer. Rights and availability stay as they are.
 
 ## Incentives
 

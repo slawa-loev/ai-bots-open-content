@@ -23,7 +23,7 @@ def test_load_front_matter_and_body_returns_solution_with_parsed_facts(tmp_path:
     )
     assert s.problems == ["load"]
     assert (s.control, s.effort, s.step, s.side_effects) == ("host", "config", "built", "low")
-    assert (s.effect, s.acts_on) == ("stated", ["naive"])
+    assert (s.effect, s.acts_on, s.openness) == ("stated", ["naive"], ["service"])
 
 
 def test_load_file_without_front_matter_returns_nothing(tmp_path: Path) -> None:
@@ -215,6 +215,65 @@ def test_check_acts_on_plain_string_reports_it_is_not_a_list(tmp_path: Path) -> 
     assert errors == [f"{SOLUTION}:7: acts_on: 'naive' is not a list"]
 
 
+def test_check_missing_openness_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("openness: [service]\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:1: openness: missing"]
+
+
+def test_check_empty_openness_returns_no_errors(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[service]", "[]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
+def test_check_openness_unknown_kind_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[service]", "[service, layer]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:8: openness: 'layer' is not one of rights, availability, service"
+    ]
+
+
+def test_check_openness_plain_string_reports_it_is_not_a_list(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[service]", "service"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:8: openness: 'service' is not a list"]
+
+
+def test_check_openness_kind_without_glossary_entry_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(
+        tmp_path, readme=README.replace("- **Service.** How the repository answers requests.\n", "")
+    )
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:8: openness: 'service' has no glossary entry"]
+
+
 def test_check_old_effect_value_reports_field(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path, front=FRONT.replace("effect: stated", "effect: measured"))
@@ -258,7 +317,7 @@ def test_check_unknown_problem_anchor_reports_line(tmp_path: Path) -> None:
     errors = check(tmp_path)
 
     # Assert
-    assert errors == [f"{SOLUTION}:15: problem 'nothing' is not in problems.md"]
+    assert errors == [f"{SOLUTION}:16: problem 'nothing' is not in problems.md"]
 
 
 def test_check_tool_with_control_and_effort_returns_no_errors(tmp_path: Path) -> None:
@@ -291,6 +350,7 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Side effects",
         "Effect",
         "Acts on",
+        "Openness",
     ]
     assert g["Problems"]["load"] == ("Load", "The service slows down. It falls over, see cost.")
     assert g["Adoption"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")

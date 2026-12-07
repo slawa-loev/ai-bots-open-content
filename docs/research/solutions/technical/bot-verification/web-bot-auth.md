@@ -4,6 +4,7 @@ effort: service
 step: followed-by-bots
 effect: undocumented
 acts_on: [polite, disguised]
+openness: []
 side_effects: low
 ---
 # Web Bot Auth (signed requests)
@@ -51,6 +52,8 @@ It does not address the other parts of that problem. See Limits.
 **Undocumented.** No measurement of false accepts or rejects, or of spoofing against it, was found. Searched 2026-10-22.
 
 Acts on: polite bots and bots that disguise themselves. A signing crawler proves it is the real one, so a host can tell it from an imitator. A key and a domain cost nothing, so a signature alone earns no trust, and it says who a bot is, not whether it behaves.
+
+Openness: none. A signature only shows who a bot is. Any limit comes from the blocking rule that uses the identity.
 
 ### Who signs
 

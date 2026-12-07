@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: no-effect
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Data dumps
@@ -34,6 +35,8 @@ The host publishes the whole collection, or large parts of it, as files that any
 **No effect.** On its own, a dump did not stop scraping. Project Gutenberg's bulk files did not stop it: bots still make "a million requests". OAPEN was taken down "for a day or two" in 2025 by bots (Hellman[^hellman]). The only reported success, at Wikimedia, came together with blocking or a paid tier. See [README](README.md#analysis).
 
 Acts on: polite bots, the ones that choose to use the dump. Bots that already crawl the human site often keep doing so (Gutenberg).
+
+Openness: none. A dump adds a route to the content and limits nothing.
 
 ## Incentives
 

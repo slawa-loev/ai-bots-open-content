@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # GPT-NL compensation tracks
@@ -40,6 +41,8 @@ GPT-NL relies on opt-in agreements, not on the DSM Art. 3 and 4 exceptions. That
 **Undocumented.** Too early: revenue sharing starts when the model earns. No revenue or payout figures found (2026-10-22).
 
 Acts on: no visitor. Contributors agree terms with one model builder, and the scheme changes nothing for other bots.
+
+Openness: rights. Contributors grant one model builder the right to train on their content on agreed terms, with revenue shared when the model earns. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a choice between no compensation, a share and a fee, plus a licence discount (the model back at a lower price).

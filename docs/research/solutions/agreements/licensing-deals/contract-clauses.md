@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # "No AI training" contract clauses
@@ -30,6 +31,8 @@ A clause in a licence or service contract that bars the other party from using t
 **Undocumented.** Searched 2026-10-22: no study of whether the clauses change AI use. Libraries report them spreading (for example Elsevier ScienceDirect Freedom and Springer Compact deals, per a University of Turku page[^utu-ai]).
 
 Acts on: no visitor. A clause binds only those who signed the contract, and the text does not say which group of bots that is.
+
+Openness: rights. The clauses in a contract limit what those who signed it may do with the content with AI. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a legal ground to act on a breach.

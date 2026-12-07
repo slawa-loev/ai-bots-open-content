@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Hosting a mirror as give-back
@@ -31,6 +32,8 @@ A user gives back bandwidth and hosting in kind, by running a mirror of the data
 **Undocumented.** Not found: some mirrors are stale (Clarkson: "may have stale data as of 2026-03-13", per the mirrors page[^wmf-dumps]).
 
 Acts on: no visitor. A mirror is a second copy of the data on independent servers, and the page says nothing about it changing what any group of visitors does.
+
+Openness: none. A mirror adds a second copy of the data on independent servers and limits nothing.
 
 ## Incentives
 - **Hosts:** less download load on their own servers, and a copy that survives them.

@@ -4,6 +4,7 @@ effort: contract
 step: specified
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Creative Commons position
@@ -32,6 +33,8 @@ Earlier notes said CC calls restrictive licence changes "a premature overcorrect
 **Undocumented.** We found no written source on whether it helps with setting the rules.
 
 Acts on: no visitors. It is a position paper that asks AI developers for attribution and give-back as a norm, and it stops or changes no request.
+
+Openness: none. It is a position paper that asks for attribution and give-back as a norm, and it sets no terms and no limits.
 
 ## Incentives
 - **Hosts:** a way to ask for credit and contribution without closing access.

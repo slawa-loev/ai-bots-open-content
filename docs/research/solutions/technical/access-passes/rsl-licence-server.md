@@ -4,6 +4,7 @@ effort: service
 step: built
 effect: undocumented
 acts_on: [polite]
+openness: [rights, service]
 side_effects: medium
 ---
 # RSL licence server (Open License Protocol)
@@ -42,6 +43,8 @@ The content server expects `Authorization: License <token>`. It answers `401` (n
 **Undocumented.** The only direct evidence would be logs from a real host with an RSL file and a `License:` line, showing which crawlers fetch the file or call `/token`.
 
 Acts on: polite bots. Where a token is required, only a bot that says who it is and follows the rules will fetch one. A bot that ignores RSL meets no gate unless a CDN enforces one at the edge.
+
+Openness: rights and service. Rights: the licence terms say what a bot may do with the content. Service: where a token is required, the server answers only a bot that has fetched one. Availability stays as it is.
 
 ## Incentives
 

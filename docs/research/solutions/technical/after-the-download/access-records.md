@@ -4,6 +4,7 @@ effort: service
 step: built
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Access records
@@ -36,6 +37,8 @@ Records that prove later what was allowed, to whom, and under which terms. They 
 **Undocumented.** We found no written source on whether it gets rules followed in this setting. In principle a record can prove what was allowed, but not what the requester did.
 
 Acts on: no visitor. The data holder keeps the record, and a log proves what the holder allowed and told the requester.
+
+Openness: none. The data holder keeps a record of what it allowed, and the record limits nothing.
 
 ## Incentives
 - **Hosts:** a record that strengthens later disputes and complaints under the AI Act. Cost: Not found.

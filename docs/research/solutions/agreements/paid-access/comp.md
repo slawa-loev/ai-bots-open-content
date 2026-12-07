@@ -4,6 +4,7 @@ effort: service
 step: specified
 effect: undocumented
 acts_on: [polite]
+openness: [service]
 side_effects: low
 ---
 # IAB Tech Lab Content Monetization Protocols (CoMP)
@@ -30,6 +31,8 @@ A set of protocols from the IAB Tech Lab for "pay before you crawl". Publishers 
 **Undocumented.** We found no written source on whether it reduces cost.
 
 Acts on: bots that pay. The spec defines the requests a licensed AI system makes to a content owner. It does not block anything.
+
+Openness: service. The spec defines the requests a licensed AI system makes to a content owner, so answers go to bots that pay. It does not block anything. Rights and availability stay as they are.
 
 ## Incentives
 - **Hosts:** ad-funded publishers get a price list that AI systems are meant to follow.

@@ -119,7 +119,7 @@ Every solution file rates the solution on four steps. They are separate on purpo
 
 ## Fields the site reads
 
-The front matter of a solution file holds six fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
+The front matter of a solution file has seven fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
 
 ### Fields
 
@@ -130,6 +130,7 @@ The front matter of a solution file holds six fields that the generated site pag
 - **Side effects.** The harm the solution does to honest users, such as researchers' scripts.
 - **Effect.** Whether there is evidence that the solution reduces the problem it targets.
 - **Acts on.** Which visitors the solution stops or changes.
+- **Openness.** Which [kinds of openness](problems.md#kinds-of-openness-a-lens-not-a-problem) the solution limits or puts conditions on. Empty when it only measures, describes, or adds a route to the content.
 
 ### Control
 
@@ -173,6 +174,12 @@ The groups are defined by behaviour. Whether a visitor is welcome is a judgement
 - **Naive.** Bots that break the rules and do nothing to hide it. Researchers' own scripts are usually naive bots.
 - **Disguised.** Bots that break the rules and hide what they are, posing as a person with a browser or as a polite bot (a fake Googlebot, say).
 - **People.** Humans in browsers, including those with cookies off, assistive technology or old browsers.
+
+### Openness
+
+- **Rights.** What anyone may do with the content, as the licence or a reservation sets it.
+- **Availability.** Whether the content can be had somewhere: the repository, a mirror or a bulk channel.
+- **Service.** Whether the repository's server answers a given client, how fast, and who pays for it.
 
 ### Documented
 Each problem in [problems.md](problems.md) carries one of these tags in its line "Where it is documented", with a reason. The tag counts only what is written down: a publication, a ruling or a recorded measurement. A complaint from a repository team that nobody has written up doesn't count yet, and the tag says nothing about how common the problem is. The line ends with "Last checked" and a date: the most recent date on which a source behind the line was checked (the "Checked" date in the source's footnote, here or in the page the line links to). Other sources behind the line may have been checked earlier. The site marks the date as stale when it is more than six months old.

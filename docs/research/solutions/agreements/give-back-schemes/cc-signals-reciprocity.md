@@ -4,6 +4,7 @@ effort: contract
 step: built
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # CC Signals as a give-back scheme
@@ -31,6 +32,8 @@ A Creative Commons framework (not a licence), announced in June 2025[^cc-intro],
 **Undocumented.** In May 2026 CC said the framework was still in the design phase.[^cc-may-2026]
 
 Acts on: no visitor. It is a framework for what a user gives back (credit, contribution, openness) and changes no bot's request.
+
+Openness: rights. It sets what a user gives back (credit, contribution, openness) in return for using the content. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a way to ask for credit or contribution without a payment model. The values are close to those of the open-science sector.

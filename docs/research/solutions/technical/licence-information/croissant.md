@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Croissant and responsible-AI metadata
@@ -33,6 +34,8 @@ Croissant is a metadata format for machine-learning datasets. It extends schema.
 **Undocumented.** Nothing in writing shows an effect.
 
 Acts on: no visitor. We found no source that says a bot reads these fields.
+
+Openness: none. It describes a dataset in fields, and it sets no terms and no limits.
 
 ## Incentives
 

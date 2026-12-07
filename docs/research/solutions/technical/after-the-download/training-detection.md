@@ -4,6 +4,7 @@ effort: service
 step: built
 effect: no-effect
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Training detection
@@ -41,6 +42,8 @@ For training, attribution is a research problem. Influence methods such as TRAK 
 **No effect.** Membership inference is barely better than random on modern LLMs: on Pile-trained models from 160M to 12B parameters, attacks "barely outperform random guessing for most settings" (Duan et al., COLM 2024[^duan]). Dataset inference and data watermarks are stronger but have conditions.
 
 Acts on: no visitor. These methods examine trained models after release, and they say nothing about bot behaviour.
+
+Openness: none. These methods only examine trained models after release and limit nothing.
 
 ## Incentives
 - **Hosts:** evidence for complaints and legal claims. Data watermarks must be inserted before release, which changes the published data. Cost and take-up by hosts: Not found.

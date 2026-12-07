@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: stated
 acts_on: []
+openness: [rights, service]
 side_effects: medium
 ---
 # Use-condition matching (GA4GH DUO, Passports and DURI)
@@ -41,6 +42,8 @@ The DUO paper[^duo] (2021) says DUO is used to annotate over 200,000 datasets wo
 **Stated.** A Broad Institute study structured 118 of 123 data use letters (96%) with DUO terms (DUO paper[^duo]). That is a count of how much of the vocabulary fits real letters. It gives no figure for how often conditions are broken or checked. No measure of automatic matching in production.
 
 Acts on: no visitor on the open web. It matches a dataset's conditions against Visas held by researchers and projects, and it does not look at crawlers.
+
+Openness: rights and service. Rights: the conditions on a dataset limit what each approved researcher or project may do with the data. Service: the match decides who gets access. Availability stays as it is.
 
 ## Incentives
 

@@ -72,10 +72,16 @@ README = """# Research
 - **Disguised.** Bots that look like people.
 - **People.** Humans in browsers.
 
+### Openness
+
+- **Rights.** What a reuser may do with the content.
+- **Availability.** Whether the content can be had at all.
+- **Service.** How the repository answers requests.
+
 ## How to cite
 """
 
-FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\n---\n"
+FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\nopenness: [service]\n---\n"
 
 BODY = """# Rate limits
 

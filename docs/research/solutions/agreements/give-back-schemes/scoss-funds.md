@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # SCOSS and pooled funds
@@ -32,6 +33,8 @@ Invest in Open Infrastructure (IOI) runs coordinated funding, an annual State of
 **Undocumented.** The SCOSS page lists funding targets, not amounts raised.
 
 Acts on: no visitor. Institutions fund infrastructure, and no AI company pays into it.
+
+Openness: none. Institutions fund infrastructure, and the funding puts no condition on rights, availability or service.
 
 ## Incentives
 - **Hosts:** pooled, shared funding for infrastructure they depend on.

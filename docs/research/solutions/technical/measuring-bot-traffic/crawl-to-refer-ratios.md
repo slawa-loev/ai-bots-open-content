@@ -4,6 +4,7 @@ effort: service
 step: built
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Crawl-to-refer ratios
@@ -46,6 +47,8 @@ Later 2026 figures circulate on SEO and tech blogs. Their periods and values dis
 **Undocumented.** It describes the problem; it does not reduce it.
 
 Acts on: no visitors. A ratio is a published measure, and it stops or changes no request.
+
+Openness: none. A ratio only measures, and it limits nothing.
 
 ## Incentives
 - **Hosts:** a ratio gives a host a number for how little referral traffic AI platforms send back. Not found: evidence of hosts using it in negotiations.

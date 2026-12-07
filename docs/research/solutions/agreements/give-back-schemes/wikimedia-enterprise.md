@@ -4,6 +4,7 @@ effort: contract
 step: followed-by-bots
 effect: stated
 acts_on: [polite]
+openness: [service]
 side_effects: low
 ---
 # Wikimedia Enterprise
@@ -32,6 +33,8 @@ A paid service from the Wikimedia Foundation for big users of Wikipedia data. Th
 **Stated.** The Foundation says "it's working" and that Enterprise "has fully repaid its initial investment" (its own claim, 16 Jul 2026[^wmf-2026]). It reports no measured drop in scraping and no load figures. Wikimedia and Read the Docs (by blocking) are the only cases with reported success that were found.
 
 Acts on: bots that take the paid service. The nine named partners pay for the API, and the Foundation urges AI firms to stop scraping and use it. Whether scrapers that do not pay behave differently is not reported.
+
+Openness: service. Heavy machine use goes to a paid API, so who pays for the server's answers changes. Rights and availability stay as they are.
 
 ## Incentives
 - **Hosts:** money for the largest users, free access for everyone else.

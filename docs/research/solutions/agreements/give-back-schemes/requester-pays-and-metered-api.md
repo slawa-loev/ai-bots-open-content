@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [service]
 side_effects: medium
 ---
 # Requester pays and metered access
@@ -34,6 +35,8 @@ Two ways to make large users cover the cost they cause.
 **Undocumented.** We found no written source on whether it reduces cost.
 
 Acts on: no group by behaviour. Both charge whoever takes the bulk data or uses the keyed API, and the page does not say which kind of bot that is.
+
+Openness: service. Whoever takes the bulk data or uses the keyed API pays, so the server answers on a condition of payment. Rights and availability stay as they are.
 
 ## Incentives
 - **Hosts:** the cost moves to those who cause it, and open data stays free.

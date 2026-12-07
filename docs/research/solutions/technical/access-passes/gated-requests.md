@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: [people]
+openness: [service]
 side_effects: medium
 ---
 # Gated requests (request, review, download)
@@ -46,6 +47,8 @@ CLARIAH-NL, the Dutch part of CLARIN, uses the same SURFconext and SRAM login ra
 **Undocumented.** Searched 2026-10-22.
 
 Acts on: people. A person fills in a form and waits for approval before the download opens.
+
+Openness: service. A person fills in a form and waits for approval, so the repository answers only after approval. Rights and availability stay as they are.
 
 None of these hands out machine tokens. They all assume a human fills in a form. Approval opens a download for that person, not a credential a program can present.
 

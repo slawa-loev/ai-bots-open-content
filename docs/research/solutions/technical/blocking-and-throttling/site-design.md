@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Making the site cheaper to crawl
@@ -40,6 +41,8 @@ Instead of keeping bots out, the host changes the site so that each crawl costs 
 **Undocumented.** No measured result for these design changes found. Searched 2026-10-22. COAR's Dealing with Bots site says there is "no silver bullet".[^coar-dwb] Wikimedia's finding shows where the cost is (see Limits and side effects below).
 
 Acts on: polite bots. A well-behaved harvester needs fewer requests when the site offers cheaper routes. A bot that crawls HTML ignores a static export, so naive and disguised bots are not changed.
+
+Openness: none. It adds cheaper routes to the content, such as a static export, and limits nothing.
 
 ## Incentives
 

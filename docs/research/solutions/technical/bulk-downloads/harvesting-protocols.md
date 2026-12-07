@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Harvesting protocols
@@ -34,6 +35,8 @@ Protocols that let a harvester copy a repository's records or files in an orderl
 **Undocumented.** No evidence on bot load found. Searched 2026-10-22. The only data is on speed: in tests over 357 repositories OAI-PMH harvested 30-520 records/s and ResourceSync about 4 records/s with existing code (CORE, 2018, full paper not found).[^core-dumps]
 
 Acts on: polite bots. OAI-PMH is used by aggregators. Whether AI crawlers use any of these protocols: not found.
+
+Openness: none. These protocols add a route to the content and limit nothing.
 
 ## Incentives
 

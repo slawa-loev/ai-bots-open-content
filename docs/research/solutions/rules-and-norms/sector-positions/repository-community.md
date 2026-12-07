@@ -4,6 +4,7 @@ effort: config
 step: built
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Repository community: COAR
@@ -34,6 +35,8 @@ Repositories already swap blocking rules informally, an early form of a shared b
 **Undocumented.** We found no written source on whether it reduces load.
 
 Acts on: no visitors. The site is advice to hosts, and it stops or changes no request by itself.
+
+Openness: none. The site is advice to repositories, and it sets no terms and no limits by itself.
 
 ## Incentives
 - **Hosts:** a shared answer to a common load problem.

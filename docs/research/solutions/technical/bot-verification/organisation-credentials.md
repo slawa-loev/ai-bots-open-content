@@ -4,6 +4,7 @@ effort: service
 step: built
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Organisation credentials and research federation
@@ -38,6 +39,8 @@ Claims that matter legally and would ideally be checked by machine include: "thi
 **Undocumented.** Not found for bots. Searched 2026-10-22.
 
 Acts on: polite bots. A checked organisation lets a host tie a bot to an accountable party, but only a bot that holds a credential can be checked. Nobody issues credentials for a machine client today.
+
+Openness: none. A credential only ties a bot to an accountable party. Any limit comes from the blocking rule that uses the credential.
 
 ## Incentives
 

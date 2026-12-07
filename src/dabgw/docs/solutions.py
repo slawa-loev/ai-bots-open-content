@@ -2,8 +2,8 @@
 
 Run as ``python -m dabgw.docs.solutions docs``. A file is read when it starts with a ``---``
 YAML block. The block holds only judgements (``control``, ``effort``, ``step``, ``side_effects``,
-``effect``, ``acts_on`` and ``kind: tool`` for tools such as Peil). ``acts_on`` is a list that may
-be empty. Facts come from the body: the ``# `` title, the
+``effect``, ``acts_on``, ``openness`` and ``kind: tool`` for tools such as Peil). ``acts_on`` and
+``openness`` are lists that may be empty. Facts come from the body: the ``# `` title, the
 "Family:" link, the "Last checked:" (or "Date updated:") date and the problem links under
 "Problems it addresses" (anchors into ``research/problems.md``).
 
@@ -31,12 +31,14 @@ CHOICES = {
     "side_effects": ("low", "medium", "high"),
     "effect": ("undocumented", "stated", "shown", "no-effect"),
     "acts_on": ("polite", "naive", "disguised", "people"),
+    "openness": ("rights", "availability", "service"),
     "kind": ("solution", "tool"),
 }
 REQUIRED = {
-    "solution": ("control", "effort", "step", "side_effects", "effect", "acts_on"),
+    "solution": ("control", "effort", "step", "side_effects", "effect", "acts_on", "openness"),
     "tool": ("control", "effort"),
 }
+LISTS = ("acts_on", "openness")
 # Glossary group per field where it is not the field name capitalised.
 GROUPS = {"step": "Adoption"}
 ROWS = {
@@ -68,6 +70,7 @@ class Solution:
     side_effects: str = ""
     effect: str = ""
     acts_on: list[str] = field(default_factory=list)
+    openness: list[str] = field(default_factory=list)
     not_applicable: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
@@ -233,8 +236,8 @@ def _read(rel: str, text: str, gloss: Glossary) -> Solution | None:
     }
     s = Solution(rel, "", "", None, [])
     for k, v in front.items():
-        if k == "acts_on":
-            s.acts_on = [str(a) for a in v] if isinstance(v, list) else []
+        if k in LISTS:
+            setattr(s, k, [str(a) for a in v] if isinstance(v, list) else [])
         elif k in CHOICES:
             setattr(s, k, str(v))
     rows, problem_lines = _facts(s, body, offset)
@@ -260,8 +263,8 @@ def _errors(
     for name in REQUIRED[s.kind]:
         if name not in front:
             errors.append(f"{rel}:1: {name}: missing")
-        elif name == "acts_on":
-            errors += _acts_on_errors(rel, front[name], keys[name])
+        elif name in LISTS:
+            errors += _list_errors(rel, name, front[name], keys[name])
         elif (value := getattr(s, name)) not in CHOICES[name]:
             allowed = ", ".join(CHOICES[name])
             errors.append(f"{rel}:{keys[name]}: {name}: {value!r} is not one of {allowed}")
@@ -275,14 +278,14 @@ def _errors(
     return errors
 
 
-def _acts_on_errors(rel: str, value: object, line: int) -> list[str]:
+def _list_errors(rel: str, name: str, value: object, line: int) -> list[str]:
     if not isinstance(value, list):
-        return [f"{rel}:{line}: acts_on: {value!r} is not a list"]
-    allowed = ", ".join(CHOICES["acts_on"])
+        return [f"{rel}:{line}: {name}: {value!r} is not a list"]
+    allowed = ", ".join(CHOICES[name])
     return [
-        f"{rel}:{line}: acts_on: {v!r} is not one of {allowed}"
+        f"{rel}:{line}: {name}: {v!r} is not one of {allowed}"
         for v in value
-        if v not in CHOICES["acts_on"]
+        if v not in CHOICES[name]
     ]
 
 
@@ -290,7 +293,7 @@ def _gloss_errors(rel: str, s: Solution, keys: dict[str, int], gloss: Glossary) 
     errors = []
     for f in REQUIRED.get(s.kind, ()):
         known = gloss.get(GROUPS.get(f, f.replace("_", " ").capitalize()), {})
-        values = s.acts_on if f == "acts_on" else [getattr(s, f)]
+        values = getattr(s, f) if f in LISTS else [getattr(s, f)]
         errors += [
             f"{rel}:{keys[f]}: {f}: {v!r} has no glossary entry"
             for v in values

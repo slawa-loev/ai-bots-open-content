@@ -4,6 +4,7 @@ effort: header
 step: followed-by-bots
 effect: stated
 acts_on: [polite]
+openness: [rights, service]
 side_effects: low
 ---
 # robots.txt and AI crawler names
@@ -60,6 +61,8 @@ Google's page[^google-crawlers] calls `Google-Extended` "a standalone product to
 **Stated.** It stops the crawlers that read it and does not stop the others.
 
 Acts on: polite bots. Every crawler page read for this research names robots.txt user agents as the control, so the bots that say who they are and follow the rules are the ones it changes.
+
+Openness: rights and service. Rights: the file states which crawlers the owner allows to use the content. Service: it asks crawlers that read it to stay away from paths, though the server still answers those that do not. Availability stays as it is.
 
 ## Incentives
 

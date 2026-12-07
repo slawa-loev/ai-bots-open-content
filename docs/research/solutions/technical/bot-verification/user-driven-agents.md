@@ -4,6 +4,7 @@ effort: header
 step: followed-by-bots
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Telling user-driven agents from crawlers
@@ -45,6 +46,8 @@ The operator pages are Anthropic[^anthropic-bots], OpenAI[^openai-bots] and Perp
 **Undocumented.** No proof exists.
 
 Acts on: polite bots. Four operators publish separate user agents for fetches made for a user, so a host can tell these agents from crawlers. No protocol proves that a human asked for a given fetch.
+
+Openness: none. Separate user agents only let a repository tell these fetches from crawlers. Any limit comes from the blocking rule that uses the agent name.
 
 ## Incentives
 

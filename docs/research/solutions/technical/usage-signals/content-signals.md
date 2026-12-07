@@ -4,6 +4,7 @@ effort: header
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # Cloudflare Content Signals
@@ -45,6 +46,8 @@ Only the site-wide form is documented. The policy text[^cf-signals] says the sig
 **Undocumented.** No source shows an effect.
 
 Acts on: none. No crawler operator was found that says it reads the line, and Cloudflare itself says "Some companies might simply ignore them".
+
+Openness: rights. It states in a line which uses of the content the owner allows. The server still answers as before.
 
 ## Incentives
 

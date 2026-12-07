@@ -4,6 +4,7 @@ effort: service
 step: specified
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # COUNTER agent metrics
@@ -34,6 +35,8 @@ IRUS, the usage statistics service of Jisc for UK repositories, has a policy on 
 **Undocumented.** Searched 2026-10-22.
 
 Acts on: no visitors. It is the host's own reporting, and it counts agent use without stopping or changing any request.
+
+Openness: none. It only counts agent use, and it limits nothing.
 
 ## Incentives
 - **Hosts:** a repository gets numbers on agent use that it lacks today, and can report them in the format its funders and publishers already know. A repository sees user agents and IP addresses; per-client, per-purpose numbers need something that names the client, such as a token. Cost to hosts: Not found.

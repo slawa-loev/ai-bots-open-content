@@ -4,6 +4,7 @@ effort: header
 step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
+openness: [rights]
 side_effects: low
 ---
 # Minor conventions: ai.txt, llms.txt, noai tags and opt-out registries
@@ -41,6 +42,8 @@ Community conventions with no standard body behind them.
 **Undocumented.** No source shows an effect.
 
 Acts on: polite bots. Support for `noai` varies by crawler, so some bots that say who they are may follow it. For the other conventions no bot was found that reads them.
+
+Openness: rights. Conventions such as `noai` state a reservation on use of the content. The server still answers as before.
 
 ## Incentives
 

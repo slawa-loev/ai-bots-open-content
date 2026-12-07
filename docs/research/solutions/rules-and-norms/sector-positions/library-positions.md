@@ -4,6 +4,7 @@ effort: contract
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Library positions
@@ -35,6 +36,8 @@ What libraries and their bodies have said about AI access to their content and a
 **Undocumented.** We found no written source on whether it helps with setting the rules.
 
 Acts on: no visitors. It is a position on what libraries accept, and it stops or changes no request by itself.
+
+Openness: none. It is a position on what libraries accept, and it sets no terms and no limits.
 
 ## Incentives
 - **Hosts:** a shared position strengthens negotiations with publishers and sets a norm. For the KB, the split lets it supply GPT-NL and block others.

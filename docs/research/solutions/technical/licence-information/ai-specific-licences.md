@@ -4,6 +4,7 @@ effort: header
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # AI-specific licences
@@ -39,6 +40,8 @@ Licences written with model and dataset use in mind.
 **Undocumented.** Nothing in writing shows an effect. The clauses are not tracked: no tool checks whether behavioural-use clauses are followed.[^arxiv-behavioral-tracking]
 
 Acts on: no visitor. The clauses are licence text and nothing checks them.
+
+Openness: rights. The licences carry behavioural-use clauses that limit what a user may do with the content. The server still answers as before.
 
 ## Incentives
 

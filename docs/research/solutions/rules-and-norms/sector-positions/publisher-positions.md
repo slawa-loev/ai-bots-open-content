@@ -4,6 +4,7 @@ effort: contract
 step: specified
 effect: undocumented
 acts_on: []
+openness: []
 side_effects: low
 ---
 # Publisher positions
@@ -32,6 +33,8 @@ What the publishers' association STM has said about AI use of its members' conte
 **Undocumented.** We found no written source on whether it helps with setting the rules.
 
 Acts on: no visitors. It is a statement for licensing talks, and it stops or changes no request.
+
+Openness: none. It is a statement for licensing talks, and it sets no terms and no limits.
 
 ## Incentives
 - **Hosts (publishers):** a shared line in licensing talks, where the money in [publisher AI deals](../../agreements/licensing-deals/publisher-ai-deals.md) is at stake.

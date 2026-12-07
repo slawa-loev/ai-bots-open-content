@@ -4,6 +4,7 @@ effort: service
 step: used-by-hosts
 effect: undocumented
 acts_on: []
+openness: [rights]
 side_effects: low
 ---
 # Signals embedded in the file (IPTC and C2PA/CAWG)
@@ -37,6 +38,8 @@ Signals written inside the file, not at the server. They travel with a copy.
 **Undocumented.** No source shows an effect.
 
 Acts on: none. No bot was found that reads the signals inside a file, and Common Crawl says it does not currently detect C2PA.
+
+Openness: rights. It states inside a file what use of the content is allowed. The server still answers as before.
 
 ## Incentives
 

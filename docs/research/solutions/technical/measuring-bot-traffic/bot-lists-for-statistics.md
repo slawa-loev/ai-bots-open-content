@@ -4,6 +4,7 @@ effort: config
 step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
+openness: []
 side_effects: low
 ---
 # Bot lists for statistics
@@ -36,6 +37,8 @@ To count bot traffic, a host needs a list of which user agents and addresses are
 **Undocumented.** Lists catch declared bots; disguised bots are outside them.
 
 Acts on: polite bots. A list matches the names bots declare, so it recognises bots that say who they are.
+
+Openness: none. A list only helps to count bots, and it limits nothing.
 
 ## Incentives
 - **Hosts:** a ready list saves each host from keeping its own. Not found beyond that.
