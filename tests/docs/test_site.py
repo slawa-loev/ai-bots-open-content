@@ -554,6 +554,18 @@ def test_build_page_solutions_table_shows_effect_and_acts_on_with_tooltips(tmp_p
     assert 'term(label(a), "Acts on", a)' in html
 
 
+def test_build_page_solutions_table_shows_openness_with_tooltips(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'th("Openness", "openness")' in html
+    assert 'term(label(o), "Openness", o)' in html
+
+
 def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
@@ -583,6 +595,21 @@ def test_build_page_overview_gives_each_acts_on_group_its_own_bar_out_of_all(
     assert 'const ACTS_ON = ["polite", "naive", "disguised", "people"]' in html
     assert "A proposed solution can act on several groups" in html
     assert "Solutions by effect and by who they act on" not in html
+
+
+def test_build_page_overview_gives_each_openness_kind_its_own_bar_out_of_all(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'const OPENNESS = ["rights", "availability", "service"]' in html
+    assert "Proposed solutions by what they limit" in html
+    assert "none, they only measure, describe or add a route" in html
 
 
 def test_build_page_solutions_table_shows_empty_acts_on_as_muted_none(tmp_path: Path) -> None:

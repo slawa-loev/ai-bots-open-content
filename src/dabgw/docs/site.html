@@ -184,7 +184,8 @@ const CONTROLS = ["host", "vendor", "needs-bots"];
 // Strongest evidence first; the README glossary defines each value.
 const EFFECTS = ["shown", "stated", "no-effect", "undocumented"];
 const ACTS_ON = ["polite", "naive", "disguised", "people"];
-const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Adoption", "Side effects", "Effect", "Acts on", "Documented"];
+const OPENNESS = ["rights", "availability", "service"];
+const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Adoption", "Side effects", "Effect", "Acts on", "Openness", "Documented"];
 // Effect values that count as evidence it helps, strongest first, and how sentences and legends say each value.
 const HELPS = ["shown", "stated"];
 // Effect values that get a tag in the matrix, strongest first; undocumented gets none.
@@ -340,10 +341,11 @@ function hostLens() {
       h("p", {}, filter.step ? [rows.length + " of " + inView.length + " proposed solutions at ", term(label(filter.step), "Adoption", filter.step), ". Press its segment again to show all."] : inView.length + " proposed solutions in view, by adoption step."),
       stepBar(counts, "proposed solutions", "Proposed solutions in view", i => { const step = STEPS[i], on = filter.step === step;
         return {pressed: on, hint: on ? "Press to show all." : "Press to show only these.", press: () => { filter.step = on ? null : step; render(); }}; }), stepLegend(counts)),
-    h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Proposed solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Last checked"))),
+    h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Proposed solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Openness", "openness"), th("Last checked"))),
       h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, link(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
         cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(s.effort, "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)),
         cell("Effect", term(label(s.effect), "Effect", s.effect)), cell("Acts on", s.acts_on.length ? s.acts_on.flatMap((a, i) => [i ? ", " : "", term(label(a), "Acts on", a)]) : h("span", {class: "tag"}, "none")),
+        cell("Openness", s.openness.length ? s.openness.flatMap((o, i) => [i ? ", " : "", term(label(o), "Openness", o)]) : h("span", {class: "tag"}, "none")),
         cell("Last checked", date(s))))))),
     rows.length ? null : unaddressed
       ? h("p", {}, "No proposed solution in the research addresses this yet. ", h("a", {href: D.problems + "#" + filter.problem}, "Read about " + names[filter.problem]), ".")
@@ -422,7 +424,14 @@ function groupLens() {
   const goTo = id => [...document.querySelectorAll('[data-problem="' + CSS.escape(id) + '"]')].find(e => e.offsetParent)?.scrollIntoView({block: "center"});
   // Overview: one line counting each problem once at its strongest evidence of effect, naming those with no
   // proposed solution as links to their rows; then per control a stacked bar of its proposed solutions by step,
-  // sized against the largest control, with the total after it; then the effect and acts-on bars.
+  // sized against the largest control, with the total after it; then the effect, acts-on and openness bars.
+  // One bar per value of a list field, each out of all proposed solutions, then one for those with an empty list.
+  const shareBars = (field, group, values, noneText) =>
+    [...values.map(v => [term(label(v), group, v), label(v), solutions.filter(s => s[field].includes(v)).length]),
+      ["none", noneText, solutions.filter(s => !s[field].length).length]].map(([name, text, n]) =>
+      h("div", {class: "crow"}, name, h("div", {style: "width:" + 100 * n / solutions.length + "%"},
+        h("div", {class: "bar"}, h("span", {role: "img", title: text + ": " + share(n, solutions.length), "aria-label": text + ": " + share(n, solutions.length), style: "background:var(--st2)"}))),
+        h("b", {class: "n"}, String(n))));
   const overview = () => {
     const ev = problems.map(p => strongest(p.id)), none = problems.filter(p => best(p.id) < 0);
     const n = e => ev.filter(x => x === e).length, untested = problems.length - n("shown") - n("stated") - none.length;
@@ -450,12 +459,11 @@ function groupLens() {
       h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e)))),
       h("h3", {style: "margin-top:14px"}, "Proposed solutions by who they act on"),
       h("p", {}, "Each bar is out of all " + total + " proposed solutions. A proposed solution can act on several groups, so the bars add up to more."),
-      [...ACTS_ON.map(a => [term(label(a), "Acts on", a), label(a), solutions.filter(s => s.acts_on.includes(a)).length]),
-        ["none", "none, such as contracts and licence terms", solutions.filter(s => !s.acts_on.length).length]].map(([name, text, n]) =>
-        h("div", {class: "crow"}, name, h("div", {style: "width:" + 100 * n / solutions.length + "%"},
-          h("div", {class: "bar"}, h("span", {role: "img", title: text + ": " + share(n, solutions.length), "aria-label": text + ": " + share(n, solutions.length), style: "background:var(--st2)"}))),
-          h("b", {class: "n"}, String(n)))),
-      h("p", {}, "Control, adoption and acts on are the author's ", term("judgement", "Fields", "judgement"), "."));
+      shareBars("acts_on", "Acts on", ACTS_ON, "none, such as contracts and licence terms"),
+      h("h3", {style: "margin-top:14px"}, "Proposed solutions by what they limit"),
+      h("p", {}, "Each bar is out of all " + total + " proposed solutions. A proposed solution can limit more than one ", term("kind of openness", "Fields", "openness"), ", so the bars add up to more."),
+      shareBars("openness", "Openness", OPENNESS, "none, they only measure, describe or add a route"),
+      h("p", {}, "Control, adoption, acts on and openness are the author's ", term("judgement", "Fields", "judgement"), "."));
   };
   const noSolution = id => best(id) < 0 ? h("span", {class: "badge"}, h("span", {class: "gap"}, "no proposed solution")) : null;
   // Phones: one block per problem, listing only the families that address it (the matrix is hidden below 600 px).
