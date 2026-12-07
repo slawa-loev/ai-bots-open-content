@@ -287,7 +287,7 @@ def test_build_problem_evidence_tag_embeds_key_label_reason_date_and_stale(tmp_p
     problems.write_text(
         problems.read_text().replace(
             "**Who has it.** Hosts.",
-            "**Who has it.** Hosts.\n\n**Where it is documented.** Not documented. No case shown. Last checked 2026-01-02.",
+            "**Who has it.** Hosts.\n\n- **Where it is documented.** Not documented. No case shown. Last checked 2026-01-02.",
         )
     )
 

@@ -1,6 +1,6 @@
 # EU data laws: Data Act and Data Governance Act
 
-**This is not legal advice.** Last checked: 2026-10-22.
+This is not legal advice. Last checked: 2026-10-22.
 
 Neither the Data Act nor the Data Governance Act (DGA) has rules about AI training. They matter for how a go-between that connects data holders and data users could be set up.
 

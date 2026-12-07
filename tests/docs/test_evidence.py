@@ -3,7 +3,7 @@ from pathlib import Path
 
 from dabgw.docs.evidence import check, load
 
-TAG = "**Where it is documented.** {} A reason. Last checked 2026-10-22."
+TAG = "- **Where it is documented.** {} A reason. Last checked 2026-10-22."
 PROBLEMS = """# Problems
 
 ## Incentives: a lens, not a problem
@@ -105,7 +105,9 @@ def test_load_returns_tag_key_and_reason_by_anchor(tmp_path: Path) -> None:
 
 def test_check_tag_without_date_reports_the_problem(tmp_path: Path) -> None:
     # Arrange
-    write(tmp_path, "**Where it is documented.** Not documented. A reason.", tag("Not documented."))
+    write(
+        tmp_path, "- **Where it is documented.** Not documented. A reason.", tag("Not documented.")
+    )
 
     # Act
     errors = check(tmp_path)

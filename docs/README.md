@@ -6,7 +6,7 @@ This folder holds four parts, in the order the working group needs them.
 
 | Folder | What it holds | State |
 |--------|---------------|-------|
-| [report/](report/report.md) | The report for the working group on the challenges bots pose to open content and open science practices, and the [directions](report/directions.md) it compares | Live |
+| [report/](report/report.md) | The report for the working group on the challenges bots pose to open content and open science practices, the [directions](report/directions.md) it compares, and the [scenarios](report/scenarios-from-research.md) drawn from the research | Live |
 | [research/](research/README.md) | Problems bots cause for repositories, the solutions that exist and who uses them, the Dutch and EU context, and [claims not yet verified](research/claims.md) | Live |
 | [peil/](peil/README.md) | Peil, a kit that repository teams run on their own access logs to see which bots visit and how they behave | Built in part |
 | [gateway/](gateway/README.md) | The DAB gateway: design, proof of concept and what it showed | Built, on hold |

@@ -34,13 +34,19 @@ ODRL is a policy language, not a solution a host adopts on its own. It sits behi
 
 ## Analysis
 
-**What is the effect?** For people, the fields give a human or a registry an answer. For AI use, there is no evidence of an effect. GLAM-E Lab (June 2025) found no sign that bots behave differently for openly licensed collections.[^glame] The Data Provenance Initiative audited more than 1,800 text datasets and reports licence omission of 70%+ and error rates of 50%+ on popular hosting sites.[^dpi]
+### What is the effect?
 
-**Who uses it?** Registries, repositories and conferences, by norm or rule. Whether bots read it: no source says so (source not found).
+For people, the fields give a human or a registry an answer. For AI use, there is no evidence of an effect. GLAM-E Lab (June 2025) found no sign that bots behave differently for openly licensed collections.[^glame] The Data Provenance Initiative audited more than 1,800 text datasets and reports licence omission of 70%+ and error rates of 50%+ on popular hosting sites.[^dpi]
 
-**Incentives.** For hosts, licence fields are part of ordinary metadata. Crossref's TDM click-through shows the limit of better technology without demand: only 2 publishers kept using it and fewer than 300 tokens were issued.[^crossref-tdm]
+### Who uses it?
 
-**What is missing.**
+Registries, repositories and conferences, by norm or rule. Whether bots read it: no source says so (source not found).
+
+### Incentives
+
+For hosts, licence fields are part of ordinary metadata. Crossref's TDM click-through shows the limit of better technology without demand: only 2 publishers kept using it and fewer than 300 tokens were issued.[^crossref-tdm]
+
+### What is missing
 
 - Licence codes do not say what AI use is allowed, so a tool must map a code to a policy.
 - Some sites link their own code lists, not SPDX.[^etsin]

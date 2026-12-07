@@ -72,7 +72,7 @@ Once a model has been trained, revoking a licence cannot be turned into a checke
 
 ## Analysis
 - **What is the effect?** For the gate and for TRE-only access, yes. For use after release, no technical method found stops an unwilling trainer.[^duan][^ertan][^edc-patterns] After-the-fact detection is a deterrent and a source of evidence, not a control a host can promise.
-- **Who uses it?** TREs and dataspaces are used for sensitive data among cooperating partners.[^sane][^connector-survey] Use for open content: Not found.[^no-open-content-use]
+- **Who uses it?** TREs and dataspaces are used for sensitive data among cooperating partners.[^sane][^connector-survey] We found no use for open content (searched 2026-10-22).
 - **Do bots follow it?** Not applicable. These measures do not rely on bots following a rule.
 - **Incentives:** hosts get evidence and, with TREs, control. For bot operators: Not found. The host side is a judgement, not a measurement.
 - **What is missing:** a credible way to enforce "no training" outside a TRE, and checks on exported models.
@@ -105,4 +105,3 @@ Directions across families are compared in [directions](../../../../report/direc
 [^rekor]: [Sigstore docs, logging overview](https://docs.sigstore.dev/logging/overview/). Primary. Checked 2026-10-22.
 [^kantara]: [Kantara Initiative, Consent Receipt Specification 1.0](https://kantarainitiative.org/kantara-initiative-releases-first-open-global-consent-receipt-specification/). Primary. Checked 2026-10-02, not rechecked.
 [^trak]: [Park et al., "TRAK: Attributing Model Behavior at Scale", ICML 2023](https://arxiv.org/pdf/2303.14186). Study. Checked 2026-10-02, not rechecked.
-[^no-open-content-use]: Not found. Searched 2026-10-22. Recorded in [Usage control](usage-control.md).

@@ -1,6 +1,6 @@
 # Claims not yet verified
 
-Date updated: 2026-12-04
+Date updated: 2026-12-07
 
 This list holds the claims in the research and review docs that are not yet checked, or were checked and changed. Check the open ones before the report is final. Until 2026-12-01 the list was part of [doc 11](../gateway/11-open-questions-risks-and-decisions.md). U-numbers stay the same, because other docs refer to them. Some numbers are missing: those rows made claims about named organisations that no public source could confirm, and were removed.
 
@@ -55,7 +55,7 @@ This list holds the claims in the research and review docs that are not yet chec
 | U57 | Italian Garante note of 20 May 2024 and the Dutch AP page on scraping | Partly checked | personal data (not cited) | 2026-12-01: the Garante note of 20 May 2024 is confirmed on the Garante's site. The AP guidance PDF still returns 403; only a secondary summary was read |
 | U58 | EDPB Guidelines 03/2026 on web scraping in the context of generative AI: status and content | Partly checked | not cited yet | 2026-12-04: the EDPB page[^edpb-scraping] shows a public consultation from 8 July to 30 October 2026, so it is closed. The final text was not found. The guidelines were not read |
 | U60 | TDMRep is published by 28 of 7,282 observed hosts (September 2026) and 11 of 735 publishers | Partly checked | not cited yet | 2026-12-01: the first figure is the title of issue 62 in the W3C TDMRep group[^tdmrep-cg-activity]; its method was not read. The second is IPTC Metawatch[^iptc-metawatch-tdmrep], undated |
-| U61 | The Advocate General in C-250/25 advises that the questions on training are inadmissible | Checked | not cited yet | 2026-12-04: IPKat[^ipkat-like] (secondary) quotes the Opinion of 3 November 2026: the Advocate General proposes that the Court declares inadmissible the questions on training the model. He treats them as hypothetical and proposes to answer the questions on the chatbot's displayed responses. The Opinion itself was not read |
+| U61 | The Advocate General in C-250/25 advises that the questions on training are inadmissible | Checked | case law | 2026-12-04: IPKat[^ipkat-like] (secondary) quotes the Opinion of 3 November 2026: the Advocate General proposes that the Court declares inadmissible the questions on training the model. He treats them as hypothetical and proposes to answer the questions on the chatbot's displayed responses. The Opinion itself was not read |
 | U62 | Operators honour the signals they say they honour (robots.txt; Anthropic's aipref signal, U13) | Open | not cited yet | A stated commitment is not proof, and nobody has tested it. Access logs of hosts that set the signals can test it ([measuring bot traffic](solutions/technical/measuring-bot-traffic/README.md)) |
 
 [^cf-block-ai]: [Block AI bots (Cloudflare docs)](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots). Primary. Checked 2026-12-01.

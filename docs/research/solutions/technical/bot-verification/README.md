@@ -4,7 +4,7 @@ Category: [Technical](../README.md) · Last checked: 2026-10-22
 
 ## What this family does
 
-It answers one question for a host: is this request from who it says it is, and who answers for it? Every term, signal and licence a host publishes assumes the reader is who it claims to be. That fails today: a user agent is a string anyone can send. Cloudflare saw Perplexity switch to an undeclared browser user agent and rotate IP addresses outside its published ranges (Cloudflare, 4 August 2025).[^cf-perplexity] Hellman saw bots send "randomly generated user-agent strings".[^hellman] A figure of 308 spoofed `GPTBot` requests out of 547 in earlier notes has no source (source not found; see [ip-ranges-and-reverse-dns.md](ip-ranges-and-reverse-dns.md)).[^gptbot-308]
+It answers one question for a host: is this request from who it says it is, and who answers for it? Every term, signal and licence a host publishes assumes the reader is who it claims to be. That fails today: a user agent is a string anyone can send. Cloudflare saw Perplexity switch to an undeclared browser user agent and rotate IP addresses outside its published ranges (Cloudflare, 4 August 2025).[^cf-perplexity] Hellman saw bots send "randomly generated user-agent strings".[^hellman] A figure of 308 spoofed `GPTBot` requests out of 547 in earlier notes has no source (we searched on 2026-10-22 and found none; see [ip-ranges-and-reverse-dns.md](ip-ranges-and-reverse-dns.md)).
 
 Identity splits into three questions, plus a fourth that nobody has an answer for:
 
@@ -25,24 +25,33 @@ Identity splits into three questions, plus a fourth that nobody has an answer fo
 | [Cloudflare verified bots](cloudflare-verified-bots.md) | Knowing who is there, [getting rules followed](../../../problems.md#getting-rules-followed) | Followed by bots (they say so; used by hosts as a vendor feature) | Cloudflare customers |
 | [User-driven agents](user-driven-agents.md) | Knowing who is there, [setting the rules](../../../problems.md#setting-the-rules) | Followed by bots (they say so, disputed; separate user agents) | Anthropic,[^anthropic-bots] OpenAI,[^openai-bots] Perplexity,[^perplexity-bots] Meta[^meta-crawlers] |
 | [Organisation credentials](organisation-credentials.md) | Knowing who is there | Specified (building blocks); built for people only | Research and education federation, for people[^sram][^edugain] |
+| [Personhood credentials](personhood-credentials.md) | [Load](../../../problems.md#load), Knowing who is there | Specified in part (Privacy Pass); proof of personhood is a proposal | Not found |
 
 ## Analysis
 
-**What is the effect?** Signing is the only cryptographic check. It is final at the HTTP layer (RFC 9421),[^rfc9421] a draft at the protocol layer,[^ietf-httpsig] and checked at three big edge vendors (Cloudflare, AWS WAF, Akamai).[^cf-signed-agents][^aws-waf][^akamai] IP ranges and registries are what most hosts use today (source not found), and both are weak. The second point is a judgement based on anecdotal evidence, not a measurement.
+### What is the effect?
 
-**By choice or by default.** Signature checking at Cloudflare, AWS and Akamai is a CDN feature. Whether hosts switch it on was not stated.[^cf-signed-agents][^aws-waf][^akamai] Registries are run by companies,[^known-agents][^cf-verified] so "known good" is a vendor's call.
+Signing is the only cryptographic check. It is final at the HTTP layer (RFC 9421),[^rfc9421] a draft at the protocol layer,[^ietf-httpsig] and checked at three big edge vendors (Cloudflare, AWS WAF, Akamai).[^cf-signed-agents][^aws-waf][^akamai] IP ranges and registries are what most hosts use today (source not found), and both are weak. The second point is a judgement based on anecdotal evidence, not a measurement.
 
-**Do bots take part?** A few operators sign some traffic: Google-Agent (a subset),[^google-wba] the ChatGPT agent, and platforms Cloudflare lists as signed agents.[^cf-signed-agents] Googlebot and GPTBot do not sign, as far as was found.[^google-wba][^openai-bots]
+### By choice or by default
 
-**Incentives.** Hosts want to count and limit per operator. Operators that act for many users have a reason to sign, because Cloudflare presents signing as the way to be told apart from scrapers.[^cf-signed-agents] Mass crawlers have no stated reason yet.
+Signature checking at Cloudflare, AWS and Akamai is a CDN feature. Whether hosts switch it on was not stated.[^cf-signed-agents][^aws-waf][^akamai] Registries are run by companies,[^known-agents][^cf-verified] so "known good" is a vendor's call.
 
-**What is missing.**
+### Do bots take part?
+
+A few operators sign some traffic: Google-Agent (a subset),[^google-wba] the ChatGPT agent, and platforms Cloudflare lists as signed agents.[^cf-signed-agents] Googlebot and GPTBot do not sign, as far as was found.[^google-wba][^openai-bots]
+
+### Incentives
+
+Hosts want to count and limit per operator. Operators that act for many users have a reason to sign, because Cloudflare presents signing as the way to be told apart from scrapers.[^cf-signed-agents] Mass crawlers have no stated reason yet.
+
+### What is missing
 
 1. No standard ties "this signed request" to "this purpose" and "this accountable organisation" in one artefact.
-2. No SRAM flow lets a researcher register a crawler or pipeline as a machine client. No AARC guideline on non-human identities was found (an unverified absence).[^aarc]
+2. No SRAM flow lets a researcher register a crawler or pipeline as a machine client. We found no AARC guideline on non-human identities in the AARC guidelines index[^aarc] (searched 2026-10-02; an unverified absence).
 3. Nobody issues credentials for "research organisation" or "GPAI signatory". This is a judgement from the October 2026 survey, not a sourced finding.
 4. No proof that "a human asked".[^privacy-pass] Operators disagree on whether user-driven agents must respect robots.txt.[^anthropic-bots][^openai-bots][^perplexity-bots][^meta-crawlers]
-5. Known-bot registries are run by companies.[^known-agents][^cf-verified] There is no neutral community registry (an unverified absence).[^coar-registry]
+5. Known-bot registries are run by companies.[^known-agents][^cf-verified] We found no neutral community registry (searched October 2026; an unverified absence).
 
 ### What each mechanism proves
 
@@ -60,7 +69,7 @@ The ratings are a judgement made for this research from the survey of 2026-10-06
 
 ## Side notes on building blocks
 
-**HTTP Message Signatures (RFC 9421).** The standard way to sign parts of an HTTP request: a `Signature-Input` header says what is covered, a `Signature` header carries the signature, and the key is found by key ID. [Web Bot Auth](web-bot-auth.md) is a profile of it for bots. Other uses of the same standard are outside this research. See RFC 9421.[^rfc9421]
+HTTP Message Signatures (RFC 9421) is the standard way to sign parts of an HTTP request: a `Signature-Input` header says what is covered, a `Signature` header carries the signature, and the key is found by key ID. [Web Bot Auth](web-bot-auth.md) is a profile of it for bots. Other uses of the same standard are outside this research. See RFC 9421.[^rfc9421]
 
 ## For the gateway
 
@@ -81,7 +90,6 @@ Directions across families are compared in [directions](../../../../report/direc
 
 [^cf-perplexity]: [Perplexity is using stealth, undeclared crawlers to evade website no-crawl directives (Cloudflare, 4 August 2025)](https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/). Primary. Checked 2026-10-22.
 [^hellman]: [AI bots are destroying Open Access (Go To Hellman, 21 March 2025)](https://go-to-hellman.blogspot.com/2025/03/ai-bots-are-destroying-open-access.html?m=1). Secondary. Checked 2026-10-22.
-[^gptbot-308]: Not found. Searched 2026-10-22. Recorded in [Published IP ranges and reverse DNS](ip-ranges-and-reverse-dns.md).
 [^rfc9421]: [RFC 9421, HTTP Message Signatures](https://datatracker.ietf.org/doc/html/rfc9421). Primary. Checked 2026-10-02, not rechecked.
 [^ietf-httpsig]: [draft-ietf-webbotauth-httpsig-protocol-00](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/00/). Primary. Checked 2026-10-22.
 [^cf-signed-agents]: [The age of agents: cryptographically recognizing agent traffic (Cloudflare blog, 28 Aug 2025)](https://blog.cloudflare.com/signed-agents/). Primary. Checked 2026-10-22.
@@ -97,5 +105,4 @@ Directions across families are compared in [directions](../../../../report/direc
 [^sram]: [APIs and tokens (SURF IAM knowledge base)](https://servicedesk.surf.nl/wiki/spaces/IAM/pages/74227815/APIs+and+tokens). Primary. Checked 2026-10-02, not rechecked.
 [^edugain]: [eduGAIN report, 6 Oct 2025 (GÉANT mailing list)](https://lists.geant.org/sympa/arc/edugain-discuss/2025-10/msg00000/eduGAIN-report-20251006.pdf). Primary. Seen in search results 2026-10-22, not opened.
 [^privacy-pass]: [RFC 9576, The Privacy Pass Architecture](https://www.rfc-editor.org/info/rfc9576/). Primary. Checked 2026-10-02, not rechecked.
-[^aarc]: Not found. Searched 2026-10-02 in the [AARC guidelines index](https://aarc-community.org/guidelines/). Recorded in [Organisation credentials and research federation](organisation-credentials.md).
-[^coar-registry]: Not found. Searched October 2026. Recorded in [Bot registries](bot-registries.md).
+[^aarc]: [AARC Guidelines index](https://aarc-community.org/guidelines/). Primary. Checked 2026-10-02, not rechecked.

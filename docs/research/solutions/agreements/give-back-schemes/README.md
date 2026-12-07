@@ -17,10 +17,10 @@ Give-back schemes say what a user returns for using open content: money, credit,
 
 ## Analysis
 - **Who uses it.** All by choice of the host or model builder. None is a default set by a vendor. Only Wikimedia shows paying AI customers (Amazon, Google, Meta, Microsoft, Mistral, Perplexity and others, January 2026).[^register]
-- **Do bots follow it?** Only where the bot operator is a party: GPT-NL's contributors and Wikimedia Enterprise customers. No evidence that any crawler reads CC Signals (checked 2026-10-22 against operator pages).[^cc-bots-not-found] CC Signals is still in design and pilot.[^cc-may-2026]
-- **What is the effect?** GPT-NL has not yet paid out and no revenue figures were found.[^gptnl-no-revenue] Wikimedia says Enterprise has repaid its investment and is "working", but reports no measured drop in scraping (its own claims, July 2026).[^wmf-2026]
+- **Do bots follow it?** Only where the bot operator is a party: GPT-NL's contributors and Wikimedia Enterprise customers. No evidence that any crawler reads CC Signals (checked 2026-10-22 against operator pages). CC Signals is still in design and pilot.[^cc-may-2026]
+- **What is the effect?** GPT-NL has not yet paid out and we found no revenue figures (searched 2026-10-22). Wikimedia says Enterprise has repaid its investment and is "working", but reports no measured drop in scraping (its own claims, July 2026).[^wmf-2026]
 - **Incentives.** Hosts want money or credit. Operators give back where it buys service (Wikimedia) or clean data (GPT-NL). A share of net revenue only pays if the model earns.[^annex6] This is a judgement, not a measurement.
-- **Missing.** A way for a host to ask for credit or contribution that any bot can read and that can be checked. RSL has `attribution` and `contribution` types[^rsl] and CC Signals names the same ideas;[^cc-intro] neither is shown to be followed.[^rsl-bots-not-found]
+- **Missing.** A way for a host to ask for credit or contribution that any bot can read and that can be checked. RSL has `attribution` and `contribution` types[^rsl] and CC Signals names the same ideas;[^cc-intro] we found no sign that either is followed (searched 2026-10-22).
 
 ## For the gateway
 Give-back is configurable per provider and collection: free, attribution, contribution, fee or in kind. It is recorded in the ledger and buys no rights and no technical advantage ([doc 09](../../../../gateway/09-target-architecture.md)). Research organisations under DSM Art. 3 need no give-back, because their right does not depend on it (Art. 7). Contribution scales with volume. SURF's channel costs can be covered by give-back or by making the largest downloaders pay transfer costs, as arXiv does.
@@ -40,6 +40,3 @@ Give-back is configurable per provider and collection: free, attribution, contri
 [^wmf-2026]: [The cost of 'free': How Wikimedia Enterprise protects Wikipedia in the AI era (Wikimedia Foundation, 16 Jul 2026)](https://wikimediafoundation.org/news/2026/07/16/wikimedia-enterprise-protecting-wikipedia-ai/). Primary. Checked 2026-10-22.
 [^annex6]: [Annex 6 Revenue Sharing Mechanism (GPT-NL)](https://gpt-nl.nl/publish/pages/7064/annex_6_revenue_sharing_mechanism.pdf). Primary. Checked 2026-10-02, not rechecked.
 [^rsl]: [Really Simple Licensing (RSL) 1.0 Specification (RSL Collective)](https://rslstandard.org/rsl). Primary. Checked 2026-10-22.
-[^gptnl-no-revenue]: Not found. Searched 2026-10-22. Recorded in [GPT-NL compensation tracks](gpt-nl-compensation.md).
-[^cc-bots-not-found]: Not found. Searched 2026-10-22. Recorded in [CC Signals as a give-back scheme](cc-signals-reciprocity.md).
-[^rsl-bots-not-found]: Not found. Searched 2026-10-22. Recorded in [RSL payment terms](../paid-access/rsl-payment-terms.md).

@@ -1,6 +1,6 @@
 # The Netherlands: who hosts what, and which signals they send
 
-Date updated: 2026-12-02
+Date updated: 2026-12-07
 
 ## Short version
 
@@ -9,18 +9,18 @@ This survey looked at what the members of Universiteiten van Nederland (UNL) and
 Findings:
 
 - **No Dutch library host serves RSL or Content Signals.** Not one `License:` or `Content-Signal` line on any host checked.[^probes] For the signals themselves, see [usage signals](../solutions/technical/usage-signals/README.md).
-- **Most university portals are Elsevier Pure Portal behind Cloudflare.** All eleven checked send `tdm-reservation: 0`: "text and data mining rights are not reserved" ([TDMRep](../solutions/technical/usage-signals/tdmrep.md)).[^probes-pure] The edge belongs to Elsevier, not the library: Elsevier's help page says Pure uses Cloudflare,[^pure] and each portal's address is an alias of a name in Elsevier's own domain `elsevierpure.com`, which Cloudflare serves.[^probes-dns]
+- **Most university portals are Elsevier Pure Portal behind Cloudflare.** All eleven checked send `tdm-reservation: 0`: "text and data mining rights are not reserved" ([TDMRep](../solutions/technical/usage-signals/tdmrep.md)).[^probes-pure] The edge belongs to Elsevier, not the library: Elsevier's help page says Pure uses Cloudflare,[^pure] its newer version says "Only Cloudflare-verified bots can access the Portal",[^pure-ai-bots] and each portal's address is an alias of a name in Elsevier's own domain `elsevierpure.com`, which Cloudflare serves.[^probes-dns]
 - **DANS already gates bots.** DANS Data Stations and DataverseNL run their own nginx with Anubis, an open-source proof-of-work challenge. SURF runs the infrastructure.[^probes][^dans-arch]
-- **No sector-wide AI statement.** The KB has one (January 2024).[^kb-statement] None was found from UKB, UNL or SURF.[^no-statement]
+- **No sector-wide AI statement.** The KB has one (January 2024).[^kb-statement] We found none from UKB, UNL or SURF (searched 2026-10-03). UKB's copyright working group did advise on GPT-NL (16 December 2025, published February 2026): give GPT-NL no permission for repository content except public domain, and reconsider the UKB plenary's "no objection" to CC BY articles.[^ukb-gptnl] It is advice on one model, not a statement on AI crawlers, and it does not say whether the plenary adopted it.
 - **COAR runs the repository-side work on bots.** Its "Dealing with Bots" site and its pilot of protective measures are described in [repository community](../solutions/rules-and-norms/sector-positions/repository-community.md).
 
 The edges a sector module could reach first are DANS (Dataverse), 4TU (Djehuty), the self-hosted DSpace repositories and the OJS journals. The Pure Portals need Elsevier.
 
 ## The Dutch landscape
 
-**Who is in scope.** UNL has 14 universities.[^unl] UKB has 13 university libraries and the KB as full members, and KNAW, NWO, the Open Universiteit and WSWB as associate members. NIOD is not a member.[^ukb]
+UNL has 14 universities.[^unl] UKB has 13 university libraries and the KB as full members, and KNAW, NWO, the Open Universiteit and WSWB as associate members. NIOD is not a member.[^ukb]
 
-**How the survey was done.** One `curl` per page with a neutral user agent, four or five requests per host, no crawling, on 2026-10-03. Robots.txt, the response headers and `/.well-known/tdmrep.json` were read. Platform names come from headers and from the institutions' own pages.[^probes]
+The survey used one `curl` per page with a neutral user agent, four or five requests per host, no crawling, on 2026-10-03. Robots.txt, the response headers and `/.well-known/tdmrep.json` were read. Platform names come from headers and from the institutions' own pages.[^probes]
 
 ### Publications: CRIS portals and repositories
 
@@ -60,7 +60,7 @@ TU Delft OPEN, UU Uopen, RUG's University of Groningen Press, WUR and openjourna
 | RUG, EUR, Radboud digital collections | CONTENTdm (OCLC) | OCLC | — |
 | heritage.tudelft.nl | Next.js | Netlify | — |
 
-The KB's AI statement[^kb-statement] (January 2024, news[^kb-news]) restricts commercial AI training on its collections.[^kb-news] It cites Art. 15o Auteurswet and DSM Art. 4(3).[^kb-statement] At the same time the KB supplies public-domain Delpher data to GPT-NL[^kb-gptnl].[^kb-gptnl] So the KB already makes the split this project proposes: open for some, on terms, and not for others.
+The KB's AI statement[^kb-statement] (January 2024, news[^kb-news]) restricts commercial AI training on its collections.[^kb-news] It cites Art. 15o Auteurswet and DSM Art. 4(3).[^kb-statement] At the same time the KB supplies public-domain Delpher data to GPT-NL[^kb-gptnl].[^kb-gptnl] UKB's copyright working group calls that choice wise and advises universities to give GPT-NL only public-domain content.[^ukb-gptnl] So the KB already draws the line this project proposes: open for some, on terms, and not for others.
 
 ### National services
 
@@ -77,7 +77,7 @@ On no host checked was there:
 
 ## What this means for gating
 
-1. **The Pure edge is Elsevier's.** Eleven portals say "TDM rights not reserved" because that is the product's default, not because each library chose it. The headers are the same on every portal,[^probes-pure] and DNS shows that every portal is an alias of a name in Elsevier's domain, served by Cloudflare.[^probes-dns] Some of these portals hold Taverne copies, where the library may not hold the rights to waive (source not found). A library that wants a different signal, or an RSL line, has to ask Elsevier. UKB is the natural party to ask.
+1. **The Pure edge is Elsevier's.** Eleven portals say "TDM rights not reserved" because that is the product's default, not because each library chose it. The headers are the same on every portal,[^probes-pure] DNS shows that every portal is an alias of a name in Elsevier's domain, served by Cloudflare,[^probes-dns] and Elsevier's help page confirms that TDMRep "is a vendor-only setting", which a library asks Elsevier support to change.[^pure-ai-bots] Some of these portals hold Taverne copies, where the library may not hold the rights to waive: UKB's copyright working group says the rights to Taverne articles lie with the publishers.[^ukb-gptnl] The same advice reports a footer on some Pure portals, "apparently added by Elsevier", that reserves all rights "including those for text and data mining, AI training", and says Elsevier has no right to set it.[^ukb-gptnl] If both are there, the page says "reserved" to humans and "not reserved" to machines (see [Caveats](#caveats-and-unverified-claims)). A library that wants a different TDM setting, or an RSL line, has to ask Elsevier. UKB is the natural party to ask.
 2. **Reachable edges, in order of fit:**
    1. **DANS (Dataverse).** Own nginx, already gates bots, SURF runs the infrastructure, open data with clear licences.[^probes][^dans-arch]
    2. **4TU.ResearchData (Djehuty).** Own nginx and open-source software. RSL could live in the application or at nginx. Its robots.txt needs updating anyway.
@@ -90,6 +90,7 @@ On no host checked was there:
 ## Caveats and unverified claims
 
 - Checked on 2026-12-03: the Cloudflare edge in front of every Pure Portal is Elsevier's, because each portal's address points to a name in Elsevier's domain (U33).[^probes-dns]
+- The UKB advice names pure.eur.nl and research.rug.nl as showing a footer that reserves TDM and AI training rights,[^ukb-gptnl] while our tests saw `tdm-reservation: 0` on both.[^probes-pure] The footer was not checked: on 2026-12-07 Cloudflare answered a plain request to pure.eur.nl with 403.
 - Radboud journals may be moving to openjournals.nl; not checked.
 - `dspace.ou.nl` did not answer; it may be retired.
 - The platform behind Maastricht's digital collections is not confirmed.
@@ -117,11 +118,12 @@ The ones still open are listed in [claims.md](../claims.md).
 [^probes-pure]: `x-product` and `tdm-reservation` headers and `/.well-known/tdmrep.json` on the eleven Pure Portals listed in the first table, 2026-10-03. Observation.
 [^probes-dns]: DNS lookups (`dig`) for the eleven Pure Portals, 2026-12-03. Each address is a CNAME to `<tenant>.elsevierpure.com` (for example `research.vu.nl` to `vu.elsevierpure.com`), and every tenant name resolves through `eu.prod.elsevierpure.com.cdn.cloudflare.net`. Observation.
 [^probes-anubis]: Responses of the Anubis-protected hosts to a browser user agent and to a bot user agent, a few requests, 2026-10-03. Observation.
-[^no-statement]: Not found. Searched 2026-10-03. Recorded in [What is not there](#what-is-not-there).
 [^pure]: [AI Bots and the Pure Portal (Pure Help Center)](https://helpcenter.pure.elsevier.com/en_US/what-is-shown-on-the-portal/ai-bots-and-the-pure-portal). Primary. Checked 2026-10-02, not rechecked. Cited in [site design](../solutions/technical/blocking-and-throttling/site-design.md).
 [^ukb]: [UKB participating members](https://ukb.nl/en/about-ukb/participating-members/). Primary. Checked 2026-10-03.
 [^unl]: [Universiteiten van Nederland members](https://www.universiteitenvannederland.nl/wie-wij-zijn/onze-leden). Primary. Checked 2026-10-03.
 [^kb-statement]: [KB statement on commercial generative AI](https://www.kb.nl/en/ai-statement). Primary. Checked 2026-10-03.
+[^pure-ai-bots]: [AI bots and the Pure Portal (Elsevier Pure help, 19 October 2026)](https://pure.helpjuice.com/what-is-shown-on-the-portal/ai-bots-and-the-pure-portal). Primary. Checked 2026-12-07. The newer version of the Pure Help Center page; it also says Cloudflare lets human traffic pass.
+[^ukb-gptnl]: [UKB scenarios inzake GPT-NL, deel 2 (UKB Werkgroep Auteursrecht, 16 December 2025)](https://ukb.nl/wp-content/uploads/2026/02/UKB-scenarios-inzake-GPT-NL-deel-2-publieksversie.pdf). Primary. Checked 2026-12-07, pp. 2–3, 8, 11, 17 and 22; two annexes are images and were not read. Part 1 (27 May 2025) is included as an annex.
 [^kb-news]: [KB restricts access to collections for training commercial AI](https://www.kb.nl/en/news/kb-restricts-access-to-collections-for-training-commercial-ai). Primary. Checked 2026-10-03.
 [^kb-gptnl]: [KB makes royalty-free collections available for a Dutch AI model](https://www.kb.nl/en/news/kb-makes-royalty-free-collections-available-dutch-ai-model). Primary. Checked 2026-10-03.
 [^djehuty]: [Djehuty, 4TU.ResearchData's repository software](https://github.com/4TUResearchData/djehuty). Primary. Checked 2026-10-03.

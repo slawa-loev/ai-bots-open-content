@@ -51,7 +51,7 @@ Acts on: no visitor. Existing networks were built for preservation or for sharin
 | OpenAlex, Wikimedia Enterprise, Common Crawl, CORE, BASE, OpenAIRE Graph, Europeana | See [data dumps](data-dumps.md) | | |
 | Internet Archive | Serves copies; takes ordinary takedown requests. Lost *Hachette v. Internet Archive* (2nd Cir., September 2024) over controlled digital lending (Bloomberg Law[^bloomberg-ia]). | | Legal risk falls on whoever serves the copy. Mirrors must only carry what they may redistribute. |
 
-**Finding.** No surveyed network has a published protocol for passing takedowns across operators.
+No surveyed network has a published protocol for passing takedowns across operators.
 
 ## Trust problems in a decentralised channel
 

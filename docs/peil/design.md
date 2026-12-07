@@ -8,7 +8,7 @@ Which direction in [directions](../report/directions.md) pays off depends on fac
 
 ## Short version
 
-- **No load figures for Dutch research repositories were found.**[^nl-absent] Without them, every direction in 16 rests on a guess about which bots cause the load.
+- **We found no load figures for Dutch research repositories (searched 2026-10-22).** Without them, every direction in 16 rests on a guess about which bots cause the load.
 - **The questions need two kinds of data.** Access logs show shares and claimed identities. Behaviour (whether a bot follows a redirect, honours robots.txt or backs off on a 429) only shows when the host offers a test and watches what happens.
 - **No existing tool was found that tests bot behaviour against policy signals at the host and gives results that can be compared across hosts.** Log analysers count; CDN dashboards report only for sites behind that CDN.
 - **What can be measured depends on who controls the edge.** Hosts that run their own web server can run a kit. Where a vendor runs it, as for the Pure Portals of eleven universities,[^probes-pure] the data has to come from the vendor.
@@ -40,7 +40,7 @@ What the data cannot answer: purpose. A request does not say whether it is for t
 | General log analysers (GoAccess, AWStats, Matomo log import) and behaviour engines (CrowdSec) | Shares, crawler detection, rules on request patterns | Not checked for this doc. As far as known, none tests policy compliance or verifies identity |
 | Platform statistics (DSpace, Dataverse, OJS) | Usage counts, with bots filtered out (not checked per platform for this doc) | Built to remove bots from counts, not to describe them |
 
-COUNTER 5.1.1 allows agent use to be reported (`Access_Method: Agent`), but no use of it was found.[^no-agent-reporting] The COAR guidance[^coar-dwb] lists defences, not a measurement method.
+COUNTER 5.1.1 allows agent use to be reported (`Access_Method: Agent`), but we found no use of it (searched 2026-10-22). The COAR guidance[^coar-dwb] lists defences, not a measurement method.
 
 ## Who controls the edge
 
@@ -71,7 +71,7 @@ A good partner meets most of these:
 | Utrecht, DSpace 7 | Utrecht University Library | Self-hosted university repository[^probes] | DSpace is widely used | Probed in the [landscape survey](../research/landscape/netherlands.md) |
 | One OJS platform (openjournals.nl, TU Delft OPEN, UU, RUG or WUR) | Platform team | Journals; openjournals.nl is open to every crawler[^probes] | Many journals per install; PKP upstream | |
 | Delpher and DBNL (KB) | KB | Deny by default with an allowlist; names `Google-Extended` as blocked[^probes] | Heritage; large public-domain collections | The KB has an AI statement,[^kb-statement] so it has a stated interest in whether bots comply |
-| Pure Portals | Elsevier, through UKB | Vendor-run, Cloudflare | Eleven universities[^probes-pure] | Report filled by Elsevier ([landscape](../research/landscape/netherlands.md#ukb-with-elsevier-where-needed), UKB question 5) |
+| Pure Portals | Elsevier, through UKB | Vendor-run, Cloudflare | Eleven universities[^probes-pure] | Report filled by Elsevier ([landscape](../research/landscape/netherlands.md#what-this-means-for-gating)) |
 
 Proposed order. This is a judgement on the criteria above, not a result:
 
@@ -136,7 +136,6 @@ The three readings in step 3 are judgements about what the data would imply, not
 - Who receives pooled reports, and under which agreement.
 - Whether to ask vendors for raw counts or only for the aggregated report.
 
-[^nl-absent]: Not found. Searched 2026-10-22. Recorded in [blocking and throttling](../research/solutions/technical/blocking-and-throttling/README.md#analysis).
 [^probes]: Robots.txt, response headers and `/.well-known/tdmrep.json`, a few requests per host with a neutral user agent, 2026-10-03. Observation. Hosts and results recorded in [the Netherlands](../research/landscape/netherlands.md#the-dutch-landscape).
 [^probes-pure]: `x-product` and `tdm-reservation` headers on the eleven Pure Portals, 2026-10-03. Observation. Recorded in [the Netherlands](../research/landscape/netherlands.md#publications-cris-portals-and-repositories).
 [^dans-anubis]: Response pages of DANS Data Stations and DataverseNL, a few requests, not a test, 2026-10-03. Observation. Recorded in [proof-of-work challenges](../research/solutions/technical/blocking-and-throttling/proof-of-work-challenges.md#limits-and-side-effects).
@@ -144,7 +143,6 @@ The three readings in step 3 are judgements about what the data would imply, not
 [^kb-statement]: [KB statement on commercial generative AI](https://www.kb.nl/en/ai-statement). Primary. Checked 2026-10-03, not rechecked.
 [^openai-bots]: [OpenAI crawlers](https://developers.openai.com/api/docs/bots). Primary. Checked 2026-10-22.
 [^ietf-httpsig]: [draft-ietf-webbotauth-httpsig-protocol-00](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/00/). Primary. Checked 2026-10-22.
-[^no-agent-reporting]: Not found. Searched 2026-10-22. Recorded in [COUNTER agent metrics](../research/solutions/technical/measuring-bot-traffic/counter-agent-metrics.md).
 [^edpb]: [EDPB Opinion 28/2024 on AI models (17 December 2024)](https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf). Primary. Checked 2026-10-22.
 [^ai-robots-txt]: [ai.robots.txt (GitHub)](https://github.com/ai-robots-txt/ai.robots.txt). Primary. Checked 2026-10-22.
 [^counter-bots]: [COUNTER-Bots GitHub repository](https://github.com/COUNTERMetrics/COUNTER-Bots). Primary. Checked 2026-10-02, not rechecked.

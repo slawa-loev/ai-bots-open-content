@@ -17,19 +17,29 @@ A host offers the content in bulk, in a form that is cheap to serve and easy to 
 
 ## Analysis
 
-**Does a dump reduce scraping?** Not on its own.
+### Does a dump reduce scraping?
+
+Not on its own.
 
 - Project Gutenberg offers its files through "one click on a file in its feeds directory", and bots still make "a million requests". OAPEN was taken down "for a day or two".[^hellman]
 - Wikimedia is the one case with reported success. It combines discouraging scraping, free dumps and a [paid Enterprise tier](../../agreements/give-back-schemes/wikimedia-enterprise.md).[^wikimedia-crawlers][^wmf-2026][^siliconangle] Read the Docs, which reports a cut by blocking,[^rtd] had no dump (see [CDN bot management](../blocking-and-throttling/cdn-bot-management.md)) (source not found for "had no dump"). "Success" here is a reading of the reports, not a measurement.
 - So a bulk route reduced scraping only where it came with blocking ([blocking and throttling](../blocking-and-throttling/README.md)) or a managed tier.
 
-**By choice or default.** Hosts choose to publish dumps. Bots that already crawl the human site often keep doing so (Gutenberg). Whether any bot operator switched from crawling to a dump: Not found.[^no-switch]
+### By choice or default
 
-**Incentives.** Hosts gain when load moves off the live service. Bot operators gain from cleaner, complete data and no crawling cost, but only if the bulk route is easier than crawling. Metered APIs next to a free snapshot (OpenAlex) push heavy users to the snapshot.[^openalex-snapshot][^casrai-openalex] This is a judgement, not a measurement.
+Hosts choose to publish dumps. Bots that already crawl the human site often keep doing so (Gutenberg). We found no bot operator that switched from crawling to a dump (searched 2026-10-22).
 
-**Where it fits the existing content.** "Freely available" is not the same as "mirrorable": gold open access and open datasets may be copied; green open access and Taverne copies are free to read but not to redistribute ([doc 12](../../../../gateway/12-content-scope-and-channel-network.md)). This is the project's reading of the licences, not a legal opinion.
+### Incentives
 
-**What is missing.** No surveyed mirror network has a published protocol for passing takedowns across operators (see [mirror networks](mirror-networks.md)).[^no-takedown-protocol] Support for ResourceSync is uneven across platforms.[^openaire-rs]
+Hosts gain when load moves off the live service. Bot operators gain from cleaner, complete data and no crawling cost, but only if the bulk route is easier than crawling. Metered APIs next to a free snapshot (OpenAlex) push heavy users to the snapshot.[^openalex-snapshot][^casrai-openalex] This is a judgement, not a measurement.
+
+### Where it fits the existing content
+
+"Freely available" is not the same as "mirrorable": gold open access and open datasets may be copied; green open access and Taverne copies are free to read but not to redistribute ([doc 12](../../../../gateway/12-content-scope-and-channel-network.md)). This is the project's reading of the licences, not a legal opinion.
+
+### What is missing
+
+We found no published protocol for passing takedowns across operators in any surveyed mirror network (searched 2026-10-22; see [mirror networks](mirror-networks.md)). Support for ResourceSync is uneven across platforms.[^openaire-rs]
 
 ## For the gateway
 
@@ -62,5 +72,3 @@ A host offers the content in bulk, in a form that is cheap to serve and easy to 
 [^dataverse-bulk]: [Dataverse big data support](https://guides.dataverse.org/en/latest/developers/big-data-support.html). Primary. Checked 2026-10-02, not rechecked.
 [^core]: [About CORE](https://core.ac.uk/about). Primary. Checked 2026-10-02, not rechecked.
 [^openaire-graph]: [OpenAIRE Graph full dumps](https://graph.openaire.eu/docs/downloads/full-graph/). Primary. Checked 2026-10-02, not rechecked.
-[^no-switch]: Not found. Searched 2026-10-22. Recorded in [Data dumps](data-dumps.md).
-[^no-takedown-protocol]: Not found. Searched 2026-10-22. Recorded in [Mirror networks](mirror-networks.md).

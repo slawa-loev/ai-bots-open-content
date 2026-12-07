@@ -46,13 +46,13 @@ Acts on: polite bots. A checked organisation lets a host tie a bot to an account
 
 ## Limits and side effects
 
-**The credential gap.** Nobody issues credentials for "research organisation" or "GPAI signatory". The practical route for now is institutional attributes from SRAM or eduGAIN plus ROR, with a check by a provider or admin. This is a judgement from the October 2026 survey, not a sourced finding.
+Nobody issues credentials for "research organisation" or "GPAI signatory". The practical route for now is institutional attributes from SRAM or eduGAIN plus ROR, with a check by a provider or admin. This is a judgement from the October 2026 survey, not a sourced finding.
 
-**AARC.** The AARC Blueprint Architecture[^aarc-bpa] (2025 version) is the reference for research and education identity systems. The AARC TREE project ended in June 2026[^aarc-tree]. No AARC guideline on non-human identities was found in the guidelines index[^aarc]. This is an unverified absence. AARC and GÉANT contacts could confirm it.
+The AARC Blueprint Architecture[^aarc-bpa] (2025 version) is the reference for research and education identity systems. The AARC TREE project ended in June 2026[^aarc-tree]. No AARC guideline on non-human identities was found in the guidelines index[^aarc]. This is an unverified absence. AARC and GÉANT contacts could confirm it.
 
-**Nothing about machines.** Federated identity says which human and institution are involved. It says nothing about a machine client unless one is registered under them.
+Federated identity says which human and institution are involved. It says nothing about a machine client unless one is registered under them.
 
-**Who issues.** For wallet credentials, no issuers for this use were found. The Business Wallet is a proposal.
+For wallet credentials, no issuers for this use were found. The Business Wallet is a proposal.
 
 ## Related
 

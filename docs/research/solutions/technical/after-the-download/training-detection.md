@@ -23,7 +23,7 @@ Methods that try to show, after the fact, that a model was trained on a document
 | Verbatim tracing | Find exact overlaps between output and corpus | OLMoTrace (Ai2, 2025)[^olmotrace]: open-source, returns matches within seconds; works only when the training corpus is open | Only for open models |
 | Image cloaking (Glaze, Nightshade) | Spoil training on images | Nightshade paper, IEEE S&P 2024[^nightshade]; reported as largely defeated by 2025 to 2026 (see poisoning.ai[^glaze-2026]) | Not reliable. Images only. |
 
-**Attribution by influence.** For training, attribution is a research problem. Influence methods such as TRAK (Park et al., ICML 2023)[^trak] need white-box access to the model and the data. They give statistical estimates, not legal proof. For retrieval, attribution is a lookup; see the [family README](README.md#attribution-rag-and-training-differ).
+For training, attribution is a research problem. Influence methods such as TRAK (Park et al., ICML 2023)[^trak] need white-box access to the model and the data. They give statistical estimates, not legal proof. For retrieval, attribution is a lookup; see the [family README](README.md#attribution-rag-and-training-differ).
 
 ## Problems it addresses
 - [Getting rules followed](../../../problems.md#getting-rules-followed): evidence after the rules were broken.

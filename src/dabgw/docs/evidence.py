@@ -1,7 +1,7 @@
 """Read and check the documentation tag of each problem in ``research/problems.md``.
 
 Run as ``python -m dabgw.docs.evidence docs``. Each problem section (all except Incentives, which
-is a lens) has exactly one line ``**Where it is documented.** <value> <reason>``, where the value is
+is a lens) has exactly one list item ``- **Where it is documented.** <value> <reason>``, where the value is
 one of ``VALUES``. The reason ends in ``Last checked YYYY-MM-DD.``: the most recent date on
 which a source behind the line was checked. The site shows the tag next to the problem name.
 """
@@ -18,7 +18,7 @@ VALUES = {
     "Outside the Netherlands only.": "outside-nl",
     "Not documented.": "none",
 }
-LABEL = "**Where it is documented.**"
+LABEL = "- **Where it is documented.**"
 CHECKED = re.compile(r"\s*Last checked (\d{4}-\d{2}-\d{2})\.$")
 Tag = tuple[str, str, str, date]
 

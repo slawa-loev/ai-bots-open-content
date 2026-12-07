@@ -216,3 +216,14 @@ def test_main_without_errors_prints_ok_and_exits_0(
     # Assert
     assert exit_info.value.code == 0
     assert capsys.readouterr().out == "ok\n"
+
+
+def test_check_not_found_footnote_reports_no_kind(tmp_path: Path) -> None:
+    # Arrange
+    write(tmp_path, "a.md", "Gap.[^a]\n\n[^a]: Not found. Searched 2026-10-22.\n")
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == ["a.md:3: [^a] names no kind"]

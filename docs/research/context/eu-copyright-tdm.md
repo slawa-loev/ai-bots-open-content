@@ -1,6 +1,6 @@
 # EU copyright and text and data mining
 
-**This is not legal advice.** Sources checked 2026-10-02. The Auteurswet and Databankenwet were checked again on 2026-10-22.
+This is not legal advice. Sources checked 2026-10-02. The Auteurswet and Databankenwet were checked again on 2026-10-22.
 
 ## DSM Directive 2019/790
 The text is on EUR-Lex[^dsm-directive]. Explanations: IFLA[^ifla-dsm], Kluwer Copyright Blog[^kluwer-dsm].

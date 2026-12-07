@@ -47,7 +47,7 @@ CLARIAH-NL, the Dutch part of CLARIN, uses the same SURFconext and SRAM login ra
 
 Acts on: people. A person fills in a form and waits for approval before the download opens.
 
-**None of these hands out machine tokens.** They all assume a human fills in a form. Approval opens a download for that person, not a credential a program can present.
+None of these hands out machine tokens. They all assume a human fills in a form. Approval opens a download for that person, not a credential a program can present.
 
 ## Incentives
 

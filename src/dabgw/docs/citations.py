@@ -19,7 +19,7 @@ REPO_URL = "https://github.com/slawa-loev/ai-bots-open-content/"
 LINK = re.compile(r"(?<!!)\[([^\]]*)\]\((https?://[^)\s]+)\)")
 DEF = re.compile(r"^\[\^([\w.-]+)\]:\s*(.*)$")
 REF = re.compile(r"\[\^([\w.-]+)\]")
-KIND = re.compile(r"\b(Primary|Secondary|Study|Observation|Vendor|Not found)\b")
+KIND = re.compile(r"\b(Primary|Secondary|Study|Observation|Vendor)\b")
 
 Index = defaultdict[str, set[str]]
 

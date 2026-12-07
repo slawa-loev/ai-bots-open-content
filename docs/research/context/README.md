@@ -1,6 +1,6 @@
 # Context: law that shapes the solutions
 
-**This is not legal advice.** It summarises public sources so readers know which legal facts limit or shape the solutions in [solutions/](../solutions/). Questions at the end of [open-legal-questions.md](open-legal-questions.md) need a lawyer. Last checked: 2026-10-22 for the files rechecked; the others say "not rechecked" in their references.
+This is not legal advice. It summarises public sources so readers know which legal facts limit or shape the solutions in [solutions/](../solutions/). Questions at the end of [open-legal-questions.md](open-legal-questions.md) need a lawyer. Last checked: 2026-10-22 for the files rechecked; the others say "not rechecked" in their references.
 
 ## Three regimes
 EU and Dutch law split access for AI training into three regimes. Which one applies decides whether a rights holder's "no AI" term counts at all.

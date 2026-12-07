@@ -19,9 +19,9 @@ These are the defences a host runs at its edge or in front of its site to limit 
 
 ## Analysis
 
-**Residential proxies are the main evasion.** Scrapers route through ordinary home connections. That makes IP blocking and IP allow-lists useless. LWN (10 July 2026) describes coordinated requests from millions of addresses, each used only two or three times, so blocking an address is "just a waste of time".[^lwn-2026] Who uses them is in [Knowing who is there](../../../problems.md#knowing-who-is-there). It pushes defences towards behaviour scoring, proof-of-work and signed requests. This is a reading of the sources, not a measurement. Cloudflare reported a crawler using undeclared agents to avoid no-crawl rules;[^cf-perplexity] Perplexity replied that much of that traffic came from a hosted browser service.[^perplexity-reply] Signature checking is in [Web Bot Auth](../bot-verification/web-bot-auth.md).
+Residential proxies are the main evasion. Scrapers route through ordinary home connections. That makes IP blocking and IP allow-lists useless. LWN (10 July 2026) describes coordinated requests from millions of addresses, each used only two or three times, so blocking an address is "just a waste of time".[^lwn-2026] Who uses them is in [Knowing who is there](../../../problems.md#knowing-who-is-there). It pushes defences towards behaviour scoring, proof-of-work and signed requests. This is a reading of the sources, not a measurement. Cloudflare reported a crawler using undeclared agents to avoid no-crawl rules;[^cf-perplexity] Perplexity replied that much of that traffic came from a hosted browser service.[^perplexity-reply] Signature checking is in [Web Bot Auth](../bot-verification/web-bot-auth.md).
 
-**Every defence has collateral damage.** The table shows the overview; each file has the detail.
+Every defence has collateral damage. The table shows the overview; each file has the detail.
 
 | Defence | Who gets caught |
 |---------|-----------------|
@@ -32,13 +32,21 @@ These are the defences a host runs at its edge or in front of its site to limit 
 | Rate limits | A researcher's batch script (a judgement, not a measurement) |
 | Blocking AI crawlers by name | The Internet Archive: more than 340 local news outlets limit its crawlers over concern that AI companies take their content from the Archive (Nieman Lab, May 2026, cited in the Archive's own FAQ)[^nieman-ia][^ia-faq] |
 
-**What is the effect?** Read the Docs reports a cut in bandwidth (see [CDN bot management](cdn-bot-management.md)). COAR's guidance site says there is "no silver bullet".[^coar-dwb] Whether bots follow the defences is not the question here, because a defence does not ask them to. Bots dodge the weaker ones (Zenodo reports bots that dodge limits).[^zenodo-jan]
+### What is the effect?
 
-**By choice or by default.** Cloudflare's block of known AI crawlers is a vendor default.[^mit-default] Dutch university Pure portals sit behind Cloudflare, and [the edge belongs to Elsevier, not the library](../../../landscape/netherlands.md).[^dutch-landscape] Anubis at DANS is a repository team's own choice.[^dutch-landscape]
+Read the Docs reports a cut in bandwidth (see [CDN bot management](cdn-bot-management.md)). COAR's guidance site says there is "no silver bullet".[^coar-dwb] Whether bots follow the defences is not the question here, because a defence does not ask them to. Bots dodge the weaker ones (Zenodo reports bots that dodge limits).[^zenodo-jan]
 
-**Incentives.** Hosts want the load gone and can act alone, so these are the most adopted solutions. Bot operators have no reason to cooperate; they route around what they can. This is a judgement, not a measurement.
+### By choice or by default
 
-**What is missing.** A defence that tells a declared, well-behaved bot from a scraper without hurting machine users. No Dutch public load figures for research repositories were found (see [problems](../../../problems.md#load)) (source not found).
+Cloudflare's block of known AI crawlers is a vendor default.[^mit-default] Dutch university Pure portals sit behind Cloudflare, and [the edge belongs to Elsevier, not the library](../../../landscape/netherlands.md).[^dutch-landscape] Anubis at DANS is a repository team's own choice.[^dutch-landscape]
+
+### Incentives
+
+Hosts want the load gone and can act alone, so these are the most adopted solutions. Bot operators have no reason to cooperate; they route around what they can. This is a judgement, not a measurement.
+
+### What is missing
+
+A defence that tells a declared, well-behaved bot from a scraper without hurting machine users. No Dutch public load figures for research repositories were found (see [problems](../../../problems.md#load)) (source not found).
 
 ## For the gateway
 

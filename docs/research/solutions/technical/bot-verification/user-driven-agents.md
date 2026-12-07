@@ -53,9 +53,9 @@ Acts on: polite bots. Four operators publish separate user agents for fetches ma
 
 ## Limits and side effects
 
-**No protocol proves that a human asked for this fetch, just now.** Privacy Pass[^privacy-pass] (RFC 9576–9578, June 2024) can prove, without linking requests, that an issuer vouched for something. Nobody has built a "this user, this session, this fetch" proof on top of it.
+No protocol proves that a human asked for this fetch, just now. Privacy Pass[^privacy-pass] (RFC 9576–9578, June 2024) can prove, without linking requests, that an issuer vouched for something. Nobody has built a "this user, this session, this fetch" proof on top of it.
 
-**The Cloudflare and Perplexity case (Aug 2025).**
+The Cloudflare and Perplexity case (Aug 2025):
 
 - Cloudflare said[^cf-perplexity] Perplexity used a disguised browser user agent after being blocked.
 - Perplexity answered[^perplexity-reply] that most of that traffic came from Browserbase, a hosted browser service used by many customers.

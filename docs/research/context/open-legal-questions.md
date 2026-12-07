@@ -1,6 +1,6 @@
 # Open legal questions
 
-**This is not legal advice.** These are questions for a lawyer or for a working group, taken from the earlier survey on legal and governance context. They are written for hosts and brokers of open content: a repository, or a go-between that connects hosts and AI bots. Related answers, where sources exist, are in [EU copyright and TDM](eu-copyright-tdm.md), [AI Act](ai-act.md), [case law](case-law.md), [personal data](personal-data.md) and [EU data laws](eu-data-laws.md).
+This is not legal advice. These are questions for a lawyer or for a working group, taken from the earlier survey on legal and governance context. They are written for hosts and brokers of open content: a repository, or a go-between that connects hosts and AI bots. Related answers, where sources exist, are in [EU copyright and TDM](eu-copyright-tdm.md), [AI Act](ai-act.md), [case law](case-law.md), [personal data](personal-data.md) and [EU data laws](eu-data-laws.md).
 
 1. Do Dutch sector bodies take a position on Art. 3 versus Art. 4 and on who counts as a research organisation? (A sector note was not found in public sources.)
 2. How should the Art. 2(1) test work in practice? Is there a registry a host or broker can trust (SURFconext/eduGAIN attributes, ROR, email domains)? Who decides edge cases?

@@ -10,29 +10,39 @@ It turns "here are the terms" into "here is your access": a pass that a client h
 
 | Solution | Problems | Highest step reached | Where it is used |
 |----------|----------|----------------------|------------------|
-| [RSL licence server (OLP)](rsl-licence-server.md) | [Getting rules followed](../../../problems.md#getting-rules-followed), [knowing who is there](../../../problems.md#knowing-who-is-there) | Built (one alpha plugin)[^rsl-wp] | No host or bot use found[^olp-use] |
+| [RSL licence server (OLP)](rsl-licence-server.md) | [Getting rules followed](../../../problems.md#getting-rules-followed), [knowing who is there](../../../problems.md#knowing-who-is-there) | Built (one alpha plugin)[^rsl-wp] | No host or bot use found by 2026-10-22 |
 | [Dataspace connectors](dataspace-connectors.md) | Getting rules followed, [setting the rules](../../../problems.md#setting-the-rules) | Built | Sector programmes (Datenraum Kultur)[^datenraum] |
 | [Gated requests](gated-requests.md) | Getting rules followed, knowing who is there | Used by hosts | Hugging Face,[^hf-gated] Zenodo,[^zenodo-access] Dataverse,[^dataverse-guides] CLARIN,[^clarin] ELRA,[^elra] LDC[^ldc] |
 | [Use-condition matching](use-condition-matching.md) | Getting rules followed, setting the rules | Used by hosts | Genomics (GA4GH)[^duo] |
 
 ## Analysis
 
-**What is the effect?** For people, yes: gated requests are everywhere,[^hf-gated][^zenodo-access][^dataverse-guides][^clarin] and genomics matches conditions by code.[^duo] For machines, almost nothing exists. None of the gated-request systems hands out machine tokens (a judgement from the survey, not a sourced finding). The one protocol built for crawlers, OLP, has one alpha server[^rsl-wp] and no known use by hosts or bots.[^olp-use] The dataspace protocols are built for business-to-business sharing, not crawlers (source not found).
+### What is the effect?
 
-**Choice or default.** Gated requests are chosen by each host. OLP at CDNs is a named partnership[^rsl-home] without documented enforcement.[^olp-use]
+For people, yes: gated requests are everywhere,[^hf-gated][^zenodo-access][^dataverse-guides][^clarin] and genomics matches conditions by code.[^duo] For machines, almost nothing exists. None of the gated-request systems hands out machine tokens (a judgement from the survey, not a sourced finding). The one protocol built for crawlers, OLP, has one alpha server[^rsl-wp] and we found no use by hosts or bots (searched 2026-10-22). The dataspace protocols are built for business-to-business sharing, not crawlers (source not found).
 
-**Do bots follow it?** No AI crawler that calls an OLP `/token` endpoint was found. No AI company is named as reading RSL.[^olp-use]
+### Choice or default
 
-**Incentives.** Hosts gain a gate they can check themselves. Bot operators have no stated reason yet to fetch a pass: no crawler page names one.[^operator-docs] Pay-first framing in RSL fits commercial media more than open content. This is a judgement, not a measurement.
+Gated requests are chosen by each host. OLP at CDNs is a named partnership[^rsl-home] without documented enforcement (none found by 2026-10-22).
 
-**What is missing.**
+### Do bots follow it?
+
+No AI crawler that calls an OLP `/token` endpoint was found. No AI company is named as reading RSL (searched 2026-10-22).
+
+### Incentives
+
+Hosts gain a gate they can check themselves. Bot operators have no stated reason yet to fetch a pass: no crawler page names one (we checked operator pages on 2026-10-22). Pay-first framing in RSL fits commercial media more than open content. This is a judgement, not a measurement.
+
+### What is missing
 
 1. A pass that carries identity as well as permission. The OLP token says what a holder may do, not who they are.[^rsl]
 2. A machine route into the human request-and-review systems.
 3. Matching of terms against requester facts for AI uses. DSP has no standard matcher (source not found), and DUO's codes come from genomics.[^duo]
-4. Real use anywhere: no crawler is shown to use OLP,[^olp-use] and Dutch library repositories checked publish no `License:` line.[^nl-landscape]
+4. Real use anywhere: no crawler is shown to use OLP (searched 2026-10-22), and Dutch library repositories checked publish no `License:` line.[^nl-landscape]
 
-**Gatekeeper risk.** Every collective or broker model can turn from an optional fast lane into a required gate. A licence server run by a collecting-society-like body is the clearest case. This is a judgement, not a sourced finding. The same risk applies to directions B and D in [directions](../../../../report/directions.md).
+### Gatekeeper risk
+
+Every collective or broker model can turn from an optional fast lane into a required gate. A licence server run by a collecting-society-like body is the clearest case. This is a judgement, not a sourced finding. The same risk applies to directions B and D in [directions](../../../../report/directions.md).
 
 ## Side notes on building blocks
 
@@ -50,7 +60,7 @@ These are standards that nobody adopts on their own. They are parts of the passe
 
 All are final RFCs. Their text is in the RFC Editor index; see RFC 6749 for `client_credentials`,[^rfc6749] RFC 7523 for `private_key_jwt`[^rfc7523] and RFC 7517 for JWKS.[^rfc7517]
 
-**Newer agent work.**
+Newer agent work:
 
 - **MCP authorization** (spec 2026-07-28). Uses OAuth 2.1 with PKCE and requires issuer checks (RFC 9207). It deprecates Dynamic Client Registration in favour of **Client ID Metadata Documents (CIMD)**: the client ID is a URL where the client publishes its own metadata and keys.[^mcp-blog][^mcp-auth] The Web Bot Auth draft also lets `Signature-Agent` point to a client ID metadata document ([web-bot-auth.md](../bot-verification/web-bot-auth.md)).[^ietf-httpsig]
 - **Attenuating agent tokens** (draft-niyikiza-oauth-attenuating-agent-tokens-00, Mar 2026). Each delegation hop can only narrow rights, and this can be checked offline. An early individual draft.[^niyikiza]
@@ -99,8 +109,6 @@ Directions across families are compared in [directions](../../../../report/direc
 [^rsl]: [Really Simple Licensing (RSL) 1.0 Specification](https://rslstandard.org/rsl). Primary. Checked 2026-10-02, not rechecked.
 [^rsl-home]: [rslstandard.org home page](https://rslstandard.org/). Primary. Checked 2026-10-22.
 [^rsl-wp]: [rsl-wp, WordPress plugin with an OLP server](https://github.com/Jameswlepage/rsl-wp). Primary. Checked 2026-10-22.
-[^olp-use]: Not found. Searched 2026-10-22. Recorded in [RSL licence server (OLP)](rsl-licence-server.md).
-[^operator-docs]: Not found. Searched 2026-10-22. Recorded in [crawler operator policies](../../rules-and-norms/codes-of-conduct/crawler-operator-policies.md).
 [^nl-landscape]: [The Netherlands: who hosts what, and which signals they send](../../../landscape/netherlands.md). Observation. Checked 2026-10-03, not rechecked.
 [^datenraum]: [Datenraum Kultur (Fraunhofer FIT)](https://www.fit.fraunhofer.de/en/business-areas/human-centered-engineering-and-design/HCED_Research/datenraum-kultur.html). Primary. Checked 2026-10-02, not rechecked.
 [^hf-gated]: [Gated datasets (Hugging Face docs)](https://huggingface.co/docs/hub/en/datasets-gated). Primary. Checked 2026-10-22.

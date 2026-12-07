@@ -2,7 +2,7 @@
 
 Date updated: 2026-12-02
 
-This folder surveys the problems AI bots cause for hosts of open content, the solutions that exist, and whether anyone uses them. It is background for the [gateway design](../gateway/README.md) and the [report](../report/report.md), and it does not depend on it: solution files describe the landscape, not DAB.
+This folder surveys the problems AI bots cause for hosts of open content, the solutions that exist, and whether anyone uses them. It is background for the [gateway design](../gateway/README.md) and the [report](../report/report.md).
 
 ## How the folder is built
 
@@ -82,6 +82,7 @@ Every solution file, by name. Add a row when you add a file.
 | [Mirror networks](solutions/technical/bulk-downloads/mirror-networks.md) | [Bulk downloads](solutions/technical/bulk-downloads/) |
 | ["No AI training" contract clauses](solutions/agreements/licensing-deals/contract-clauses.md) | [Licensing deals](solutions/agreements/licensing-deals/) |
 | [Organisation credentials and research federation](solutions/technical/bot-verification/organisation-credentials.md) | [Bot verification](solutions/technical/bot-verification/) |
+| [Personhood credentials](solutions/technical/bot-verification/personhood-credentials.md) | [Bot verification](solutions/technical/bot-verification/) |
 | [Pay per crawl (Cloudflare)](solutions/agreements/paid-access/pay-per-crawl.md) | [Paid access](solutions/agreements/paid-access/) |
 | [Proof-of-work challenges](solutions/technical/blocking-and-throttling/proof-of-work-challenges.md) | [Blocking and throttling](solutions/technical/blocking-and-throttling/) |
 | [Published IP ranges and reverse DNS](solutions/technical/bot-verification/ip-ranges-and-reverse-dns.md) | [Bot verification](solutions/technical/bot-verification/) |
@@ -188,7 +189,7 @@ Each problem in [problems.md](problems.md) carries one of these tags in its line
   Kinds: primary, secondary (news, blogs, law-firm notes), study, observation (probes for this research), vendor (a seller about its own product). If the date is unknown, write "Date checked not recorded."
 - **Same source, same slug.** A slug names one URL in every file. Before adding a source, search `docs/` for its URL and reuse the slug and definition found there. Slugs are short, lowercase, with hyphens: `cf-radar`, `rfc9309`.
 - **Observations** with no URL say what was checked and when, and link to where the results are recorded, for example `[^probes]: Robots.txt and response headers, a few requests per host, 2026-10-03. Observation. Recorded in [the Netherlands](…).`
-- **Not found** is a footnote too, so a gap is as traceable as a source: `[^x]: Not found. Searched 2026-10-22. Recorded in [<file>](…).` See [gap-analysis.md](gap-analysis.md).
+- **Not found** goes in the sentence, with the search date: "We found no library using one (searched 2026-10-22)." or "not found by 2026-10-22". Link to the file that records the search. It is not a footnote kind. See [gap-analysis.md](gap-analysis.md).
 - **Links between docs** stay inline links, not footnotes.
 - **Further reading** lists sources that are relevant but not behind a specific claim, as a plain list with inline links.
 - **Unverified claims** say so in the text ("unverified") and go on the list in [claims.md](claims.md).

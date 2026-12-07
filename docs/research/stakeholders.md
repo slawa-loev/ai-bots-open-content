@@ -1,6 +1,6 @@
 # Stakeholders
 
-Date updated: 2026-12-02
+Date updated: 2026-12-07
 
 Who wants what from AI bots and open content, and why. Each group has a short entry: what it wants, the levers it holds, and what it does today. The matrix at the end shows who cares about which [problem](problems.md). Facts carry a footnote with their source. The "Want" and "Why" lines are judgements of this research, not sourced facts.
 
@@ -51,7 +51,7 @@ Examples: OpenAI, Anthropic, Google, Meta, Mistral.
 - **Want:** as much good data as they can get, at low cost and low legal risk.
 - **Why:** model quality depends on data, and the EU AI Act now asks general-purpose model providers to respect rights reservations.[^ai-act]
 - **Levers:** they decide what their crawlers read and honour. Some sign deals.
-- **Today:** their crawler pages name robots.txt as the control and little else ([crawler operator policies](solutions/rules-and-norms/codes-of-conduct/crawler-operator-policies.md)).[^openai-bots][^anthropic-bots][^google-crawlers] 22 providers signed the GPAI Code of Practice,[^gpai-signatories] whose copyright chapter commits them to robots.txt ([GPAI Code](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md)).[^gpai-1-3] Their training crawlers do not sign requests as far as was found ([Web Bot Auth](solutions/technical/bot-verification/web-bot-auth.md)).[^no-training-sign] Creative Commons reports that labs read a conditional "yes, if" as "no" ([CC position](solutions/rules-and-norms/sector-positions/creative-commons-position.md)),[^cc-sands] which suggests that they skip conditions rather than meet them (a judgement).
+- **Today:** their crawler pages name robots.txt as the control and little else ([crawler operator policies](solutions/rules-and-norms/codes-of-conduct/crawler-operator-policies.md)).[^openai-bots][^anthropic-bots][^google-crawlers] 22 providers signed the GPAI Code of Practice,[^gpai-signatories] whose copyright chapter commits them to robots.txt ([GPAI Code](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md)).[^gpai-1-3] We found no training crawler that signs requests (searched 2026-10-22; [Web Bot Auth](solutions/technical/bot-verification/web-bot-auth.md)). Creative Commons reports that labs read a conditional "yes, if" as "no" ([CC position](solutions/rules-and-norms/sector-positions/creative-commons-position.md)),[^cc-sands] which suggests that they skip conditions rather than meet them (a judgement).
 
 ### AI search and answer services, and user-driven agents
 
@@ -103,7 +103,7 @@ Examples: TollBit, ProRata, Human Native, Microsoft Publisher Content Marketplac
 - **Want:** to be the place where AI use is priced and paid for.
 - **Why:** a commission on each deal, or for collectives a mandate from their members.
 - **Levers:** a rate card, a standard licence, and a crowd of sites that AI operators cannot license one by one.
-- **Today:** TollBit reports 7,000+ sites;[^pg-tollbit] no AI company was found named as paying through it.[^no-tollbit-payer] The RSL Collective has no AI deal on record ([integrated offerings](landscape/integrated-offerings.md)).[^no-rsl-ai] CCC sells a collective licence that reaches Dutch university libraries ([collective licences](solutions/agreements/licensing-deals/collective-licences.md)).[^ccc]
+- **Today:** TollBit reports 7,000+ sites;[^pg-tollbit] we found no AI company named as paying through it (searched 2026-10-22; [integrated offerings](landscape/integrated-offerings.md#tollbit)). The RSL Collective, being renamed the Internet Licensing Collective, got its first licensee in November 2026: Yahoo, at an undisclosed fee ([integrated offerings](landscape/integrated-offerings.md#rsl-collective)).[^digiday-ilc] CCC sells a collective licence that reaches Dutch university libraries ([collective licences](solutions/agreements/licensing-deals/collective-licences.md)).[^ccc]
 
 ### Standards and sector bodies
 
@@ -112,7 +112,7 @@ Examples: IETF (aipref, Web Bot Auth), W3C TDMRep group, COUNTER, COAR, LIBER, C
 - **Want:** a shared way of doing things that their members can adopt.
 - **Why:** members ask for it; a common standard is cheaper than many deals.
 - **Levers:** specifications and guidance. No enforcement.
-- **Today:** many specifications, little uptake on the bot side (see [gap analysis](gap-analysis.md)). Creative Commons is moving from a preference signal to a legal tool for bulk access ([CC Signals](solutions/technical/usage-signals/cc-signals.md)).[^cc-sands] COUNTER published agent metrics[^counter-ai] that no platform uses yet ([COUNTER agent metrics](solutions/technical/measuring-bot-traffic/counter-agent-metrics.md)).[^no-counter-use]
+- **Today:** many specifications, little uptake on the bot side (see [gap analysis](gap-analysis.md)). Creative Commons is moving from a preference signal to a legal tool for bulk access ([CC Signals](solutions/technical/usage-signals/cc-signals.md)).[^cc-sands] COUNTER published agent metrics[^counter-ai] that we found no platform using by 2026-10-22 ([COUNTER agent metrics](solutions/technical/measuring-bot-traffic/counter-agent-metrics.md)).
 
 ### National research infrastructure
 
@@ -128,7 +128,7 @@ Example: SURF.
 
 - **Want:** AI development in the EU that respects copyright and data protection.
 - **Levers:** law with penalties. The AI Act's obligations for general-purpose models apply, and the Commission's enforcement powers start on 2 August 2026 ([AI Act](context/ai-act.md)).[^ai-act]
-- **Today:** the GPAI Code of Practice names robots.txt only; the Commission's list of other machine-readable opt-outs has not been published ([GPAI Code](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md)).[^no-list]
+- **Today:** the GPAI Code of Practice names robots.txt only; the Commission's list of other machine-readable opt-outs has not been published (not found in searches on 2026-10-22 and 2026-12-07; [GPAI Code](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md), [AI Act](context/ai-act.md)).
 
 ### Courts
 
@@ -164,7 +164,7 @@ Example: SURF.
 | EU institutions and legislators | | | ● | ● | | | ◐ | ◐ | | ◐ | ● |
 | Data protection authorities | | | | ◐ | | | | | | | ● |
 
-**What the matrix shows.**
+The matrix shows:
 
 - **Repository teams care about load and cost first; bot operators care about a clean route.** The two meet only where a clean route also takes load off the repository, which is what bulk channels promise (see [bulk downloads](solutions/technical/bulk-downloads/README.md)).
 - **Nobody on the bot side has "getting rules followed" as their own concern.** It is the repository teams', the vendors' and the regulators' problem. That is why signals go unhonoured unless a vendor default or a law stands behind them.
@@ -182,7 +182,6 @@ Example: SURF.
 [^google-crawlers]: [Google common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers). Primary. Checked 2026-10-22.
 [^gpai-signatories]: [The General-Purpose AI Code of Practice (European Commission)](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai). Primary. Checked 2026-10-22.
 [^gpai-1-3]: [GPAI Code of Practice, copyright chapter, Measure 1.3](https://ec.europa.eu/newsroom/dae/redirection/document/118115). Primary. Checked 2026-10-06, not rechecked.
-[^no-training-sign]: Not found. Searched 2026-10-22. Recorded in [Web Bot Auth](solutions/technical/bot-verification/web-bot-auth.md).
 [^cc-sands]: [A Principled Approach as the Sands Shift (Creative Commons, 21 Sep 2026)](https://creativecommons.org/2026/09/21/a-principled-approach-as-the-sands-shift/). Primary. Checked 2026-10-22.
 [^perplexity-bots]: [Perplexity bots](https://docs.perplexity.ai/guides/bots). Primary. Checked 2026-10-22.
 [^meta-crawlers]: [Meta web crawlers](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers). Primary. Checked 2026-10-06, not rechecked.
@@ -198,12 +197,9 @@ Example: SURF.
 [^akamai-tollbit]: [No Free Crawls: Akamai, TollBit and Skyfire (Akamai)](https://www.akamai.com/newsroom/press-release/no-free-crawls-akamai-tollbit-and-skyfire-turn-traffic-into-revenue). Primary. Checked 2026-10-22.
 [^fastly-press]: [Fastly press releases](https://www.fastly.com/press/press-releases). Primary. Checked 2026-10-22; index page only.
 [^pg-tollbit]: [Publishers urged to embrace a future where bot readers provide the majority of revenue (Press Gazette)](https://pressgazette.co.uk/platforms/publishers-urged-to-embrace-future-where-bot-readers-provide-majority-of-revenue/). Secondary. Checked 2026-10-22.
-[^no-tollbit-payer]: Not found. Searched 2026-10-22. Recorded in [integrated offerings](landscape/integrated-offerings.md#tollbit).
-[^no-rsl-ai]: Not found. Searched 2026-10-22. Recorded in [RSL licence server](solutions/technical/access-passes/rsl-licence-server.md).
+[^digiday-ilc]: [Yahoo becomes first licensee of Spotify-like collective AI content licensing model (Digiday, 12 November 2026)](https://digiday.com/media/yahoo-becomes-first-licensee-of-spotify-like-collective-ai-content-licensing-model/). Secondary. Checked 2026-12-07.
 [^ccc]: [CCC Expands Annual Copyright License for Higher Education to Include Internal-Use AI Reuse Rights](https://www.copyright.com/media-press-releases/ccc-copyright-clearance-center-expands-annual-copyright-license-for-higher-education-to-include-internal-use-ai-reuse-rights/). Primary. Checked 2026-10-02, not rechecked.
 [^counter-ai]: [Best Practice on AI usage (COUNTER Metrics)](https://www.countermetrics.org/code-of-practice/best-practice/bp-ai/). Primary. Checked 2026-10-22.
-[^no-counter-use]: Not found. Searched 2026-10-22. Recorded in [COUNTER agent metrics](solutions/technical/measuring-bot-traffic/counter-agent-metrics.md).
-[^no-list]: Not found. Searched 2026-10-22. Recorded in [AI Act](context/ai-act.md).
 [^gema]: [GEMA, "Landmark ruling against OpenAI"](https://www.gema.de/en/w/landmark-ruling-gema-against-openai). Primary (a party). Checked 2026-10-22.
 [^c-250-25]: [DDG on C-250/25](https://www.ddg.fr/actualite/first-ai-related-reference-to-the-cjeu-preliminary-questions-in-case-c-250-25-like-company-v-google-ireland). Secondary. Checked 2026-10-02, not rechecked.
 [^edpb]: [EDPB, Opinion 28/2024, full text](https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf). Primary. Checked 2026-10-22.

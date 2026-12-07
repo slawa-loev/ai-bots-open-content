@@ -33,7 +33,7 @@ The criteria follow the [leverage criteria](../research/gap-analysis.md#where-th
 
 **Gaps.** 2 directly; it decides the weight of 1, 3, 5 and 6.
 
-**Evidence for leverage.** No public load figures for Dutch research repositories were found.[^nl-absent] Usage statistics remove robots rather than count them.[^irus] The two readings of the load, declared crawlers or disguised scrapers, lead to different remedies.[^lwn-2026][^wmf-2026] Repository teams want the figures; the cost is analyst time and log access.
+**Evidence for leverage.** We found no public load figures for Dutch research repositories (searched 2026-10-22). Usage statistics remove robots rather than count them.[^irus] The two readings of the load, declared crawlers or disguised scrapers, lead to different remedies.[^lwn-2026][^wmf-2026] Repository teams want the figures; the cost is analyst time and log access.
 
 **Risks.** IP addresses in logs are personal data, so access needs a legal basis and a retention limit.[^edpb] A few repositories may not stand for the sector.
 
@@ -57,7 +57,7 @@ The criteria follow the [leverage criteria](../research/gap-analysis.md#where-th
 
 **Gaps.** 1 and 5, for all bots, declared or not.
 
-**Evidence for leverage.** At Wikimedia, bots are about 35% of pageviews but at least 65% of the most costly traffic, because they read pages no cache holds.[^wikimedia-crawlers] Hellman can no longer offer more than two facets.[^hellman] Elsevier adds an update timestamp to Pure so bots fetch at most once a day.[^pure] No guidance specific to DSpace or EPrints was found, and no measured effect of such design changes.[^site-design-absent] COAR's guidance says there is "no silver bullet".[^coar-dwb] The change asks nothing of bots, which fits the incentive finding.
+**Evidence for leverage.** At Wikimedia, bots are about 35% of pageviews but at least 65% of the most costly traffic, because they read pages no cache holds.[^wikimedia-crawlers] Hellman can no longer offer more than two facets.[^hellman] Elsevier adds an update timestamp to Pure so bots fetch at most once a day.[^pure] We found no guidance specific to DSpace or EPrints and no measured effect of such design changes (searched 2026-10-22). COAR's guidance says there is "no silver bullet".[^coar-dwb] The change asks nothing of bots, which fits the incentive finding.
 
 **Risks.** Upstream projects move slowly. The effect is unmeasured, and disguised scrapers may still find the expensive paths.
 
@@ -81,7 +81,7 @@ The criteria follow the [leverage criteria](../research/gap-analysis.md#where-th
 
 **Gaps.** 4 and 7; it also prepares B (AARC).
 
-**Evidence for leverage.** AI providers in the GPAI Code commit to robots.txt only and to a list of other protocols that the Commission has not published.[^gpai-1-3][^ec-consultation] COUNTER defines `Access_Method: Agent`, reported only when a report consumer asks for it.[^counter-ai] No AI statement from UKB, UNL or SURF was found.[^sector-absent] The cost is staff time; the lever is the law, not the bots' goodwill.
+**Evidence for leverage.** AI providers in the GPAI Code commit to robots.txt only and to a list of other protocols that the Commission has not published.[^gpai-1-3][^ec-consultation] COUNTER defines `Access_Method: Agent`, reported only when a report consumer asks for it.[^counter-ai] We found no AI statement from UKB, UNL or SURF (searched 2026-10-22). The cost is staff time; the lever is the law, not the bots' goodwill.
 
 **Risks.** Slow, and the outcome is shared with publishers and CDNs that push their own aims.
 
@@ -107,8 +107,8 @@ The criteria follow the [leverage criteria](../research/gap-analysis.md#where-th
 
 **Premises and evidence.**
 
-1. *Declared bots cause much of the load.* Unknown for Dutch repositories.[^nl-absent] Elsewhere both readings have support.[^lwn-2026][^wmf-2026]
-2. *A bulk route moves bots off the site.* No measured switch was found; Project Gutenberg still gets "a million requests" beside its bulk feeds.[^hellman][^dumps-absent]
+1. *Declared bots cause much of the load.* Unknown for Dutch repositories (we found no load figures by 2026-10-22). Elsewhere both readings have support.[^lwn-2026][^wmf-2026]
+2. *A bulk route moves bots off the site.* We found no measured switch (searched 2026-10-22); Project Gutenberg still gets "a million requests" beside its bulk feeds.[^hellman]
 3. *Bots will request licence tokens.* No crawler was found that calls a licence server, and no AI company is named as supporting RSL.[^rsl-home]
 
 **Risks.** The licence server and DPoP address a step no crawler is known to take. Built further without evidence, G may serve bots that cause little load.
@@ -180,7 +180,6 @@ These follow from [after the download](../research/solutions/technical/after-the
 [^rsl-home]: [rslstandard.org](https://rslstandard.org/): supporters are CDNs and publishers; no AI company named. Primary. Checked 2026-10-22. No crawler documentation naming RSL or a licence server was found; searched 2026-10-22. Recorded in [RSL licence server](../research/solutions/technical/access-passes/rsl-licence-server.md).
 [^lwn-2026]: [An update on the scraper situation (LWN, 10 July 2026)](https://lwn.net/Articles/1081915/). Secondary. Checked 2026-10-22.
 [^wmf-2026]: [The cost of "free": how Wikimedia Enterprise protects Wikipedia in the AI era (Wikimedia Foundation, 16 July 2026)](https://wikimediafoundation.org/news/2026/07/16/wikimedia-enterprise-protecting-wikipedia-ai/). Primary. Checked 2026-10-22.
-[^nl-absent]: Not found. Searched 2026-10-22. Recorded in [blocking and throttling](../research/solutions/technical/blocking-and-throttling/README.md#analysis).
 [^irus]: [How IRUS excludes robots and rogue usage (Jisc)](https://irus.jisc.ac.uk/r5/us/about/policies/robots/). Primary. Checked 2026-10-22.
 [^edpb]: [EDPB Opinion 28/2024 on AI models (17 December 2024)](https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf). Primary. Checked 2026-10-22.
 [^sram]: [APIs and tokens, SURF IAM knowledge base](https://servicedesk.surf.nl/wiki/spaces/IAM/pages/74227815/APIs+and+tokens). Primary. Checked 2026-10-22. None of the token types listed registers a machine client.
@@ -190,14 +189,12 @@ These follow from [after the download](../research/solutions/technical/after-the
 [^wikimedia-crawlers]: [How crawlers impact the operations of the Wikimedia projects (Wikimedia Diff, 1 April 2025)](https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/). Primary. Checked 2026-10-22.
 [^hellman]: [AI bots are destroying Open Access (Go To Hellman, 21 March 2025)](https://go-to-hellman.blogspot.com/2025/03/ai-bots-are-destroying-open-access.html?m=1). Secondary. Checked 2026-10-22.
 [^pure]: [AI bots and the Pure Portal (Pure Help Center)](https://helpcenter.pure.elsevier.com/en_US/what-is-shown-on-the-portal/ai-bots-and-the-pure-portal). Primary. Checked 2026-10-22.
-[^site-design-absent]: Not found. Searched 2026-10-22. Recorded in [site design](../research/solutions/technical/blocking-and-throttling/site-design.md).
 [^coar-dwb]: [COAR, Dealing with Bots](https://dealing-with-bots.coar-repositories.org/). Primary. Checked 2026-10-22.
 [^rtd]: [AI crawlers need to be more respectful (Read the Docs, July 2024)](https://about.readthedocs.com/blog/2024/07/ai-crawlers-abuse/). Primary. Checked 2026-10-22.
 [^nl-observation]: Response headers of eleven Pure portals, 2026-10-03. Observation. Recorded in [the Netherlands](../research/landscape/netherlands.md#publications-cris-portals-and-repositories).
 [^gpai-1-3]: [GPAI Code of Practice, copyright chapter, Measure 1.3](https://ec.europa.eu/newsroom/dae/redirection/document/118115). Primary. Checked 2026-10-06.
 [^ec-consultation]: [Commission consultation on protocols for reserving rights from text and data mining](https://digital-strategy.ec.europa.eu/en/consultations/commission-launches-consultation-protocols-reserving-rights-text-and-data-mining-under-ai-act-and). Primary. Checked 2026-10-22. Ran 1 December 2025 to 23 January 2026; no published list found.
 [^counter-ai]: [Best practice on AI usage (COUNTER Metrics)](https://www.countermetrics.org/code-of-practice/best-practice/bp-ai/). Primary. Checked 2026-10-22.
-[^sector-absent]: Not found. Searched 2026-10-22. Recorded in [sector positions](../research/solutions/rules-and-norms/sector-positions/README.md).
 [^register]: [Wikimedia's 25th birthday gift (The Register, 16 January 2026)](https://www.theregister.com/2026/01/16/wikimedia_25_ai_partner_access/). Secondary. Checked 2026-10-22.
 [^elsevier-nl]: [Agreement between the Netherlands and Elsevier](https://www.elsevier.com/open-access/agreements/ukb-surf). Primary. Checked 2026-10-22.
 [^oaf-sn]: [Agreement registry: Springer Nature, UKB/SURF (OA Forward)](https://oaforward.org/community-resources/agreement-registry/sn2024ukb/). Secondary. Checked 2026-10-22.
@@ -205,4 +202,3 @@ These follow from [after the download](../research/solutions/technical/after-the
 [^dsm-directive]: [Directive (EU) 2019/790, Art. 2(1), 3, 4 and 7 (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN-FR/TXT/?uri=CELEX:32019L0790). Primary. Checked 2026-10-02.
 [^howardshome]: [Rechtbank Amsterdam, ECLI:NL:RBAMS:2024:6563 (HowardsHome)](https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2024:6563), para. 4.33. Primary. Checked 2026-10-22.
 [^case-law]: [OLG Hamburg, 10 December 2025, 5 U 104/24 (Kneschke v LAION), reported by Bird & Bird](https://www.twobirds.com/en/insights/2025/germany/higher-regional-court-hamburg-confirms-ai-training-was-permitted-(kneschke-v,-d-,-laion)). Secondary. Checked 2026-10-02. Summary in [case law](../research/context/case-law.md).
-[^dumps-absent]: Not found. Searched 2026-10-22. Recorded in [bulk downloads](../research/solutions/technical/bulk-downloads/README.md#analysis).
