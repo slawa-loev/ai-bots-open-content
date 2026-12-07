@@ -125,7 +125,7 @@ The front matter of a solution file holds six fields that the generated site pag
 - **Judgement.** The author drafted this field from the file's text; the sources do not state it, and it is still to be reviewed.
 - **Control.** Who has to act for the solution to work.
 - **Effort.** The cheapest thing a host must do to use the solution.
-- **Step.** The furthest row of the Adoption table that the solution reaches.
+- **Adoption.** The furthest row of the Adoption table that the solution reaches.
 - **Side effects.** The harm the solution does to honest users, such as researchers' scripts.
 - **Effect.** Whether there is evidence that the solution reduces the problem it targets.
 - **Acts on.** Which visitors the solution stops or changes.
@@ -143,7 +143,7 @@ The front matter of a solution file holds six fields that the generated site pag
 - **Service.** Run or buy a service or tool.
 - **Contract.** Sign an agreement or join a network.
 
-### Step
+### Adoption
 
 - **None.** No row of the Adoption table is reached yet.
 

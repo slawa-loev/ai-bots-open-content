@@ -37,6 +37,8 @@ REQUIRED = {
     "solution": ("control", "effort", "step", "side_effects", "effect", "acts_on"),
     "tool": ("control", "effort"),
 }
+# Glossary group per field where it is not the field name capitalised.
+GROUPS = {"step": "Adoption"}
 ROWS = {
     "Specified": "specified",
     "Built": "built",
@@ -174,7 +176,7 @@ def glossary(docs: Path) -> Glossary:
     readme = (docs / README_FILE).read_text() if (docs / README_FILE).exists() else ""
     found: Glossary = {"Problems": _problems(docs), "Problem groups": _groups(docs)}
     for part in (
-        terms(readme, "The adoption ladder", "Step"),
+        terms(readme, "The adoption ladder", "Adoption"),
         terms(readme, "Fields the site reads", "Fields"),
     ):
         for group, items in part.items():
@@ -287,7 +289,7 @@ def _acts_on_errors(rel: str, value: object, line: int) -> list[str]:
 def _gloss_errors(rel: str, s: Solution, keys: dict[str, int], gloss: Glossary) -> list[str]:
     errors = []
     for f in REQUIRED.get(s.kind, ()):
-        known = gloss.get(f.replace("_", " ").capitalize(), {})
+        known = gloss.get(GROUPS.get(f, f.replace("_", " ").capitalize()), {})
         values = s.acts_on if f == "acts_on" else [getattr(s, f)]
         errors += [
             f"{rel}:{keys[f]}: {f}: {v!r} has no glossary entry"

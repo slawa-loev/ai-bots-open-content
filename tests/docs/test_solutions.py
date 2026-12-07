@@ -284,7 +284,7 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
     assert list(g) == [
         "Problems",
         "Problem groups",
-        "Step",
+        "Adoption",
         "Fields",
         "Control",
         "Effort",
@@ -293,8 +293,8 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Acts on",
     ]
     assert g["Problems"]["load"] == ("Load", "The service slows down. It falls over, see cost.")
-    assert g["Step"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")
-    assert g["Step"]["none"] == ("None", "No row reached.")
+    assert g["Adoption"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")
+    assert g["Adoption"]["none"] == ("None", "No row reached.")
     assert g["Control"]["needs-bots"] == ("Needs bots", "Bots too.")
     assert g["Effect"]["undocumented"] == ("Undocumented", "Nothing in writing.")
     assert g["Effect"]["no-effect"] == ("No effect", "A source found little or none.")

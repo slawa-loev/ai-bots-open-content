@@ -1,7 +1,9 @@
+import importlib.util
 import json
 import re
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from docs_tree import SOLUTION, tree
@@ -321,7 +323,7 @@ def test_build_page_matrix_has_annotated_how_to_read_sample(tmp_path: Path) -> N
     assert 'h("ol", {class: "key-notes"}' in html
 
 
-def test_build_page_marks_furthest_in_cells_not_under_problem_name(tmp_path: Path) -> None:
+def test_build_page_has_no_ring_around_adoption_badges(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -329,8 +331,22 @@ def test_build_page_marks_furthest_in_cells_not_under_problem_name(tmp_path: Pat
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert '"furthest: "' not in html
-    assert ".top .step{" in html
+    assert ".top .step{" not in html
+    assert "Strongest evidence of effect for this problem" not in html
+
+
+def test_build_page_tags_effect_of_solutions_aimed_at_the_problem(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert "const aimed = (s, p) => s.problems[0] === p;" in html
+    assert 'const TAGGED = ["shown", "stated", "no-effect"];' in html
+    assert "TAGGED.find(e => m.hits.some(s => aimed(s, p) && s.effect === e))" in html
+    assert "aimed(s, p) && TAGGED.includes(s.effect) ? effectTag(s.effect) : null" in html
 
 
 def test_build_page_has_no_judgement_badges(tmp_path: Path) -> None:
@@ -368,7 +384,7 @@ def test_build_page_groups_problem_chips_and_notes_unaddressed_problem(tmp_path:
 
     # Assert
     assert '"Problem · by who has it"' in html
-    assert "No solution in the research addresses this yet. " in html
+    assert "No proposed solution in the research addresses this yet. " in html
 
 
 def test_build_page_host_lens_has_pressable_step_bar_that_filters_the_table(tmp_path: Path) -> None:
@@ -394,11 +410,11 @@ def test_build_page_step_bar_states_its_numbers_in_text_and_loads_no_library(
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert "solutions in view, by step" in html
+    assert "proposed solutions in view, by adoption step" in html
     assert "<script src" not in html
 
 
-def test_build_page_working_group_overview_sums_up_problems_and_links_those_without_solution(
+def test_build_page_overview_counts_each_problem_once_at_its_strongest_effect(
     tmp_path: Path,
 ) -> None:
     # Arrange
@@ -408,9 +424,63 @@ def test_build_page_working_group_overview_sums_up_problems_and_links_those_with
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert '" have a solution, "' in html
+    assert '"a proposed solution ", term("shown to help", "Effect", "shown")' in html
+    assert '"one ", term("stated to help", "Effect", "stated")' in html
+    assert '"only proposed solutions"' in html
     assert "goTo(p.id)" in html
-    assert "const furthest = " not in html
+    assert '" have a solution, "' not in html
+
+
+def test_build_page_overview_states_followed_by_bots_out_of_all(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert '" are followed by bots; for "' in html
+    assert '" that adoption step does not apply."' in html
+
+
+def test_build_page_key_and_phone_lead_say_adoption_step(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert "The bars: adoption, how far the family's furthest proposed solution has got." in html
+    assert "Each adoption step adds a bar:" in html
+    assert "An orange pip: that adoption step does not apply" in html
+    assert "with the adoption of each family's furthest proposed solution." in html
+
+
+def test_build_page_calls_entries_proposed_solutions(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert "Proposed solutions, lowest effort first" in html
+    assert "Problems by proposed solutions" in html
+    assert '"no proposed solution"' in html
+    assert '"Solutions, lowest effort first"' not in html
+
+
+def test_build_page_labels_steps_with_adoption_glossary_group(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'term(label(step), "Adoption", step)' in html
+    assert '"Step", ' not in html
 
 
 def test_build_page_overview_stacks_steps_with_counts_and_a_legend(tmp_path: Path) -> None:
@@ -421,7 +491,10 @@ def test_build_page_overview_stacks_steps_with_counts_and_a_legend(tmp_path: Pat
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'stepBar(stepCounts(by[k]), "solutions", label(c) + " solutions", null, true)' in html
+    assert (
+        'stepBar(stepCounts(by[k]), "proposed solutions", label(c) + " proposed solutions", null, true)'
+        in html
+    )
     assert "stepLegend(null)" in html
     assert 'class: i > 1 ? "sw hi" : "sw"' in html
     assert 'h("div", {class: "cs"' not in html
@@ -451,7 +524,7 @@ def test_build_page_overview_has_bar_per_control_sized_against_the_largest(tmp_p
     # Assert
     assert 'const CONTROLS = ["host", "vendor", "needs-bots"]' in html
     assert '"width:" + 100 * by[k].length / most + "%"' in html
-    assert "Solutions by control, by step" in html
+    assert "Proposed solutions by control, by adoption step" in html
 
 
 def test_build_page_steps_follow_the_adoption_ladder(tmp_path: Path) -> None:
@@ -492,6 +565,9 @@ def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_pat
     assert 'const EFFECTS = ["shown", "stated", "no-effect", "undocumented"]' in html
     assert "const effectBar = " in html
     assert '" of " + total + " (" + Math.round(100 * n / total) + "%)"' in html
+    assert (
+        'shown: "shown to help", stated: "stated to help", "no-effect": "found no effect"' in html
+    )
 
 
 def test_build_page_overview_gives_each_acts_on_group_its_own_bar_out_of_all(
@@ -505,7 +581,7 @@ def test_build_page_overview_gives_each_acts_on_group_its_own_bar_out_of_all(
 
     # Assert
     assert 'const ACTS_ON = ["polite", "naive", "disguised", "people"]' in html
-    assert "A solution can act on several groups" in html
+    assert "A proposed solution can act on several groups" in html
     assert "Solutions by effect and by who they act on" not in html
 
 
@@ -519,3 +595,122 @@ def test_build_page_solutions_table_shows_empty_acts_on_as_muted_none(tmp_path: 
     # Assert
     assert 'h("span", {class: "tag"}, "none")' in html
     assert '"no visitors")' not in html
+
+
+TITLE = "AI, Bots and Open Access: Problems and Potential (Technical) Solutions"
+
+
+def test_build_page_title_and_heading_name_problems_and_potential_solutions(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert f"<title>{TITLE}</title>" in html
+    assert f"<h1>{TITLE}</h1>" in html
+    assert "Bot Access Atlas" not in html
+
+
+def test_build_page_numbers_heading_is_in_numbers(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'h("h2", {}, "In numbers")' in html
+    assert 'h("h2", {}, "Overview")' not in html
+
+
+def test_nav_hook_labels_first_link_problems_and_solutions() -> None:
+    # Arrange
+    spec = importlib.util.spec_from_file_location(
+        "site_hook", Path(__file__).parents[2] / "hooks" / "site.py"
+    )
+    assert spec and spec.loader
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    nav = SimpleNamespace(items=[])
+
+    # Act
+    hook.on_nav(nav, None, None)
+
+    # Assert
+    assert (nav.items[0].title, nav.items[0].url) == ("Problems and Solutions", "atlas.html")
+
+
+def test_build_page_phone_block_family_name_is_a_button_that_toggles_the_family(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert '"data-pfam": f.name' in html
+    assert 'section[data-problem="${CSS.escape(p.id)}"] [data-pfam="${CSS.escape(f.name)}"]' in html
+    assert "Press a family to list its proposed solutions" in html
+
+
+def test_build_page_effect_tags_use_each_modes_own_tokens(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert "--ef-" not in html
+    assert 'shown: ["st3", "sti"], stated: ["st1", "ink"]' in html
+
+
+def test_build_page_effect_tag_has_no_native_title_and_no_underline(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'aimed at this problem"}, term(e, "Effect", e))' not in html
+    assert 'h("span", {class: "eff", style: effectStyle(e)}, term(e.replace' in html
+    assert ".eff .term{border-bottom-color:currentColor}" not in html
+    assert ".eff .term{border-bottom:0}" in html
+
+
+def test_build_page_effect_key_note_lists_three_tags_and_says_no_tag_is_undocumented(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert (
+        "The tags: effect, when a proposed solution in this family is aimed at this problem."
+        " Effect is judged against the first problem a proposed solution lists; the strongest evidence shows:"
+        in html
+    )
+    assert 'effectTag("shown"), " to help"' in html
+    assert 'effectTag("stated"), " to help"' in html
+    assert 'h("span", {}, effectTag("no-effect"))' in html
+    assert 'effectTag("undocumented")' not in html
+    assert '" No tag: effect undocumented."' in html
+
+
+def test_build_page_effect_tag_label_says_no_effect_with_a_space(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'term(e.replace("-", " "), "Effect", e)' in html
