@@ -5,6 +5,7 @@ step: specified
 effect: undocumented
 acts_on: [naive, disguised, people]
 openness: []
+scenarios: []
 side_effects: high
 ---
 # Personhood credentials

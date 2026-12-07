@@ -20,7 +20,12 @@ qa:
 docs-check:
     uv run python -m dabgw.docs.citations docs
     uv run python -m dabgw.docs.solutions docs
+    uv run python -m dabgw.docs.scenarios docs
     uv run python -m dabgw.docs.evidence docs
+
+# List the solutions per scenario, to review the scenarios field from the scenarios' side
+scenarios:
+    uv run python -m dabgw.docs.scenarios docs --list
 
 # Build the interactive page from the docs front matter into var/site/index.html; base is the URL prefix of its links
 site base="https://github.com/slawa-loev/ai-bots-open-content/blob/main/":

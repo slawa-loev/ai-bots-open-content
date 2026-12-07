@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: stated
 acts_on: [polite, disguised]
 openness: []
+scenarios: [fortress, shared-defence]
 side_effects: medium
 ---
 # Published IP ranges and reverse DNS

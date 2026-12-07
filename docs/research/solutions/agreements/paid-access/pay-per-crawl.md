@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: [service]
+scenarios: [vendor-market]
 side_effects: medium
 ---
 # Pay per crawl (Cloudflare)

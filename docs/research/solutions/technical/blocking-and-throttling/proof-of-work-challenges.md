@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: stated
 acts_on: [naive, people]
 openness: [service]
+scenarios: [fortress]
 side_effects: medium
 ---
 # Proof-of-work challenges

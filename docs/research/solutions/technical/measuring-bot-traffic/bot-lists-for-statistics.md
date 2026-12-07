@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: []
+scenarios: []
 side_effects: low
 ---
 # Bot lists for statistics

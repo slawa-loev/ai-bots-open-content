@@ -37,6 +37,17 @@ def test_build_old_check_date_embeds_solution_flagged_stale(tmp_path: Path) -> N
     assert data["solutions"][0]["stale"] is True
 
 
+def test_build_solution_with_scenarios_embeds_them(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE)
+
+    # Assert
+    assert embedded(out.read_text())["solutions"][0]["scenarios"] == ["shared-defence"]
+
+
 def test_build_base_url_makes_links_absolute(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
@@ -278,6 +289,9 @@ def test_build_page_view_switch_names_readers_with_their_question(tmp_path: Path
     assert (
         '<a href="#working-group">Working group<small>background for deciding</small></a>' in html
     )
+    assert (
+        '<a href="#follow-up-projects">Follow-up projects<small>what to do next</small></a>' in html
+    )
 
 
 def test_build_problem_evidence_tag_embeds_key_label_reason_date_and_stale(tmp_path: Path) -> None:
@@ -309,6 +323,28 @@ def test_build_problems_page_link_follows_base_url(tmp_path: Path) -> None:
 
     # Assert
     assert embedded(out.read_text())["problems"] == f"{BASE}docs/research/problems.md"
+
+
+def test_build_scenarios_page_link_follows_base_url(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE)
+
+    # Assert
+    assert embedded(out.read_text())["scenarios"] == f"{BASE}docs/report/scenarios-from-research.md"
+
+
+def test_build_no_base_url_links_scenarios_to_html_page(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), None)
+
+    # Assert
+    assert embedded(out.read_text())["scenarios"] == "report/scenarios-from-research.html"
 
 
 def test_build_page_matrix_has_annotated_how_to_read_sample(tmp_path: Path) -> None:
@@ -566,6 +602,34 @@ def test_build_page_solutions_table_shows_openness_with_tooltips(tmp_path: Path)
     assert 'term(label(o), "Openness", o)' in html
 
 
+def test_build_page_openness_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'chips("Openness", [...OPENNESS, "none"], "openness"' in html
+    assert '!filter.openness || (filter.openness === "none" ? !s.openness.length' in html
+
+
+def test_build_page_scenarios_filter_and_column_link_each_scenario_heading(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'chips("Scenario", SCENARIOS, "scenario"' in html
+    assert 'th("Scenarios", "scenarios")' in html
+    assert 'h("a", {href: D.scenarios + "#" + n}, G.Scenarios[n][0])' in html
+    assert '"Openness", "Scenarios", "Documented"]' in html
+
+
 def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
@@ -741,3 +805,67 @@ def test_build_page_effect_tag_label_says_no_effect_with_a_space(tmp_path: Path)
 
     # Assert
     assert 'term(e.replace("-", " "), "Effect", e)' in html
+
+
+def test_build_no_base_url_embeds_follow_up_projects_linked_to_html_pages(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), None)
+
+    # Assert
+    follow_up = embedded(out.read_text())["follow_up"]
+    assert [c["id"] for c in follow_up["claims"]] == ["U1", "U16"]
+    assert [g["id"] for g in follow_up["gateway"]] == ["B2", "B12", "P10"]
+    assert follow_up["practices"][0]["href"] == "report/directions.html#a-measure-first"
+    assert follow_up["links"]["claims"] == "research/claims.html"
+
+
+def test_build_base_url_links_follow_up_sources_to_the_docs(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE)
+
+    # Assert
+    links = embedded(out.read_text())["follow_up"]["links"]
+    assert links["gateway"] == f"{BASE}docs/gateway/direction.md#items"
+
+
+def test_build_page_follow_up_hash_shows_the_follow_up_view(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert '"#follow-up-projects": followUpLens' in html
+    assert "function followUpLens()" in html
+
+
+def test_build_page_follow_up_view_draws_effect_bar_per_end_state_with_numbers_in_text(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert "effectBar(sols)" in html
+    assert 'cell("Undocumented"' in html
+
+
+def test_build_page_view_switch_wraps_instead_of_scrolling(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert ".seg{display:inline-flex;flex-wrap:wrap;gap:1px;" in html

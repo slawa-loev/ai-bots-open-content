@@ -21,6 +21,8 @@ The working group looks at the challenges bots pose to open content and open sci
 - **Data repositories**: DANS Data Stations and DataverseNL. See [research data](research/landscape/netherlands.md#research-data).
 - **The national library (KB)**: Delpher and DBNL. See [heritage](research/landscape/netherlands.md#heritage).
 
+What repositories do today, from open item pages and OAI-PMH to robots.txt and allow-lists, and what happens to each practice under the directions, is in [practices](report/practices.md).
+
 **Repository teams** are the people who run them: repository managers, library IT and, where a vendor runs the site, the vendor. **Host** is the technical term in the gateway and Peil docs: whoever runs a repository's web server.
 
 ## Reading paths

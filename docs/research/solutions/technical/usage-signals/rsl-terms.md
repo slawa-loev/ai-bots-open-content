@@ -5,6 +5,7 @@ step: built
 effect: undocumented
 acts_on: []
 openness: [rights]
+scenarios: [front-door]
 side_effects: low
 ---
 # RSL as a terms vocabulary

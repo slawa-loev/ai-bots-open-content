@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [rights]
+scenarios: [vendor-market]
 side_effects: low
 ---
 # Cloudflare Content Signals

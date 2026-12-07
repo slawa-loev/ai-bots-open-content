@@ -5,6 +5,7 @@ step: specified
 effect: undocumented
 acts_on: []
 openness: [rights]
+scenarios: [law]
 side_effects: low
 ---
 # IETF aipref (Content-Usage)

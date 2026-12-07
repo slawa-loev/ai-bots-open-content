@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: [rights]
+scenarios: []
 side_effects: medium
 ---
 # Usage control

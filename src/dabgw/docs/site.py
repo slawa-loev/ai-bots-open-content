@@ -12,7 +12,9 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
+from dabgw.docs import followup
 from dabgw.docs.evidence import load as evidence
+from dabgw.docs.scenarios import SCENARIOS_FILE
 from dabgw.docs.solutions import PROBLEMS_FILE, glossary, load, problem_groups
 
 TEMPLATE = Path(__file__).with_name("site.html")
@@ -29,6 +31,11 @@ def _page(path: str) -> str:
     return str(
         page.with_name("index.html") if page.name == "README.md" else page.with_suffix(".html")
     )
+
+
+def _link(base: str | None, path: str) -> str:
+    """Return the link to a doc: under ``base`` + docs/ if given, else its MkDocs page."""
+    return f"{base.rstrip('/')}/docs/{path}" if base else _page(path)
 
 
 def _category(docs: Path, path: str) -> str:
@@ -52,13 +59,11 @@ def _data(docs: Path, base: str | None, today: date) -> dict[str, object]:
         row["last_checked"] = s.last_checked.isoformat() if s.last_checked else None
         row["stale"] = bool(s.last_checked and (today - s.last_checked).days > STALE_DAYS)
         row["category"] = _category(docs, s.path)
-        row["href"] = f"{base.rstrip('/')}/docs/{s.path}" if base else _page(s.path)
+        row["href"] = _link(base, s.path)
         solutions.append(row)
-    home = f"{base.rstrip('/')}/docs/README.md" if base else "index.html"
-    problems = f"{base.rstrip('/')}/docs/{PROBLEMS_FILE}" if base else _page(PROBLEMS_FILE)
     return {
         "built": today.isoformat(),
-        "home": home,
+        "home": _link(base, "README.md"),
         # The replay runs only on the docs site (hooks/site.py publishes its viewer page).
         "replay": None if base else REPLAY,
         "glossary": glossary(docs),
@@ -66,10 +71,12 @@ def _data(docs: Path, base: str | None, today: date) -> dict[str, object]:
             k: [key, value, reason, checked.isoformat(), (today - checked).days > STALE_DAYS]
             for k, (key, value, reason, checked) in evidence(docs).items()
         },
-        "problems": problems,
+        "problems": _link(base, PROBLEMS_FILE),
+        "scenarios": _link(base, SCENARIOS_FILE),
         "problem_groups": problem_groups(docs),
         "categories": _categories(docs),
         "solutions": solutions,
+        "follow_up": followup.data(docs, lambda path: _link(base, path)),
     }
 
 

@@ -24,6 +24,7 @@ def test_load_front_matter_and_body_returns_solution_with_parsed_facts(tmp_path:
     assert s.problems == ["load"]
     assert (s.control, s.effort, s.step, s.side_effects) == ("host", "config", "built", "low")
     assert (s.effect, s.acts_on, s.openness) == ("stated", ["naive"], ["service"])
+    assert s.scenarios == ["shared-defence"]
 
 
 def test_load_file_without_front_matter_returns_nothing(tmp_path: Path) -> None:
@@ -274,6 +275,53 @@ def test_check_openness_kind_without_glossary_entry_reports_it(tmp_path: Path) -
     assert errors == [f"{SOLUTION}:8: openness: 'service' has no glossary entry"]
 
 
+def test_check_missing_scenarios_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("scenarios: [shared-defence]\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:1: scenarios: missing"]
+
+
+def test_check_empty_scenarios_returns_no_errors(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[shared-defence]", "[]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
+def test_check_scenarios_unknown_name_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[shared-defence]", "[shared-defence, scenario-4]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:9: scenarios: 'scenario-4' is not one of fortress, vendor-market, law, front-door, "
+        "shared-defence, selective-supply, absorb"
+    ]
+
+
+def test_check_scenario_without_glossary_entry_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("[shared-defence]", "[law]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:9: scenarios: 'law' has no glossary entry"]
+
+
 def test_check_old_effect_value_reports_field(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path, front=FRONT.replace("effect: stated", "effect: measured"))
@@ -317,7 +365,7 @@ def test_check_unknown_problem_anchor_reports_line(tmp_path: Path) -> None:
     errors = check(tmp_path)
 
     # Assert
-    assert errors == [f"{SOLUTION}:16: problem 'nothing' is not in problems.md"]
+    assert errors == [f"{SOLUTION}:17: problem 'nothing' is not in problems.md"]
 
 
 def test_check_tool_with_control_and_effort_returns_no_errors(tmp_path: Path) -> None:
@@ -351,6 +399,7 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Effect",
         "Acts on",
         "Openness",
+        "Scenarios",
     ]
     assert g["Problems"]["load"] == ("Load", "The service slows down. It falls over, see cost.")
     assert g["Adoption"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")

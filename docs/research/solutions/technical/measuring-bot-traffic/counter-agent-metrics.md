@@ -5,6 +5,7 @@ step: specified
 effect: undocumented
 acts_on: []
 openness: []
+scenarios: []
 side_effects: low
 ---
 # COUNTER agent metrics

@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [people]
 openness: [rights]
+scenarios: []
 side_effects: low
 ---
 # Language resource licences

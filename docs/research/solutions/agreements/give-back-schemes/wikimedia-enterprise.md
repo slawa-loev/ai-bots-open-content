@@ -5,6 +5,7 @@ step: followed-by-bots
 effect: stated
 acts_on: [polite]
 openness: [service]
+scenarios: []
 side_effects: low
 ---
 # Wikimedia Enterprise

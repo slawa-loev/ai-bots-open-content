@@ -46,9 +46,13 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 ## The directions
 
+The [report](report.md#the-decisions) sets out five decisions the working group can take: No decision, Stay open, Access on conditions, Machine channel and Federation login. Each direction serves one or more of them, apart from direction A, which serves choosing between them. No direction serves No decision, which is there to compare the others with, or Federation login.
+
 ### A. Measure first
 
 - **What.** Divide the traffic at a few Dutch repositories by bot class and request type: DANS Data Stations, DataverseNL and 4TU.ResearchData. Which bots cause load, on which paths, and do they declare themselves? Ask the same repository teams what serving bots costs them, so that staying open and paying for the load can be priced.
+
+- **Decision.** None of the [decisions](report.md#the-decisions). Direction A serves choosing between them, because who causes the load and what staying open costs decide where each decision leads.
 
 - **Gaps.** 2 directly; it decides the weight of 1, 3, 5 and 6.
 
@@ -62,6 +66,8 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 - **What.** Let a researcher or institution register a crawler or pipeline as a machine client, under the research federation (SRAM, eduGAIN) and tied to the institution's ROR ID, with a Web Bot Auth key. Repository teams and CDN rules can then let such clients through challenges and blocks.
 
+- **Decision.** [Machine channel](report.md#the-decisions). Direction B gives research crawlers and pipelines that sign their requests a separate way in, and people go on reading without a login.
+
 - **Gaps.** 3 and 1; in part 8, because the list of good bots would not be a vendor's.
 
 - **Evidence.** No SRAM flow registers a machine client.[^sram] No AARC guideline on non-human identities was found.[^aarc] Defences catch wanted reusers: news outlets limit the Internet Archive,[^nieman-ia] Delpher admits a fixed list of search and social bots,[^delpher-robots] and BMJ's bot protection broke institutional access.[^mulvany] Both sides profit: the reuser gets through, the repository team can admit it without opening the door to all. Signing is already done by some agents for the same reason.[^cf-signed-agents] SURF runs SRAM.
@@ -73,6 +79,8 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 ### C. Bot-robust platform defaults
 
 - **What.** Change the defaults of the platforms Dutch repositories run (Dataverse, DSpace, OJS, Djehuty, Pure): cache the long tail, cap faceted search, offer machine endpoints, and publish dumps and ResourceSync feeds. Make the changes in the platforms' own code, with the people who build them, so every repository that runs them benefits. This is how a repository stays open and carries the load itself; the costs from A show whether funders need to pay for more capacity.
+
+- **Decision.** [Stay open](report.md#the-decisions), because the platforms carry the load themselves. The machine endpoints and dumps of direction C can also be the bulk route of Machine channel.
 
 - **Gaps.** 1 and 5, for all bots, declared or not.
 
@@ -86,6 +94,8 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 - **What.** A defence that a national operator such as SURF could run in front of Dutch repositories that cuts scraper load and lets research reusers through (combined with B).
 
+- **Decision.** [Access on conditions and Machine channel](report.md#the-decisions). Where bots ignore terms or disguise themselves, both lead to a shared defence ([where each decision leads](report.md#where-each-decision-leads)), and direction D is the shared monitoring and edge that this asks for.
+
 - **Gaps.** 1 and 8.
 
 - **Evidence.** Blocking AI crawlers cut Read the Docs' download bandwidth by 75%;[^rtd] eleven Dutch Pure portals are already behind Elsevier's Cloudflare account, which lets only Cloudflare-verified bots through.[^nl-observation][^pure-ai-bots] Small repositories lack the staff to tune defences.
@@ -96,7 +106,9 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 ### E. Policy and standards
 
-- **What.** Take part where the rules are set: the Commission's list of opt-out protocols, the IETF aipref group, AARC guidelines for machine identities, COUNTER agent metrics, and a sector statement on AI reuse of open content.
+- **What.** Take part where the rules are set: the Commission's list of opt-out protocols, the IETF aipref group, AARC guidelines for machine identities, COUNTER agent metrics, and a sector statement on AI reuse of open content. Where this leads to reservations, it changes the rights to use the content, and so what open access means.
+
+- **Decision.** [Access on conditions](report.md#the-decisions), whose terms per use have effect only where a lever exists: something outside the repository, such as the law, that gives bots a reason to follow terms. The AARC work of direction E prepares direction B, and so Machine channel. A sector statement on AI crawlers could also create a lever, which would change which column of the report's table applies ([what decides the column](report.md#what-decides-the-column-and-how-to-find-out)).
 
 - **Gaps.** 4 and 7; it also prepares B (AARC).
 
@@ -110,6 +122,8 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 - **What.** The sector negotiates, as one party, a service tier for AI operators that rely on Dutch open content: feeds, support, uptime.
 
+- **Decision.** [Access on conditions and Machine channel](report.md#the-decisions). The tier offers AI operators a service on stated conditions, with feeds as a separate way in, and a deal with money in it is one of the levers the research found.
+
 - **Gaps.** 6, and 5 if the tier includes a bulk route.
 
 - **Evidence.** Five of nine named Wikimedia Enterprise partners are AI operators,[^register] and Wikimedia ties the tier to protecting its servers.[^wmf-2026] Dutch institutions already negotiate as a consortium with publishers.[^elsevier-nl][^oaf-sn] No AI company was found among SCOSS funders.[^scoss] Money has begun to move through a collective: Yahoo is the first licensee of the RSL Collective, being renamed the Internet Licensing Collective, at an undisclosed fee. No open-access host was found among the recipients.[^digiday-ilc]
@@ -120,7 +134,9 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 ### G. The current gateway
 
-- **What.** Terms registry with RSL output, bot check-in, a licence server with DPoP-bound tokens, a directory, a ledger, an edge kit and a bulk channel ([09](../gateway/09-target-architecture.md)).
+- **What.** Terms registry with RSL output, bot check-in, a licence server with DPoP-bound tokens, a directory, a ledger, an edge kit and a bulk channel ([09](../gateway/09-target-architecture.md)). Its terms per use change the rights to use the content as well as the service, and so what open access means.
+
+- **Decision.** [Machine channel and Access on conditions](report.md#the-decisions). Direction G builds a separate channel for bots that sign their requests and accept machine-readable terms (RSL), and the licence headers and keys that tie access to terms.
 
 - **Gaps.** Aims at 1, 3, 4, 5 and 7 for bots that check in.
 
@@ -136,17 +152,36 @@ The criteria follow those in the [gap analysis](../research/gap-analysis.md#wher
 
 ## Comparison
 
-Judgements, not measurements. H, M, L as in the gap analysis.
+Judgements, not measurements. H, M, L as in the gap analysis. Incentive is incentive fit. Openness says which of the [three kinds of openness](report.md#three-kinds-of-openness) a direction changes: the rights to use the content, its availability, or the service a repository's server gives. Left open is how much of the problem other parties leave open. Needs A says whether the direction depends on A. Both are in the second table.
 
-| Direction | Harm | Incentive fit | Position | Left open by others | Cost | Depends on A |
-|-----------|:----:|---------------|----------|---------------------|:----:|:------------:|
-| A. Measure | H, indirectly | H: repository teams want figures | H | H | L | (is A) |
-| B. Way in for research | M–H | H: both sides profit | H: SRAM | H | M | Partly |
-| C. Platform defaults | H | H: asks nothing of bots | M | M | M | No |
-| D. Shared defence | H | M | M | L: CDNs sell this | H | Yes |
-| E. Policy | M | L for bots; lever is law | M | M | L | No |
-| F. Negotiation | M | L–M | M | H | M | Yes |
-| G. Current gateway | Unknown | L for crawlers | M | H | M (built) | Yes |
+| Direction | Harm | Incentive | Position | Left open | Cost |
+|-----------|:----:|:---------:|:--------:|:---------:|:----:|
+| A. Measure | H* | H* | H | H | L |
+| B. Way in for research | M–H | H* | H* | H | M |
+| C. Platform defaults | H | H* | M | M | M |
+| D. Shared defence | H | M | M | L* | H |
+| E. Policy | M | L* | M | M | L |
+| F. Negotiation | M | L–M | M | H | M |
+| G. Current gateway | Unknown | L* | M | H | M* |
+
+| Direction | Openness | Needs A |
+|-----------|----------|:-------:|
+| A. Measure | None | (is A) |
+| B. Way in for research | Service | Partly |
+| C. Platform defaults | Service | No |
+| D. Shared defence | Service | Yes |
+| E. Policy | Rights* | No |
+| F. Negotiation | Service | Yes |
+| G. Current gateway | Service and rights | Yes |
+
+Notes on the starred cells:
+
+- **A:** harm is H, but indirectly. Incentive is H because repository teams want figures.
+- **B:** incentive is H because both sides profit. Position is H because SURF runs SRAM.
+- **C:** incentive is H because the direction asks nothing of bots.
+- **D:** left open is L because CDNs sell this.
+- **E:** incentive is L for bots, and the lever is law. Openness is rights if reservations follow.
+- **G:** incentive is L for crawlers. Cost is M, and the gateway is already built.
 
 ## A possible order
 

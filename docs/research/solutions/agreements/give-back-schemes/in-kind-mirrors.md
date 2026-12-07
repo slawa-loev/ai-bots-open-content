@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: []
+scenarios: []
 side_effects: low
 ---
 # Hosting a mirror as give-back

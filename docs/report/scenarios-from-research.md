@@ -40,7 +40,7 @@ Crossing "does the sector coordinate" with "do bots cooperate" gives four end st
 | **No sector coordination** | 1. Fortress by default | 2. Outside lever: vendor (2a) or law (2b) |
 | **The sector coordinates** | 4. Shared defence | 3. Sector front door |
 
-### 1. Fortress by default
+### 1. Fortress by default {#fortress}
 
 Each host hardens on its own: proof of work, deny by default, allow-lists for Google and Bing. The licence still allows reuse, but bots can no longer get the content. The landscape is already moving this way: DataverseNL denies by default, Delpher and DBNL run an allow-list, SURFsharekit's robots.txt says `Disallow: /` ([the Netherlands](../research/landscape/netherlands.md)).
 
@@ -50,7 +50,7 @@ Its costs are easy to miss. Research crawlers and archives are [caught in the ne
 
 A single host cannot make bots cooperate: no crawler checks in or pays for one small repository's terms. So without sector coordination, cooperation comes only from a party outside the sector that has one of the three levers. Two such parties exist, and they differ in who has the power.
 
-#### 2a. Vendor-run market
+#### 2a. Vendor-run market {#vendor-market}
 
 Cloudflare and Elsevier set the rules through defaults: verified bots, Content Signals, pay per crawl. Eleven university Pure portals follow whatever Elsevier configures; today they send `tdm-reservation: 0` ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). Commercial publishers take the money. Open-access hosts get almost none: no AI company was found paying through pay per crawl or TollBit ([integrated offerings](../research/landscape/integrated-offerings.md)). The sector loses control without having decided anything.
 
@@ -58,7 +58,7 @@ This lever already works at scale: Cloudflare writes Content Signals into more t
 
 For the Dutch Pure portals it is already the case. Elsevier's help page says "Only Cloudflare-verified bots can access the Portal", and that TDMRep "is a vendor-only setting": a library has to ask support to change it.[^pure-ai-bots] Money has begun to move through a collective too: Yahoo is the first licensee of the RSL Collective, which is being renamed the Internet Licensing Collective, at an undisclosed fee.[^digiday-ilc] No such money goes to open-access hosts.
 
-#### 2b. Law-driven
+#### 2b. Law-driven {#law}
 
 The CJEU rules in C-250/25, the Commission publishes its list of recognised opt-out protocols, and AI Act enforcement bites ([case law](../research/context/case-law.md), [AI Act](../research/context/ai-act.md)). Each host then publishes a recognised opt-out, and the law does the enforcing. The rules are public rather than a vendor's.
 
@@ -68,12 +68,12 @@ This lever is not yet shown to work. On 2026-12-07:
 - No copyright enforcement under the AI Act was found. The AI Office's first requests for information (August 2026) were reported to ask about documentation and Code of Practice adherence, not copyright.[^iapp-rfi]
 - C-250/25 had no judgment. Advocate General Szpunar's Opinion is dated 3 November 2026.[^curia-c250-25] Secondary coverage reports that he advised the training questions are inadmissible, and remarked that training is as a general rule allowed under the TDM exception, subject to the opt-out.[^ipkat-like] The Opinion itself was not read. And a reservation carries weight only for content whose rights the host has (see the first point under [cross-cutting points](#points-that-cut-across-the-scenarios)).
 
-### 3. Sector front door
+### 3. Sector front door {#front-door}
 
 SURF, UKB or COAR run shared identity for research crawlers, machine-readable terms that differ by use, bulk channels and measurement. Load moves to the bulk routes, and researchers who mine content for research under Art. 3 of the EU copyright directive get a separate way in.
 
 This works only if declared crawlers cause most of the load and a lever rewards them for checking in. The research has no evidence for either: no crawler calls an RSL licence server, and no switch from crawling to a dump has been measured ([gap analysis, gap 5](../research/gap-analysis.md#the-gaps)). Admission can test only behaviour at the edge, such as request rate, robots.txt and use of the bulk route. What a bot does with content after the download cannot be tested: tests of whether a document was used in training do barely better than chance ([problems](../research/problems.md#getting-rules-followed)).
-### 4. Shared defence
+### 4. Shared defence {#shared-defence}
 
 The sector shares the defences that work whether bots cooperate or not: shared bot lists, a shared edge kit, shared measurement ([Peil](../peil/README.md)), and a way in for research made by allow-listing known institutional harvesters rather than through a token protocol. Bulk mirrors serve known partners (OpenAIRE, CORE, GPT-NL). Terms are published so that they are on record legally, without expecting bots to follow them.
 
@@ -81,11 +81,11 @@ Of the four, it rests on the fewest assumptions that are not yet shown to be rig
 
 ## Two end states outside the grid
 
-### 5. Selective supply
+### 5. Selective supply {#selective-supply}
 
 The open web closes, and content goes by agreement to chosen public-interest builders, as the KB already does with GPT-NL ([stakeholders](../research/stakeholders.md#libraries-archives-and-museums)). Who gets the content depends on who asks, whatever they use it for. The risk is that "open access" comes to mean "access for approved parties", which conflicts with CC BY and with FAIR.
 
-### 6. Absorb the cost and stay open
+### 6. Absorb the cost and stay open {#absorb}
 
 AI is treated as another reader. Hosts add caching, static rendering and capacity; funders pay for it. The research does not frame this as an option, but its own numbers ask for a costing: Read the Docs put abusive crawler traffic at about $1,500 a month ([problems, cost](../research/problems.md#cost)). The evidence of harm is mostly incident reports, not ongoing cost figures. A web search on 2026-12-07 found no research repository that has published what crawler traffic costs it (searched for Zenodo, arXiv, OAPEN, DOAB, Dataverse and DSpace sites, and for results of COAR's Dealing with Bots pilot). DOAJ reports traffic up 419% in the second half of 2025 over a year earlier, and says its fixes "increased our server spend significantly", without an amount.[^doaj-2026] This scenario should be priced before it is dismissed, and the first step is asking hosts for their bills.
 
@@ -93,13 +93,13 @@ AI is treated as another reader. Hosts add caching, static rendering and capacit
 
 | Scenario | Openness changed | Comment |
 |---|---|---|
-| 1. Fortress | Service, availability | Service for bots. Bots with no other route lose availability too. |
-| 2a. Vendor-run market | Service, rights | The vendor sets service, and rights statements too (the Pure TDMRep header and footer). |
-| 2b. Law-driven | Rights | Opt-outs the law recognises. |
-| 3. Sector front door | Service, rights | Service through a separate way in for bots, plus terms per use. |
-| 4. Shared defence | Service | Rights and availability stay as they are. |
-| 5. Selective supply | Availability | Lost for everyone outside the agreements. |
-| 6. Absorb the cost | None | Service capacity goes up; nothing is taken away. |
+| [1. Fortress](#fortress) | Service, availability | Service for bots. Bots with no other route lose availability too. |
+| [2a. Vendor-run market](#vendor-market) | Service, rights | The vendor sets service, and rights statements too (the Pure TDMRep header and footer). |
+| [2b. Law-driven](#law) | Rights | Opt-outs the law recognises. |
+| [3. Sector front door](#front-door) | Service, rights | Service through a separate way in for bots, plus terms per use. |
+| [4. Shared defence](#shared-defence) | Service | Rights and availability stay as they are. |
+| [5. Selective supply](#selective-supply) | Rights, availability | Rights set by the agreements. Availability is lost for everyone outside them. |
+| [6. Absorb the cost](#absorb) | None | Service capacity goes up; nothing is taken away. |
 
 The UKB working group's GPT-NL advice (see [signs](#signs-that-tell-the-scenarios-apart)) changes rights and availability: rights reserved in the terms of use, and theses possibly taken offline.
 

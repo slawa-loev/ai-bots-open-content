@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite, disguised]
 openness: []
+scenarios: [shared-defence]
 side_effects: low
 ---
 # Bot registries

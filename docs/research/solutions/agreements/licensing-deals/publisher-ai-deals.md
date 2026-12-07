@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: stated
 acts_on: []
 openness: [rights]
+scenarios: [selective-supply]
 side_effects: low
 ---
 # Publisher AI deals

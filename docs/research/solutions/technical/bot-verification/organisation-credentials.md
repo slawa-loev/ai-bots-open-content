@@ -5,6 +5,7 @@ step: built
 effect: undocumented
 acts_on: [polite]
 openness: []
+scenarios: [front-door]
 side_effects: low
 ---
 # Organisation credentials and research federation

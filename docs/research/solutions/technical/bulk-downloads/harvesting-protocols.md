@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: []
+scenarios: [shared-defence]
 side_effects: low
 ---
 # Harvesting protocols

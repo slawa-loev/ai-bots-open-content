@@ -2,8 +2,9 @@
 
 Run as ``python -m dabgw.docs.solutions docs``. A file is read when it starts with a ``---``
 YAML block. The block holds only judgements (``control``, ``effort``, ``step``, ``side_effects``,
-``effect``, ``acts_on``, ``openness`` and ``kind: tool`` for tools such as Peil). ``acts_on`` and
-``openness`` are lists that may be empty. Facts come from the body: the ``# `` title, the
+``effect``, ``acts_on``, ``openness``, ``scenarios`` and ``kind: tool`` for tools such as Peil).
+``acts_on``, ``openness`` and ``scenarios`` are lists that may be empty. ``scenarios.py`` checks
+the scenario names against the scenarios doc. Facts come from the body: the ``# `` title, the
 "Family:" link, the "Last checked:" (or "Date updated:") date and the problem links under
 "Problems it addresses" (anchors into ``research/problems.md``).
 
@@ -32,13 +33,31 @@ CHOICES = {
     "effect": ("undocumented", "stated", "shown", "no-effect"),
     "acts_on": ("polite", "naive", "disguised", "people"),
     "openness": ("rights", "availability", "service"),
+    "scenarios": (
+        "fortress",
+        "vendor-market",
+        "law",
+        "front-door",
+        "shared-defence",
+        "selective-supply",
+        "absorb",
+    ),
     "kind": ("solution", "tool"),
 }
 REQUIRED = {
-    "solution": ("control", "effort", "step", "side_effects", "effect", "acts_on", "openness"),
+    "solution": (
+        "control",
+        "effort",
+        "step",
+        "side_effects",
+        "effect",
+        "acts_on",
+        "openness",
+        "scenarios",
+    ),
     "tool": ("control", "effort"),
 }
-LISTS = ("acts_on", "openness")
+LISTS = ("acts_on", "openness", "scenarios")
 # Glossary group per field where it is not the field name capitalised.
 GROUPS = {"step": "Adoption"}
 ROWS = {
@@ -71,6 +90,7 @@ class Solution:
     effect: str = ""
     acts_on: list[str] = field(default_factory=list)
     openness: list[str] = field(default_factory=list)
+    scenarios: list[str] = field(default_factory=list)
     not_applicable: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 

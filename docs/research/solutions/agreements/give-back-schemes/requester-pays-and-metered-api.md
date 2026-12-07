@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [service]
+scenarios: []
 side_effects: medium
 ---
 # Requester pays and metered access

@@ -5,6 +5,7 @@ step: built
 effect: undocumented
 acts_on: []
 openness: [rights]
+scenarios: []
 side_effects: low
 ---
 # CC Signals as a give-back scheme

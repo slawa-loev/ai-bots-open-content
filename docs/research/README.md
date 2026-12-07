@@ -119,7 +119,7 @@ Every solution file rates the solution on four steps. They are separate on purpo
 
 ## Fields the site reads
 
-The front matter of a solution file has seven fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
+The front matter of a solution file has eight fields that the generated site page shows. The terms below are what the page shows as tooltips and in its glossary. The documentation tags come from [problems.md](problems.md), not from front matter.
 
 ### Fields
 
@@ -131,6 +131,7 @@ The front matter of a solution file has seven fields that the generated site pag
 - **Effect.** Whether there is evidence that the solution reduces the problem it targets.
 - **Acts on.** Which visitors the solution stops or changes.
 - **Openness.** Which [kinds of openness](problems.md#kinds-of-openness-a-lens-not-a-problem) the solution limits or puts conditions on. Empty when it only measures, describes, or adds a route to the content.
+- **Scenarios.** The end states in [scenarios inferred from the research](../report/scenarios-from-research.md) that need the solution: the scenario does not work without it. A solution that could be used in a scenario but is not needed there is left out. A scenario may only need solutions whose Openness it changes.
 
 ### Control
 
@@ -180,6 +181,18 @@ The groups are defined by behaviour. Whether a visitor is welcome is a judgement
 - **Rights.** What anyone may do with the content, as the licence or a reservation sets it.
 - **Availability.** Whether the content can be had somewhere: the repository, a mirror or a bulk channel.
 - **Service.** Whether the repository's server answers a given client, how fast, and who pays for it.
+
+### Scenarios
+
+Each name links a solution to one scenario of [scenarios inferred from the research](../report/scenarios-from-research.md), where the scenario heading has the name as its id. The field is a list, and it is empty when no scenario depends on the solution.
+
+- **Fortress.** Each repository defends itself on its own, with proof of work, deny by default and allow-lists for search engines.
+- **Vendor market.** A vendor such as Cloudflare or Elsevier sets the rules at the edge through its defaults, and bots follow the vendor's rules.
+- **Law.** Each repository publishes an opt-out that the law recognises, and the law makes AI providers follow it.
+- **Front door.** The sector runs one way in for bots: identity for research crawlers, terms that differ by use, bulk channels and measurement.
+- **Shared defence.** The sector shares the defences that work whether bots cooperate or not: bot lists, an edge tool, measurement and allow-listed research harvesters.
+- **Selective supply.** Content goes by agreement to chosen model builders, and the website closes to everyone else.
+- **Absorb.** Repositories stay open to bots and pay for the load with caching, static pages and capacity.
 
 ### Documented
 Each problem in [problems.md](problems.md) carries one of these tags in its line "Where it is documented", with a reason. The tag counts only what is written down: a publication, a ruling or a recorded measurement. A complaint from a repository team that nobody has written up doesn't count yet, and the tag says nothing about how common the problem is. The line ends with "Last checked" and a date: the most recent date on which a source behind the line was checked (the "Checked" date in the source's footnote, here or in the page the line links to). Other sources behind the line may have been checked earlier. The site marks the date as stale when it is more than six months old.

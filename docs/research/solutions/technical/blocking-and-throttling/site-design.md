@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: []
+scenarios: [absorb]
 side_effects: low
 ---
 # Making the site cheaper to crawl

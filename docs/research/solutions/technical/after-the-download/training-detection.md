@@ -5,6 +5,7 @@ step: built
 effect: no-effect
 acts_on: []
 openness: []
+scenarios: []
 side_effects: low
 ---
 # Training detection

@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: shown
 acts_on: [polite, naive]
 openness: [service]
+scenarios: [vendor-market]
 side_effects: high
 ---
 # CDN bot management

@@ -12,9 +12,8 @@ h2{font-size:1.1rem;margin:28px 0 8px;letter-spacing:-.005em}
 .lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
 a{color:var(--accent);text-underline-offset:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.seg a{padding:6px 14px;text-decoration:none;color:var(--ink);background:var(--surface)}
-.seg a+a{border-left:1px solid var(--line)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:1px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--line)}
+.seg a{flex:1 1 auto;padding:6px 14px;text-decoration:none;color:var(--ink);background:var(--surface)}
 .seg a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
 .seg small{display:block;font-size:.72rem;color:var(--muted)}
 .seg a[aria-current="page"] small{color:inherit}
@@ -128,8 +127,9 @@ details.key summary{cursor:pointer;font-weight:600;padding:4px 0}
 .ov h3{margin:0 0 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .crow{display:grid;grid-template-columns:6rem 1fr 2rem;align-items:center;gap:8px;min-height:22px;margin-bottom:6px;font-size:.85rem}
 .crow>div{min-width:min-content}
-.crow .bar{height:18px}
-.crow .bar>*{min-width:calc(2ch + 6px);font:600 .7rem/16px system-ui,sans-serif;text-align:center}
+.crow .bar,.fu .bar{height:18px}
+.crow .bar>*,.fu .bar>*{min-width:calc(2ch + 6px);font:600 .7rem/16px system-ui,sans-serif;text-align:center}
+.fu td:nth-child(2){min-width:12rem}
 .crow b{font-weight:600}
 @media (max-width:599.98px){.bar{height:20px}}
 @media (max-width:599.98px){
@@ -165,7 +165,7 @@ details.key summary{cursor:pointer;font-weight:600;padding:4px 0}
 <p class="lead"><a id="home" href="#">← All docs</a></p>
 <h1>AI, Bots and Open Access: Problems and Potential (Technical) Solutions</h1>
 <p class="lead">How Dutch repositories, from university repositories to the national library, can respond to bots and AI crawlers while keeping their content open.</p>
-<nav class="seg" aria-label="Lens"><a href="#repository-teams">Repository teams<small>what you can do now</small></a><a href="#working-group">Working group<small>background for deciding</small></a></nav>
+<nav class="seg" aria-label="Lens"><a href="#repository-teams">Repository teams<small>what you can do now</small></a><a href="#working-group">Working group<small>background for deciding</small></a><a href="#follow-up-projects">Follow-up projects<small>what to do next</small></a></nav>
 <p class="legend" id="legend"></p>
 <main id="view"></main>
 <section id="glossary"></section>
@@ -185,7 +185,8 @@ const CONTROLS = ["host", "vendor", "needs-bots"];
 const EFFECTS = ["shown", "stated", "no-effect", "undocumented"];
 const ACTS_ON = ["polite", "naive", "disguised", "people"];
 const OPENNESS = ["rights", "availability", "service"];
-const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Adoption", "Side effects", "Effect", "Acts on", "Openness", "Documented"];
+const SCENARIOS = Object.keys(G.Scenarios);
+const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Adoption", "Side effects", "Effect", "Acts on", "Openness", "Scenarios", "Documented"];
 // Effect values that count as evidence it helps, strongest first, and how sentences and legends say each value.
 const HELPS = ["shown", "stated"];
 // Effect values that get a tag in the matrix, strongest first; undocumented gets none.
@@ -206,7 +207,7 @@ const solutions = D.solutions.filter(s => s.kind === "solution");
 const tool = D.solutions.filter(s => s.kind === "tool");
 const problems = Object.entries(G.Problems).map(([id, [name]]) => ({id, name}));
 const names = Object.fromEntries(problems.map(p => [p.id, p.name]));
-const filter = {problem: null, control: null, step: null};
+const filter = {problem: null, control: null, step: null, openness: null, scenario: null};
 
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -254,8 +255,8 @@ const share = (n, total) => n + " of " + total + " (" + Math.round(100 * n / tot
 const EFFECT_COLOURS = {shown: ["st3", "sti"], stated: ["st1", "ink"], "no-effect": ["warn-bg", "warn"], undocumented: ["pip", "ink"]};
 const effectStyle = e => { const [bg, fg] = EFFECT_COLOURS[e]; return "background:var(--" + bg + ");color:var(--" + fg + ")"; };
 // One stacked bar: a segment per effect value, as wide as its count, with the count inside.
-const effectBar = () => {
-  const total = solutions.length, n = e => solutions.filter(s => s.effect === e).length;
+const effectBar = (sols = solutions) => {
+  const total = sols.length, n = e => sols.filter(s => s.effect === e).length;
   return h("div", {class: "bar", role: "group", "aria-label": "Effect: " + EFFECTS.map(e => label(e) + " " + share(n(e), total)).join(", ")},
     EFFECTS.filter(n).map(e => { const text = EFFECT_TEXT[e] + ": " + share(n(e), total);
       return h("span", {role: "img", title: text, "aria-label": text, style: "flex-grow:" + n(e) + ";" + effectStyle(e)}, String(n(e))); }));
@@ -324,7 +325,9 @@ function problemChips() {
 const cell = (name, content, cls) => h("td", {"data-label": name, ...(cls && {class: cls})}, h("span", {}, content));
 
 function hostLens() {
-  const inView = solutions.filter(s => (!filter.problem || s.problems.includes(filter.problem)) && (!filter.control || s.control === filter.control));
+  const inView = solutions.filter(s => (!filter.problem || s.problems.includes(filter.problem)) && (!filter.control || s.control === filter.control)
+    && (!filter.openness || (filter.openness === "none" ? !s.openness.length : s.openness.includes(filter.openness)))
+    && (!filter.scenario || s.scenarios.includes(filter.scenario)));
   const counts = stepCounts(inView);
   if (filter.step && !counts[STEPS.indexOf(filter.step)]) filter.step = null;
   const rows = inView.filter(s => !filter.step || s.step === filter.step)
@@ -336,16 +339,19 @@ function hostLens() {
         h("a", {href: t.href.replace(/index\.html$/, "browser.html").replace(/README\.md$/, "browser.md")}, "Try it in your browser"), ": nothing is uploaded."),
       h("p", {class: "tag"}, term("Control", "Fields", "control"), " ", h("b", {}, term(label(t.control), "Control", t.control)), ", ", term("effort", "Fields", "effort"), " ", h("b", {}, term(t.effort, "Effort", t.effort))))),
     h("h2", {}, "Proposed solutions, lowest effort first"),
-    h("div", {class: "filters"}, problemChips(), chips("Control", CONTROLS, "control", c => ({text: label(c), group: "Control", key: c}))),
+    h("div", {class: "filters"}, problemChips(), chips("Control", CONTROLS, "control", c => ({text: label(c), group: "Control", key: c})),
+      chips("Openness", [...OPENNESS, "none"], "openness", o => o === "none" ? {text: "none"} : {text: label(o), group: "Openness", key: o}),
+      chips("Scenario", SCENARIOS, "scenario", n => ({text: G.Scenarios[n][0], group: "Scenarios", key: n}))),
     h("div", {class: "chart"},
       h("p", {}, filter.step ? [rows.length + " of " + inView.length + " proposed solutions at ", term(label(filter.step), "Adoption", filter.step), ". Press its segment again to show all."] : inView.length + " proposed solutions in view, by adoption step."),
       stepBar(counts, "proposed solutions", "Proposed solutions in view", i => { const step = STEPS[i], on = filter.step === step;
         return {pressed: on, hint: on ? "Press to show all." : "Press to show only these.", press: () => { filter.step = on ? null : step; render(); }}; }), stepLegend(counts)),
-    h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Proposed solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Openness", "openness"), th("Last checked"))),
+    h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Proposed solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Openness", "openness"), th("Scenarios", "scenarios"), th("Last checked"))),
       h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, link(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
         cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(s.effort, "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)),
         cell("Effect", term(label(s.effect), "Effect", s.effect)), cell("Acts on", s.acts_on.length ? s.acts_on.flatMap((a, i) => [i ? ", " : "", term(label(a), "Acts on", a)]) : h("span", {class: "tag"}, "none")),
         cell("Openness", s.openness.length ? s.openness.flatMap((o, i) => [i ? ", " : "", term(label(o), "Openness", o)]) : h("span", {class: "tag"}, "none")),
+        cell("Scenarios", s.scenarios.length ? s.scenarios.flatMap((n, i) => [i ? ", " : "", h("a", {href: D.scenarios + "#" + n}, G.Scenarios[n][0])]) : h("span", {class: "tag", title: "No scenario depends on it"}, "–")),
         cell("Last checked", date(s))))))),
     rows.length ? null : unaddressed
       ? h("p", {}, "No proposed solution in the research addresses this yet. ", h("a", {href: D.problems + "#" + filter.problem}, "Read about " + names[filter.problem]), ".")
@@ -497,11 +503,51 @@ function groupLens() {
   ];
 }
 
+// Follow-up projects: work the docs leave open. The evidence per end state comes from the proposed solutions;
+// claims, gateway items and practices come from D.follow_up (dabgw.docs.followup), each linked to its source.
+function followUpLens() {
+  const F = D.follow_up, L = F.links;
+  const list = (items, empty) => items.length ? items.flatMap((x, i) => [i ? ", " : "", x]) : [h("span", {class: "tag"}, empty)];
+  const table = (heads, rows) => h("div", {class: "scroll"}, h("table", {class: "sol fu"}, h("thead", {}, h("tr", {}, heads.map(t => th(t)))), h("tbody", {}, rows)));
+  const byEnd = SCENARIOS.map(n => [n, solutions.filter(s => s.scenarios.includes(n))]);
+  const most = Math.max(1, ...byEnd.map(([, sols]) => sols.length));
+  const row = (r, text, name, more) => h("tr", {}, h("td", {}, r[text], h("span", {class: "badge"}, r.id)), cell("Status", r.status), cell(name, r[more]));
+  return [
+    ...tool.map(t => h("section", {class: "start"}, h("h2", {style: "margin-top:0"}, "Start with the measurement"),
+      h("p", {}, "A pilot that runs ", link(t), ", a tool that repository teams run on their own access logs, at a few repositories, to find out which bots cause the load (",
+        h("a", {href: L.measure}, "how to test them"), "). The gateway's next step is the same kind of measurement at one real repository (", h("a", {href: L.next_step}, "direction tracker"), ")."),
+      h("p", {class: "tag"}, "The docs describe this project in prose only, so the tables below leave it out."))),
+    h("h2", {}, "Find out: evidence behind each end state"),
+    h("p", {class: "lead"}, "An end state is where things could end up, depending on what the working group decides. The filter in the repository teams view calls it a scenario. Each proposed solution lists the end states that need it, and its ",
+      term("effect", "Fields", "effect"), " says what the evidence shows. Where an end state rests on undocumented proposed solutions, finding evidence for them is a project. Where no proposed solution serves an end state, the project is to find out what would."),
+    h("div", {class: "chart"}, h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e))))),
+    table(["End state", "Proposed solutions by effect", "Undocumented"], byEnd.map(([n, sols]) => h("tr", {},
+      h("td", {}, h("a", {href: D.scenarios + "#" + n}, G.Scenarios[n][0])),
+      cell("By effect", sols.length ? h("div", {style: "width:" + 100 * sols.length / most + "%"}, effectBar(sols)) : h("span", {class: "gap"}, "no proposed solution")),
+      cell("Undocumented", list(sols.filter(s => s.effect === "undocumented").map(link), sols.length ? "none" : "–"))))),
+    h("h2", {}, "Find out: claims to check"),
+    h("p", {class: "lead"}, F.claims.length + " claims in the research and review docs are open or only partly checked, from ", h("a", {href: L.claims}, "claims not yet verified"), ". Each says what was found so far or how to check."),
+    table(["Claim", "Status", "Found so far, or how to check"], F.claims.map(r => row(r, "claim", "How to check", "check"))),
+    h("h2", {}, "Build: gateway items"),
+    h("p", {class: "lead"}, "The DAB gateway is our proof of concept of a gateway where bots check in, read a repository's terms and fetch copies from a bulk channel. It is built in part and on hold. These " + F.gateway.length + " items are the ones the ",
+      h("a", {href: L.gateway}, "direction tracker"), " lists as recommended in the report but not built (Report), as advice for the web server in front of a repository with no demo (Advice), or as waiting for the measurement (On hold)."),
+    table(["Item", "Status", "Reason"], F.gateway.map(r => row(r, "item", "Reason", "reason"))),
+    h("h2", {}, "Change practices under each direction"),
+    h("p", {class: "lead"}, "Repository teams already run their sites in ways that bots affect, such as robots.txt, allow-lists and OAI-PMH harvesting. A direction is something SURF could do to carry out one of the working group's decisions, and the ",
+      h("a", {href: L.practices}, "practices table"), " marks what each of the " + F.practices.length + " directions does to each practice. Once the working group chooses a direction, each practice that needs work under it is a project for the repository teams, the people who build the platform or the vendor. A practice that is lost is a cost to weigh before choosing."),
+    table(["Direction", "Needs work", "Lost"], F.practices.map(d => h("tr", {}, h("td", {}, h("a", {href: d.href}, d.direction + ". " + d.name)),
+      cell("Needs work", [h("b", {class: "n"}, String(d.needs_work.length)), " ", ...list(d.needs_work, "")]),
+      cell("Lost", [h("b", {class: "n"}, String(d.lost.length)), " ", ...list(d.lost, "")])))),
+  ];
+}
+
+// The view in the hash; any other hash shows the repository teams view.
+const VIEWS = {"#repository-teams": hostLens, "#working-group": groupLens, "#follow-up-projects": followUpLens};
 function render() {
   hideTip();
-  const group = location.hash === "#working-group";
-  document.querySelectorAll(".seg a").forEach(a => (a.hash === "#working-group") === group ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.getElementById("view").replaceChildren(...(group ? groupLens() : hostLens()).filter(Boolean));
+  const view = VIEWS[location.hash] ? location.hash : "#repository-teams";
+  document.querySelectorAll(".seg a").forEach(a => a.hash === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.getElementById("view").replaceChildren(...VIEWS[view]().filter(Boolean));
 }
 document.getElementById("legend").append("Hover or tap a dotted word for its meaning, or see the ",
   h("a", {href: "#glossary", onclick: e => { e.preventDefault(); document.getElementById("glossary").scrollIntoView(); }}, "glossary"), " at the bottom.");

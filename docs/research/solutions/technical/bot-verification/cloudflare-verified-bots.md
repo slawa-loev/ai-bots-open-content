@@ -5,6 +5,7 @@ step: followed-by-bots
 effect: undocumented
 acts_on: [polite, disguised]
 openness: []
+scenarios: [vendor-market]
 side_effects: medium
 ---
 # Cloudflare verified bots (BotBase)

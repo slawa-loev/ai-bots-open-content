@@ -5,6 +5,7 @@ step: followed-by-bots
 effect: undocumented
 acts_on: [polite]
 openness: []
+scenarios: []
 side_effects: low
 ---
 # Telling user-driven agents from crawlers

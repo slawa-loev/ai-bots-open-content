@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [rights]
+scenarios: [selective-supply]
 side_effects: low
 ---
 # "No AI training" contract clauses

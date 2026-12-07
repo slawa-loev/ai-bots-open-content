@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: []
+scenarios: [shared-defence]
 side_effects: low
 ---
 # Mirror networks

@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [rights]
+scenarios: []
 side_effects: low
 ---
 # AI-specific licences

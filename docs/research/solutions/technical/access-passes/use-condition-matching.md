@@ -5,6 +5,7 @@ step: used-by-hosts
 effect: stated
 acts_on: []
 openness: [rights, service]
+scenarios: []
 side_effects: medium
 ---
 # Use-condition matching (GA4GH DUO, Passports and DURI)

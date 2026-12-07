@@ -2,6 +2,7 @@
 kind: tool
 control: host
 effort: service
+scenarios: [shared-defence]
 ---
 # Peil
 
