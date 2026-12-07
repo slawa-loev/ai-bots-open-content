@@ -10,7 +10,7 @@ Sources read: [problems](../research/problems.md), [gap analysis](../research/ga
 
 Five dimensions on which outcomes differ:
 
-1. **Edge posture, for humans and for machines separately:** each can be open, filtered by behaviour (proof of work, rate limits), gated by identity or terms, or closed (allow-list only). The two need not match. Today's web is open to all and blocks bad bots as the exception; the opposite default, open to humans and closed to machines unless admitted, is the larger shift.
+1. **What the edge lets through, for people and for machines separately.** The edge is the part of a website that answers requests first, often a CDN. For each group it can be open, filtered by behaviour (proof of work, rate limits), gated by identity or terms, or closed (allow-list only). The two need not match. Today's web is open to all and blocks bad bots as the exception; the opposite default, open to people and closed to machines unless admitted, would be the bigger change.
 2. **Who sets the rules at the edge:** each host, the sector (SURF, UKB, COAR), a vendor (Cloudflare, Elsevier) or the law.
 3. **What tells wanted from unwanted traffic:** nothing, behaviour, declared identity, or a verified organisation plus purpose (DSM Art. 3 research versus Art. 4 general mining; see [EU copyright and TDM](../research/context/eu-copyright-tdm.md)).
 4. **What comes back:** nothing, attribution and figures, recovered cost, or money.
@@ -19,7 +19,7 @@ Five dimensions on which outcomes differ:
 Two uncertainties decide most of the outcome. The research says neither is answered:
 
 - **Who causes the load: declared crawlers or undeclared scrapers** ([gap analysis, gap 2](../research/gap-analysis.md#the-gaps)). LWN finds declared bots mostly identifiable; Wikimedia reports scrapers on residential proxies.
-- **Whether a lever makes bots cooperate.** The research finds three levers: a CDN default, a law with a penalty, and a deal with money in it. It found no measurement of any bot honouring a signal other than robots.txt, and no crawler that calls an RSL licence server ([gap analysis, short version](../research/gap-analysis.md#the-short-version)).
+- **Whether a lever makes bots cooperate.** The research finds three levers: a CDN default, a law with a penalty, and a deal with money in it. It found no measurement of any bot following an opt-out other than robots.txt, and no crawler that calls an RSL licence server ([gap analysis, short version](../research/gap-analysis.md#the-short-version)).
 
 ## Lens: three kinds of openness
 
@@ -29,7 +29,7 @@ Open access used to treat three things as one, because serving a reader was chea
 - *Availability*: whether you can get the content somewhere: this host, a mirror or a bulk channel.
 - *Service*: whether this host's server answers you, how fast, and who pays for it.
 
-They do not stack: CC BY content can be offline, and in-copyright content can be served to anyone. Bots press on service. A measure that changes only service leaves the content open; one that changes availability or rights changes what open access means. Wikimedia shows the first kind: free content and free dumps, plus a paid tier for heavy machine use ([Wikimedia Enterprise](../research/solutions/agreements/give-back-schemes/wikimedia-enterprise.md)). After the scenarios, a table shows [which kind each one changes](#what-each-scenario-changes).
+They are independent of each other: CC BY content can be offline, and in-copyright content can be served to anyone. Bots strain the service, because they make servers answer far more requests. A measure that changes only service leaves the content open; one that changes availability or rights changes what open access means. Wikimedia shows the first kind: free content and free dumps, plus a paid tier for heavy machine use ([Wikimedia Enterprise](../research/solutions/agreements/give-back-schemes/wikimedia-enterprise.md)). After the scenarios, a table shows [which kind each one changes](#what-each-scenario-changes).
 
 ## Four core scenarios
 
@@ -42,13 +42,13 @@ Crossing "does the sector coordinate" with "do bots cooperate" gives four end st
 
 ### 1. Fortress by default
 
-Each host hardens on its own: proof of work, deny by default, allow-lists for Google and Bing. Content is open in law and closed in practice. The landscape is already moving this way: DataverseNL denies by default, Delpher and DBNL run an allow-list, SURFsharekit's robots.txt says `Disallow: /` ([the Netherlands](../research/landscape/netherlands.md)).
+Each host hardens on its own: proof of work, deny by default, allow-lists for Google and Bing. The licence still allows reuse, but bots can no longer get the content. The landscape is already moving this way: DataverseNL denies by default, Delpher and DBNL run an allow-list, SURFsharekit's robots.txt says `Disallow: /` ([the Netherlands](../research/landscape/netherlands.md)).
 
-What it costs, quietly: research crawlers and archives are [caught in the net](../research/problems.md#caught-in-the-net), Google becomes the de facto gatekeeper, and usage statistics stay blind to agent use. It needs no decision, so it is the outcome unless someone chooses otherwise. It is a weak, uncoordinated form of "open to humans, closed to machines".
+Its costs are easy to miss. Research crawlers and archives are [caught in the net](../research/problems.md#caught-in-the-net). Google decides in practice who gets in, because allow-lists admit its crawler and few others. And usage statistics do not count the pages that AI agents fetch for people. It needs no decision, so it is the outcome unless someone chooses otherwise. It is a weak, uncoordinated form of "open to humans, closed to machines".
 
 ### 2. Outside lever
 
-A single host cannot make bots cooperate: no crawler checks in or pays for one small repository's terms. So without sector coordination, cooperation comes only from a party outside the sector that holds one of the three levers. Two such parties exist, and they differ in who holds the power.
+A single host cannot make bots cooperate: no crawler checks in or pays for one small repository's terms. So without sector coordination, cooperation comes only from a party outside the sector that has one of the three levers. Two such parties exist, and they differ in who has the power.
 
 #### 2a. Vendor-run market
 
@@ -56,34 +56,34 @@ Cloudflare and Elsevier set the rules through defaults: verified bots, Content S
 
 This lever already works at scale: Cloudflare writes Content Signals into more than 3.8 million domains by default ([gap analysis](../research/gap-analysis.md#do-they-just-exist-or-are-they-used)).
 
-For the Dutch Pure portals it is already the case. Elsevier's help page says "Only Cloudflare-verified bots can access the Portal", and that TDMRep "is a vendor-only setting": a library has to ask support to change it.[^pure-ai-bots] Money has begun to move through a collective too: Yahoo is the first licensee of the RSL Collective, which is being renamed the Internet Licensing Collective, at an undisclosed fee.[^digiday-ilc] No such money reaches open-access hosts.
+For the Dutch Pure portals it is already the case. Elsevier's help page says "Only Cloudflare-verified bots can access the Portal", and that TDMRep "is a vendor-only setting": a library has to ask support to change it.[^pure-ai-bots] Money has begun to move through a collective too: Yahoo is the first licensee of the RSL Collective, which is being renamed the Internet Licensing Collective, at an undisclosed fee.[^digiday-ilc] No such money goes to open-access hosts.
 
 #### 2b. Law-driven
 
-The CJEU rules in C-250/25, the Commission publishes its list of recognised opt-out protocols, and AI Act enforcement bites ([case law](../research/context/case-law.md), [AI Act](../research/context/ai-act.md)). Each host then publishes a recognised signal, and the law does the enforcing. The rules are public rather than a vendor's.
+The CJEU rules in C-250/25, the Commission publishes its list of recognised opt-out protocols, and AI Act enforcement bites ([case law](../research/context/case-law.md), [AI Act](../research/context/ai-act.md)). Each host then publishes a recognised opt-out, and the law does the enforcing. The rules are public rather than a vendor's.
 
 This lever is not yet shown to work. On 2026-12-07:
 
 - The Commission had not published its list; its FAQ says the list follows stakeholder workshops, with no date.[^ec-optout-faq]
 - No copyright enforcement under the AI Act was found. The AI Office's first requests for information (August 2026) were reported to ask about documentation and Code of Practice adherence, not copyright.[^iapp-rfi]
-- C-250/25 had no judgment. Advocate General Szpunar's Opinion is dated 3 November 2026.[^curia-c250-25] Secondary coverage reports that he advised the training questions are inadmissible, and remarked that training is as a general rule allowed under the TDM exception, subject to the opt-out.[^ipkat-like] The Opinion itself was not read. And a reservation carries weight only for content whose rights the host holds (see the first point under [cross-cutting points](#points-that-cut-across-the-scenarios)).
+- C-250/25 had no judgment. Advocate General Szpunar's Opinion is dated 3 November 2026.[^curia-c250-25] Secondary coverage reports that he advised the training questions are inadmissible, and remarked that training is as a general rule allowed under the TDM exception, subject to the opt-out.[^ipkat-like] The Opinion itself was not read. And a reservation carries weight only for content whose rights the host has (see the first point under [cross-cutting points](#points-that-cut-across-the-scenarios)).
 
 ### 3. Sector front door
 
-SURF, UKB or COAR run shared identity for research crawlers, machine-readable terms split by use, bulk channels and measurement. Load moves to the bulk routes, and Art. 3 requesters get a clean lane.
+SURF, UKB or COAR run shared identity for research crawlers, machine-readable terms that differ by use, bulk channels and measurement. Load moves to the bulk routes, and researchers who mine content for research under Art. 3 of the EU copyright directive get a separate way in.
 
 This works only if declared crawlers cause most of the load and a lever rewards them for checking in. The research has no evidence for either: no crawler calls an RSL licence server, and no switch from crawling to a dump has been measured ([gap analysis, gap 5](../research/gap-analysis.md#the-gaps)). Admission can test only behaviour at the edge, such as request rate, robots.txt and use of the bulk route. What a bot does with content after the download cannot be tested: tests of whether a document was used in training do barely better than chance ([problems](../research/problems.md#getting-rules-followed)).
 ### 4. Shared defence
 
-The sector pools what works without the bots' consent: shared bot lists, a shared edge kit, shared measurement ([Peil](../peil/README.md)), and a research lane made by allow-listing known institutional harvesters rather than through a token protocol. Bulk mirrors serve known partners (OpenAIRE, CORE, GPT-NL). Terms are published as a legal record, without expecting obedience.
+The sector shares the defences that work whether bots cooperate or not: shared bot lists, a shared edge kit, shared measurement ([Peil](../peil/README.md)), and a way in for research made by allow-listing known institutional harvesters rather than through a token protocol. Bulk mirrors serve known partners (OpenAIRE, CORE, GPT-NL). Terms are published so that they are on record legally, without expecting bots to follow them.
 
-Of the four, it rests on the fewest assumptions that are not yet shown to hold.
+Of the four, it rests on the fewest assumptions that are not yet shown to be right.
 
 ## Two end states outside the grid
 
 ### 5. Selective supply
 
-The open web closes, and content goes by agreement to chosen public-interest builders, as the KB already does with GPT-NL ([stakeholders](../research/stakeholders.md#libraries-archives-and-museums)). The split is by who asks, not by what use. The risk is that "open access" comes to mean "access for approved parties", which conflicts with CC BY and with FAIR.
+The open web closes, and content goes by agreement to chosen public-interest builders, as the KB already does with GPT-NL ([stakeholders](../research/stakeholders.md#libraries-archives-and-museums)). Who gets the content depends on who asks, whatever they use it for. The risk is that "open access" comes to mean "access for approved parties", which conflicts with CC BY and with FAIR.
 
 ### 6. Absorb the cost and stay open
 
@@ -96,7 +96,7 @@ AI is treated as another reader. Hosts add caching, static rendering and capacit
 | 1. Fortress | Service, availability | Service for bots. Bots with no other route lose availability too. |
 | 2a. Vendor-run market | Service, rights | The vendor sets service, and rights statements too (the Pure TDMRep header and footer). |
 | 2b. Law-driven | Rights | Opt-outs the law recognises. |
-| 3. Sector front door | Service, rights | Service through a lane for bots, plus terms per use. |
+| 3. Sector front door | Service, rights | Service through a separate way in for bots, plus terms per use. |
 | 4. Shared defence | Service | Rights and availability stay as they are. |
 | 5. Selective supply | Availability | Lost for everyone outside the agreements. |
 | 6. Absorb the cost | None | Service capacity goes up; nothing is taken away. |
@@ -105,19 +105,19 @@ The UKB working group's GPT-NL advice (see [signs](#signs-that-tell-the-scenario
 
 ## Points that cut across the scenarios
 
-- **For CC BY content the host controls access, not use.** An open licence already permits text and data mining, and a robots.txt line cannot take that back. Authors Alliance says CC licences "are not designed to limit or restrict AI training" ([stakeholders](../research/stakeholders.md#authors-and-data-subjects)). So scenarios built on use-split terms (2a, 2b, 3) bite less on open publications than on in-copyright heritage. This is reasoning, supported by the sources.
-- **Convergence is unlikely; divergence by content type is likely.** Publications sit behind Elsevier's edge and drift towards scenario 2. Research data at DANS and 4TU is reachable by the sector, so scenarios 4 or 3 can happen there. Heritage at the KB is already scenario 5. One national scenario would hide this.
+- **For CC BY content the host controls access, not use.** An open licence already permits text and data mining, and a robots.txt line cannot take that back. Authors Alliance says CC licences "are not designed to limit or restrict AI training" ([stakeholders](../research/stakeholders.md#authors-and-data-subjects)). So scenarios built on terms that differ by use (2a, 2b, 3) have less effect on open publications than on in-copyright heritage. This is reasoning, supported by the sources.
+- **Convergence is unlikely; divergence by content type is likely.** Publications in Pure are behind Elsevier's edge and are moving towards scenario 2. Research data at DANS and 4TU is reachable by the sector, so scenarios 4 or 3 can happen there. Heritage at the KB is already scenario 5. One national scenario would hide this.
 - **A sector operator is a gatekeeper too.** Scenarios 3 and 4 move control from Cloudflare to SURF. The governance and neutrality questions apply to SURF as well ([open legal questions](../research/context/open-legal-questions.md), question 7, on data-intermediary status).
-- **A gate that lets people in by credential and bots through a lane can appear in scenarios 1, 3 and 4.** Under the lens it changes service only, and the content stays open access if the licence stays open, machines keep a route, and most readers never meet a login. The Budapest Open Access Initiative names machine use and allows no technical barriers beyond internet access;[^boai] Plan S's strongly recommended repository criteria want access barrier-free for the majority of users.[^plan-s-advice] So a login for heavy or bulk use fits, and a login for every reader does not. The candidate credentials and their limits are in [personhood credentials](../research/solutions/technical/bot-verification/personhood-credentials.md).
+- **A login for people, with a separate route for bots.** One way to keep bots off a website is to ask people to show a credential, such as an institutional login or, in future, a digital proof that they are a person, and to give bots a route of their own, such as a bulk download or an API. Scenarios 1, 3 and 4 could each use it. Of the three kinds of openness, it changes only service, so the content stays open access as long as the licence stays open, machines still have a route to the content, and most readers never see a login. Two statements of what open access means point the same way. The Budapest Open Access Initiative includes use by machines and allows no technical barriers beyond access to the internet.[^boai] Plan S, the open-access plan of a group of research funders, strongly recommends that repositories keep access free of barriers for most users.[^plan-s-advice] So a login asked only of heavy or bulk users fits open access, and a login asked of every reader does not. Which credentials could prove someone is a person, and what limits each has, is in [personhood credentials](../research/solutions/technical/bot-verification/personhood-credentials.md).
 
 ## Questions for reviewing the working group's directions
 
 1. Is the default path (fortress) one of the directions, with its costs spelled out?
 2. Is "stay open and absorb the cost" treated as a real option?
-3. Does each direction that needs bots to cooperate name its lever and the evidence that the lever works?
+3. Does each direction that needs bots to cooperate say which lever it needs and the evidence that the lever works?
 4. Do the directions separate access control from use control, given that most content is CC BY?
 5. Do they deal with Elsevier controlling the portal edge for 11 universities?
-6. Do they split by content type: publications, research data, heritage?
+6. Do they treat each type of content separately: publications, research data, heritage?
 7. Do they say how the ranking changes with what Peil finds about who causes the load?
 8. Do they show who becomes the gatekeeper in each direction, SURF included?
 9. Does the gateway PoC get the benefit of the doubt in any direction because it has already been built?
@@ -131,7 +131,7 @@ State as checked on 2026-12-07.
 |------|-----------|-------|
 | Share of load from declared versus undeclared bots | 3 if declared, 1 or 4 if undeclared | No measurement for repositories or libraries found by 2026-12-07; the research's own sources disagree ([gap 2](../research/gap-analysis.md#the-gaps)). Peil can answer it per host. |
 | A crawler calling an RSL or token endpoint | 3 | None found ([gap analysis](../research/gap-analysis.md#the-short-version)) |
-| AI money reaching open-access hosts | 2a, 3 | Yahoo pays the Internet Licensing Collective;[^digiday-ilc] no open-access host found among recipients |
+| AI money paid to open-access hosts | 2a, 3 | Yahoo pays the Internet Licensing Collective;[^digiday-ilc] no open-access host found among recipients |
 | Elsevier changing the Pure bot or TDMRep settings | 2a | Settings are vendor-only; only Cloudflare-verified bots pass[^pure-ai-bots] |
 | A Dutch sector statement on AI crawlers | 3, 4 | None from UKB, Universiteiten van Nederland or SURF found by 2026-12-07 (searched in English and Dutch). UKB's copyright working group advised on GPT-NL (16 December 2025): no permission except for public-domain content, rights reserved in the terms of use, and for theses one option is taking them offline. That leans to 5 and 1, and is silent on crawlers; whether the plenary adopted it is not stated.[^ukb-gptnl] |
 | SRAM adding machine clients | 3, 4 | No announcement found by 2026-12-07; the SRAM tokens documented (TU Delft) are personal |

@@ -1,22 +1,41 @@
 # Directions
 
-Date updated: 2026-10-22
+Date updated: 2026-12-07
 Stack layers: L0–L9
 Builds on the [gap analysis](../research/gap-analysis.md)
 
-This doc compares seven directions that could act on the [gaps](../research/gap-analysis.md#the-gaps). It starts from the problems, not from the PoC: the current gateway is direction G, one option among seven. The ratings are judgements drawn from the cited evidence. Which direction to take is for the working group.
+This doc compares seven directions that could act on the [gaps](../research/gap-analysis.md#the-gaps). It starts from the problems, so the current gateway is direction G, one option among seven. The ratings are judgements drawn from the cited evidence. Which direction to take is for the working group.
 
 ## Short version
 
-- **Load is the most pressing problem, and the usual answer costs the mission.** Over 90% of repositories in the COAR survey report aggressive bots.[^coar-survey] Blocking cuts the load but also shuts out archives and institutional users.[^nieman-ia][^mulvany]
-- **Cooperation appears to work only where the cooperating party gains.** Agents sign their requests because signed traffic is let through where unsigned traffic is blocked.[^cf-signed-agents] No comparable gain was found for crawlers that read terms or fetch a licence token.[^rsl-home]
-- **Who causes the load at Dutch repositories is not known.** The crawlers of large AI companies appear identifiable and mostly follow robots.txt;[^lwn-2026] scrapers on residential proxies are reported as well.[^wmf-2026] The answer decides which direction pays off.
-- **The highest leverage appears to lie in A (measure), B (a lane for research machines) and C (platform defaults), with E (policy) alongside at low cost.**
+- **Load is the most pressing problem.** Over 90% of repositories in the COAR survey report aggressive bots.[^coar-survey] Blocking cuts the load but also shuts out archives and institutional users.[^nieman-ia][^mulvany]
+- **Cooperation appears to work only where the cooperating party profits.** Agents sign their requests because signed traffic is let through where unsigned traffic is blocked.[^cf-signed-agents] No comparable benefit was found for crawlers that read terms or fetch a licence token.[^rsl-home] One operator, Anthropic, says it recognises a "no AI training" line in robots.txt; whether it follows it is untested ([claims](../research/claims.md), U13 and U62).
+- **Who causes the load at Dutch repositories is not known.** The crawlers of large AI companies appear identifiable and mostly follow robots.txt;[^lwn-2026] scrapers on residential proxies are reported as well.[^wmf-2026] Which of the two it is decides which direction is worth its cost.
+- **The most to gain appears to lie in A (measure), B (a way in for research crawlers) and C (platform defaults), with E (policy) alongside at low cost.**
 - **G rests on premises that lack evidence:** that declared bots cause much of the load, that a bulk route moves them, and that bots will request tokens. No crawler was found that calls a licence server.[^rsl-home] Several parts of G carry over to other directions.
+- **Without a choice, the sector is already on three paths.** Repositories harden one by one, Elsevier sets the rules for the Pure portals, and content goes by agreement to chosen model builders. Each of them shuts some readers or bots out, and which path is under way differs by type of content.
+
+## What happens without a choice
+
+These paths are under way and needed no decision ([scenarios from research](scenarios-from-research.md)). The directions below are judged by what they change about them.
+
+- **Each repository hardens on its own.** DataverseNL denies most bots in robots.txt, Delpher and DBNL admit a fixed list of search and social bots, SURFsharekit's robots.txt says `Disallow: /`, and DANS Data Stations and DataverseNL run a proof-of-work challenge ([the Netherlands](../research/landscape/netherlands.md)). Research crawlers and archives are [caught in the net](../research/problems.md#caught-in-the-net), the search bots that are let through decide who finds the content, and usage statistics do not count agents. It changes service, and availability for bots with no other route.
+- **The vendor sets the rules.** Elsevier runs the edge of eleven Pure portals and sets their bot and TDM settings; a library has to ask Elsevier to change them.[^pure-ai-bots] It changes service and rights, and the libraries decide neither.
+- **Content goes by agreement.** The KB gives its royalty-free texts to GPT-NL ([stakeholders](../research/stakeholders.md#libraries-archives-and-museums)). UKB's copyright working group advised reserving rights in the terms of use and, for theses, taking them offline as one option.[^ukb-gptnl] It changes availability for everyone outside the agreements.
+
+The paths differ by type of content, and so do the directions that can act on them:
+
+| Content | Who runs the edge | Path under way | Directions that apply directly |
+|---|---|---|---|
+| Publications (Pure portals, DSpace, OJS) | Elsevier for Pure; the university or its host for DSpace and OJS | The vendor sets the rules | A, with Elsevier filling in the report; C in the platforms' own code, and through UKB for Pure; E |
+| Research data (DANS Data Stations, DataverseNL, 4TU.ResearchData) | DANS on SURF's infrastructure; TU Delft Library for 4TU | Each hardens on its own | A, B, C, D |
+| Heritage (Delpher, DBNL) | KB | Each hardens on its own; content by agreement | A, E, F |
+
+Most publications are CC BY, and an open licence already permits mining, so terms per use (E, G) bite less there than on heritage that is still in copyright ([scenarios from research](scenarios-from-research.md#points-that-cut-across-the-scenarios)).
 
 ## How directions are judged
 
-The criteria follow the [leverage criteria](../research/gap-analysis.md#where-the-leverage-is) in the gap analysis:
+The criteria follow those in the [gap analysis](../research/gap-analysis.md#where-the-leverage-is):
 
 1. **Harm addressed:** the size and evidence of the problems it acts on.
 2. **Unaddressed:** whether others already cover it.
@@ -29,91 +48,91 @@ The criteria follow the [leverage criteria](../research/gap-analysis.md#where-th
 
 ### A. Measure first
 
-**What.** Split the traffic at a few Dutch repositories by bot class and request type: DANS Data Stations, DataverseNL and 4TU.ResearchData. Which bots cause load, on which paths, and do they declare themselves?
+- **What.** Divide the traffic at a few Dutch repositories by bot class and request type: DANS Data Stations, DataverseNL and 4TU.ResearchData. Which bots cause load, on which paths, and do they declare themselves? Ask the same repository teams what serving bots costs them, so that staying open and paying for the load can be priced.
 
-**Gaps.** 2 directly; it decides the weight of 1, 3, 5 and 6.
+- **Gaps.** 2 directly; it decides the weight of 1, 3, 5 and 6.
 
-**Evidence for leverage.** We found no public load figures for Dutch research repositories (searched 2026-10-22). Usage statistics remove robots rather than count them.[^irus] The two readings of the load, declared crawlers or disguised scrapers, lead to different remedies.[^lwn-2026][^wmf-2026] Repository teams want the figures; the cost is analyst time and log access.
+- **Evidence.** We found no public load figures for Dutch research repositories (searched 2026-10-22). Usage statistics remove robots rather than count them.[^irus] The two readings of the load, declared crawlers or disguised scrapers, lead to different remedies.[^lwn-2026][^wmf-2026] Repository teams want the figures; the cost is analyst time and log access. No research repository was found that publishes what crawler traffic costs it (searched 2026-12-07). DOAJ says its fixes "increased our server spend significantly", without an amount.[^doaj-2026]
 
-**Risks.** IP addresses in logs are personal data, so access needs a legal basis and a retention limit.[^edpb] A few repositories may not stand for the sector.
+- **Risks.** IP addresses in logs are personal data, so access needs a legal basis and a retention limit.[^edpb] A few repositories may not stand for the sector.
 
-**Carries over from the PoC.** [Peil](../peil/README.md) and the pilot plan in [15](../gateway/15-bot-groups-and-crawl-scale.md#what-to-measure-in-a-pilot). [Peil design](../peil/design.md) works this out: an instrument with behaviour probes, and how to choose pilot partners among Dutch research and heritage repositories.
+- **Carries over from the PoC.** [Peil](../peil/README.md) and the pilot plan in [15](../gateway/15-bot-groups-and-crawl-scale.md#what-to-measure-in-a-pilot). [Peil design](../peil/design.md) works this out: an instrument with behaviour probes, and how to choose pilot partners among Dutch research and heritage repositories.
 
-### B. A lane for research machines
+### B. A way in for research crawlers
 
-**What.** Let a researcher or institution register a crawler or pipeline as a machine client, under the research federation (SRAM, eduGAIN) and tied to the institution's ROR ID, with a Web Bot Auth key. Repository teams and CDN rules can then let such clients through challenges and blocks.
+- **What.** Let a researcher or institution register a crawler or pipeline as a machine client, under the research federation (SRAM, eduGAIN) and tied to the institution's ROR ID, with a Web Bot Auth key. Repository teams and CDN rules can then let such clients through challenges and blocks.
 
-**Gaps.** 3 and 1; in part 8, because the list of good bots would not be a vendor's.
+- **Gaps.** 3 and 1; in part 8, because the list of good bots would not be a vendor's.
 
-**Evidence for leverage.** No SRAM flow registers a machine client.[^sram] No AARC guideline on non-human identities was found.[^aarc] Defences catch wanted reusers: news outlets limit the Internet Archive,[^nieman-ia] Delpher admits a fixed list of search and social bots,[^delpher-robots] and BMJ's bot protection broke institutional access.[^mulvany] Both sides gain: the reuser gets through, the repository team can admit it without opening the door to all. Signing is already done by some agents for the same reason.[^cf-signed-agents] SURF runs SRAM.
+- **Evidence.** No SRAM flow registers a machine client.[^sram] No AARC guideline on non-human identities was found.[^aarc] Defences catch wanted reusers: news outlets limit the Internet Archive,[^nieman-ia] Delpher admits a fixed list of search and social bots,[^delpher-robots] and BMJ's bot protection broke institutional access.[^mulvany] Both sides profit: the reuser gets through, the repository team can admit it without opening the door to all. Signing is already done by some agents for the same reason.[^cf-signed-agents] SURF runs SRAM.
 
-**Risks.** The number of research crawlers is not measured; if it is small, so is the gain. At DANS today an honest bot user agent passes the challenge anyway, so the lane matters there only if repository teams tighten their rules.[^dans-probe] Registration must stay free and fast, or it becomes a gate.
+- **Risks.** The number of research crawlers is not measured; if it is small, so is the benefit. At DANS today an honest bot user agent passes the challenge anyway, so a separate way in matters there only if repository teams tighten their rules.[^dans-probe] Registration must stay free and fast, or it becomes a gate.
 
-**Carries over from the PoC.** Check-in, key registration, the directory, the revocation list and the edge kit.
+- **Carries over from the PoC.** Check-in, key registration, the directory, the revocation list and the edge kit.
 
 ### C. Bot-robust platform defaults
 
-**What.** Change the defaults of the platforms Dutch repositories run (Dataverse, DSpace, OJS, Djehuty, Pure): cache the long tail, cap faceted search, offer machine endpoints, and publish dumps and ResourceSync feeds. Work upstream, so every repository gains.
+- **What.** Change the defaults of the platforms Dutch repositories run (Dataverse, DSpace, OJS, Djehuty, Pure): cache the long tail, cap faceted search, offer machine endpoints, and publish dumps and ResourceSync feeds. Make the changes in the platforms' own code, with the people who build them, so every repository that runs them benefits. This is how a repository stays open and carries the load itself; the costs from A show whether funders need to pay for more capacity.
 
-**Gaps.** 1 and 5, for all bots, declared or not.
+- **Gaps.** 1 and 5, for all bots, declared or not.
 
-**Evidence for leverage.** At Wikimedia, bots are about 35% of pageviews but at least 65% of the most costly traffic, because they read pages no cache holds.[^wikimedia-crawlers] Hellman can no longer offer more than two facets.[^hellman] Elsevier adds an update timestamp to Pure so bots fetch at most once a day.[^pure] We found no guidance specific to DSpace or EPrints and no measured effect of such design changes (searched 2026-10-22). COAR's guidance says there is "no silver bullet".[^coar-dwb] The change asks nothing of bots, which fits the incentive finding.
+- **Evidence.** At Wikimedia, bots are about 35% of pageviews but at least 65% of the most costly traffic, because they read pages that are not in any cache.[^wikimedia-crawlers] Hellman can no longer offer more than two facets.[^hellman] Elsevier adds an update timestamp to Pure so bots fetch at most once a day.[^pure] We found no guidance specific to DSpace or EPrints and no measured effect of such design changes (searched 2026-10-22). COAR's guidance says there is "no silver bullet".[^coar-dwb] The change asks nothing of bots, which fits the incentive finding.
 
-**Risks.** Upstream projects move slowly. The effect is unmeasured, and disguised scrapers may still find the expensive paths.
+- **Risks.** The projects that build these platforms move slowly. Pure is Elsevier's product and its bot and TDM settings are vendor-only, so for Pure the route is UKB asking Elsevier.[^pure-ai-bots] The effect is unmeasured, and disguised scrapers may still find the expensive paths.
 
-**Carries over from the PoC.** The bulk channel and the collection index, as a reference for machine endpoints.
+- **Carries over from the PoC.** The bulk channel and the collection index, as a reference for machine endpoints.
 
 ### D. Shared defence that spares research
 
-**What.** A defence that a national operator such as SURF could run in front of Dutch repositories that cuts scraper load and lets research reusers through (combined with B).
+- **What.** A defence that a national operator such as SURF could run in front of Dutch repositories that cuts scraper load and lets research reusers through (combined with B).
 
-**Gaps.** 1 and 8.
+- **Gaps.** 1 and 8.
 
-**Evidence for leverage.** Blocking AI crawlers cut Read the Docs' download bandwidth by 75%;[^rtd] eleven Dutch Pure portals already sit behind Cloudflare with its defaults.[^nl-observation] Small repositories lack the staff to tune defences.
+- **Evidence.** Blocking AI crawlers cut Read the Docs' download bandwidth by 75%;[^rtd] eleven Dutch Pure portals are already behind Elsevier's Cloudflare account, which lets only Cloudflare-verified bots through.[^nl-observation][^pure-ai-bots] Small repositories lack the staff to tune defences.
 
-**Risks.** SURF becomes a gatekeeper for the sector's open content. Cost is high and hard to reverse. Whether it is needed depends on A.
+- **Risks.** SURF becomes a gatekeeper for the sector's open content. Cost is high and hard to reverse. Whether it is needed depends on A.
 
-**Carries over from the PoC.** The edge kit and the nginx rules.
+- **Carries over from the PoC.** The edge kit and the nginx rules.
 
 ### E. Policy and standards
 
-**What.** Take part where the rules are set: the Commission's list of opt-out protocols, the IETF aipref group, AARC guidelines for machine identities, COUNTER agent metrics, and a sector statement on AI reuse of open content.
+- **What.** Take part where the rules are set: the Commission's list of opt-out protocols, the IETF aipref group, AARC guidelines for machine identities, COUNTER agent metrics, and a sector statement on AI reuse of open content.
 
-**Gaps.** 4 and 7; it also prepares B (AARC).
+- **Gaps.** 4 and 7; it also prepares B (AARC).
 
-**Evidence for leverage.** AI providers in the GPAI Code commit to robots.txt only and to a list of other protocols that the Commission has not published.[^gpai-1-3][^ec-consultation] COUNTER defines `Access_Method: Agent`, reported only when a report consumer asks for it.[^counter-ai] We found no AI statement from UKB, UNL or SURF (searched 2026-10-22). The cost is staff time; the lever is the law, not the bots' goodwill.
+- **Evidence.** AI providers in the GPAI Code commit to robots.txt only and to a list of other protocols that the Commission has not published.[^gpai-1-3][^ec-consultation] COUNTER defines `Access_Method: Agent`, reported only when a report consumer asks for it.[^counter-ai] We found no statement on AI crawlers from UKB, UNL or SURF (searched 2026-12-07). UKB's copyright working group did advise on GPT-NL: no permission except for public-domain content, rights reserved in the terms of use, and taking theses offline as one option.[^ukb-gptnl] The cost is staff time, and the lever is the law. That lever is not yet shown to work: the Commission has not published its list and gives no date,[^ec-optout-faq] the AI Office's first requests for information (August 2026) were reported to ask about documentation, not copyright,[^iapp-rfi] and C-250/25 has an Advocate General's Opinion but no judgment.[^curia-c250-25]
 
-**Risks.** Slow, and the outcome is shared with publishers and CDNs that push their own aims.
+- **Risks.** Slow, and the outcome is shared with publishers and CDNs that push their own aims.
 
-**Carries over from the PoC.** The terms registry, as an example of a use split in machine-readable form.
+- **Carries over from the PoC.** The terms registry, as an example of terms per use in machine-readable form.
 
 ### F. Collective give-back negotiation
 
-**What.** The sector negotiates, as one party, a service tier for AI operators that rely on Dutch open content: feeds, support, uptime.
+- **What.** The sector negotiates, as one party, a service tier for AI operators that rely on Dutch open content: feeds, support, uptime.
 
-**Gaps.** 6, and 5 if the tier includes a bulk route.
+- **Gaps.** 6, and 5 if the tier includes a bulk route.
 
-**Evidence for leverage.** Five of nine named Wikimedia Enterprise partners are AI operators,[^register] and Wikimedia ties the tier to protecting its servers.[^wmf-2026] Dutch institutions already negotiate as a consortium with publishers.[^elsevier-nl][^oaf-sn] No AI company was found among SCOSS funders.[^scoss]
+- **Evidence.** Five of nine named Wikimedia Enterprise partners are AI operators,[^register] and Wikimedia ties the tier to protecting its servers.[^wmf-2026] Dutch institutions already negotiate as a consortium with publishers.[^elsevier-nl][^oaf-sn] No AI company was found among SCOSS funders.[^scoss] Money has begun to move through a collective: Yahoo is the first licensee of the RSL Collective, being renamed the Internet Licensing Collective, at an undisclosed fee. No open-access host was found among the recipients.[^digiday-ilc]
 
-**Risks.** Operators pay for service, not for open content they can already crawl. Research organisations may mine under DSM Art. 3, and contracts cannot override that (Art. 7), so the deal may never charge for the right.[^dsm-directive] Needs evidence from A that AI operators cause the load.
+- **Risks.** Operators would pay only for service, since they can already crawl open content. Research organisations may mine under DSM Art. 3, and contracts cannot override that (Art. 7), so the deal may never charge for the right.[^dsm-directive] Needs evidence from A that AI operators cause the load.
 
-**Carries over from the PoC.** The ledger and the give-back records.
+- **Carries over from the PoC.** The ledger and the give-back records.
 
 ### G. The current gateway
 
-**What.** Terms registry with RSL output, bot check-in, a licence server with DPoP-bound tokens, a directory, a ledger, an edge kit and a bulk channel ([09](../gateway/09-target-architecture.md)).
+- **What.** Terms registry with RSL output, bot check-in, a licence server with DPoP-bound tokens, a directory, a ledger, an edge kit and a bulk channel ([09](../gateway/09-target-architecture.md)).
 
-**Gaps.** Aims at 1, 3, 4, 5 and 7 for bots that check in.
+- **Gaps.** Aims at 1, 3, 4, 5 and 7 for bots that check in.
 
-**Premises and evidence.**
+- **Premises and evidence.**
 
-1. *Declared bots cause much of the load.* Unknown for Dutch repositories (we found no load figures by 2026-10-22). Elsewhere both readings have support.[^lwn-2026][^wmf-2026]
-2. *A bulk route moves bots off the site.* We found no measured switch (searched 2026-10-22); Project Gutenberg still gets "a million requests" beside its bulk feeds.[^hellman]
-3. *Bots will request licence tokens.* No crawler was found that calls a licence server, and no AI company is named as supporting RSL.[^rsl-home]
+    1. *Declared bots cause much of the load.* Unknown for Dutch repositories (we found no load figures by 2026-10-22). Elsewhere both readings have support.[^lwn-2026][^wmf-2026]
+    2. *A bulk route moves bots off the site.* We found no measured switch (searched 2026-10-22); Project Gutenberg still gets "a million requests" beside its bulk feeds.[^hellman]
+    3. *Bots will request licence tokens.* No crawler was found that calls a licence server, and no AI company is named as supporting RSL.[^rsl-home] Yahoo licenses content through the RSL Collective,[^digiday-ilc] but that is a contract with a collective, and it says nothing about crawlers fetching tokens.
 
-**Risks.** The licence server and DPoP address a step no crawler is known to take. Built further without evidence, G may serve bots that cause little load.
+- **Risks.** The licence server and DPoP address a step no crawler is known to take. Built further without evidence, G may serve bots that cause little load.
 
-**Carries over.** Most of G is reusable: check-in and keys (B), the edge kit (B, D), the bulk channel and collection index (C), the terms registry (E), the ledger (F), Peil (A).
+- **Carries over.** Most of G is reusable: check-in and keys (B), the edge kit (B, D), the bulk channel and collection index (C), the terms registry (E), the ledger (F), Peil (A).
 
 ## Comparison
 
@@ -121,8 +140,8 @@ Judgements, not measurements. H, M, L as in the gap analysis.
 
 | Direction | Harm | Incentive fit | Position | Left open by others | Cost | Depends on A |
 |-----------|:----:|---------------|----------|---------------------|:----:|:------------:|
-| A. Measure | H, indirectly | H: repository teams want figures | H | H | L | — |
-| B. Research lane | M–H | H: both sides gain | H: SRAM | H | M | Partly |
+| A. Measure | H, indirectly | H: repository teams want figures | H | H | L | (is A) |
+| B. Way in for research | M–H | H: both sides profit | H: SRAM | H | M | Partly |
 | C. Platform defaults | H | H: asks nothing of bots | M | M | M | No |
 | D. Shared defence | H | M | M | L: CDNs sell this | H | Yes |
 | E. Policy | M | L for bots; lever is law | M | M | L | No |
@@ -131,21 +150,23 @@ Judgements, not measurements. H, M, L as in the gap analysis.
 
 ## A possible order
 
-1. **A first.** It is cheap and its answer reorders the rest.
+1. **A first.** It is cheap, and what it finds can change the order of the rest.
 2. **B and E in parallel.** Neither depends on A's outcome to be useful, and both are cheap to start.
 3. **C next,** working with the platform communities.
 4. **D only if A shows small repositories cannot cope alone.**
 5. **F after A,** and only if AI operators turn out to cause much of the load.
 6. **G stays a testbed.** No further licence-server features until a bot is seen to use one.
 
-This order is a proposal, not a decision.
+This order is a proposal; the working group decides.
 
 ## What would change the ranking
 
 - **Declared AI crawlers cause most load:** G's bulk route and F rise.
 - **Disguised or residential-proxy traffic dominates:** C and D rise; G falls.
 - **Research crawlers are rare at Dutch repositories:** B falls.
-- **The Commission names a protocol with a use split:** E moves from advocacy to implementation.
+- **Serving bots costs repositories little:** staying open through C is enough, and D falls.
+- **The Commission recognises a protocol with terms per use:** E moves from advocacy to implementation.
+- **The CJEU rules in C-250/25 on training and the TDM exception:** E's work on reservations gains or loses weight with the answer.
 
 ## Constraints for any direction
 
@@ -155,8 +176,8 @@ From the [legal context](../research/context/README.md). Questions that need a l
 
 1. **Never charge for the right.** Research organisations under DSM Art. 3 may mine what they can lawfully access; contracts cannot override that (Art. 7).[^dsm-directive] Conditions attach to a service, not to the right.
 2. **Record the claimed legal basis; do not decide it.** No registry a machine can check says who counts as a research organisation (Art. 2(1)).[^dsm-directive]
-3. **Publish reservations a court would accept.** Courts in Amsterdam and Hamburg did not accept the reservations before them as sufficient machine-readable reservations.[^howardshome][^case-law]
-4. **Keep readers of signals pluggable.** The Commission's list of protocols has not appeared.[^ec-consultation]
+3. **Publish reservations a court would accept.** The Hamburg appeal court held that a plain-language ban in website terms is not a machine-readable reservation.[^case-law] The Amsterdam court of first instance found no sufficient machine-readable reservation,[^howardshome] but the appeal court found the activity was not TDM and did not rule on the point, so that finding carries little weight now.[^kluwer-howardshome-appeal]
+4. **Keep the code that reads opt-outs pluggable.** The Commission's list of protocols has not appeared.[^ec-consultation][^ec-optout-faq]
 5. **Do not apply "no AI" clauses or Art. 4 reservations to Art. 3 users by default.** This is a policy choice for the working group ([11](../gateway/11-open-questions-risks-and-decisions.md#legal-questions)).
 6. **Say what clearance covers:** at most the act of mining; not outputs, not data protection.
 7. **Treat personal data apart.** Copyright clearance does not cover it.[^edpb]
@@ -167,7 +188,7 @@ From the [legal context](../research/context/README.md). Questions that need a l
 2. That attribution survives into a trained model.
 3. That revoking a token makes a model forget.
 4. That disguised bots are stopped.
-5. That publishing signals makes bots follow them.
+5. That publishing terms or opt-outs makes bots follow them.
 6. That give-back buys rights or better service.
 7. That a checked-in domain is a verified organisation.
 
@@ -202,3 +223,11 @@ These follow from [after the download](../research/solutions/technical/after-the
 [^dsm-directive]: [Directive (EU) 2019/790, Art. 2(1), 3, 4 and 7 (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN-FR/TXT/?uri=CELEX:32019L0790). Primary. Checked 2026-10-02.
 [^howardshome]: [Rechtbank Amsterdam, ECLI:NL:RBAMS:2024:6563 (HowardsHome)](https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2024:6563), para. 4.33. Primary. Checked 2026-10-22.
 [^case-law]: [OLG Hamburg, 10 December 2025, 5 U 104/24 (Kneschke v LAION), reported by Bird & Bird](https://www.twobirds.com/en/insights/2025/germany/higher-regional-court-hamburg-confirms-ai-training-was-permitted-(kneschke-v,-d-,-laion)). Secondary. Checked 2026-10-02. Summary in [case law](../research/context/case-law.md).
+[^kluwer-howardshome-appeal]: [Kluwer Copyright Blog on the HowardsHome appeal, 2 Nov 2026](https://legalblogs.wolterskluwer.com/copyright-blog/dpg-media-et-al-vs-howardshome-the-second-instance-dutch-ruling-on-the-press-publishers-right-and-tdm-exceptions/). Secondary. Checked 2026-12-01.
+[^pure-ai-bots]: [AI bots and the Pure Portal (Elsevier Pure help, 19 October 2026)](https://pure.helpjuice.com/what-is-shown-on-the-portal/ai-bots-and-the-pure-portal). Primary. Checked 2026-12-07.
+[^ukb-gptnl]: [UKB scenarios inzake GPT-NL, deel 2 (UKB Werkgroep Auteursrecht, 16 December 2025)](https://ukb.nl/wp-content/uploads/2026/02/UKB-scenarios-inzake-GPT-NL-deel-2-publieksversie.pdf). Primary. Checked 2026-12-07 (pp. 5–6 and 11). Whether the UKB plenary adopted the advice is not stated.
+[^ec-optout-faq]: [Stakeholder consultation on AI and copyright compliance, FAQ (European Commission)](https://digital-strategy.ec.europa.eu/en/faqs/stakeholder-consultation-ai-and-copyright-compliance). Primary. Checked 2026-12-07; page last updated 1 December 2025. The list follows stakeholder workshops; no date given.
+[^iapp-rfi]: [Takeaways for GPAI providers from the AI Office's first requests for information (IAPP, 2 December 2026)](https://iapp.org/news/a/takeaways-for-gpai-providers-from-the-ai-office-s-first-requests-for-information). Secondary. Checked 2026-12-07.
+[^curia-c250-25]: [Curia, Opinion of Advocate General Szpunar in C-250/25, 3 Nov 2026](https://curia.europa.eu/site/jcms/p1_1000088866/en/). Primary. Checked 2026-12-07; no judgment listed.
+[^doaj-2026]: [Open access vs open excess: DOAJ and AI scraper bots (DOAJ blog, 26 January 2026)](https://blog.doaj.org/2026/01/26/open-access-vs-open-excess-doaj-and-ai-scraper-bots). Primary. Checked 2026-12-07.
+[^digiday-ilc]: [Yahoo becomes first licensee of Spotify-like collective AI content licensing model (Digiday, 12 November 2026)](https://digiday.com/media/yahoo-becomes-first-licensee-of-spotify-like-collective-ai-content-licensing-model/). Secondary. Checked 2026-12-07.
