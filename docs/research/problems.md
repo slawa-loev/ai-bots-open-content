@@ -29,7 +29,7 @@ The service slows down or falls over.
 - **Evidence.**
 
     - **Repositories.** A COAR survey received 66 responses. "Over 90% of survey respondents indicated their repository is encountering aggressive bots, usually more than once a week" (COAR, 3 June 2025[^coar-survey]).
-    - **Cultural heritage.** Of 43 institutions in the GLAM-E Lab survey, 39 had a recent rise in traffic, and 27 of those 39 blamed AI training bots. One server graph shows load at "an unsustainable 100%" (GLAM-E Lab, June 2025[^glame]).
+    - **Cultural heritage.** Of 43 institutions in the GLAM-E Lab survey, 39 had a recent rise in traffic, and 27 of those 39 blamed AI training bots. One server graph shows load at "an unsustainable 100%" (GLAM-E Lab, June 2025[^glame]). Neither this survey nor the COAR survey gives shares of load by bot type.
     - **Open-access books.** Bots took OAPEN down "for a day or two". They use "as many connections as you have room for" and get trapped in faceted search (Hellman, 21 March 2025[^hellman]).
     - **Research data.** Zenodo reports bots that get round its rate limits; limits alone no longer suffice (Zenodo, 28 January 2026[^zenodo-jan], Zenodo, November 2025[^zenodo-limits]).
     - **Journals.** At BMJ, "bot traffic on our journal websites has now surpassed real user traffic" (Mulvany, 25 March 2025[^mulvany]).
@@ -49,7 +49,7 @@ Bandwidth, hardware and staff time, and who pays for them.
 - **Evidence.**
 
     - Bots are about 35% of Wikimedia pageviews but at least 65% of its most resource-consuming traffic, because they read pages no cache holds. Bandwidth for multimedia downloads grew by 50% (Wikimedia Diff, 1 April 2025[^wikimedia-crawlers]).
-    - One crawler downloaded 73 TB from Read the Docs in May 2024. Read the Docs estimates the cost of such traffic at "around $50/day, or $1,500/month" (Read the Docs, 25 July 2024[^rtd]).
+    - One crawler downloaded 73 TB from Read the Docs in May 2024. Blocking AI crawlers cut its bandwidth by 75%, and Read the Docs estimates the cost of such traffic at "around $50/day, or $1,500/month" (Read the Docs, 25 July 2024[^rtd]).
     - DOAJ reports traffic up 419% in the second half of 2025 over a year earlier, and says its fixes "increased our server spend significantly"; it gives no amount (DOAJ, 26 January 2026[^doaj-2026]). No research repository was found that publishes what crawler traffic costs it (searched 2026-12-07).
     - Defences cost too: a proof-of-work challenge or a CDN rule needs setting up, and each brings complaints from blocked users (see [Caught in the net](#caught-in-the-net)).
 
@@ -96,7 +96,7 @@ Telling whether a bot is who it claims to be, and who answers for it.
 - **Evidence.**
 
     - A user agent is a string anyone can send. Bots send "randomly generated user-agent strings" (Hellman, 2025[^hellman]), and Perplexity's undeclared crawler posed as Chrome on macOS (Cloudflare, 2025[^cf-perplexity]).
-    - The hardest traffic may come from someone else. LWN found no evidence that frontier AI companies use residential proxies, and found declared bots mostly identifiable (LWN, 10 July 2026[^lwn-2026]). Wikimedia reports scrapers that spoof user agents and use residential proxies (Wikimedia Foundation, 16 July 2026[^wmf-2026]).
+    - The hardest traffic may come from someone else. Wikimedia reports scrapers that spoof user agents and use residential proxies (Wikimedia Foundation, 16 July 2026[^wmf-2026]). LWN found declared bots mostly identifiable (LWN, 10 July 2026[^lwn-2026]). Whether these scrapers or declared crawlers cause most of the load is not known ([gap 2](gap-analysis.md#the-gaps)).
     - Signatures exist but the big training crawlers do not use them ([Web Bot Auth](solutions/technical/bot-verification/web-bot-auth.md)).
 
 ## Losing sight

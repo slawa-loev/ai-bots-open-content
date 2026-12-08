@@ -57,11 +57,11 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Gaps.** 2 directly; it decides the weight of 1, 3, 5 and 6.
 
-- **Evidence.** We found no public load figures for Dutch research repositories (searched 2026-10-22). Usage statistics remove robots rather than count them.[^irus] The two readings of the load, declared crawlers or disguised scrapers, lead to different remedies.[^lwn-2026][^wmf-2026] Repository teams want the figures; the cost is analyst time and log access. No research repository was found that publishes what crawler traffic costs it (searched 2026-12-07). DOAJ says its fixes "increased our server spend significantly", without an amount.[^doaj-2026]
+- **Evidence.** We found no public load figures for Dutch research repositories (searched 2026-10-22; [gap 2](../research/gap-analysis.md#the-gaps)). Usage statistics remove robots rather than count them.[^irus] The two readings of the load, declared crawlers or disguised scrapers, lead to different remedies.[^lwn-2026][^wmf-2026] Repository teams want the figures; the cost is analyst time and log access. No research repository was found that publishes what crawler traffic costs it (searched 2026-12-07; [cost](../research/problems.md#cost)).
 
 - **Risks.** IP addresses in logs can be personal data,[^breyer] so access needs a legal basis and a retention limit. A few repositories may not stand for the sector.
 
-- **Carries over from the PoC.** [Peil](../peil/README.md) and the pilot plan in [15](../gateway/15-bot-groups-and-crawl-scale.md#what-to-measure-in-a-pilot). [Peil design](../peil/design.md) works this out: an instrument with behaviour probes, and how to choose pilot partners among Dutch research and heritage repositories.
+- **Carries over from the PoC.** [Peil](../peil/README.md) and its [design](../peil/design.md), with the pilot plan in [15](../gateway/15-bot-groups-and-crawl-scale.md#what-to-measure-in-a-pilot).
 
 ### B. Register Research Crawlers
 
@@ -71,7 +71,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Gaps.** 3 and 1; in part 8, because the list of good bots would not be a vendor's.
 
-- **Evidence.** No SRAM flow registers a machine client.[^sram] No AARC guideline on non-human identities was found.[^aarc] Defences catch wanted reusers: news outlets limit the Internet Archive,[^nieman-ia] Delpher admits a fixed list of search and social bots,[^delpher-robots] and BMJ's bot protection broke institutional access.[^mulvany] Both sides profit: the reuser gets through, the repository team can admit it without opening the door to all. Signing is already done by some agents for the same reason.[^cf-signed-agents] SURF runs SRAM.
+- **Evidence.** No SRAM flow registers a machine client.[^sram] No AARC guideline on non-human identities was found.[^aarc] Defences catch wanted reusers: over 340 local news outlets limit the Internet Archive,[^nieman-ia] and Delpher admits a fixed list of search and social bots[^delpher-robots] ([caught in the net](../research/problems.md#caught-in-the-net)). Both sides profit: the reuser gets through, the repository team can admit it without opening the door to all. Signing is already done by some agents for the same reason.[^cf-signed-agents] SURF runs SRAM.
 
 - **Risks.** The number of research crawlers is not measured; if it is small, so is the benefit. At DANS today an honest bot user agent passes the challenge anyway, so a separate way in matters there only if repository teams tighten their rules.[^dans-probe] Registration must stay free and fast, or it becomes a gate.
 
@@ -85,7 +85,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Gaps.** 1 and 5, for all bots, declared or not.
 
-- **Evidence.** At Wikimedia, bots are about 35% of pageviews but at least 65% of the most costly traffic, because they read pages that are not in any cache.[^wikimedia-crawlers] Hellman can no longer offer more than two facets.[^hellman] Elsevier says it is adding an update timestamp to Pure pages, aiming for bots to fetch each page at most once a day.[^pure-ai-bots] We found no guidance specific to DSpace or EPrints and no measured effect of such design changes (searched 2026-10-22). COAR's guidance says there is "no silver bullet".[^coar-dwb] The change asks nothing of bots, which fits the incentive finding.
+- **Evidence.** At Wikimedia, bots are about 35% of pageviews but at least 65% of the most costly traffic, because they read pages that are not in any cache.[^wikimedia-crawlers] Hellman can no longer offer more than two facets.[^hellman] Elsevier says it is adding an update timestamp to Pure pages, aiming for bots to fetch each page at most once a day.[^pure-ai-bots] We found no guidance specific to DSpace or EPrints and no measured effect of such design changes (searched 2026-10-22). COAR's guidance says there is "no silver bullet".[^coar-dwb] The change asks nothing of bots, which fits the incentive finding. The load and cost figures are in [cost](../research/problems.md#cost).
 
 - **Risks.** The projects that build these platforms move slowly. Pure is Elsevier's product and its bot and TDM settings are vendor-only, so for Pure the route is UKB asking Elsevier.[^pure-ai-bots] The effect is unmeasured, and disguised scrapers may still find the expensive paths.
 
@@ -143,9 +143,9 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Premises and evidence.**
 
-    1. *Declared bots cause much of the load.* Unknown for Dutch repositories (we found no load figures by 2026-10-22). Elsewhere both readings have support.[^lwn-2026][^wmf-2026]
-    2. *The gateway's bulk route moves bots off the site.* We found no measured switch (searched 2026-10-22); Project Gutenberg still gets "a million requests" beside its bulk feeds.[^hellman]
-    3. *Bots will request licence tokens.* No crawler was found that calls a licence server, and no AI company is named as supporting RSL.[^rsl-home] Yahoo licenses content through the RSL Collective,[^digiday-ilc] but that is a contract with a collective, and it says nothing about crawlers fetching tokens.
+    1. *Declared bots cause much of the load.* Unknown for Dutch repositories (we found no load figures by 2026-10-22). Elsewhere both readings have support ([gap 2](../research/gap-analysis.md#the-gaps)).
+    2. *The gateway's bulk route moves bots off the site.* We found no measured switch from crawling to a dump (searched 2026-10-22; [gap 5](../research/gap-analysis.md#the-gaps)).
+    3. *Bots will request licence tokens.* No crawler was found that calls a licence server ([gap analysis](../research/gap-analysis.md#the-short-version)). No AI company is named as supporting RSL.[^rsl-home] Yahoo licenses content through the RSL Collective,[^digiday-ilc] but that is a contract with a collective, and it says nothing about crawlers fetching tokens.
 
 - **Risks.** The direction depends on a step no crawler is known to take: requesting a licence token. The gateway's licence server and DPoP binding implement that step. Built further without evidence, the gateway may serve bots that cause little load.
 
@@ -267,6 +267,5 @@ These follow from [after the download](../research/solutions/technical/after-the
 [^ec-optout-faq]: [Stakeholder consultation on AI and copyright compliance, FAQ (European Commission)](https://digital-strategy.ec.europa.eu/en/faqs/stakeholder-consultation-ai-and-copyright-compliance). Primary. Checked 2026-12-07; page last updated 1 December 2025. The list follows stakeholder workshops; no date given.
 [^iapp-rfi]: [Takeaways for GPAI providers from the AI Office's first requests for information (IAPP, 2 December 2026)](https://iapp.org/news/a/takeaways-for-gpai-providers-from-the-ai-office-s-first-requests-for-information). Secondary. Checked 2026-12-07 by a research agent; not opened here.
 [^curia-c250-25]: [Curia, Opinion of Advocate General Szpunar in C-250/25, 3 Nov 2026](https://curia.europa.eu/site/jcms/p1_1000088866/en/). Primary. Checked 2026-12-07; no judgment listed.
-[^doaj-2026]: [Open access vs open excess: DOAJ and AI scraper bots (DOAJ blog, 26 January 2026)](https://blog.doaj.org/2026/01/26/open-access-vs-open-excess-doaj-and-ai-scraper-bots). Primary. Checked 2026-12-07.
 [^digiday-ilc]: [Yahoo becomes first licensee of Spotify-like collective AI content licensing model (Digiday, 12 November 2026)](https://digiday.com/media/yahoo-becomes-first-licensee-of-spotify-like-collective-ai-content-licensing-model/). Secondary. Checked 2026-12-07.
 [^breyer]: [Judgment of the Court in Case C-582/14, Breyer v Bundesrepublik Deutschland, 19 October 2016 (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62014CJ0582), para. 49 and point 1 of the ruling. Primary. Checked 2026-12-08.
