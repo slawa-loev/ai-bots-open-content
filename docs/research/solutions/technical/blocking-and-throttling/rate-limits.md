@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: stated
 acts_on: [polite, naive, people]
 openness: [service]
-scenarios: [shared-defence]
+outcomes: [shared-defence]
 side_effects: medium
 ---
 # Rate limits

@@ -78,15 +78,15 @@ README = """# Research
 - **Availability.** Whether the content can be had at all.
 - **Service.** How the repository answers requests.
 
-### Scenarios
+### Outcomes
 
-- **Shared defence.** The sector shares the defences that work anyway.
-- **Absorb.** Repositories stay open and pay for the load.
+- **Shared Defence.** The sector shares the defences that work anyway.
+- **Open at Own Cost.** Repositories stay open and pay for the load.
 
 ## How to cite
 """
 
-FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\nopenness: [service]\nscenarios: [shared-defence]\n---\n"
+FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\nopenness: [service]\noutcomes: [shared-defence]\n---\n"
 
 BODY = """# Rate limits
 
@@ -108,35 +108,35 @@ Family: [Blocking and throttling](README.md) · Last checked: 2026-10-22
 
 SOLUTION = "research/solutions/rate-limits.md"
 
-SCENARIOS = """# Scenarios
+OUTCOMES = """# Outcomes
 
-### 1. Fortress by default {#fortress}
+### Fortress {#fortress}
 
-#### 2a. Vendor-run market {#vendor-market}
+#### Vendor Rules {#vendor-rules}
 
-#### 2b. Law-driven {#law}
+#### Legal Rules {#legal-rules}
 
-### 3. Sector front door {#front-door}
+### Sector Front Door {#sector-front-door}
 
-### 4. Shared defence {#shared-defence}
+### Shared Defence {#shared-defence}
 
-### 5. Selective supply {#selective-supply}
+### Selective Supply {#selective-supply}
 
-### 6. Absorb the cost and stay open {#absorb}
+### Open at Own Cost {#open-at-own-cost}
 
-## What each scenario changes
+## What each outcome changes
 
-| Scenario | Openness changed | Comment |
+| Outcome | Openness changed | Comment |
 |---|---|---|
-| [1. Fortress](#fortress) | Service, availability | |
-| [2a. Vendor-run market](#vendor-market) | Service, rights | |
-| [2b. Law-driven](#law) | Rights | |
-| [3. Sector front door](#front-door) | Service, rights | |
-| [4. Shared defence](#shared-defence) | Service | |
-| [5. Selective supply](#selective-supply) | Availability | |
-| [6. Absorb the cost](#absorb) | None | |
+| [Fortress](#fortress) | Service, availability | |
+| [Vendor Rules](#vendor-rules) | Service, rights | |
+| [Legal Rules](#legal-rules) | Rights | |
+| [Sector Front Door](#sector-front-door) | Service, rights | |
+| [Shared Defence](#shared-defence) | Service | |
+| [Selective Supply](#selective-supply) | Availability | |
+| [Open at Own Cost](#open-at-own-cost) | None | |
 
-## Points that cut across the scenarios
+## Points that cut across the outcomes
 """
 
 
@@ -204,7 +204,7 @@ def tree(
 ) -> None:
     write(root, "research/problems.md", PROBLEMS)
     write(root, "research/README.md", readme)
-    write(root, "report/scenarios-from-research.md", SCENARIOS)
+    write(root, "report/outcomes.md", OUTCOMES)
     write(root, SOLUTION, front + body)
     write(root, "report/directions.md", DIRECTIONS)
     write(root, "report/practices.md", practices)

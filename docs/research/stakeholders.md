@@ -2,7 +2,7 @@
 
 Date updated: 2026-12-07
 
-Who wants what from AI bots and open content, and why. Each group has a short entry: what it wants, the levers it holds, and what it does today. The matrix at the end shows who cares about which [problem](problems.md). Facts carry a footnote with their source. The "Want" and "Why" lines are judgements of this research, not sourced facts.
+Who wants what from AI bots and open content, and why. Each group has a short entry: what it wants, the means it has, and what it does today. The matrix at the end shows who cares about which [problem](problems.md). Facts carry a footnote with their source. The "Want" and "Why" lines are judgements of this research, not sourced facts.
 
 ## Repository teams
 
@@ -12,7 +12,7 @@ Examples: institutional repositories, DANS, Zenodo, OAPEN, arXiv.
 
 - **Want:** a service that stays up for people, honest usage figures, and content that is reused with attribution. Most are not looking for money from AI; they want the load to stop and the reuse to be visible.
 - **Why:** their budgets come from institutions and funders that pay for human users, and usage figures go back to those funders.
-- **Levers:** rate limits, proof-of-work challenges, robots.txt, terms of use, bulk dumps. No commercial product to withhold, and an open licence that already allows much reuse.
+- **Means:** rate limits, proof-of-work challenges, robots.txt, terms of use, bulk dumps. No commercial product to withhold, and an open licence that already allows much reuse.
 - **Today:** they treat bots as a load problem. COAR's guidance lists robots.txt, monitoring, blocking, rate limits and proof of work, and no machine-readable terms signal ([repository community](solutions/rules-and-norms/sector-positions/repository-community.md)).[^coar-dwb] DANS Data Stations and DataverseNL run proof-of-work challenges ([proof of work](solutions/technical/blocking-and-throttling/proof-of-work-challenges.md); [The Netherlands](landscape/netherlands.md#research-data)).
 
 ### Libraries, archives and museums
@@ -21,8 +21,8 @@ Examples: KB, university libraries, GLAM institutions.
 
 - **Want:** to keep their mission of open access while not becoming free raw material for commercial AI. Some want to support national or public-interest AI.
 - **Why:** collections are often digitised with public money, and some include in-copyright or personal material.
-- **Levers:** terms of use, robots.txt, the database right, and choosing whom to give collections to.
-- **Today:** the KB blocks every crawler except a list of search and social bots on Delpher and DBNL, and gives its royalty-free texts to GPT-NL ([library positions](solutions/rules-and-norms/sector-positions/library-positions.md); [The Netherlands](landscape/netherlands.md#heritage); [GPT-NL](solutions/agreements/give-back-schemes/gpt-nl-compensation.md)). It splits by who asks and what comes back. ICOLC calls no-AI clauses in licences "fundamentally unenforceable" ([contract clauses](solutions/agreements/licensing-deals/contract-clauses.md)).[^liber-icolc]
+- **Means:** terms of use, robots.txt, the database right, and choosing whom to give collections to.
+- **Today:** the KB blocks every crawler except a list of search and social bots on Delpher and DBNL, and gives its royalty-free texts to GPT-NL ([library positions](solutions/rules-and-norms/sector-positions/library-positions.md); [The Netherlands](landscape/netherlands.md#heritage); [GPT-NL](solutions/agreements/give-back-schemes/gpt-nl-compensation.md)). Its access depends on who asks and what comes back. ICOLC calls no-AI clauses in licences "fundamentally unenforceable" ([contract clauses](solutions/agreements/licensing-deals/contract-clauses.md)).[^liber-icolc]
 
 ### Commercial publishers
 
@@ -30,7 +30,7 @@ Examples: Elsevier, Wiley, Taylor & Francis, Oxford University Press; news publi
 
 - **Want:** payment for AI use, and control over which uses are allowed.
 - **Why:** content is their product. Visits lost to AI answers are lost revenue.
-- **Levers:** contracts, paywalls, CDN rules, TDMRep and robots.txt reservations, lawsuits.
+- **Means:** contracts, paywalls, CDN rules, TDMRep and robots.txt reservations, lawsuits.
 - **Today:** they sign bilateral AI deals ([publisher AI deals](solutions/agreements/licensing-deals/publisher-ai-deals.md)) and use marketplaces such as TollBit ([licensing marketplaces](solutions/agreements/paid-access/licensing-marketplaces.md)).[^wiley][^tollbit] Elsevier's Pure portals, used by most Dutch universities, set TDMRep and Cloudflare by default ([site design](solutions/technical/blocking-and-throttling/site-design.md); [The Netherlands](landscape/netherlands.md#publications-cris-portals-and-repositories)). News publishers also block the Internet Archive ([problems](problems.md#caught-in-the-net)).[^ia-faq]
 
 ### Open knowledge infrastructure
@@ -39,7 +39,7 @@ Examples: Wikimedia, OpenAlex, CORE, Common Crawl, Europeana.
 
 - **Want:** reuse at scale, through routes that do not break the service, with some return from the largest users.
 - **Why:** reuse is their mission; cost is their limit.
-- **Levers:** bulk dumps, keyed APIs, paid service tiers, rate limits on the free tiers.
+- **Means:** bulk dumps, keyed APIs, paid service tiers, rate limits on the free tiers.
 - **Today:** Wikimedia sells Enterprise access to large users ([Wikimedia Enterprise](solutions/agreements/give-back-schemes/wikimedia-enterprise.md)). OpenAlex sells paid plans ([requester pays](solutions/agreements/give-back-schemes/requester-pays-and-metered-api.md)).
 
 ## Bot operators
@@ -50,7 +50,7 @@ Examples: OpenAI, Anthropic, Google, Meta, Mistral.
 
 - **Want:** as much good data as they can get, at low cost and low legal risk.
 - **Why:** model quality depends on data, and the EU AI Act now asks general-purpose model providers to respect rights reservations.[^ai-act]
-- **Levers:** they decide what their crawlers read and honour. Some sign deals.
+- **Means:** they decide what their crawlers read and follow. Some sign deals.
 - **Today:** their crawler pages name robots.txt as the control and little else ([crawler operator policies](solutions/rules-and-norms/codes-of-conduct/crawler-operator-policies.md)).[^openai-bots][^anthropic-bots][^google-crawlers] 22 providers signed the GPAI Code of Practice,[^gpai-signatories] whose copyright chapter commits them to robots.txt ([GPAI Code](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md)).[^gpai-1-3] We found no training crawler that signs requests (searched 2026-10-22; [Web Bot Auth](solutions/technical/bot-verification/web-bot-auth.md)). Creative Commons reports that labs read a conditional "yes, if" as "no" ([CC position](solutions/rules-and-norms/sector-positions/creative-commons-position.md)),[^cc-sands] which suggests that they skip conditions rather than meet them (a judgement).
 
 ### AI search and answer services, and user-driven agents
@@ -59,7 +59,7 @@ Examples: Perplexity, ChatGPT search and agent, assistants that fetch a page for
 
 - **Want:** fresh pages at the moment a user asks.
 - **Why:** answers must be current, and a blocked page is a worse answer.
-- **Levers:** they decide whether a fetch counts as a crawler or as a user.
+- **Means:** they decide whether a fetch counts as a crawler or as a user.
 - **Today:** OpenAI, Perplexity, Meta and Amazon say fetches started by a user may not follow robots.txt ([user-driven agents](solutions/technical/bot-verification/user-driven-agents.md)).[^openai-bots][^perplexity-bots][^meta-crawlers][^amazonbot] Some of these agents sign their requests, because Cloudflare presents signing as the way to be told apart from scrapers ([Cloudflare verified bots](solutions/technical/bot-verification/cloudflare-verified-bots.md)).[^cf-signed-agents]
 
 ### Open and public-interest model builders
@@ -68,7 +68,7 @@ Examples: GPT-NL, the Common Pile and Common Corpus projects, AI2.
 
 - **Want:** clean, documented, legally sound data, and a reason for repository teams to trust them.
 - **Why:** their value is in being the trustworthy option; a licence problem costs them more than it costs a big lab.
-- **Levers:** they can offer attribution, compensation tracks or open release in return.
+- **Means:** they can offer attribution, compensation tracks or open release in return.
 - **Today:** GPT-NL has compensation tracks with KB and NDP Nieuwsmedia ([GPT-NL](solutions/agreements/give-back-schemes/gpt-nl-compensation.md)). Ready-made open corpora exist ([ready-made corpora](solutions/technical/bulk-downloads/ready-made-corpora.md)).[^common-corpus]
 
 ### Researchers and research crawlers
@@ -77,13 +77,13 @@ Examples: text-and-data-mining projects, web archives, aggregators such as CORE 
 
 - **Want:** reliable bulk access under clear terms, without being treated as a scraper.
 - **Why:** EU law gives research organisations a text-and-data-mining exception that a rights holder cannot reserve against ([EU copyright and TDM](context/eu-copyright-tdm.md)),[^dsm-directive] but a blocked crawler cannot use it.
-- **Levers:** few. They can ask, use harvesting protocols, or identify themselves.
+- **Means:** few. They can ask, use harvesting protocols, or identify themselves.
 - **Today:** they are [caught in the net](problems.md#caught-in-the-net): allow-lists and CDN rules do not tell them apart from AI crawlers.
 
 ### Unknown scrapers
 
 - **Want:** data, without being seen.
-- **Today:** Reported scrapers spoof user agents and use residential proxies, and may not be the frontier labs ([problems](problems.md#knowing-who-is-there)). No signal or pass reaches them; only blocking does.
+- **Today:** Reported scrapers spoof user agents and use residential proxies, and may not be the frontier labs ([problems](problems.md#knowing-who-is-there)). No signal or pass applies to them; only blocking does.
 
 ## Go-betweens
 
@@ -93,7 +93,7 @@ Examples: Cloudflare, Akamai, Fastly, AWS WAF, DataDome, HUMAN.
 
 - **Want:** to sell protection, and to own the place where hosts and bots meet.
 - **Why:** bot management is a product line, and payment for crawling is a new one.
-- **Levers:** defaults. A setting changed at Cloudflare changes millions of sites at once.
+- **Means:** defaults. A setting changed at Cloudflare changes millions of sites at once.
 - **Today:** Cloudflare writes Content Signals into over 3.8 million domains' robots.txt by default,[^cf-signals] blocks known AI crawlers by default,[^cf-default] runs the verified-bots list[^cf-verified] and a pay-per-crawl beta ([integrated offerings](landscape/integrated-offerings.md#cloudflare)).[^cf-ppc] From 15 September 2026, new Cloudflare domains block training and agent crawlers on pages with ads by default ([pay per crawl](solutions/agreements/paid-access/pay-per-crawl.md)).[^cf-july] The others bundle verification and blocking, and buy in payment through TollBit or Skyfire.[^akamai-tollbit][^fastly-press]
 
 ### Marketplaces and collectives
@@ -102,7 +102,7 @@ Examples: TollBit, ProRata, Human Native, Microsoft Publisher Content Marketplac
 
 - **Want:** to be the place where AI use is priced and paid for.
 - **Why:** a commission on each deal, or for collectives a mandate from their members.
-- **Levers:** a rate card, a standard licence, and a crowd of sites that AI operators cannot license one by one.
+- **Means:** a rate card, a standard licence, and a crowd of sites that AI operators cannot license one by one.
 - **Today:** TollBit reports 7,000+ sites;[^pg-tollbit] we found no AI company named as paying through it (searched 2026-10-22; [integrated offerings](landscape/integrated-offerings.md#tollbit)). The RSL Collective, being renamed the Internet Licensing Collective, got its first licensee in November 2026: Yahoo, at an undisclosed fee ([integrated offerings](landscape/integrated-offerings.md#rsl-collective)).[^digiday-ilc] CCC sells a collective licence that reaches Dutch university libraries ([collective licences](solutions/agreements/licensing-deals/collective-licences.md)).[^ccc]
 
 ### Standards and sector bodies
@@ -111,7 +111,7 @@ Examples: IETF (aipref, Web Bot Auth), W3C TDMRep group, COUNTER, COAR, LIBER, C
 
 - **Want:** a shared way of doing things that their members can adopt.
 - **Why:** members ask for it; a common standard is cheaper than many deals.
-- **Levers:** specifications and guidance. No enforcement.
+- **Means:** specifications and guidance. No enforcement.
 - **Today:** many specifications, little uptake on the bot side (see [gap analysis](gap-analysis.md)). Creative Commons is moving from a preference signal to a legal tool for bulk access ([CC Signals](solutions/technical/usage-signals/cc-signals.md)).[^cc-sands] COUNTER published agent metrics[^counter-ai] that we found no platform using by 2026-10-22 ([COUNTER agent metrics](solutions/technical/measuring-bot-traffic/counter-agent-metrics.md)).
 
 ### National research infrastructure
@@ -119,7 +119,7 @@ Examples: IETF (aipref, Web Bot Auth), W3C TDMRep group, COUNTER, COAR, LIBER, C
 Example: SURF.
 
 - **Want (a judgement):** to protect member institutions' services, and to give research and public-interest AI a clean route to Dutch open content.
-- **Levers:** shared infrastructure, contracts with members, and a position between repositories and reusers that is not commercial.
+- **Means:** shared infrastructure, contracts with members, and a position between repositories and reusers that is not commercial.
 - **Today:** no shared bot-facing service exists (source not found); the gateway PoC explores one ([doc 09](../gateway/09-target-architecture.md)).
 
 ## Rule-makers
@@ -127,7 +127,7 @@ Example: SURF.
 ### EU institutions and national legislators
 
 - **Want:** AI development in the EU that respects copyright and data protection.
-- **Levers:** law with penalties. The AI Act's obligations for general-purpose models apply, and the Commission's enforcement powers start on 2 August 2026 ([AI Act](context/ai-act.md)).[^ai-act]
+- **Means:** law with penalties. The AI Act's obligations for general-purpose models apply, and the Commission's enforcement powers start on 2 August 2026 ([AI Act](context/ai-act.md)).[^ai-act]
 - **Today:** the GPAI Code of Practice names robots.txt only; the Commission's list of other machine-readable opt-outs has not been published (not found in searches on 2026-10-22 and 2026-12-07; [GPAI Code](solutions/rules-and-norms/codes-of-conduct/gpai-code-of-practice.md), [AI Act](context/ai-act.md)).
 
 ### Courts
@@ -142,7 +142,7 @@ Example: SURF.
 ## Authors and data subjects
 
 - **Authors** want credit, and some want a say over AI use. Under an open licence they have already given much of that say away, and Creative Commons licences "are not designed to limit or restrict AI training" (Authors Alliance, 8 October 2025[^authors-alliance]).[^authors-alliance]
-- **People in the data** want their personal data not to end up in models. No copyright tool speaks for them ([problems](problems.md#personal-data)).
+- **People in the data** want their personal data not to become part of models. No copyright tool speaks for them ([problems](problems.md#personal-data)).
 
 ## Who cares about what
 
@@ -166,8 +166,8 @@ Example: SURF.
 
 The matrix shows:
 
-- **Repository teams care about load and cost first; bot operators care about a clean route.** The two meet only where a clean route also takes load off the repository, which is what bulk channels promise (see [bulk downloads](solutions/technical/bulk-downloads/README.md)).
-- **Nobody on the bot side has "getting rules followed" as their own concern.** It is the repository teams', the vendors' and the regulators' problem. That is why signals go unhonoured unless a vendor default or a law stands behind them.
+- **Repository teams care about load and cost first; bot operators care about a clean route.** The two meet only where a clean route also takes load off the repository. Bulk routes promise this (see [bulk downloads](solutions/technical/bulk-downloads/README.md)).
+- **Nobody on the bot side has "getting rules followed" as their own concern.** It is the repository teams', the vendors' and the regulators' problem. That is why signals are not followed unless a vendor default or a law stands behind them.
 - **"Knowing who is there" is wanted by repository teams and vendors, and by operators who are being blocked.** AI search and agent services have a reason to sign; mass training crawlers have none yet.
 - **Gatekeeping worries those without a vendor deal**: open model builders, researchers and small repositories.
 

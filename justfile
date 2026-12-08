@@ -20,12 +20,20 @@ qa:
 docs-check:
     uv run python -m dabgw.docs.citations docs
     uv run python -m dabgw.docs.solutions docs
-    uv run python -m dabgw.docs.scenarios docs
+    uv run python -m dabgw.docs.outcomes docs
     uv run python -m dabgw.docs.evidence docs
 
-# List the solutions per scenario, to review the scenarios field from the scenarios' side
-scenarios:
-    uv run python -m dabgw.docs.scenarios docs --list
+# Check the writing-style rules of AGENTS.md in docs/ (not yet part of qa)
+style:
+    uv run python -m dabgw.docs.style docs
+
+# Check that docs changed since base kept their footnotes, claim labels, numbers and links
+facts base="main":
+    uv run python -m dabgw.docs.facts {{base}}
+
+# List the solutions per outcome, to review the outcomes field from the outcomes' side
+outcomes:
+    uv run python -m dabgw.docs.outcomes docs --list
 
 # Build the interactive page from the docs front matter into var/site/index.html; base is the URL prefix of its links
 site base="https://github.com/slawa-loev/ai-bots-open-content/blob/main/":

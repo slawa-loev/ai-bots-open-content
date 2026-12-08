@@ -5,7 +5,7 @@ step: followed-by-bots
 effect: undocumented
 acts_on: [polite]
 openness: [rights]
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Licensing marketplaces

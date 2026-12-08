@@ -5,7 +5,7 @@ step: specified
 effect: undocumented
 acts_on: []
 openness: []
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Creative Commons position

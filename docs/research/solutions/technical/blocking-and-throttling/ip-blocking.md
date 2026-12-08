@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [naive]
 openness: [service]
-scenarios: [fortress]
+outcomes: [fortress]
 side_effects: high
 ---
 # IP blocking

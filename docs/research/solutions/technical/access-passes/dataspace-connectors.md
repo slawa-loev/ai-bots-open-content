@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [rights, service]
-scenarios: []
+outcomes: []
 side_effects: medium
 ---
 # Dataspace connectors (Dataspace Protocol and EDC)

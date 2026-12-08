@@ -1,12 +1,12 @@
 # DAB gateway
 
-Date updated: 2026-12-02
+Date updated: 2026-12-08
 
-The design and proof of concept of the DAB gateway: terms in one file, a bulk channel with a redirect at the repository's edge, and check-in with a key, a local edge check and a ledger. It is built and on hold. The [directions](../report/directions.md) treat it as direction G, one option among seven.
+The design and proof of concept of the DAB gateway: terms in one file, a bulk channel with a redirect at the repository's edge, and check-in with a key, a local edge check and a ledger. It is built and on hold. It is one implementation of direction G, Issue Licences, one of the seven [directions](../report/directions.md#g-issue-licences) that the report compares. Other directions reuse several of its parts.
 
 Running text calls these docs by number ("doc 10"), so the numbered files keep their numbers.
 
-| Doc | What it holds |
+| Doc | Contents |
 |-----|---------------|
 | [09 · Target architecture](09-target-architecture.md) | The design: principles, the two states (checked in or not), edge rules, flows |
 | [10 · PoC path](10-poc-path.md) | Scenarios, failure demos, milestones and measured numbers |

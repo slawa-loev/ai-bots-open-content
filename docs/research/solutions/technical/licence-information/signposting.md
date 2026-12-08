@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: []
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # FAIR Signposting

@@ -37,7 +37,7 @@ def test_build_old_check_date_embeds_solution_flagged_stale(tmp_path: Path) -> N
     assert data["solutions"][0]["stale"] is True
 
 
-def test_build_solution_with_scenarios_embeds_them(tmp_path: Path) -> None:
+def test_build_solution_with_outcomes_embeds_them(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -45,7 +45,7 @@ def test_build_solution_with_scenarios_embeds_them(tmp_path: Path) -> None:
     out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE)
 
     # Assert
-    assert embedded(out.read_text())["solutions"][0]["scenarios"] == ["shared-defence"]
+    assert embedded(out.read_text())["solutions"][0]["outcomes"] == ["shared-defence"]
 
 
 def test_build_base_url_makes_links_absolute(tmp_path: Path) -> None:
@@ -325,7 +325,7 @@ def test_build_problems_page_link_follows_base_url(tmp_path: Path) -> None:
     assert embedded(out.read_text())["problems"] == f"{BASE}docs/research/problems.md"
 
 
-def test_build_scenarios_page_link_follows_base_url(tmp_path: Path) -> None:
+def test_build_outcomes_page_link_follows_base_url(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -333,10 +333,10 @@ def test_build_scenarios_page_link_follows_base_url(tmp_path: Path) -> None:
     out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE)
 
     # Assert
-    assert embedded(out.read_text())["scenarios"] == f"{BASE}docs/report/scenarios-from-research.md"
+    assert embedded(out.read_text())["outcomes"] == f"{BASE}docs/report/outcomes.md"
 
 
-def test_build_no_base_url_links_scenarios_to_html_page(tmp_path: Path) -> None:
+def test_build_no_base_url_links_outcomes_to_html_page(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -344,7 +344,7 @@ def test_build_no_base_url_links_scenarios_to_html_page(tmp_path: Path) -> None:
     out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), None)
 
     # Assert
-    assert embedded(out.read_text())["scenarios"] == "report/scenarios-from-research.html"
+    assert embedded(out.read_text())["outcomes"] == "report/outcomes.html"
 
 
 def test_build_page_matrix_has_annotated_how_to_read_sample(tmp_path: Path) -> None:
@@ -614,7 +614,7 @@ def test_build_page_openness_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path
     assert '!filter.openness || (filter.openness === "none" ? !s.openness.length' in html
 
 
-def test_build_page_scenarios_filter_and_column_link_each_scenario_heading(
+def test_build_page_outcome_filter_and_column_link_each_outcome_heading(
     tmp_path: Path,
 ) -> None:
     # Arrange
@@ -624,10 +624,10 @@ def test_build_page_scenarios_filter_and_column_link_each_scenario_heading(
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'chips("Scenario", SCENARIOS, "scenario"' in html
-    assert 'th("Scenarios", "scenarios")' in html
-    assert 'h("a", {href: D.scenarios + "#" + n}, G.Scenarios[n][0])' in html
-    assert '"Openness", "Scenarios", "Documented"]' in html
+    assert 'chips("Outcome", OUTCOMES, "outcome"' in html
+    assert 'th("Outcome", "outcomes")' in html
+    assert 'h("a", {href: D.outcomes + "#" + n}, G.Outcomes[n][0])' in html
+    assert '"Openness", "Outcomes", "Documented"]' in html
 
 
 def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_path: Path) -> None:

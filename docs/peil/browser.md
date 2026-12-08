@@ -6,7 +6,7 @@ Drop an access log here and [Peil](README.md) reports on it in this tab. Nothing
 
 It works on the standard nginx or Apache access log, with no setup. If you want the extra columns (signed requests, `From`, conditional requests), [set up the `peil` log format](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md) on your server first.
 
-The report is the one `just peil` prints. Here it also shows how many of the successful requests of each kind of visitor go to pages. A large part of the trouble is page scraping, and this is where it shows in your own log.
+The report is the one `just peil` prints. It splits AI bots by the use their operator states: training, search, a fetch because a person asked, and use not stated. A User-Agent is a claim, so bots that do not name themselves fall under other bots or browsers. Here it also shows how many of the successful requests of each kind of visitor go to pages. A large part of the trouble is page scraping, and this is where it shows in your own log.
 
 If the log covers two days or more, a small line per kind of visitor shows its requests per day, each on its own scale. Hover it, or read its label, for the lowest and highest day. A log of one day gets no lines.
 

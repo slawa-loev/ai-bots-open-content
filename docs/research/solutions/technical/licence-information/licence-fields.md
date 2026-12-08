@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: no-effect
 acts_on: []
 openness: []
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Licence fields in scholarly infrastructure

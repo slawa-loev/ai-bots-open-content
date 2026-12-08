@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: no-effect
 acts_on: [polite]
 openness: []
-scenarios: [front-door]
+outcomes: [sector-front-door]
 side_effects: low
 ---
 # Data dumps

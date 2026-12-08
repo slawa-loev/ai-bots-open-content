@@ -2,7 +2,7 @@
 
 This is not legal advice. Sources checked 2026-10-02; the EDPB opinion rechecked 2026-10-22.
 
-Copyright clearance says nothing about personal data. Research data and language resources can hold personal data, such as interviews and social media corpora. The TDM exceptions in [EU copyright and TDM](eu-copyright-tdm.md) and the signals that express them do not cover it. See [Personal data](../problems.md#personal-data).
+Copyright clearance does not settle questions of personal data. Research data and language resources can hold personal data, such as interviews and social media corpora. The TDM exceptions in [EU copyright and TDM](eu-copyright-tdm.md) and the signals that express them do not cover it. See [Personal data](../problems.md#personal-data).
 
 ## EDPB Opinion 28/2024
 The European Data Protection Board published Opinion 28/2024[^edpb] on 17 December 2024. In summary (CMS[^cms-edpb], Securiti[^securiti-edpb]):

@@ -4,23 +4,17 @@ Date updated: 2026-12-07
 
 What goes wrong when AI bots meet open content, and for whom. **Repositories** here means publication repositories, data repositories and the national library ([who this is for](../README.md#who-this-is-for)).
 
-A large part of the trouble reported is bots scraping the web pages people read, such as item pages, search results and filter combinations, rather than bulk downloads of files. OAPEN's bots got trapped in faceted search[^hellman], and the GLAM-E Lab survey is about online collections[^glame]. [Peil](../peil/README.md) can test this at a Dutch repository: it counts page, file and OAI-PMH requests for each kind of bot.
+A large part of the trouble reported is bots scraping the web pages people read, such as item pages, search results and filter combinations, rather than files fetched through a bulk route. OAPEN's bots got trapped in faceted search[^hellman], and the GLAM-E Lab survey is about online collections[^glame]. [Peil](../peil/README.md) can test this at a Dutch repository: it counts page, file and OAI-PMH requests for each kind of bot.
 
 Each problem names who has it and the evidence found. Solutions are in [solutions/](solutions/); how well they answer each problem is in [gap-analysis.md](gap-analysis.md). Who wants what is in [stakeholders.md](stakeholders.md).
 
 ## Incentives: a lens, not a problem
 
-Incentives are not a problem of their own. They explain why the problems below persist. The host carries the cost of a crawl, and the bot operator gets the value. Nothing in HTTP makes the two meet: a bot that ignores a host's rules loses nothing, and a bot that follows them gains nothing, unless someone adds a lever. The levers found are a CDN's default setting, a law with a penalty, and a deal with money in it. Each solution file has an "Incentives" section, and [gap-analysis.md](gap-analysis.md#incentives) draws them together.
+Incentives are not a problem of their own. They explain why the problems below persist. The host carries the cost of a crawl, and the bot operator gets the value. Nothing in HTTP makes the two meet: a bot that ignores a host's rules loses nothing, and a bot that follows them gains nothing, unless an incentive exists. An incentive is something outside the repository that rewards bots for following its terms or makes ignoring them costly. The incentives found are a CDN's default setting, a law with a penalty, and a deal with money in it. Each solution file has an "Incentives" section, and [gap-analysis.md](gap-analysis.md#incentives) draws them together.
 
 ## Kinds of openness: a lens, not a problem
 
-Open access used to treat three things as one, because serving a reader was cheap:
-
-- **Rights**: what anyone may do with the content. The licence sets them, for example CC BY.
-- **Availability**: whether the content can be had somewhere, from the repository, a mirror or a bulk channel.
-- **Service**: whether the repository's server answers a given client, how fast, and who pays for it.
-
-The three do not stack. CC BY content can be offline, and in-copyright content can be served to anyone. Bots press on service, and most of the problems below are problems of service. An open licence gives a repository no say over what readers do with the content, but the repository still decides whom its server answers and how often. So a repository can limit service and keep rights and availability open. Wikimedia does this with free content and free dumps, plus a paid tier for heavy machine use ([Wikimedia Enterprise](solutions/agreements/give-back-schemes/wikimedia-enterprise.md)). Taking content offline changes availability, and reserving rights changes rights. Those two change what open access means, so a measure should say which of the three it changes.
+The report defines three kinds of openness (rights, availability and service) in [Three kinds of content openness](../report/report.md#three-kinds-of-content-openness). Bots strain the service, and most of the problems below are problems of service. An open licence gives a repository no say over what readers do with the content, but the repository still decides whom its server answers and how often. So a repository can limit service and keep rights and availability open. Taking content offline changes availability, and reserving rights changes rights. A measure should say which of the three it changes.
 
 ## Problems of repositories
 
@@ -209,26 +203,26 @@ Personal data in scraped content, which copyright tools do not address.
 [^glame]: [Are AI bots knocking cultural heritage offline? (GLAM-E Lab, June 2025)](https://www.glamelab.org/files/Are_AI_Bots_Knocking_Cultural_Heritage_Offline.pdf). Study. Checked 2026-10-22.
 [^hellman]: [AI bots are destroying Open Access (Go To Hellman, 21 March 2025)](https://go-to-hellman.blogspot.com/2025/03/ai-bots-are-destroying-open-access.html?m=1). Secondary. Checked 2026-10-22.
 [^zenodo-jan]: [Zenodo: improvements and support expectations (28 January 2026)](https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/). Primary. Checked 2026-10-22.
-[^zenodo-limits]: [Zenodo: search API updates (November 2025)](https://blog.zenodo.org/2025/11/25/2025-11-14-search-api-updates/). Primary. Checked 2026-10-22.
+[^zenodo-limits]: [New rate-limits to Search API (Zenodo blog, 25 November 2025)](https://blog.zenodo.org/2025/11/25/2025-11-14-search-api-updates/). Primary. Checked 2026-10-22.
 [^mulvany]: [AI bot traffic: a real problem right now (Ian Mulvany, BMJ, 25 March 2025)](https://world.hey.com/ian.mulvany/ai-bot-traffic-a-real-problem-right-now-a6a513a3). Primary. Checked 2026-10-22.
 [^sourcehut]: [git.sr.ht outage due to LLM crawlers (SourceHut status)](https://status.sr.ht/issues/2025-03-17-git.sr.ht-llms/). Primary. Checked 2026-10-22.
-[^lwn-anubis]: [Duke archives and Anubis (LWN)](https://lwn.net/Articles/1028558/). Secondary. Checked 2026-10-22.
+[^lwn-anubis]: [Anubis sends AI scraperbots to a well-deserved fate (LWN, 10 July 2025)](https://lwn.net/Articles/1028558/). Secondary. Checked 2026-10-22.
 [^wikimedia-crawlers]: [How crawlers impact the operations of the Wikimedia projects (Wikimedia Diff, 1 April 2025)](https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/). Primary. Checked 2026-10-22.
 [^rtd]: [AI crawlers need to be more respectful (Read the Docs, 25 July 2024)](https://about.readthedocs.com/blog/2024/07/ai-crawlers-abuse/). Primary. Checked 2026-10-22.
 [^doaj-2026]: [Open access vs open excess: DOAJ and AI scraper bots (DOAJ blog, 26 January 2026)](https://blog.doaj.org/2026/01/26/open-access-vs-open-excess-doaj-and-ai-scraper-bots). Primary. Checked 2026-12-07.
 [^cf-july]: [Content Independence Day: AI options (Cloudflare, 1 July 2026)](https://blog.cloudflare.com/content-independence-day-ai-options/). Primary. Checked 2026-10-22.
 [^consent-crisis]: [Consent in Crisis, arXiv:2407.14933](https://arxiv.org/abs/2407.14933). Study. Checked 2026-10-22 (abstract).
-[^cf-signals]: [Content Signals Policy (Cloudflare)](https://blog.cloudflare.com/content-signals-policy/). Primary. Checked 2026-10-22.
+[^cf-signals]: [Content Signals Policy (Cloudflare, 24 September 2025)](https://blog.cloudflare.com/content-signals-policy/). Primary. Checked 2026-10-22.
 [^euipo]: [EUIPO, Development of Generative AI from a Copyright Perspective, Executive Briefing, 2025](https://mk.gov.cz/doc/cms_library/2025_genai_from_copyright_perspective_executive_brief_en-20582.pdf). Primary. Checked 2026-10-22.
-[^arxiv-robots]: [Scrapers selectively respect robots.txt directives, arXiv:2505.21733](https://arxiv.org/abs/2505.21733). Study. Checked 2026-10-02.
+[^arxiv-robots]: [Scrapers selectively respect robots.txt directives (arXiv:2505.21733)](https://arxiv.org/abs/2505.21733). Study. Checked 2026-10-02.
 [^cf-perplexity]: [Perplexity is using stealth, undeclared crawlers (Cloudflare, 4 August 2025)](https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/). Primary. Checked 2026-10-22.
 [^perplexity-reply]: [Agents or bots? (Perplexity, 4 August 2025)](https://hub-prod.perplexity.ai/hub/blog/agents-or-bots-making-sense-of-ai-on-the-open-web). Primary. Checked 2026-10-22.
 [^duan]: [Do membership inference attacks work on large language models? (Duan et al., arXiv:2402.07841)](https://arxiv.org/abs/2402.07841). Study. Checked 2026-10-22.
 [^lwn-2026]: [An update on the scraper situation (LWN, 10 July 2026)](https://lwn.net/Articles/1081915/). Secondary. Checked 2026-10-22.
-[^wmf-2026]: [Wikimedia Enterprise: protecting Wikipedia in the AI era (Wikimedia Foundation, 16 July 2026)](https://wikimediafoundation.org/news/2026/07/16/wikimedia-enterprise-protecting-wikipedia-ai/). Primary. Checked 2026-10-22.
-[^cf-radar]: [The crawl-to-click gap (Cloudflare, 29 August 2025)](https://blog.cloudflare.com/crawlers-click-ai-bots-training/). Primary. Checked 2026-10-22.
+[^wmf-2026]: [The cost of "free": how Wikimedia Enterprise protects Wikipedia in the AI era (Wikimedia Foundation, 16 July 2026)](https://wikimediafoundation.org/news/2026/07/16/wikimedia-enterprise-protecting-wikipedia-ai/). Primary. Checked 2026-10-22.
+[^cf-radar]: [The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals (Cloudflare, 29 August 2025)](https://blog.cloudflare.com/crawlers-click-ai-bots-training/). Primary. Checked 2026-10-22.
 [^dpi]: [The Data Provenance Initiative (Longpre et al., arXiv:2310.16787)](https://arxiv.org/abs/2310.16787). Study. Checked 2026-10-22.
 [^cc-sands]: [A principled approach as the sands shift (Creative Commons, 21 September 2026)](https://creativecommons.org/2026/09/21/a-principled-approach-as-the-sands-shift/). Primary. Checked 2026-10-22.
 [^nieman-ia]: [More than 340 local news outlets are limiting the Internet Archive's access (Nieman Lab, 20 May 2026)](https://www.niemanlab.org/2026/05/more-than-340-local-news-outlets-are-limiting-the-internet-archives-access-to-their-journalism/). Secondary. Checked 2026-10-22.
 [^brookings]: [Same gatekeepers, new tollbooths in the AI content licensing market (Brookings)](https://www.brookings.edu/articles/same-gatekeepers-new-tollbooths-in-the-ai-content-licensing-market/). Secondary. Checked 2026-10-22.
-[^edpb]: [EDPB Opinion 28/2024](https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf). Primary. Checked 2026-10-22.
+[^edpb]: [EDPB Opinion 28/2024 on AI models (17 December 2024)](https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf). Primary. Checked 2026-10-22.

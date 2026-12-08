@@ -4,7 +4,7 @@ A small kit for repository and library operators who want to know which bots vis
 
 This first part answers:
 
-- what share of requests, bytes and time goes to AI bots, search engines, other bots and browsers;
+- what share of requests, bytes and time goes to AI bots, search engines, other bots and browsers. AI bots are split by the use their operator states: training, search, a fetch because a person asked, or use not stated;
 - which bots send `Signature-Agent` (Web Bot Auth), `From` or conditional requests;
 - which bots fetch robots.txt, and how often each asks for paths your robots.txt denies it;
 - with the optional range check: how many requests in a bot's name came from the addresses its operator publishes, and how many did not.

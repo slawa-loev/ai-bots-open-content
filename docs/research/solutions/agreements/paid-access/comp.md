@@ -5,7 +5,7 @@ step: specified
 effect: undocumented
 acts_on: [polite]
 openness: [service]
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # IAB Tech Lab Content Monetization Protocols (CoMP)

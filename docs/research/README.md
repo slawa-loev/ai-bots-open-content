@@ -131,7 +131,7 @@ The front matter of a solution file has eight fields that the generated site pag
 - **Effect.** Whether there is evidence that the solution reduces the problem it targets.
 - **Acts on.** Which visitors the solution stops or changes.
 - **Openness.** Which [kinds of openness](problems.md#kinds-of-openness-a-lens-not-a-problem) the solution limits or puts conditions on. Empty when it only measures, describes, or adds a route to the content.
-- **Scenarios.** The end states in [scenarios inferred from the research](../report/scenarios-from-research.md) that need the solution: the scenario does not work without it. A solution that could be used in a scenario but is not needed there is left out. A scenario may only need solutions whose Openness it changes.
+- **Outcomes.** The outcomes in [outcomes inferred from the research](../report/outcomes.md) that need the solution. An outcome is where the repositories could end up, depending on the working group's decisions, which bots cause the load and whether an incentive makes bots follow a repository's terms. An outcome needs a solution when it cannot come about without it. A solution that could play a part in an outcome but is not needed there is left out. An outcome may only need solutions whose Openness it changes.
 
 ### Control
 
@@ -182,17 +182,17 @@ The groups are defined by behaviour. Whether a visitor is welcome is a judgement
 - **Availability.** Whether the content can be had somewhere: the repository, a mirror or a bulk channel.
 - **Service.** Whether the repository's server answers a given client, how fast, and who pays for it.
 
-### Scenarios
+### Outcomes
 
-Each name links a solution to one scenario of [scenarios inferred from the research](../report/scenarios-from-research.md), where the scenario heading has the name as its id. The field is a list, and it is empty when no scenario depends on the solution.
+Each name links a solution to one outcome of [outcomes inferred from the research](../report/outcomes.md), where the outcome heading has the name, in lower case with hyphens, as its id. The field is a list, and it is empty when no outcome depends on the solution.
 
 - **Fortress.** Each repository defends itself on its own, with proof of work, deny by default and allow-lists for search engines.
-- **Vendor market.** A vendor such as Cloudflare or Elsevier sets the rules at the edge through its defaults, and bots follow the vendor's rules.
-- **Law.** Each repository publishes an opt-out that the law recognises, and the law makes AI providers follow it.
-- **Front door.** The sector runs one way in for bots: identity for research crawlers, terms that differ by use, bulk channels and measurement.
-- **Shared defence.** The sector shares the defences that work whether bots cooperate or not: bot lists, an edge tool, measurement and allow-listed research harvesters.
-- **Selective supply.** Content goes by agreement to chosen model builders, and the website closes to everyone else.
-- **Absorb.** Repositories stay open to bots and pay for the load with caching, static pages and capacity.
+- **Vendor Rules.** A vendor such as Cloudflare or Elsevier sets the rules at the edge through its defaults, and bots follow the vendor's rules.
+- **Legal Rules.** Each repository publishes an opt-out that the law recognises, and the law makes AI providers follow it.
+- **Sector Front Door.** The sector runs one way in for bots: identity for research crawlers, terms that differ by use, bulk channels and measurement.
+- **Shared Defence.** The sector shares the defences that work whether bots cooperate or not: bot lists, an edge tool, measurement and allow-listed research harvesters.
+- **Selective Supply.** Content goes by agreement to chosen model builders, and the website closes to everyone else.
+- **Open at Own Cost.** Repositories stay open to bots and pay for the load with caching, static pages and capacity.
 
 ### Documented
 Each problem in [problems.md](problems.md) carries one of these tags in its line "Where it is documented", with a reason. The tag counts only what is written down: a publication, a ruling or a recorded measurement. A complaint from a repository team that nobody has written up doesn't count yet, and the tag says nothing about how common the problem is. The line ends with "Last checked" and a date: the most recent date on which a source behind the line was checked (the "Checked" date in the source's footnote, here or in the page the line links to). Other sources behind the line may have been checked earlier. The site marks the date as stale when it is more than six months old.
@@ -209,7 +209,7 @@ Each problem in [problems.md](problems.md) carries one of these tags in its line
   Kinds: primary, secondary (news, blogs, law-firm notes), study, observation (probes for this research), vendor (a seller about its own product). If the date is unknown, write "Date checked not recorded."
 - **Same source, same slug.** A slug names one URL in every file. Before adding a source, search `docs/` for its URL and reuse the slug and definition found there. Slugs are short, lowercase, with hyphens: `cf-radar`, `rfc9309`.
 - **Observations** with no URL say what was checked and when, and link to where the results are recorded, for example `[^probes]: Robots.txt and response headers, a few requests per host, 2026-10-03. Observation. Recorded in [the Netherlands](…).`
-- **Not found** goes in the sentence, with the search date: "We found no library using one (searched 2026-10-22)." or "not found by 2026-10-22". Link to the file that records the search. It is not a footnote kind. See [gap-analysis.md](gap-analysis.md).
+- **Not found** goes in the sentence, with the search date: "No library using one was found (searched 2026-10-22)." or "not found by 2026-10-22". Link to the file that records the search. It is not a footnote kind. See [gap-analysis.md](gap-analysis.md).
 - **Links between docs** stay inline links, not footnotes.
 - **Further reading** lists sources that are relevant but not behind a specific claim, as a plain list with inline links.
 - **Unverified claims** say so in the text ("unverified") and go on the list in [claims.md](claims.md).

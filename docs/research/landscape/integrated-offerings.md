@@ -2,7 +2,7 @@
 
 Date updated: 2026-12-07
 
-CDN and security vendors bundle bot verification, blocking and measurement, and most now add a payment lane through a partner, mainly TollBit. Open-infrastructure providers bundle bulk access with a keyed API and some form of give-back. No offering found bundles terms, bot identity and a bulk channel for open content, and the one that comes closest, RSL, has no bot verification of its own and one AI licensee on record (Yahoo, since November 2026).
+CDN and security vendors bundle bot verification, blocking and measurement, and most now add a way to be paid through a partner, mainly TollBit. Open-infrastructure providers bundle bulk access with a keyed API and some form of give-back. No offering found bundles terms, bot identity and a bulk route for open content, and the one that comes closest, RSL, has no bot verification of its own and one AI licensee on record (Yahoo, since November 2026).
 
 ## The matrix
 
@@ -33,11 +33,11 @@ CDN and security vendors bundle bot verification, blocking and measurement, and 
 | [COAR "Dealing with Bots"](#coar-dealing-with-bots) | COAR | | | | ~ | | ~ | | | Guidance only |
 | [GPT-NL](#gpt-nl) | TNO, NDP Nieuwsmedia, KB | | | ✓ | | | | ✓ | ✓ | Named partners (2025-07)[^tno-gptnl] |
 
-Looked at and dropped because they bundle fewer than two elements: Created by Humans (a rights marketplace for authors, payment only)[^created-by-humans], Spawning (an opt-out registry, signals only) (source not found), Internet Archive (rate limiting and monitoring on the Wayback Machine, no other element found)[^ia-faq] and Jisc IRUS (a filter for usage statistics, measurement only)[^irus]. Notes are in [Analysis](#analysis).
+Examined and dropped because they bundle fewer than two elements: Created by Humans (a rights marketplace for authors, payment only)[^created-by-humans], Spawning (an opt-out registry, signals only) (source not found), Internet Archive (rate limiting and monitoring on the Wayback Machine, no other element found)[^ia-faq] and Jisc IRUS (a filter for usage statistics, measurement only)[^irus]. Notes are in [Analysis](#analysis).
 
 ## CDN and security vendors
 
-These sit in front of the site, so they can see and enforce. Blocking is already covered in [CDN bot management](../solutions/technical/blocking-and-throttling/cdn-bot-management.md). This section covers what else each one adds.
+These sit in front of the site, so they can see and enforce. Blocking is already covered in [CDN bot management](../solutions/technical/blocking-and-throttling/cdn-bot-management.md). The entries below cover what else each one adds.
 
 ### Cloudflare
 
@@ -47,7 +47,7 @@ These sit in front of the site, so they can see and enforce. Blocking is already
 
 - **Who it serves.** Any site behind Cloudflare, free plans included. Pay per crawl was a private beta at launch and its page still says so. Enterprise customers go through an account executive (Cloudflare blog[^cf-ppc]).[^cf-ppc]
 
-- **Uptake.** Over 3.8 million domains had the managed robots.txt enabled as of 2025-09-24.[^cf-signals] That is a default, not a choice: the policy is served to free zones that have no robots.txt[^cf-signals] and can be switched off.[^cf-signals] Cloudflare changed the default to block AI crawlers unless they pay[^cf-default] on 2025-07-01.[^cf-default] No count of sites that set a price was found. The "1 billion 402s a day" figure in the [pay-per-crawl file](../solutions/agreements/paid-access/pay-per-crawl.md) is secondary.[^leadgen]
+- **Uptake.** Over 3.8 million domains had the managed robots.txt enabled as of 2025-09-24.[^cf-signals] That is a default that the sites did not set: the policy is served to free zones that have no robots.txt[^cf-signals] and can be switched off.[^cf-signals] Cloudflare changed the default to block AI crawlers unless they pay[^cf-default] on 2025-07-01.[^cf-default] No count of sites that set a price was found. The "1 billion 402s a day" figure in the [pay-per-crawl file](../solutions/agreements/paid-access/pay-per-crawl.md) is secondary.[^leadgen]
 
 - **AI operators.** Signing is real: OpenAI says ChatGPT's cloud browser signs requests with Web Bot Auth[^openai-wba] and that Cloudflare lists it as a signed agent.[^openai-wba] No source naming an AI company that pays under pay per crawl was found. Cloudflare's own post names none.[^cf-ppc]
 
@@ -59,7 +59,7 @@ These sit in front of the site, so they can see and enforce. Blocking is already
 
 - **Bundled.** Bot detection and enforcement, with redirects to partners. On 2025-09-17 Akamai announced alliances with TollBit and Skyfire[^akamai-tollbit]: TollBit for terms and payment, Skyfire for verified agent identity and tokens. The release gives no pricing, dates or eligibility.[^akamai-tollbit] OpenAI's page[^openai-wba] says Akamai verifies ChatGPT cloud-browser signatures automatically.[^openai-wba]
 
-- **Control and audience.** Akamai's enterprise customers. Uptake figures are vendor claims in the release: more than 150 billion bot requests a day, 450 million redirected a quarter.[^akamai-tollbit] No count of customers using the monetisation lane was found.
+- **Control and audience.** Akamai's enterprise customers. Uptake figures are vendor claims in the release: more than 150 billion bot requests a day, 450 million redirected a quarter.[^akamai-tollbit] No count of customers using the monetisation route was found.
 
 - **Fit.** Relevant to universities that already run Akamai. Nothing in the release is aimed at non-commercial hosts, and cost is by quote.
 
@@ -71,7 +71,7 @@ These sit in front of the site, so they can see and enforce. Blocking is already
 
 ### AWS WAF Bot Control
 
-- **Bundled.** Labelling and filtering of bots, plus Web Bot Auth signature checks[^aws-waf] (announced 2025-11-21), with labels for verified, invalid, expired and unknown.[^aws-waf] Detail in [CDN bot management](../solutions/technical/blocking-and-throttling/cdn-bot-management.md). No payment lane and no uptake figure were found. Billed as usage on a service the host already pays for.
+- **Bundled.** Labelling and filtering of bots, plus Web Bot Auth signature checks[^aws-waf] (announced 2025-11-21), with labels for verified, invalid, expired and unknown.[^aws-waf] Detail in [CDN bot management](../solutions/technical/blocking-and-throttling/cdn-bot-management.md). No payment route and no uptake figure were found. Billed as usage on a service the host already pays for.
 
 ### DataDome
 
@@ -101,11 +101,11 @@ Cloudflare bought Human Native[^hn-siliconangle] on 2026-01-15 (price not disclo
 
 ### ProRata and Gist
 
-ProRata measures how much each source contributes to an AI answer and shares revenue by that score. Its site[^prorata] describes contribution scores and says that "rights, licenses, and commercial agreements" set the payment terms. It states no split, publisher count or partner list.[^prorata] It closed a $40 million Series B[^prorata-b] in 2025-09.[^prorata-b] Uptake: unverified. Serves publishers whose content an AI answer cites, which favours news.
+ProRata measures how much each source contributes to an AI answer and shares revenue by that score. Its site[^prorata] describes contribution scores and says that "rights, licenses, and commercial agreements" set the payment terms. It states no revenue share, publisher count or partner list.[^prorata] It closed a $40 million Series B[^prorata-b] in 2025-09.[^prorata-b] Uptake: unverified. Serves publishers whose content an AI answer cites, which favours news.
 
 ### Microsoft Publisher Content Marketplace
 
-Announced 2026-02-03[^msft-pcm], in pilot. Publishers set licensing and usage terms and get usage-based reporting. Microsoft Copilot was the first buyer; Yahoo is being onboarded. Publishers of all sizes may join; AP, Condé Nast, Hearst, Vox Media and others co-designed it. The post says nothing about bot verification and gives no rates.[^msft-pcm] The buyer side is one company's products, so it is a licensing route to Microsoft rather than to AI operators in general.
+Announced 2026-02-03[^msft-pcm], in pilot. Publishers set licensing and usage terms and get usage-based reporting. Microsoft Copilot was the first buyer; Yahoo is being onboarded. Publishers of all sizes may join; AP, Condé Nast, Hearst, Vox Media and others co-designed it. The post does not mention bot verification and gives no rates.[^msft-pcm] The buyer side is one company's products, so it is a licensing route to Microsoft rather than to AI operators in general.
 
 ### RSL Collective
 
@@ -139,7 +139,7 @@ These host content for the public and, so far, bundle by necessity: they have to
 
 ### Common Crawl
 
-- **Bundled.** A crawler that can be checked by operator IP ranges and reverse DNS[^cc-faq], that reads robots.txt and Crawl-delay, and that releases the data free in bulk on S3.[^cc-faq] It also names an opt-out registry; the FAQ page does not say how it works.[^cc-faq] The Foundation took funding from AI companies: secondary sources report OpenAI and Anthropic gave $250,000 each in 2023[^cc-aol] and that more than 60% of donated funds in 2024 came from AI-linked donors (from a News/Media Alliance letter citing its Form 990; unverified).[^cc-aol] Publishers have also said removal requests were not honoured in the archive[^cc-aol].[^cc-aol] For a host, Common Crawl is a reason to publish robots.txt rules, and it is the one place where the bulk channel for the open web already exists. See [data dumps](../solutions/technical/bulk-downloads/data-dumps.md).
+- **Bundled.** A crawler that can be checked by operator IP ranges and reverse DNS[^cc-faq], that reads robots.txt and Crawl-delay, and that releases the data free in bulk on S3.[^cc-faq] It also names an opt-out registry; the FAQ page does not say how it works.[^cc-faq] The Foundation took funding from AI companies: secondary sources report OpenAI and Anthropic gave $250,000 each in 2023[^cc-aol] and that more than 60% of donated funds in 2024 came from AI-linked donors (from a News/Media Alliance letter citing its Form 990; unverified).[^cc-aol] Publishers have also said removal requests were not followed in the archive[^cc-aol].[^cc-aol] For a host, Common Crawl is a reason to publish robots.txt rules, and it is the one place where the bulk route for the open web already exists. See [data dumps](../solutions/technical/bulk-downloads/data-dumps.md).
 
 ### Europeana
 
@@ -183,7 +183,7 @@ First, Common Crawl bundles verification (IP ranges and reverse DNS), robots.txt
 
 ### Who controls the bundle
 
-Every bundle with a payment lane is controlled by a company that sits between host and bot: the CDN (Cloudflare, Akamai, Fastly), the broker (TollBit, ProRata, Microsoft) or the host itself (Wikimedia, OpenAlex). Cloudflare is at once the default blocker, the identity registrar, the merchant of record and, with Human Native, a marketplace. A host that wants to be paid by AI operators must in practice use one of them. That is the [gatekeeping](../problems.md#gatekeeping) risk, and the Brookings argument[^brookings] applies to it.[^brookings] RSL Collective and the open projects are the exceptions.
+Every bundle with a way to be paid is controlled by a company that stands between host and bot: the CDN (Cloudflare, Akamai, Fastly), the broker (TollBit, ProRata, Microsoft) or the host itself (Wikimedia, OpenAlex). Cloudflare is at once the default blocker, the identity registrar, the merchant of record and, with Human Native, a marketplace. A host that wants to be paid by AI operators must in practice use one of them. That is the [gatekeeping](../problems.md#gatekeeping) risk, and the Brookings argument[^brookings] applies to it.[^brookings] RSL Collective and the open projects are the exceptions.
 
 ### Opt-in against default
 
@@ -191,7 +191,7 @@ The biggest figure here is a default: 3.8 million Cloudflare domains with a mana
 
 ### Who takes part on the bot side
 
-Signing is the part that works: OpenAI signs, and Cloudflare, Akamai and Vercel recognise it.[^openai-wba] (Vercel: source not found) Paying is the part that could not be found: the paying AI customers found are Wikimedia's (reported) and Microsoft's own (PCM). For no offering was a measurement found of how many AI operators honour its signal.
+Signing is the part that works: OpenAI signs, and Cloudflare, Akamai and Vercel recognise it.[^openai-wba] (Vercel: source not found) Paying is the part that could not be found: the paying AI customers found are Wikimedia's (reported) and Microsoft's own (PCM). For no offering was a measurement found of how many AI operators follow its signal.
 
 ### What is open to a non-commercial open-access host, and at what cost
 
@@ -203,13 +203,13 @@ Signing is the part that works: OpenAI signs, and Cloudflare, Akamai and Vercel 
 | COAR resource | Free | Advice | No tool |
 | Common Crawl rules | Free | Robots.txt for one big crawler | Past releases cannot be recalled |
 | Akamai, Fastly, DataDome, HUMAN | By quote | Verification, scoring | Aimed at commercial sites |
-| Own bulk channel | The host's own running cost | Takes load off the website | Nobody pays for it unless the host adds Pay |
+| Own bulk route | The host's own running cost | Takes load off the website | Nobody pays for it unless the host adds Pay |
 
 ### What is missing
 
-- No offering ties terms, identity and a bulk channel together for open content. CDNs have identity but no bulk channel. Open infrastructure has bulk but no identity. RSL has terms and a licence server but no identity. That the combination is missing does not show that it is needed; the [gap analysis](../gap-analysis.md#the-gaps) counts only problems that stay unaddressed.
+- No offering ties terms, identity and a bulk route together for open content. CDNs have identity but no bulk route. Open infrastructure has bulk but no identity. RSL has terms and a licence server but no identity. That the combination is missing does not show that it is needed; the [gap analysis](../gap-analysis.md#the-gaps) counts only problems that stay unaddressed.
 - No offering gives an open-access host a free-to-research, paid-for-training distinction with bot identity behind it. Pay per crawl and TollBit price by request; RSL can state use categories but nobody checks who asks.
-- No offering has a give-back lane for non-commercial hosts apart from Wikimedia and OpenAlex, which depend on brand or on a paying member base.
+- No offering has a give-back scheme for non-commercial hosts apart from Wikimedia and OpenAlex, which depend on brand or on a paying member base.
 - Measurement is only offered as a by-product of blocking or payment, and the COUNTER bot list (moved to its own GitHub and expanded from the ai.robots.txt list in July 2026[^counter-bots-news])[^counter-bots-news] is not tied to any of them. See [bot lists for statistics](../solutions/technical/measuring-bot-traffic/bot-lists-for-statistics.md).
 - The data-space route (Datenraum Kultur, LDS, EOSC) bundles terms and transfer well but for known partners. How an unknown bot would join is not described.
 

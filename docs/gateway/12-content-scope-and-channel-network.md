@@ -7,8 +7,8 @@ Stack layers: L0 (licences), L5 (channels), L7 (origin), L8 (usage reports), L9 
 
 - **"Freely available" is not the same as "mirrorable".**
   - Gold open access (CC BY), open datasets (CC0, CC BY), public-domain heritage and open metadata may be copied and served by others.
-  - Green open access and Taverne copies are free to read but not free to redistribute. Their files stay at the origin, where a checked-in bot gets the token lane's rate and other bots get the repository's edge rule ([09](09-target-architecture.md)).
-- **On hold: records for every item, and collections per item (P9–P11 in the [direction tracker](direction.md)).** The idea was that the channel holds each item's record (metadata, abstract, a small page or JSON) and that each item joins a collection by its own licence field, because file URLs such as `/bitstreams/<uuid>/download` don't show the licence. Both wait for the traffic-split measurement at one real repository. Whether the channel may copy records depends on each repository's metadata licence, and abstracts need care (L5 in [11](11-open-questions-risks-and-decisions.md)). Today a collection is a class of terms in the terms file, and the channel holds files only where the licence allows.
+  - Green open access and Taverne copies are free to read but not free to redistribute. Their files stay at the origin, where a checked-in bot gets the rate for token holders and other bots get the repository's edge rule ([09](09-target-architecture.md)).
+- **On hold: records for every item, and collections per item (P9–P11 in the [direction tracker](direction.md)).** The idea was that the channel keeps each item's record (metadata, abstract, a small page or JSON). Each item would join a collection by its own licence field, because file URLs such as `/bitstreams/<uuid>/download` do not show the licence. Both wait for the traffic-split measurement at one real repository. Whether the channel may copy records depends on each repository's metadata licence, and abstracts need care (L5 in [11](11-open-questions-risks-and-decisions.md)). Today a collection is a class of terms in the terms file, and the channel keeps files only where the licence allows.
   - Licensed library content (e-journals, e-books, public library lending) is out of scope.
 - **The protocols for a bulk channel exist.** ResourceSync (NISO Z39.99) and OAI-PMH for harvesting; BagIt, RO-Crate and WARC/WACZ for packaging; S3 and Globus for bulk transfer; FAIR Signposting and Croissant for machine-readable links and metadata. **Support across Dutch repository platforms is uneven:** confirmed in DSpace and OJS, not confirmed in Dataverse, Pure or EPrints. Budget for that.
 - **Start with one operator: SURF.** A central SURF bulk channel for clearly open content is simpler than a network. One operator means one copy to take down, one source of usage reports and one party to hold to account. Most trust problems below only appear when several operators serve the same content (stage 4 in [09](09-target-architecture.md)).
@@ -27,12 +27,12 @@ Stack layers: L0 (licences), L5 (channels), L7 (origin), L8 (usage reports), L9 
 
 | Content | Typical rights | Bulk channel (mirror)? | Origin with token? | Note |
 |---------|----------------|-------------|-----------------------|------|
-| Gold open access articles | CC BY | Yes | Yes | Attribution is declared, not checked |
+| Gold open access articles | CC BY | Yes | Yes | Attribution is declared and not checked |
 | Diamond open access journals (OJS) | Mostly CC BY, sometimes BY-NC | Yes, per licence | Yes | OJS supports ResourceSync and Signposting (OpenAIRE announcement, below) |
 | Green open access, publisher allows self-archiving | Publisher terms; often no reuse licence | **No**, unless the licence allows | Yes | Free to read only |
-| Taverne copies (Auteurswet Art. 25fa) | Copyright stays with the rights holder; the author may share "after a reasonable period"; the statute sets no number, and six months is the usual reading in practice ([EU copyright and TDM](../research/context/eu-copyright-tdm.md)) | **No** | Yes | The amendment gives the author a right to share, not third parties a right to redistribute |
+| Taverne copies (Auteurswet Art. 25fa) | Copyright stays with the rights holder; the author may share "after a reasonable period"; the statute sets no number, and six months is the usual reading in practice ([EU copyright and TDM](../research/context/eu-copyright-tdm.md)) | **No** | Yes | The amendment gives the author a right to share. It gives third parties no right to redistribute |
 | Theses and dissertations | Mixed; often all rights reserved | Per item | Yes | Check each repository |
-| Datasets, CC0 or CC BY | Open | Yes | Yes | Large files: S3 or Globus, not HTTP through the app |
+| Datasets, CC0 or CC BY | Open | Yes | Yes | Large files: S3 or Globus instead of HTTP through the app |
 | Datasets, CC BY-NC or custom | Restricted reuse | Only if the terms allow | Yes | Commercial use per provider terms |
 | Datasets with personal data, even if "open" | GDPR applies | **No** | Per provider | Provider decides ([personal data](../research/context/personal-data.md)) |
 | Public-domain digitised heritage | Public domain; the institution may set terms of use | If the institution agrees | Yes | KB restricts commercial AI training on its collections |
@@ -42,13 +42,13 @@ Stack layers: L0 (licences), L5 (channels), L7 (origin), L8 (usage reports), L9 
 | Search result pages, facets | — | No | Disallowed for bots | Offer a full item list or sitemap instead |
 | Licensed library content | Contract | No | No | Out of scope |
 
-**What this means for the design.** The content index ([09](09-target-architecture.md)) carries a "mirrorable" flag, and it defaults to "no" when the licence is unknown. The bulk channel may only take content of items with the flag set. On hold with P9: deriving the collection per item from its licence field. For the report: terms can reach each item through RSL's per-resource attachment (an HTTP `Link` header with `rel="license"`, or an HTML `<link rel="license">`), not only through URL patterns in one RSL document. Per-item `Link rel=license` is recommended in the report but not built ([signposting](../research/solutions/technical/licence-information/signposting.md)).
+In the design, the content index ([09](09-target-architecture.md)) carries a "mirrorable" flag, and it defaults to "no" when the licence is unknown. The bulk channel may only take content of items with the flag set. On hold with P9: deriving the collection per item from its licence field. For the report: terms can attach to each item through RSL's per-resource attachment (an HTTP `Link` header with `rel="license"`, or an HTML `<link rel="license">`) as well as through URL patterns in one RSL document. Per-item `Link rel=license` is recommended in the report but not built ([signposting](../research/solutions/technical/licence-information/signposting.md)).
 
 ## Protocols for a bulk channel
 
 | Protocol | What it does | Support in Dutch-relevant platforms | Use in the DAB channel network |
 |----------|--------------|-------------------------------------|---------------------------------|
-| **ResourceSync** (ANSI/NISO Z39.99-2017) | Syncs the resources themselves, not just metadata, using sitemaps and change lists | DSpace (4Science, OpenAIRE work), DSpace-CRIS, OJS. Dataverse: not confirmed. Pure and EPrints: not found. | First choice for the bulk channel to harvest and for bots to follow changes ("change feed") |
+| **ResourceSync** (ANSI/NISO Z39.99-2017) | Syncs the resources themselves as well as metadata, using sitemaps and change lists | DSpace (4Science, OpenAIRE work), DSpace-CRIS, OJS. Dataverse: not confirmed. Pure and EPrints: not found. | First choice for the bulk channel to harvest and for bots to follow changes ("change feed") |
 | **OAI-PMH** | Metadata harvesting | Nearly every platform (DSpace, EPrints, Pure, Dataverse) | Fallback discovery; points to files but does not carry them |
 | **FAIR Signposting** | Typed HTTP links from landing pages to files, licence and metadata | Zenodo, Dataverse, OJS, InvenioRDM, Pangaea, WorkflowHub | How the bulk channel finds files and the licence per item |
 | **Dataverse native API, S3 direct download, Globus** | Bulk file transfer that bypasses the app server | Dataverse installations that turn it on | The Dataverse-native bulk channel; DAB points tokened bots to it |
@@ -67,7 +67,7 @@ A central bulk channel run by a national operator such as SURF is simpler than a
 
 - **For bots:** one place, one format and one change feed, instead of one per repository.
 - **For repositories:** they add a robots.txt line and an edge rule. They run no extra service.
-- **For trust:** one operator. Usage reports come from one place, takedowns reach one copy, and there is one party to hold to account. Most of the trust problems below do not arise.
+- **For trust:** one operator. Usage reports come from one place, a takedown applies to one copy, and there is one party to hold to account. Most of the trust problems below do not arise.
 - **For the PoC:** one bulk node instead of two ([10](10-poc-path.md)).
 
 **What it costs, and the answers:**
@@ -76,8 +76,8 @@ A central bulk channel run by a national operator such as SURF is simpler than a
 |-------|----------------|--------|
 | What SURF may carry | As an independent mirror, SURF may only copy items whose licence allows redistribution (CC BY, CC0, public domain) | Mirrorable flag, default "no". Hosting on a repository's behalf, under an agreement, might cover free-to-read items too. **Legal check needed** before relying on it. |
 | Harvesting from each platform | Dataverse, DSpace, Pure, OJS and library platforms all differ; ResourceSync support is uneven (table above) | Start with DataverseNL/DANS open datasets (Dataverse API, S3) and gold open access via OAI-PMH plus Signposting. Add platforms one at a time. |
-| Bandwidth and storage | Costs land at SURF and grow with demand | Give-back into a fund; requester-pays for the largest snapshots (arXiv model) |
-| Concentration | One operator holds the channel and the directory | Keep the token, receipt, manifest and takedown formats open, so repositories or others can run channels later. The directory falls back to the origin. |
+| Bandwidth and storage | Costs fall on SURF and grow with demand | Give-back into a fund; requester-pays for the largest snapshots (arXiv model) |
+| Concentration | One operator runs the channel and the directory | Keep the token, receipt, manifest and takedown formats open, so repositories or others can run channels later. The directory falls back to the origin. |
 | Freshness | A central copy lags behind the origin | Change feeds from the origin (ResourceSync or OAI-PMH incremental); state the lag per collection in the directory |
 
 **What comes after,** if wanted:
@@ -89,7 +89,7 @@ A central bulk channel run by a national operator such as SURF is simpler than a
 
 | Network | Model | Borrow | Watch out |
 |---------|-------|--------|-----------|
-| **LOCKSS / CLOCKSS / Private LOCKSS Networks** | Independent nodes each hold a copy. They poll each other on checksums and repair copies that disagree. CLOCKSS nodes use mutual TLS. | The idea that integrity is checked across nodes, not trusted. Private networks for a closed set of operators. | Built for preservation, not for serving bots at speed |
+| **LOCKSS / CLOCKSS / Private LOCKSS Networks** | Independent nodes each hold a copy. They poll each other on checksums and repair copies that disagree. CLOCKSS nodes use mutual TLS. | The idea that integrity is checked across nodes instead of trusted. Private networks for a closed set of operators. | Built for preservation and not for serving bots at speed |
 | **Software Heritage mirrors** | Three operating mirrors (ENEA, GRNET, Universität Duisburg-Essen), one announced. Operators sign an ethical charter, commit to at least three years, and replicate within hours. | **Charter-based admission.** Minimum commitment. Bounded lag. This is the closest fit for a few Dutch operators. | Governance takes effort; each mirror is a formal agreement |
 | **Wikimedia dump mirrors** | Volunteer rsync mirrors (Umeå University, C3SL and others) | Low-ceremony mirroring of open dumps | No usage reporting; no takedown process across mirrors |
 | **Academic Torrents** | HTTP plus BitTorrent for research datasets. Cited cost: about USD 4 per download by torrent vs. about USD 424 by plain HTTP for one large dataset. | Peer distribution for very large open snapshots | Takedown handling not documented |
@@ -97,8 +97,8 @@ A central bulk channel run by a national operator such as SURF is simpler than a
 | **OpenAlex** | Free CC0 snapshot on S3 (transfer paid by the AWS Open Data programme); usage-based pricing on the live API since February 2026, with a free daily allowance | **Free snapshot plus paid freshness** | Pricing details change; check before citing |
 | **Wikimedia Enterprise** | Paid API, hourly snapshots and a real-time stream, marketed to AI companies. Reported customers include Amazon, Google, Meta, Microsoft, Mistral and Perplexity. | **Snapshots and live feeds as the paid service; the content stays free** | Customer list from press reports |
 | **Common Crawl** | Free crawl data on AWS; terms name AI training as a covered use | Shows what bots already use | Under pressure from publishers over attribution and opt-outs |
-| **CORE** | Aggregates more than 10,000 repositories and journals, about 49 million full texts; free API and data dump; names LLM training as a supported use | An existing Dutch-relevant aggregator; could be a channel in the directory | Funding details from secondary sources |
-| **BASE, OpenAIRE Graph, Europeana** | Aggregators with dumps (OpenAIRE Graph on Zenodo, Europeana CC0 metadata via FTP and OAI-PMH) | Metadata channels already exist; DAB need not build them | Europeana objects follow per-item rights, not CC0 |
+| **CORE** | Aggregates more than 10,000 repositories and journals, about 49 million full texts; free API and data dump; lists LLM training as a supported use | An existing Dutch-relevant aggregator; could be a channel in the directory | Funding details from secondary sources |
+| **BASE, OpenAIRE Graph, Europeana** | Aggregators with dumps (OpenAIRE Graph on Zenodo, Europeana CC0 metadata via FTP and OAI-PMH) | Metadata channels already exist; DAB need not build them | Europeana objects follow per-item rights and are not CC0 |
 | **Internet Archive** | Serves copies; takes ordinary takedown requests. Lost *Hachette v. Internet Archive* (2nd Cir., September 2024) over controlled digital lending. | — | Legal risk falls on whoever serves the copy. Mirrors must only carry what they may redistribute. |
 
 ## Trust problems in a decentralised channel, and answers
@@ -125,7 +125,7 @@ SURF first (stage 2). The others become relevant at stage 3 or 4.
 | SURF (stage 2) | Many repositories' open content (national bulk channel) | Protect member repositories; already runs research infrastructure |
 | A large repository (DANS, a university) | Its own content | Move bulk load off its live service; keep control of its copy |
 | A library or consortium (UKB, KB) | Digitised heritage, institutional output | Serve AI users on its own terms |
-| An aggregator (CORE, OpenAIRE) | Content it already holds | Already serves bulk; joining the directory adds tokens and receipts |
+| An aggregator (CORE, OpenAIRE) | Content it already stores | Already serves bulk; joining the directory adds tokens and receipts |
 | A foreign counterpart (a NREN or national library) | Its own region's content | The same protocol works across borders |
 
 ## Reciprocity models already in use
@@ -133,7 +133,7 @@ SURF first (stage 2). The others become relevant at stage 3 or 4.
 | Initiative | What is given back | Fit for DAB |
 |------------|--------------------|-------------|
 | **RSL 1.0** | Free, attribution, subscription, pay per crawl, pay per inference, contribution | The format for stating give-back to bots ([RSL terms](../research/solutions/technical/usage-signals/rsl-terms.md)) |
-| **CC Signals** | Credit, direct contribution, ecosystem contribution, open (still a pilot) | Closest to the open-science sector's values; interoperate when it settles |
+| **CC Signals** | Credit, direct contribution, "ecosystem contribution", open (still a pilot) | Closest to the open-science sector's values; interoperate when it settles |
 | **Wikimedia Enterprise** | Money for better service | Model for give-back |
 | **OpenAlex pricing** | Money for fresher, faster API access | Model for "fresher bulk access" as the benefit |
 | **arXiv requester pays** | Bandwidth cost | Model for the largest snapshots |

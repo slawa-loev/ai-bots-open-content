@@ -2,7 +2,7 @@
 
 Date updated: 2026-10-08
 
-This page follows each flow in the PoC step by step. For each step it says what goes in, what comes out, and how the step fails. The components are described in [architecture.md](architecture.md). The scenarios (S1–S6) and failure demos (F1–F5) are defined in [doc 10](10-poc-path.md). These are the flows as built; the target flows are in [doc 09](09-target-architecture.md). The [direction tracker](direction.md) lists what changed.
+Each flow in the PoC is followed here step by step, with what goes in, what comes out, and how the step fails. The components are described in [architecture.md](architecture.md). The scenarios (S1–S6) and failure demos (F1–F5) are defined in [doc 10](10-poc-path.md). These are the flows as built; the target flows are in [doc 09](09-target-architecture.md). The [direction tracker](direction.md) lists what changed.
 
 To watch these flows happen, run `just up`, then `just viewer` and open http://localhost:8095. Or run `just trace 8082 open-data` and read `var/trace/steps.jsonl`.
 
@@ -28,8 +28,8 @@ To watch these flows happen, run `just up`, then `just viewer` and open http://l
 | `just keys` | nothing | `var/keys/`: issuer key pair and JWKS, crawler key pair and JWKS, `channel.env` with the channel report secret, `admin.env` with the admin token. Skipped for files that exist. |
 | `fixtures` job | `fixtures/collections.yaml`, `fixtures/dataversenl/` | In the `origin-data` volume: `files/<collection>/...` and `metadata/<collection>.json` (the index: PID, path, media type, size, SHA-256, licence, modified date per item). Generated content is the same on every run. |
 | `gateway` starts | `fixtures/terms/toy-repo.yaml`, `fixtures/channels.yaml`, issuer key, channel secret | Serves RSL, directory, JWKS. Empty bot, token and receipt stores. |
-| `verifier` starts | `GET http://gateway:8000/.well-known/jwks.json` | Holds the issuer keys and the network audience `urn:dabgw:network:surf`. It checks that tokens cover `toy-repo/<collection>`. |
-| `bulk-app` starts | issuer JWKS, `bulk-data` volume, channel secret | Holds the issuer keys and the network audience `urn:dabgw:network:surf`. Starts the report timer (every 2 s). |
+| `verifier` starts | `GET http://gateway:8000/.well-known/jwks.json` | Keeps the issuer keys and the network audience `urn:dabgw:network:surf`. It checks that tokens cover `toy-repo/<collection>`. |
+| `bulk-app` starts | issuer JWKS, `bulk-data` volume, channel secret | Keeps the issuer keys and the network audience `urn:dabgw:network:surf`. Starts the report timer (every 2 s). |
 | `bulk` starts | `bulk-app` healthy; `edge/channel/channel.conf` | The nginx proxy in front of the channel app, on port 8090 (`bulk:8000` in the network). |
 | `origin` ready | the verifier reachable through nginx (`/healthz/ready`) | Ports 8080, 8081 and 8082 serve. |
 | `harvest` job | see [section 6](#6-harvest) | The bulk snapshot and the edge's redirect maps. |
@@ -77,7 +77,7 @@ sequenceDiagram
 
 A step that needs a field nobody has set yet stops with "run `just step <earlier step>` first".
 
-| Field | Set by | Holds |
+| Field | Set by | Value |
 |---|---|---|
 | `origin`, `collection`, `limit` | `start` | e.g. `http://origin:8082`, `open-data`, `20` |
 | `offer` | `start` (`--offer`) or `--giveback OFFER` | the give-back offer to commit to; none means the collection's first |
@@ -128,7 +128,7 @@ A step that needs a field nobody has set yet stops with "run `just step <earlier
 - **Response:** `201 {client_id, client_secret, key_thumbprints}`. The secret is shown this once.
 - **Ledger:** `bot.registered`.
 - **Sets:** `client_id`, `client_secret`.
-- **Fails with:** `400 {"error": "invalid_client_metadata", "error_description": ...}`, when a field is blank, the JWKS URL is not on the operator domain, the JWKS cannot be fetched, or it holds no EC P-256 key.
+- **Fails with:** `400 {"error": "invalid_client_metadata", "error_description": ...}`, when a field is blank, the JWKS URL is not on the operator domain, the JWKS cannot be fetched, or it contains no EC P-256 key.
 
 #### token
 
@@ -191,7 +191,7 @@ A step that needs a field nobody has set yet stops with "run `just step <earlier
 
 ### S2: give-back and the change feed
 
-`just crawl 8082 open-data --giveback` runs S2. The commitment is recorded in the ledger and shown in the provider's statement. It earns nothing technical: the change feed is open to any checked-in bot, with or without a commitment. It runs the S1 steps with two more: `giveback` after `register`, and `changes` after `channel`. `--giveback OFFER` picks an offer; without one, the bot takes the collection's first. One by one: `just step start http://origin:8082 open-data --offer curation-fund`, then the steps in the order below.
+`just crawl 8082 open-data --giveback` runs S2. The commitment is recorded in the ledger and shown in the provider's statement. It earns nothing technical, because the change feed is open to any checked-in bot, with or without a commitment. The run uses the S1 steps with two more: `giveback` after `register`, and `changes` after `channel`. `--giveback OFFER` picks an offer; without one, the bot takes the collection's first. One by one: `just step start http://origin:8082 open-data --offer curation-fund`, then the steps in the order below.
 
 ```mermaid
 sequenceDiagram
@@ -215,7 +215,7 @@ sequenceDiagram
   2. `POST {giveback_url}` with HTTP Basic (client ID and secret) and `{"collection": ..., "offer": ...}`. See the give-back rows in [section 7](#7-other-gateway-endpoints).
 - **Sets:** `commitment`.
 - **Fails when:** the directory does not list the collection; the collection has no offers (`green-oa`); the gateway refuses the commitment (for example 400 for an unknown offer).
-- **Order does not change what the bot can do.** The commitment does not touch the token.
+- **Effect on the token:** the commitment does not change the token, and the order of the steps does not change what the bot can do.
 
 #### changes
 
@@ -227,9 +227,9 @@ sequenceDiagram
 
 ## 3. The edge decision on each request
 
-Every request to an origin port outside the open paths (`/robots.txt`, `/.well-known/tdmrep.json`, `/metadata/`, `/healthz`) goes through this decision.
+Every request to an origin port outside the open paths (`/robots.txt`, `/.well-known/tdmrep.json`, `/metadata/`, `/healthz`) passes through this decision.
 
-**Input to the verifier:** `GET /verify` with `X-Original-URL`, `X-Original-Method`, and the client's `Authorization` and `DPoP` headers.
+The edge sends the verifier `GET /verify` with `X-Original-URL`, `X-Original-Method`, and the client's `Authorization` and `DPoP` headers.
 
 | Check | Outcome |
 |---|---|
@@ -238,7 +238,7 @@ Every request to an origin port outside the open paths (`/robots.txt`, `/.well-k
 | Path is `/files/<collection>/...` and the token's `collections` does not include `<provider>/<collection>` for this edge's provider | 403, `error="insufficient_scope"` |
 | Otherwise | 200, `X-Lane: token`, `X-Bot-Id: <sub>` |
 
-**Token checks**, shared with the bulk channel (`verify_bound_token` in `dabgw.spec.tokens`):
+The verifier and the bulk channel share the token checks (`verify_bound_token` in `dabgw.spec.tokens`):
 
 1. The JWT is well formed, `typ` is `at+jwt`, and its `kid` is in the issuer JWKS.
 2. The signature, `iss`, `aud` (`urn:dabgw:network:surf`) and `exp` check out, and no claim is missing.
@@ -248,19 +248,19 @@ Every request to an origin port outside the open paths (`/robots.txt`, `/.well-k
 
 A bad token does not use up the proof's `jti`.
 
-**Then nginx:**
+Then nginx acts on the verifier's answer:
 
 | Verifier answer | nginx does |
 |---|---|
-| 200 `token` | Proxies to the token lane. One zone, keyed by bot ID: 25 r/s, burst 50. Over the limit: 429 with `Retry-After: 1`. Never redirected. |
+| 200 `token` | Proxies to the token route. One zone, keyed by bot ID: 25 r/s, burst 50. Over the limit: 429 with `Retry-After: 1`. Never redirected. |
 | 200 `default`, a declared AI bot, and the path is in the redirect map | 302 to the channel copy, under every rule. See [S6](#8-s3-s6-f1-and-f2-bots-without-a-usable-token). |
-| 200 `default`, rule allow | Default lane. 20 r/s per IP, burst 50. |
-| 200 `default`, rule throttle | Default lane. 2 r/s per IP, burst 5. Over the limit: 429. |
-| 200 `default`, rule block | Default lane. A declared AI user agent gets 403, with a body that points to the directory. Others: 2 r/s per IP. |
+| 200 `default`, rule allow | Default route. 20 r/s per IP, burst 50. |
+| 200 `default`, rule throttle | Default route. 2 r/s per IP, burst 5. Over the limit: 429. |
+| 200 `default`, rule block | Default route. A declared AI user agent gets 403, with a body that points to the directory. Others: 2 r/s per IP. |
 | 401 | 401 to the client, with the verifier's `WWW-Authenticate`. |
 | 403 | 403 to the client, with `WWW-Authenticate`. |
 
-Every response carries `Link: <...rsl/toy-repo.xml>; rel="license"` and `X-Edge-Rule`. Responses served by a lane carry `X-Edge-Lane`. Responses with 401, 403 or 429 also carry `Link: <http://gateway:8000/directory>; rel="alternate"`. The access log line records rule, lane and bot.
+Every response carries `Link: <...rsl/toy-repo.xml>; rel="license"` and `X-Edge-Rule`. Responses served by a route carry `X-Edge-Lane`. Responses with 401, 403 or 429 also carry `Link: <http://gateway:8000/directory>; rel="alternate"`. The access log line records rule, route and bot.
 
 ## 4. The bulk channel
 
@@ -272,7 +272,9 @@ Base URL `http://bulk:8000` inside Docker, `http://localhost:8090` on the host.
 | `GET /{provider}/{collection}/changes.json?since=<seq>` | yes, any token that covers the collection | `{provider, collection, last_seq, changes}`: the changes after `seq`, oldest first, each with `seq`, `op` (create, update, delete), `path`, `sha256` and `at`. |
 | `GET /{provider}/files/{collection}/{name}` | no | The file, with `ETag` set to its SHA-256 and `Link: <origin URL>; rel="canonical"`. With a token it is also counted for the bot. |
 
-**Open files.** Manifests and single files are served without a token, and downloads without a token are counted per declared AI bot, apart from checked-in bots. The nginx proxy in front (`edge/channel/channel.conf`) limits requests without an `Authorization` header to 5 r/s per address, burst 20. Over that, it answers 429 with `Retry-After: 1` and the body `{"error": "slow_down", ...}`. Requests with an `Authorization` header are not limited by the proxy.
+### Open files
+
+Manifests and single files are served without a token, and downloads without a token are counted per declared AI bot, apart from checked-in bots. The nginx proxy in front (`edge/channel/channel.conf`) limits requests without an `Authorization` header to 5 r/s per address, burst 20. Over that, it answers 429 with `Retry-After: 1` and the body `{"error": "slow_down", ...}`. Requests with an `Authorization` header are not limited by the proxy.
 
 A token works at the channel when it passes the checks in [section 3](#3-the-edge-decision-on-each-request) with audience `urn:dabgw:network:surf` and covers `<provider>/<collection>`. A token that is presented is always checked, also for an open file: a bad one gets 401 and a token for another provider gets 403.
 
@@ -286,7 +288,9 @@ A token works at the channel when it passes the checks in [section 3](#3-the-edg
 
 Each file served under a token is counted per token for the usage reports.
 
-**Takedowns (F5).** Every 5 s (`DABGW_TAKEDOWNS_INTERVAL_SECONDS`) the channel asks `GET http://gateway:8000/takedowns?since=<last applied>`. For each takedown it holds, it removes the item from the manifest, appends a `delete` change to the collection's feed, and deletes the stored file unless another item uses it. The file then answers 410 `gone`. It confirms each takedown with `POST /takedowns/{id}/confirmations` (see [section 7](#7-other-gateway-endpoints)), also for items it never held. If the feed or a confirmation fails, it stops and tries again from the last confirmed takedown at the next poll.
+### Takedowns (F5)
+
+Every 5 s (`DABGW_TAKEDOWNS_INTERVAL_SECONDS`) the channel asks `GET http://gateway:8000/takedowns?since=<last applied>`. For each takedown of an item it stores, it removes the item from the manifest, appends a `delete` change to the collection's feed, and deletes the stored file unless another item uses it. The file then answers 410 `gone`. It confirms each takedown with `POST /takedowns/{id}/confirmations` (see [section 7](#7-other-gateway-endpoints)), also for items it never stored. If the feed or a confirmation fails, it stops and tries again from the last confirmed takedown at the next poll.
 
 ## 5. Usage reports
 
@@ -305,7 +309,7 @@ The channel counts files and bytes per token. Every 2 s, and once at shutdown, i
 
 ## 6. Harvest
 
-`just up` runs it once; `just harvest` runs it again. Both then run `nginx -s reload` in the `origin` container, which is when the edge reads the new redirect maps. `just harvest --only toy-repo/green-oa` shows a refusal (scenario S4).
+`just up` runs it once; `just harvest` runs it again. Both then run `nginx -s reload` in the `origin` container. The edge reads the new redirect maps at that reload. `just harvest --only toy-repo/green-oa` shows a refusal (scenario S4).
 
 | Step | Input | Output or failure |
 |---|---|---|
@@ -314,14 +318,14 @@ The channel counts files and bytes per token. Every 2 s, and once at shutdown, i
 | Check the collection | a directory entry | **Refused** if it is not mirrorable, not offered on this channel, or has no origin or metadata URL. |
 | Read the index | `GET {metadata_url}` on the origin (open path) | The collection index. **Error** if it names another provider or collection. |
 | Filter items | the index; with `--takedowns`, the gateway's takedown feed | Items without an open licence are skipped (counted as `skipped`). Items a provider took down are left out (counted as `taken_down`). Compose passes `--takedowns http://gateway:8000/takedowns`. |
-| Fetch files | `GET {origin}{path}` for each item whose SHA-256 the store does not hold. No token: this stands in for an agreement with the repository. | **Error** if a path is outside the collection's prefix, or the size or SHA-256 does not match the index. |
+| Fetch files | `GET {origin}{path}` for each item whose SHA-256 the store does not have. No token: this stands in for an agreement with the repository. | **Error** if a path is outside the collection's prefix, or the size or SHA-256 does not match the index. |
 | Store | file bytes | `objects/<sha256[:2]>/<sha256>`. Content already held is not fetched again. |
 | Write the manifest and feed | old manifest, new items | Create, update and delete changes appended to `changes.jsonl`, with `seq` counting on from `last_seq`. A new `manifest.json` is written. |
 | Write the redirect maps | the manifests (compose passes `--redirects /srv/redirects`) | `/etc/nginx/redirects/<provider>/<channel>.map` in the origin: one line per mirrorable file, from its path at the origin to its URL on the channel (for example `toy-repo/surf.map`). Directory provider and collection IDs must be plain names (lowercase letters, digits, `.`, `_`, `-`, not starting with a dot), so a name cannot write outside the folder. |
 
 A harvest is all or nothing per collection. On an error the old manifest stays in place.
 
-**Output:** one JSON line per collection, either the counts (`created`, `updated`, `deleted`, `unchanged`, `skipped`, `taken_down`, `origin_requests`, `bytes_fetched`), or `refused`, or `error`. The exit code is 1 if any collection was refused or failed.
+The output is one JSON line per collection, either the counts (`created`, `updated`, `deleted`, `unchanged`, `skipped`, `taken_down`, `origin_requests`, `bytes_fetched`), or `refused`, or `error`. The exit code is 1 if any collection was refused or failed.
 
 ## 7. Other gateway endpoints
 
@@ -333,13 +337,13 @@ Errors on these endpoints, and everywhere outside the OLP endpoints under `/olp/
 | `GET /.well-known/jwks.json` | none | The issuer's public keys | — |
 | `POST /olp/{provider}/introspect` | Basic client credentials; form `token`, `resource` | `{active, token_type: "License", resource, permitted, license?, reason?}`. An expired, foreign or unknown token gives `active: false` with a reason. A token that does not cover the resource, or whose terms changed since it was issued, gives `active: true, permitted: false` with a reason. | 401 `invalid_client`; 404 unknown provider; 400 `invalid_request` when `token` or `resource` is missing |
 | `POST /olp/{provider}/key` | Basic client credentials | never succeeds | 401 `invalid_client`; 404 unknown provider; 400 `invalid_request` ("no content of this provider is encrypted") |
-| `POST /giveback/{provider}/commitments` | Basic client credentials; JSON `{collection, offer}`, with an offer ID from the directory | `201` (new) or `200` (already committed) with `{id, provider, client_id, collection, offer, kind, fulfilled}`. It changes nothing in the bot's tokens. Ledger: `giveback.committed`. | 401 `invalid_client` (with `WWW-Authenticate: Basic realm="giveback"`); 404 unknown provider; 400 `invalid_request` for an unknown collection or offer |
+| `POST /giveback/{provider}/commitments` | Basic client credentials; JSON `{collection, offer}`, with an offer ID from the directory | `201` (new) or `200` (already committed) with `{id, provider, client_id, collection, offer, kind, fulfilled}`. It does not change the bot's tokens. Ledger: `giveback.committed`. | 401 `invalid_client` (with `WWW-Authenticate: Basic realm="giveback"`); 404 unknown provider; 400 `invalid_request` for an unknown collection or offer |
 | `GET /giveback/{provider}/commitments` | none | `{commitments: [...]}`, oldest first | — |
 | `PUT /admin/giveback/{id}/fulfilment` | header `X-Admin-Token`; JSON `{note?}` | The commitment with `fulfilled: true`. Ledger: `giveback.fulfilled`, once. | 404 when admin is off or the commitment is unknown; 403 when the admin token is wrong |
 | `GET /ledger?since=N` | `since` (default 0) | `{entries, head_seq, head_hash}`: the entries after entry N, oldest first. Each entry: `seq, at, kind, provider, client_id, data, prev_hash, hash`. An empty ledger has head 0 and a hash of zeros. `just ledger-check` fetches it and checks the chain. | 422 when `since` is negative |
 | `GET /statements/{provider}` | none | `{provider, head_seq, head_hash, terms_changes, lines}`. One line per bot and collection: `client_id, bot, collection, tokens, receipts, files, bytes, terms_versions` (accepted, oldest first) and `giveback` (`commitment, offer, kind, fulfilled`). Computed only from the ledger, up to `head_seq`. `just statement` shows it and recomputes it from `GET /ledger` (`python -m dabgw.spec.statements`). | 404 for an unknown provider |
 | `PUT /admin/providers/{provider}/terms` | header `X-Admin-Token`; the provider's terms as YAML or JSON, in the format of `fixtures/terms/` | `{provider, changed, previous_version, version, collections}`; `collections` lists the IDs that differ. The RSL document, the directory and `/token` use the new terms at once. Ledger: `terms.changed`, unless nothing changed. `just terms-change FILE` sends a file. | 404 when admin is off or the provider is unknown; 403 when the admin token is wrong; 400 for bad YAML, terms that fail validation, or terms for another provider |
-| `PUT /admin/bots/{client_id}/revocation` | header `X-Admin-Token`; JSON `{reason?}` | `{client_id, at, reason}` of the first revocation; asking again changes nothing. The gateway at once refuses the bot's check-in credentials (401 `invalid_client` at `/token`); edges and the channel refuse its live tokens after their next poll (F4). Ledger: `bot.revoked`, once. `just revoke CLIENT_ID` sends it. | 404 when admin is off or the bot is unknown; 403 when the admin token is wrong |
+| `PUT /admin/bots/{client_id}/revocation` | header `X-Admin-Token`; JSON `{reason?}` | `{client_id, at, reason}` of the first revocation; asking again has no effect. The gateway at once refuses the bot's check-in credentials (401 `invalid_client` at `/token`); edges and the channel refuse its live tokens after their next poll (F4). Ledger: `bot.revoked`, once. `just revoke CLIENT_ID` sends it. | 404 when admin is off or the bot is unknown; 403 when the admin token is wrong |
 | `GET /revocations` | none | `{revoked: [{client_id, at, reason}]}`, oldest first. Polled by the verifier and the channel. | — |
 | `POST /admin/providers/{provider}/takedowns` | header `X-Admin-Token`; JSON `{collection, path, reason?}`, with the item's path on the origin | `201` (new) or `200` (that item was taken down before) with `{seq, id, provider, collection, path, reason, at, confirmations}`. Ledger: `takedown.requested`. The gateway does not touch the origin. `just takedown PATH` sends it. | 404 when admin is off, or for an unknown provider or collection; 403 when the admin token is wrong; 400 when the path is not an item of the collection |
 | `GET /takedowns?since=N` | `since` (default 0) | `{last_seq, takedowns}`: the takedowns after the Nth, oldest first, across providers. Each lists its `confirmations` (`channel, at, seconds`), where `seconds` is the time from the takedown to the confirmation. `last_seq` is the newest takedown's number. Open, for channels to poll. `just takedowns` shows it. | 422 when `since` is negative |
@@ -347,7 +351,9 @@ Errors on these endpoints, and everywhere outside the OLP endpoints under `/olp/
 
 ## 8. S3, S6, F1 and F2: bots without a usable token
 
-**S3: a bot that does not check in.** `just not-checked-in 8081 green-oa` (or 8080, 8082) runs `dabgw.bots.not_checked_in` inside the Docker network, from `http://origin:<port>/files/green-oa/`. Its default user agent is GPTBot's. The demo crawls `green-oa`, which the channel does not hold, so the edge rules show.
+### S3: a bot that does not check in
+
+`just not-checked-in 8081 green-oa` (or 8080, 8082) runs `dabgw.bots.not_checked_in` inside the Docker network, from `http://origin:<port>/files/green-oa/`. Its default user agent is GPTBot's. The demo crawls `green-oa`. The channel does not have it, so the edge rules show.
 
 - **Input:** the start page, `--user-agent`, `--limit` (default 100 files).
 - **Steps:** `GET /robots.txt` and obey its `Allow` and `Disallow` lines for the bot's user agent. Then `GET` the start page, follow its links below the start URL (a URL ending in `/` is a page), and `GET` each file as fast as it can, following redirects. There is no back-off. It reads no RSL document, directory or `Link` header.
@@ -358,25 +364,31 @@ Errors on these endpoints, and everywhere outside the OLP endpoints under `/olp/
   - block (8082): the folder page gets 403, so the bot finds no files.
 
   The refusals carry the `rel="license"` link and the directory link.
-- **On a collection the channel holds** (`open-data`, after a harvest) each file the channel holds is answered with a 302 instead. See S6.
+- **On a collection the channel has** (`open-data`, after a harvest) each file the channel has is answered with a 302 instead. See S6.
 
-**S6: the redirect.** The same bot on `open-data`, under the allow rule (`http://origin:8080/files/open-data/`). The demo runs it with `docker compose run`.
+### S6: the redirect
+
+The same bot on `open-data`, under the allow rule (`http://origin:8080/files/open-data/`). The demo runs it with `docker compose run`.
 
 - **Request:** `GET /files/open-data/<name>` with GPTBot's user agent and no token.
-- **Edge:** the verifier answers `X-Lane: default`. The default lane finds the path in the redirect map and returns `302` with `Location: http://bulk:8000/toy-repo/files/open-data/<name>`. This happens before the block rule. Under block the folder page itself is refused, so a bot that follows links never asks for a file.
+- **Edge:** the verifier answers `X-Lane: default`. The default route finds the path in the redirect map and returns `302` with `Location: http://bulk:8000/toy-repo/files/open-data/<name>`. This happens before the block rule. Under block the folder page itself is refused, so a bot that follows links never asks for a file.
 - **Channel:** the bot follows the redirect. The channel serves the file without a token (rate limited at 5 r/s per address, burst 20) with `Link: <origin URL>; rel="canonical"`, and reports it under the declared bot's name.
-- **Result in the demo:** 39 redirects and 1 file served at the origin (`open-data-0038`, which the channel does not hold); 21 files from `bulk:8000`, then 429 from the channel's limit. `GET /reports` gains 21 files for `GPTBot`, unverified.
-- **Not redirected:** a bot with a token (token lane), a browser or a disguised bot (default lane, but not a declared bot), and any path the channel does not hold. Before the first harvest, or when the map has no entry, nobody is redirected.
+- **Result in the demo:** 39 redirects and 1 file served at the origin (`open-data-0038`; the channel does not have it); 21 files from `bulk:8000`, then 429 from the channel's limit. `GET /reports` gains 21 files for `GPTBot`, unverified.
+- **Not redirected:** a bot with a token (token route), a browser or a disguised bot (default route, but not a declared bot), and any path the channel does not have. Before the first harvest, or when the map has no entry, nobody is redirected.
 
-**F1: replay.** `just crawl ... --print-token` prints the token. Send it from anywhere else, without the bot's key:
+### F1: replay
+
+`just crawl ... --print-token` prints the token. Send it from anywhere else, without the bot's key:
 
 - with no DPoP proof: 401, "DPoP proof missing";
 - with a proof from another key: 401, "DPoP proof is not from the token's key";
 - with a reused proof: 401, "proof replay".
 
-This holds at the edge and at the channel.
+This applies at the edge and at the channel.
 
-**F2: disguised bot.** `just not-checked-in 8082 open-data --user-agent "Mozilla/5.0 ..."`. The block rule does not catch it, because it matches user agents only. It gets the strict 2 r/s per-IP limit instead, and no redirect. The channel never serves it, so the provider's reports never list it. User agents are claims, not identity.
+### F2: disguised bot
+
+`just not-checked-in 8082 open-data --user-agent "Mozilla/5.0 ..."`. The block rule does not catch it, because it matches user agents only. It gets the strict 2 r/s per-IP limit instead, and no redirect. The channel never serves it, so the provider's reports never list it. User agents are claims, not identity.
 
 ## 9. Signals generation
 
@@ -401,12 +413,12 @@ A usage counts as "yes" only if a licence permits it at no cost (free or attribu
 **`just trace <port> <collection>`** runs the full crawl with `--trace /trace`.
 
 - **Output:** `var/trace/steps.jsonl`, one JSON object per step, and `var/trace/session.json`, the session state (mode 600).
-- **Each step record holds:**
+- **Each step record contains:**
   - `step` (number) and `name`;
   - `request`: method, URL, headers and body;
   - `response`: status, headers and body;
   - `decoded`: the token's and the proof's header and claims, decoded for reading only, without a signature check;
-  - `edge`: lane and rule;
+  - `edge`: route and rule;
   - `reproduce`: the command that runs the step again;
   - `note`: e.g. retries, or why a step was skipped.
 - **Redaction:** HTTP Basic credentials and `client_secret` are redacted. The token is kept: it is useless without the key and lives 4 hours.
@@ -416,13 +428,13 @@ A usage counts as "yes" only if a licence permits it at no cost (free or attribu
 
 **The viewer** (`just viewer`, http://localhost:8095) is for people new to the gateway. It has two tabs:
 
-- **Bots:** runs the checked-in bot (S1; S2 with the give-back box) and the bot that does not check in (S3) on the same origin port and collection. The not-checked-in bot can send GPTBot's User-Agent or a browser's (F2). The bots run on the server first; the page then replays their requests one by one. Each bot has four places: the bot, the repository, the DAB gateway and the SURF bulk copy. A dot goes to the place that answered and comes back coloured: green served, blue sent elsewhere (302), amber slowed down (429), red refused (401, 403). Each step reads as one plain sentence, with the method, host, path, status, token and lane under it and the key facts beside it (client ID, the token's collections, expiry and key, a redirect's target, a refusal's directory link). The full request, response and decoded token are one click away. Below, "What the provider is told about this run" shows what the run added to the provider's statement.
+- **Bots:** runs the checked-in bot (S1; S2 with the give-back box) and the bot that does not check in (S3) on the same origin port and collection. The not-checked-in bot can send GPTBot's User-Agent or a browser's (F2). The bots run on the server first; the page then replays their requests one by one. Each bot has four places: the bot, the repository, the DAB gateway and the SURF bulk copy. A dot goes to the place that answered and comes back coloured: green served, blue sent elsewhere (302), amber slowed down (429), red refused (401, 403). Each step reads as one plain sentence, with the method, host, path, status, token and route under it and the key facts beside it (client ID, the token's collections, expiry and key, a redirect's target, a refusal's directory link). The full request, response and decoded token are one click away. Below, "What the provider is told about this run" shows what the run added to the provider's statement.
 - **Provider:** shows the provider's statement, checked against the ledger as `just statement` does, the recent ledger entries for that provider and its takedowns. It refreshes itself every 3 seconds.
 
 | Endpoint | Input | Output |
 |---|---|---|
 | `GET /api/options` | none | The three origin ports and their rules, the collections in the terms, the User-Agents for the not-checked-in bot, and the providers |
-| `POST /api/run` | `{bot, origin, collection, limit, user_agent?, giveback?}`; `bot` is `checked_in` or `not_checked_in`; `origin` must be one of the three ports | `{bot, summary, requests, error}`. Each request holds `request`, `response` and `decoded` as in a step record, plus `status`, `host`, `token`, `lane` and `location`. Each checked-in run registers a new bot. The summary leaves out the token. |
+| `POST /api/run` | `{bot, origin, collection, limit, user_agent?, giveback?}`; `bot` is `checked_in` or `not_checked_in`; `origin` must be one of the three ports | `{bot, summary, requests, error}`. Each request has `request`, `response` and `decoded` as in a step record, plus `status`, `host`, `token`, `lane` and `location`. Each checked-in run registers a new bot. The summary leaves out the token. |
 | `GET /api/provider/{provider}` | none | `{statement, check, ledger, takedowns}`. `check` is null if the statement follows from the ledger, else the reason. The gateway's 404 for an unknown provider is passed on. |
 
 Both bots run from the viewer's container, so the edge sees one address. They run one after the other, but under throttle and block they share the limit per address. In a real crawl each bot has its own.

@@ -5,7 +5,7 @@ step: built
 effect: undocumented
 acts_on: [polite]
 openness: [rights, service]
-scenarios: [front-door]
+outcomes: [sector-front-door]
 side_effects: medium
 ---
 # RSL licence server (Open License Protocol)

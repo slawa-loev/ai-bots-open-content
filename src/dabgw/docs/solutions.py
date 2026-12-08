@@ -2,9 +2,9 @@
 
 Run as ``python -m dabgw.docs.solutions docs``. A file is read when it starts with a ``---``
 YAML block. The block holds only judgements (``control``, ``effort``, ``step``, ``side_effects``,
-``effect``, ``acts_on``, ``openness``, ``scenarios`` and ``kind: tool`` for tools such as Peil).
-``acts_on``, ``openness`` and ``scenarios`` are lists that may be empty. ``scenarios.py`` checks
-the scenario names against the scenarios doc. Facts come from the body: the ``# `` title, the
+``effect``, ``acts_on``, ``openness``, ``outcomes`` and ``kind: tool`` for tools such as Peil).
+``acts_on``, ``openness`` and ``outcomes`` are lists that may be empty. ``outcomes.py`` checks
+the outcome names against the outcomes doc. Facts come from the body: the ``# `` title, the
 "Family:" link, the "Last checked:" (or "Date updated:") date and the problem links under
 "Problems it addresses" (anchors into ``research/problems.md``).
 
@@ -33,14 +33,14 @@ CHOICES = {
     "effect": ("undocumented", "stated", "shown", "no-effect"),
     "acts_on": ("polite", "naive", "disguised", "people"),
     "openness": ("rights", "availability", "service"),
-    "scenarios": (
+    "outcomes": (
         "fortress",
-        "vendor-market",
-        "law",
-        "front-door",
+        "vendor-rules",
+        "legal-rules",
+        "sector-front-door",
         "shared-defence",
         "selective-supply",
-        "absorb",
+        "open-at-own-cost",
     ),
     "kind": ("solution", "tool"),
 }
@@ -53,11 +53,11 @@ REQUIRED = {
         "effect",
         "acts_on",
         "openness",
-        "scenarios",
+        "outcomes",
     ),
     "tool": ("control", "effort"),
 }
-LISTS = ("acts_on", "openness", "scenarios")
+LISTS = ("acts_on", "openness", "outcomes")
 # Glossary group per field where it is not the field name capitalised.
 GROUPS = {"step": "Adoption"}
 ROWS = {
@@ -90,7 +90,7 @@ class Solution:
     effect: str = ""
     acts_on: list[str] = field(default_factory=list)
     openness: list[str] = field(default_factory=list)
-    scenarios: list[str] = field(default_factory=list)
+    outcomes: list[str] = field(default_factory=list)
     not_applicable: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 

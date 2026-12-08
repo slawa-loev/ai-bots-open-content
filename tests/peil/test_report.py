@@ -90,8 +90,15 @@ def test_parse_garbage_returns_none():
 @pytest.mark.parametrize(
     ("user_agent", "expected"),
     [
-        ("Mozilla/5.0 (compatible; GPTBot/1.2)", ("ai", "GPTBot")),
-        ("Mozilla/5.0 (Macintosh) Applebot-Extended/0.1", ("ai", "Applebot-Extended")),
+        ("Mozilla/5.0 (compatible; GPTBot/1.2)", ("ai-training", "GPTBot")),
+        ("Mozilla/5.0 (compatible; ClaudeBot/1.0)", ("ai-training", "ClaudeBot")),
+        ("meta-externalagent/1.1", ("ai-training", "meta-externalagent")),
+        ("Mozilla/5.0 (compatible; OAI-SearchBot/1.0)", ("ai-search", "OAI-SearchBot")),
+        ("Mozilla/5.0 (compatible; PerplexityBot/1.0)", ("ai-search", "PerplexityBot")),
+        ("Mozilla/5.0 AppleWebKit ChatGPT-User/1.0", ("ai-user", "ChatGPT-User")),
+        ("Mozilla/5.0 (compatible; CCBot/2.0)", ("ai-unstated", "CCBot")),
+        ("Mozilla/5.0 (compatible; Amazonbot/0.1)", ("ai-unstated", "Amazonbot")),
+        ("Mozilla/5.0 (compatible; Bytespider)", ("ai-unstated", "Bytespider")),
         ("Mozilla/5.0 (compatible; Googlebot/2.1)", ("search", "Googlebot")),
         ("Mozilla/5.0 (compatible; SemrushBot/7~bl)", ("other-bot", "SemrushBot")),
         ("python-requests/2.32", ("other-bot", "python-requests")),
@@ -178,6 +185,17 @@ def _at(time: str, ua="Mozilla/5.0 Firefox/130.0", status=200):
     )
 
 
+NONE = {
+    "ai-training": 0,
+    "ai-search": 0,
+    "ai-user": 0,
+    "ai-unstated": 0,
+    "search": 0,
+    "other-bot": 0,
+    "browser": 0,
+}
+
+
 def test_report_days_count_successful_gets_per_class_by_utc_date():
     # Arrange
     peil = Peil()
@@ -194,8 +212,8 @@ def test_report_days_count_successful_gets_per_class_by_utc_date():
 
     # Assert
     assert list(days) == ["2026-10-02", "2026-10-04"]
-    assert days["2026-10-02"] == {"ai": 1, "search": 0, "other-bot": 0, "browser": 1}
-    assert days["2026-10-04"] == {"ai": 1, "search": 0, "other-bot": 0, "browser": 0}
+    assert days["2026-10-02"] == {**NONE, "ai-training": 1, "browser": 1}
+    assert days["2026-10-04"] == {**NONE, "ai-training": 1}
 
 
 def test_report_days_without_requests_is_empty():
@@ -264,9 +282,10 @@ def test_main_plain_and_gz_logs_writes_json_report(tmp_path: Path, capsys):
     # Assert
     report = json.loads(capsys.readouterr().out)
     assert (report["parsed_lines"], report["unparsed_lines"]) == (2, 1)
-    assert report["classes"]["ai"]["page"]["requests"] == 1
+    assert report["classes"]["ai-training"]["page"]["requests"] == 1
     assert report["classes"]["browser"]["page"]["ms"] == 0
     assert report["bots"]["GPTBot"]["disallowed"] == 1
+    assert report["format"] == "dabgw-peil/2"
     assert report["first"] == "2026-10-02T10:00:00+00:00"
 
 
@@ -281,4 +300,4 @@ def test_read_lines_counts_parsed_and_unparsed_lines_across_calls():
     # Assert
     report = peil.report()
     assert (report["parsed_lines"], report["unparsed_lines"]) == (2, 1)
-    assert report["classes"]["ai"]["page"]["requests"] == 1
+    assert report["classes"]["ai-training"]["page"]["requests"] == 1

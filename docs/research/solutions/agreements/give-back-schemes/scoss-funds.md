@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: []
-scenarios: [absorb]
+outcomes: [open-at-own-cost]
 side_effects: low
 ---
 # SCOSS and pooled funds

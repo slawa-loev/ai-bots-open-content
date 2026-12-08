@@ -4,7 +4,15 @@
 
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
 const PYODIDE_SRI = "sha384-VR47TfKeAmT7vMej7bwOVg0tHTQLLGMSIpsXtFMCZG5OpKZSIXoSLtGY//qHcxc6";
-const CLASSES = { ai: "AI", search: "Search engines", "other-bot": "Other bots", browser: "Browsers" };
+const CLASSES = {
+  "ai-training": "AI, training",
+  "ai-search": "AI, search",
+  "ai-user": "AI, fetch for a user",
+  "ai-unstated": "AI, use not stated",
+  search: "Search engines",
+  "other-bot": "Other bots",
+  browser: "Browsers",
+};
 const KINDS = ["page", "file", "oai"];
 const KIND_NAMES = { page: "Pages", file: "Files", oai: "OAI-PMH" };
 const number = new Intl.NumberFormat("en");

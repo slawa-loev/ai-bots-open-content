@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [people]
 openness: [service]
-scenarios: []
+outcomes: []
 side_effects: medium
 ---
 # Gated requests (request, review, download)

@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [rights]
-scenarios: [vendor-market, law]
+outcomes: [vendor-rules, legal-rules]
 side_effects: low
 ---
 # TDMRep (W3C TDM Reservation Protocol)

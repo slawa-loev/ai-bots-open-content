@@ -14,7 +14,7 @@ from pathlib import Path
 
 from dabgw.docs import followup
 from dabgw.docs.evidence import load as evidence
-from dabgw.docs.scenarios import SCENARIOS_FILE
+from dabgw.docs.outcomes import OUTCOMES_FILE
 from dabgw.docs.solutions import PROBLEMS_FILE, glossary, load, problem_groups
 
 TEMPLATE = Path(__file__).with_name("site.html")
@@ -72,7 +72,7 @@ def _data(docs: Path, base: str | None, today: date) -> dict[str, object]:
             for k, (key, value, reason, checked) in evidence(docs).items()
         },
         "problems": _link(base, PROBLEMS_FILE),
-        "scenarios": _link(base, SCENARIOS_FILE),
+        "outcomes": _link(base, OUTCOMES_FILE),
         "problem_groups": problem_groups(docs),
         "categories": _categories(docs),
         "solutions": solutions,

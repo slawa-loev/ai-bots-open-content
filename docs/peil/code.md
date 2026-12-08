@@ -60,12 +60,28 @@ The two servers write the peil fields differently, and the parser handles both:
 
 `classify()` returns a class and a bot name. The first match wins, in this order:
 
-1. `ai`: a name from `AI_BOTS`;
+1. a name from `AI_BOTS`, in one of four classes by use: `ai-training`, `ai-search`, `ai-user` (a fetch because a person asked) or `ai-unstated`;
 2. `search`: a name from `SEARCH_BOTS`;
 3. `other-bot`: an empty User-Agent (named `(empty)`) or a generic match (`*bot*`, `*crawler*`, `*spider*`, `curl`, `wget`, `python-requests`, `python-urllib`, `go-http-client`);
 4. `browser`: everything else.
 
-Matching ignores case, and the name in the report is the spelling from the list, so `gptbot` and `GPTBot` count together. `AI_BOTS` is a copy of `dabgw.spec.agents` plus OpenAI's search and user agents. It is copied rather than imported to keep the kit standalone.
+Matching ignores case, and the name in the report is the spelling from the list, so `gptbot` and `GPTBot` count together. `AI_BOTS` is based on `dabgw.spec.agents` plus OpenAI's search and user agents. It is copied rather than imported to keep the kit standalone. It leaves out `Google-Extended` and `Applebot-Extended`, because these are robots.txt tokens only: Google and Apple crawl with `Googlebot` and `Applebot`, so the tokens do not appear in access logs ([robots.txt](../research/solutions/technical/usage-signals/robots-txt.md)).
+
+A User-Agent is a claim, so the use is only the use the operator states for that name. `AI_BOTS` maps a name to a class where the operator's own page states one use for it. One row is a judgement, and the table says so. The operator facts are recorded with their sources in [robots.txt](../research/solutions/technical/usage-signals/robots-txt.md) and [Crawler operator policies](../research/solutions/rules-and-norms/codes-of-conduct/crawler-operator-policies.md).
+
+| Name | Class | Basis |
+|---|---|---|
+| `GPTBot` | `ai-training` | OpenAI's bots page lists it as the training crawler |
+| `ClaudeBot` | `ai-training` | Anthropic's support page lists it as the training crawler |
+| `meta-externalagent` | `ai-training` | Meta's page names two uses, to train models or index content. Counting it as training is the authors' judgement |
+| `OAI-SearchBot` | `ai-search` | OpenAI's bots page lists it as the search crawler |
+| `PerplexityBot` | `ai-search` | Perplexity's page: search, "not used to crawl content for AI foundation models" |
+| `ChatGPT-User` | `ai-user` | OpenAI's bots page: actions "initiated by a user" |
+| `Amazonbot` | `ai-unstated` | Amazon's page: content "may be used to train Amazon AI models", and no other single use |
+| `CCBot` | `ai-unstated` | The research folder records no use that Common Crawl states for its own bot, only that its crawl feeds many third-party training sets |
+| `Bytespider` | `ai-unstated` | No ByteDance page was found |
+
+`ai-unstated` holds the bots that have no single stated use. It does not mean the use is unknown to the operator.
 
 ## What is counted
 
@@ -73,7 +89,7 @@ Matching ignores case, and the name in the report is the spelling from the list,
 
 **`classes`**: only successful GETs (2xx), per class and per path kind. A request is `oai` if its query string names an OAI-PMH verb (`verb=ListRecords` and the other five), so metadata harvesting shows even though harvesters have no class of their own: their User-Agents are not published. Otherwise a path is a `file` if it matches `--files` (default: Dataverse, DSpace and generic `/download/` paths), else a `page`; the query string is ignored for this. Each cell holds requests, bytes and milliseconds; milliseconds stay 0 for combined lines. Everything else goes to `not_counted` as `"METHOD status"`.
 
-**`days`**: the same successful GETs per UTC date and class, requests only, sorted by date. Only days with a counted request appear, each with all four classes (0 where none), so a reader that draws a time line treats a missing day as 0. The date is that of the request in UTC, whatever offset the log line carries. It holds counts and no addresses.
+**`days`**: the same successful GETs per UTC date and class, requests only, sorted by date. Only days with a counted request appear, each with all seven classes (0 where none), so a reader that draws a time line treats a missing day as 0. The date is that of the request in UTC, whatever offset the log line carries. It holds counts and no addresses.
 
 **`bots`**: every request from a named bot (any class but `browser`), whatever its method or status, because a refused request still shows that the bot tried. Each bot entry is created once with all its keys:
 
@@ -91,7 +107,7 @@ Null means "not checked" and 0 means "checked, none found". Readers must be able
 
 **`networks`**: the ten busiest prefixes (IPv4 /24, IPv6 /48) per bot class. Browsers are left out.
 
-The report also holds `format` (`dabgw-peil/1`), the first and last log time, line counts, `robots_checked` and `ranges` (the range files used and their `creationTime`). Bots are sorted by request count.
+The report also holds `format` (`dabgw-peil/2`), the first and last log time, line counts, `robots_checked` and `ranges` (the range files used and their `creationTime`). Bots are sorted by request count.
 
 ## robots.txt
 
@@ -132,7 +148,7 @@ The log formats were also checked by hand against real `nginx:alpine` and `httpd
 
 ## Changing the code
 
-- **New bot name**: add it to `AI_BOTS` or `SEARCH_BOTS`. Longer names that contain a shorter one (`Applebot-Extended`, `Applebot`) are safe because the AI list is checked first; within one list, put the longer name first.
+- **New bot name**: add it to `AI_BOTS` or `SEARCH_BOTS`. A name that contains a shorter one is safe if the longer name is in `AI_BOTS`, because the AI list is checked first. Within one list, put the longer name first.
 - **New range source**: add it to `RANGE_URLS` under the canonical bot name. It must use Google's format; another format needs its own loader.
 - **New or changed report field**: change `FORMAT` if an existing field changes meaning, so reports from different versions are not compared by mistake.
 - **New log field**: add it to both server snippets and `_LINE`, and test it with an nginx line and an Apache line.

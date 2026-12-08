@@ -5,7 +5,7 @@ step: built
 effect: undocumented
 acts_on: []
 openness: []
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Crawl-to-refer ratios

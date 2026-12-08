@@ -12,7 +12,7 @@ Stack layers: L3, L4a, L4b, L5, L6 (toy), L8, L9
   4. download in bulk from the SURF channel
   5. leave a usage record
 
-  A bot that does not check in still gets served, and a declared AI bot that asks the origin for a file the channel holds is redirected to the channel copy. The demo also shows where it breaks: replay, disguised bots, revocation and takedown.
+  A bot that does not check in still gets served, and a declared AI bot that asks the origin for a file the channel has is redirected to the channel copy. The demo also shows where it breaks: replay, disguised bots, revocation and takedown.
 - **Shape.** This is stage 2 of [09](09-target-architecture.md):
   - a toy origin repository behind an nginx edge, with one port per edge rule (allow, throttle, block) and a redirect to the channel copy;
   - one bulk channel, standing in for SURF's, behind its own nginx proxy;
@@ -23,18 +23,18 @@ Stack layers: L3, L4a, L4b, L5, L6 (toy), L8, L9
 - **Separate from DAB.** The PoC lives in its own repository, `dab-gateway-poc`. DAB's MVP is not touched. See [Where the code lives](#where-the-code-lives).
 - **Data.** Fixtures first, so every scenario runs offline. Then a few real CC0 and CC BY datasets from DataverseNL (M3b).
 - **Key binding is in.** Tokens are bound to the bot's key with DPoP (RFC 9449), so the replay demo (F1) is real.
-- **Two states.** A bot is checked in (it holds a valid token) or it is not. There are no levels. Give-back is recorded in the ledger and the statements; it earns nothing technical.
-- **One token for the network.** The token's audience is `urn:dabgw:network:surf`, it names collections as `provider/collection`, and it is valid for 4 hours. Any edge and the channel accept it, but it opens only its own provider's collections.
-- **Rates.** All rates live in the nginx config, not in DAB:
+- **Two states.** A bot is checked in (it has a valid token) or it is not. There are no levels. Give-back is recorded in the ledger and the statements; it earns nothing technical.
+- **One token for the network.** The token's audience is `urn:dabgw:network:surf`, it lists collections as `provider/collection`, and it is valid for 4 hours. Any edge and the channel accept it, but it opens only its own provider's collections.
+- **Rates.** All rates live in the nginx config and not in DAB. The code calls each route a `lane`: the headers `X-Lane` and `X-Edge-Lane` and the field `lane` keep that name.
 
-  | Lane | Key | Rate | Burst |
-  |------|-----|------|-------|
+  | Route | Key | Rate | Burst |
+  |-------|-----|------|-------|
   | Token (checked in) | bot ID | 25/s | 50 |
   | Default, allow | address | 20/s | 50 |
   | Default, throttle and block | address | 2/s | 5 |
   | Channel, requests without a token | address | 5/s | 20 |
 
-  These are demo values, not advice.
+  These are demo values and not recommendations.
 
 ## What the PoC must prove
 
@@ -64,11 +64,11 @@ Each scenario and failure demo has a bot in one of the two states: checked in or
 | # | Content (fixture) | Bot | Expected outcome | Shows |
 |---|-------------------|-----|------------------|-------|
 | S1 | **Open dataset collection**, CC BY, mirrorable | Checked in: research lab crawler | robots.txt → RSL → register (immediate) → token → directory → snapshot from the bulk channel; usage in the ledger | The whole loop; load off the origin |
-| S2 | Same collection; the provider asks a contribution | Checked in: AI lab pipeline | Commits a contribution (recorded in the ledger and the statement) and reads the change feed, which is open to any checked-in bot | Give-back is recorded and earns nothing technical |
+| S2 | Same collection; the provider asks a contribution | Checked in: AI lab pipeline | Commits a contribution (recorded in the ledger and the statement) and reads the change feed. The feed is open to any checked-in bot | Give-back is recorded and earns nothing technical |
 | S3 | **Green open access articles** (not on the channel, so the rules show) | Not checked in: an AI crawler with GPTBot's user agent, starting at the collection's folder page | Run three times, once per edge rule: allow → served; throttle → 429 after a few requests; block → 403 on the folder page, so it finds no files. Every refusal carries `Link` headers to DAB. | The edge rule is the origin's choice; the pointer to DAB |
-| S4 | **Green open access articles**, free to read, not mirrorable | Checked in: S1's crawler | The directory says "origin only"; the token gets the files at the origin on the token lane; the bulk channel refuses to harvest these items | The mirrorable flag; tokens cover what bulk cannot |
+| S4 | **Green open access articles**, free to read and not mirrorable | Checked in: S1's crawler | The directory says "origin only"; the token gets the files at the origin by the token route; the bulk channel refuses to harvest these items | The mirrorable flag; tokens cover what bulk cannot |
 | S5 | S1 collection; the provider adds `prohibits ai-train` for commercial use | Checked in: S2's pipeline | Token renewal refused until the bot accepts the new terms version; the ledger shows the change | Terms change and re-acceptance |
-| S6 | S1 collection, mirrorable, after a harvest | Not checked in: S3's bot, inside the Docker network, under the allow rule | The origin serves the folder page and answers each file the channel holds with a 302 to the copy. The channel serves files without a token until its own rate limit answers 429. The provider's report counts the channel's files under the bot's declared name, unverified | The redirect: load moves to the copy for a bot that never checks in. Under block the folder page is refused, so there is nothing to redirect |
+| S6 | S1 collection, mirrorable, after a harvest | Not checked in: S3's bot, inside the Docker network, under the allow rule | The origin serves the folder page and answers each file the channel has with a 302 to the copy. The channel serves files without a token until its own rate limit answers 429. The provider's report counts the channel's files under the bot's declared name, unverified | The redirect: load moves to the copy for a bot that never checks in. Under block the folder page is refused, so there is nothing to redirect |
 
 The [replay page](replay.md) in the docs site is the gateway viewer playing back a recording of S1, S2, S3, S6 and F2 under every edge rule. `just replay-record` records it again from the running stack (`just up`, `just viewer`).
 
@@ -113,9 +113,9 @@ The PoC has its own repository, `dab-gateway-poc`, separate from DAB. Reasons:
 - A PoC branch inside DAB would never be merged.
 - DAB's delivery pipeline (lint, test, build, package, deploy) would run on every push.
 - The PoC can be shared with DANS, SURF or the RSL Collective without sharing DAB.
-- The gateway is a sibling service, not a DAB feature.
+- The gateway is a sibling service and not a DAB feature.
 
-DAB code was used in one place only: M3b used DAB's Dataverse connector to take the DataverseNL snapshot. The importer and the dependency were removed afterwards, and the snapshot stays as static data. This doc (10) is kept up to date in this repository.
+DAB code was used in one place only: M3b used DAB's Dataverse connector to take the DataverseNL snapshot. The importer and the dependency were removed afterwards, and the snapshot stays as static data. Doc 10 is kept up to date in this repository.
 
 ### What the RSL 1.0 spec fixes
 
@@ -133,15 +133,15 @@ What the PoC adds on top of RSL 1.0, and labels as an extension:
 
 - **DPoP key binding.** The token carries `cnf.jkt`, and each request carries a `DPoP` proof header next to `Authorization: License <token>`. The DPoP key must be one of the keys the bot registered. RFC 9449 would use the `DPoP` authorisation scheme; the PoC keeps OLP's `License` scheme instead.
 - **`/register`.** OLP leaves registration out of scope (section 5.1). The PoC defines its own endpoint.
-- **SSRF guard on check-in.** The gateway fetches the `jwks_url` a bot names, so it only fetches from hosts on an allowlist (`DABGW_JWKS_ALLOWED_HOSTS`, comma-separated, subdomains included; default `crawler.example.org`, the demo crawler). Other schemes than http(s), credentials in the URL and any IP address (loopback, link-local, cloud metadata) are refused, and redirects are not followed. The PoC deviates in two ways: HTTP is allowed, since the Docker network has no TLS, and the guard is an allowlist of names rather than a block on private address ranges, because the demo hosts are private names. See `jwks_url_allowed` in `dabgw.gateway.domain.bots`.
+- **SSRF guard on check-in.** The gateway fetches the `jwks_url` a bot gives, so it only fetches from hosts on an allowlist (`DABGW_JWKS_ALLOWED_HOSTS`, comma-separated, subdomains included; default `crawler.example.org`, the demo crawler). Other schemes than http(s), credentials in the URL and any IP address (loopback, link-local, cloud metadata) are refused, and redirects are not followed. The PoC deviates in two ways: HTTP is allowed, since the Docker network has no TLS, and the guard is an allowlist of names rather than a block on private address ranges, because the demo hosts are private names. See `jwks_url_allowed` in `dabgw.gateway.domain.bots`.
 - **`invalid_dpop_proof` at `/token`.** A missing, bad or unregistered key proof gives this RFC 9449 error code. OLP does not list it.
 - **One audience for the network.** OLP leaves the token's audience open. The PoC uses `urn:dabgw:network:surf` for every token, so one token works at any edge and at the channel.
-- **Provider-qualified collections.** The token's `collections` claim names `provider/collection` (for example `toy-repo/open-data`), because collection IDs are only unique within a provider. A token opens only its own provider's collections.
-- **Four-hour tokens.** Tokens are valid for 4 hours by default (`DABGW_TOKEN_LIFETIME_SECONDS`). Edges check them offline, so revocation goes through a polled list (10 s), not through expiry.
+- **Provider-qualified collections.** The token's `collections` claim lists `provider/collection` entries (for example `toy-repo/open-data`), because collection IDs are only unique within a provider. A token opens only its own provider's collections.
+- **Four-hour tokens.** Tokens are valid for 4 hours by default (`DABGW_TOKEN_LIFETIME_SECONDS`). Edges check them offline, so revocation works through a polled list (10 s) and does not wait for expiry.
 - **Per-provider licence server URLs.** The RSL `server` is `http://gateway:8000/olp/toy-repo`, and `/token`, `/introspect` and `/key` sit below it. Assumption: OLP endpoint paths are relative to `server`.
-- **Files without a token on the channel.** Manifests and single files are served to anyone. RSL 1.0 says nothing about an open lane at a channel. An nginx proxy in front limits requests without an `Authorization` header to 5 r/s per address (burst 20) and then answers 429 `slow_down`. Every file carries `Link: <origin URL>; rel="canonical"`, items removed by a takedown answer 410, and paths never held answer 404. Downloads without a token are counted per declared AI bot and reported apart from checked-in bots; RSL 1.0 has no such receipt.
-- **Redirect.** A declared AI bot without a token that asks the origin for a file the channel holds gets a 302 to the channel copy. RSL does not define this; the standard route is the `<alternate>` in the RSL document, which a bot with a token follows.
-- **Give-back offers.** RSL's `<payment>` names a payment type, not what a bot gives back. The offers sit in the terms file and the directory (`giveback`, `giveback_url`), not in the RSL document.
+- **Files without a token on the channel.** Manifests and single files are served to anyone. RSL 1.0 does not provide for access to a channel without a token. An nginx proxy in front limits requests without an `Authorization` header to 5 r/s per address (burst 20) and then answers 429 `slow_down`. Every file carries `Link: <origin URL>; rel="canonical"`, items removed by a takedown answer 410, and paths never held answer 404. Downloads without a token are counted per declared AI bot and reported apart from checked-in bots; RSL 1.0 has no such receipt.
+- **Redirect.** A declared AI bot without a token that asks the origin for a file the channel has gets a 302 to the channel copy. RSL does not define this. The standard way is the `<alternate>` in the RSL document, and a bot with a token follows it.
+- **Give-back offers.** RSL's `<payment>` states a payment type and does not say what a bot gives back. The offers sit in the terms file and the directory (`giveback`, `giveback_url`) and are absent from the RSL document.
 - **403 for the block rule.** CAP lists 401, 402 and 403. The PoC uses 401 for a bad token or key proof, 403 `insufficient_scope` when the token does not cover the collection, and 403 when the edge rule blocks a declared bot without a token. All carry the `Link` headers.
 
 ### Edge config: one nginx detail that matters
@@ -158,8 +158,8 @@ location /files/ {
 }
 ```
 
-- **Token lane.** One rate per bot (25 r/s, burst 50), the same for every checked-in bot.
-- **Default lane.** First, a declared AI bot that asks for a file the channel holds gets a 302 to the channel copy, under every rule. The `return 302` runs in nginx's rewrite phase, before `limit_req`, so redirects are not counted against any limit (under throttle, 10 files gave 10 × 302 and no 429). Otherwise the origin's edge rule applies:
+- **Token route.** One rate per bot (25 r/s, burst 50), the same for every checked-in bot.
+- **Default route.** First, a declared AI bot that asks for a file the channel has gets a 302 to the channel copy, under every rule. The `return 302` runs in nginx's rewrite phase, before `limit_req`, so redirects are not counted against any limit (under throttle, 10 files gave 10 × 302 and no 429). Otherwise the origin's edge rule applies:
   - allow: normal per-IP limit (20 r/s);
   - throttle: low per-IP limit (2 r/s);
   - block declared bots: a `map` on known bot user agents returns 403.
@@ -176,7 +176,7 @@ location /files/ {
 | # | Milestone | Done when |
 |---|-----------|-----------|
 | M0 | Repository `dab-gateway-poc`, `compose.yml` skeleton, fixtures with checksums | Stack starts |
-| M1 | Origin edge + verifier with a hand-made key; three edge rules; Link headers | S3 runs under all three rules; a hand-made token gets the token lane |
+| M1 | Origin edge + verifier with a hand-made key; three edge rules; Link headers | S3 runs under all three rules; a hand-made token gets the token route |
 | M2 | Gateway: terms registry, RSL output, `/register` with domain proof, OLP `/token` and `/introspect` with DPoP key binding, JWKS | The crawler goes from robots.txt to a token; a copied token without the key is refused |
 | M3 | Directory + bulk channel (harvest, manifest check, token check, usage reports) | S1 and S4 run; origin request count drops |
 | M3b | Real data: fetch a few small CC0 and CC BY datasets from DataverseNL through DAB's `DataverseConnector`, add licence reading, serve them from the toy origin, harvest them into the bulk channel | S1 runs on real DataverseNL files; checksums match DataverseNL's |
@@ -201,7 +201,7 @@ The PoC as built is described in [architecture.md](architecture.md) and, step by
 | Milestone | State | Notes |
 |-----------|-------|-------|
 | M0 | Done | Fixtures: `open-data` (CC BY 4.0, 40 files) and `green-oa` (no open licence, 10 files) |
-| M1 | Done | Edge with three rules on three ports, verifier, token lane, Link headers. The DPoP code was built here, not in M2 |
+| M1 | Done | Edge with three rules on three ports, verifier, token route, Link headers. The DPoP code was built here and not in M2 |
 | M2 | Done | Terms and RSL (M2a), check-in (M2b), OLP licence server (M2c), crawler bot (M2d) |
 | M3 | Done | Directory, harvest, bulk channel, usage reports, crawler on the channel |
 | M3b | Done | Real DataverseNL files (CC0 and CC BY 4.0) at the origin and in the bulk channel |
@@ -216,27 +216,47 @@ The PoC as built is described in [architecture.md](architecture.md) and, step by
 
 ### Open gaps
 
-Each paragraph is what a pilot would have to fix. The PoC ran without these.
+Each section lists what a pilot would have to fix. The PoC ran without these.
 
-**M1 and M2 (edge, check-in, licence server).** The rates in the nginx config are demo values, not advice. `X-Edge-Rule` and `X-Edge-Lane` say why the edge decided as it did; a real edge may not want to. The verifier and the channel load the gateway's keys once at start, so a key rotation needs a restart. Replay caches live in each process, so more than one verifier or channel needs a shared cache. The check-in fetch of a bot's JWKS has a timeout, a size cap and no redirects, and only fetches from hosts on an allowlist (see "SSRF guard" above). The allowlist checks names, not the addresses they resolve to, so a listed name whose DNS is changed to point inside would still get through. OLP leaves endpoint paths open; the PoC assumes they sit below the `server` URL. The crawler assumes `/register` is on the host that serves the RSL document and takes the first licence offered.
+#### M1 and M2 (edge, check-in, licence server)
 
-**M3 and M3b (directory, harvest, channel, real data).** The harvest needs no token. It stands in for an agreement with the repository (in practice OAI-PMH or ResourceSync). The channel counts a file when it hands it out, not when the download ends, and loses unsent receipts if it dies. The channel also counts files it serves without a token, per AI bot the User-Agent declares (browsers and undeclared bots in one group). Those counts are unverified, since anyone can send a bot name (F2), so receipts, `GET /reports` and statements keep them apart from checked-in bots and never name a bot ID. `GET /reports` is open. An aborted harvest leaves stored files that no manifest names; the next harvest removes them. A collection named `files` would collide with the channel's file route. The metadata index sits at `/metadata/{collection}.json` by convention. The DataverseNL snapshot is fixed (2026-10-02), picked by hand and not refreshed. Most DataverseNL datasets (about 4,600 of 8,900) have custom terms that a bulk channel cannot copy without reading them.
+The rates in the nginx config are demo values and are not advice. `X-Edge-Rule` and `X-Edge-Lane` say why the edge decided as it did; a real edge may not want to. The verifier and the channel load the gateway's keys once at start, so a key rotation needs a restart. Replay caches live in each process, so more than one verifier or channel needs a shared cache. The check-in fetch of a bot's JWKS has a timeout, a size cap and no redirects, and only fetches from hosts on an allowlist (see "SSRF guard" above). The allowlist checks names and does not check the addresses they resolve to, so a listed name whose DNS is changed to point inside would still get through. OLP leaves endpoint paths open; the PoC assumes they sit below the `server` URL. The crawler assumes `/register` is on the host that serves the RSL document and takes the first licence offered.
 
-**Signals, trace and viewer.** No major crawler is known to read RSL yet, and no evidence was found that crawlers act on `Content-Signal` or `Content-Usage` beyond robots.txt either (doc 02, U13 in doc 11). The aipref drafts may change. `ai-use` is taken as the closest term to RSL's `ai-input`; `ai-index` has no counterpart. The origin does not send the `tdm-reservation` header. The trace keeps one session at a time and cuts bodies over 2,000 characters. The viewer has no login; it is published on localhost only.
+#### M3 and M3b (directory, harvest, channel, real data)
 
-**M4 (ledger, give-back, terms changes, statements).** All stores are in memory, so a restart starts a new ledger chain and forgets bots, tokens and receipts. The ledger, statements, give-back list and report totals are open to anyone; a pilot would show each provider and bot only its own. A statement covers the whole ledger, is not signed and does not count origin files served on the token lane. Give-back is recorded and moves no money; fulfilment is recorded by an admin and nothing checks it. A commitment stays valid when the provider drops the offer. A terms change reaches the gateway at once, but tokens issued before it stay valid at the edges and the channel until they expire (4 hours by default); introspection reports them as not permitted, and revocation is the faster tool. robots.txt and `tdmrep.json` are generated files and do not follow a runtime change. A provider cannot be added or removed at runtime.
+The harvest needs no token. It stands in for an agreement with the repository (in practice OAI-PMH or ResourceSync). The channel counts a file when it hands it out and not when the download ends, and loses unsent receipts if it dies. The channel also counts files it serves without a token, per AI bot the User-Agent declares (browsers and undeclared bots in one group). Those counts are unverified, since anyone can send a bot name (F2), so receipts, `GET /reports` and statements keep them apart from checked-in bots and never give a bot ID. `GET /reports` is open. An aborted harvest leaves stored files that no manifest lists; the next harvest removes them. A collection named `files` would collide with the channel's file route. The metadata index is at `/metadata/{collection}.json` by convention. The DataverseNL snapshot is fixed (2026-10-02), picked by hand and not refreshed. Most DataverseNL datasets (about 4,600 of 8,900) have custom terms that a bulk channel cannot copy without reading them.
 
-**M5 (revocation and takedown).** The list revokes bots, not single tokens, and a revocation cannot be lifted. If a poll fails, a server keeps its last list. A takedown names one item by path and cannot be withdrawn. Nothing chases a channel that never confirms, and no agreed time is set. The channel and a harvest can write the same manifest at once with no lock. Bots that already hold a file keep it; the change feed tells only those who follow it. What bots owe on a takedown is one line in the terms, for the working group to word (W7).
+#### Usage declarations, trace and viewer
 
-**M6 (demo).** All numbers come from one laptop (macOS, Docker Desktop) with every service local. The latencies leave out the network between edge and gateway, which is what makes introspection slow in practice. F4's delay depends on where in the 10 s poll the revocation lands, so it varies between 0 and 10 s. S5 overwrites the crawler's saved session in `var/trace`. F5 takes down one more file each run, and the next harvest brings it back. N1 registers one more client each run. N2 counts all three edge rules and both lanes; an origin needs one rule. Lines of bot code are not counted, because the PoC crawler also traces and runs steps one by one. The not-checked-in bot finds files through a folder page (nginx `autoindex`, on in both lanes); a real crawler finds them through landing pages and sitemaps, and the edge answers a file the same way however its URL was found. It does not retry after a 429, and it does not read the channel host's robots.txt after a redirect.
+No major crawler is known to read RSL yet, and no evidence was found that crawlers act on `Content-Signal` or `Content-Usage` beyond robots.txt either (doc 02, U13 in doc 11). The aipref drafts may change. `ai-use` is taken as the closest term to RSL's `ai-input`; `ai-index` has no counterpart. The origin does not send the `tdm-reservation` header. The trace keeps one session at a time and cuts bodies over 2,000 characters. The viewer has no login; it is published on localhost only.
 
-**P6 and P8 (network token, redirect).** The token is valid for 4 hours (`DABGW_TOKEN_LIFETIME_SECONDS`). Revocation polling is unchanged, so a longer token does not slow revocation. The redirect covers only files the channel holds. A browser or a disguised bot is not redirected, because it cannot be told from a person (F2). The origin's nginx reads the redirect maps at reload, so `just up` and `just harvest` reload it; before the first harvest nobody is redirected. The edge includes only its own provider's map folder, and provider and collection IDs in the directory must be plain names. Limits per network (IPv4 /24, IPv6 /48) are advice in [edge/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md), not built. Web Bot Auth is recommended in the report, not built. Under block the edge refuses a declared bot's folder page too, because the redirect map lists only files; a bot that follows links finds nothing to be redirected, so the redirect under block helps only bots that already know file URLs.
+#### M4 (ledger, give-back, terms changes, statements)
 
-**Open question: the channel's limit for bots without a token.** The channel limits requests without a token to 5 r/s per address, burst 20 (`edge/channel/channel.conf`). That works against the redirect. In S6 a crawler that takes the whole of `open-data` gets 21 of 39 files from the channel, then 429 for the rest. The copy exists to take exactly this load off the origin. What rate should a channel give bots that do not check in, and per what key? A lower limit protects the channel; a higher one makes the redirect worth following. The channel operator decides, as the origin decides its edge rule.
+All stores are in memory, so a restart starts a new ledger chain and forgets bots, tokens and receipts. The ledger, statements, give-back list and report totals are open to anyone; a pilot would show each provider and bot only its own. A statement covers the whole ledger, is not signed and does not count origin files served by the token route. Give-back is recorded and moves no money; fulfilment is recorded by an admin and nothing checks it. A commitment stays valid when the provider drops the offer. A terms change takes effect at the gateway at once, but tokens issued before it stay valid at the edges and the channel until they expire (4 hours by default). Introspection reports them as not permitted, and revocation is the faster tool. robots.txt and `tdmrep.json` are generated files and do not follow a runtime change. A provider cannot be added or removed at runtime.
 
-**Open question: should redirects count against the repository's limit?** They don't in the PoC (see "Edge config" above). A 302 is cheap, but the repository still answers one request per file, and at crawler scale the number of requests costs connections, TLS and log lines. Counting them in a separate, generous zone would protect the repository. It would also slow bots down exactly when they are sent to the cheaper copy. Decide after the traffic-split measurement shows how much of the load is declared bots fetching files the channel holds, and how much is pages ([09](09-target-architecture.md#how-a-bot-meets-dab-robotstxt-and-the-edge)).
+#### M5 (revocation and takedown)
 
-**P9, reduced (licence per item).** Every file the origin serves carries `Link: <licence URL>; rel="license"` with that item's own licence, and the channel sends the same link next to `rel="canonical"`. This `Link rel="license"` per item is a PoC addition: RSL 1.0 gives the licence of a collection, not of an item. The licence comes from the metadata index. A script after the fixtures job turns the indexes into an nginx map from path to licence (`licences.map`), so the DataverseNL snapshot is covered too. The harvest already took an item only if its own licence is on the list of licences that allow copying (`MIRRORABLE_LICENCES`). So an item with another licence stays out of the channel and out of the redirect map, even in a collection that is open. In the toy fixtures `open-data-0038` has CC BY-NC, so `open-data` holds 39 files on the channel. An item without a licence gets no link. This is not the per-item collections model: terms, directory and RSL still work per collection. The licence list is one fixed set; a provider cannot add to it. About 4,600 of the 8,900 DataverseNL datasets have custom terms. The channel would still have to read those to know whether it may copy them.
+The list revokes whole bots and not single tokens. A revocation cannot be lifted. If a poll fails, a server keeps its last list. A takedown identifies one item by path and cannot be withdrawn. Nothing chases a channel that never confirms, and no agreed time is set. The channel and a harvest can write the same manifest at once with no lock. Bots that already hold a file keep it; the change feed tells only those who follow it. What bots owe on a takedown is one line in the terms, for the working group to word (W7).
+
+#### M6 (demo)
+
+All numbers come from one laptop (macOS, Docker Desktop) with every service local. The latencies leave out the network between edge and gateway. That network is what makes introspection slow in practice. F4's delay depends on where in the 10 s poll the revocation falls, so it varies between 0 and 10 s. S5 overwrites the crawler's saved session in `var/trace`. F5 takes down one more file each run, and the next harvest brings it back. N1 registers one more client each run. N2 counts all three edge rules and both routes; an origin needs one rule. Lines of bot code are not counted, because the PoC crawler also traces and runs steps one by one. The not-checked-in bot finds files through a folder page (nginx `autoindex`, on in both routes); a real crawler finds them through landing pages and sitemaps, and the edge answers a file the same way however its URL was found. It does not retry after a 429, and it does not read the channel host's robots.txt after a redirect.
+
+#### P6 and P8 (network token, redirect)
+
+The token is valid for 4 hours (`DABGW_TOKEN_LIFETIME_SECONDS`). Revocation polling is unchanged, so a longer token does not slow revocation. The redirect covers only files the channel has. A browser or a disguised bot is not redirected, because it cannot be told from a person (F2). The origin's nginx reads the redirect maps at reload, so `just up` and `just harvest` reload it; before the first harvest nobody is redirected. The edge includes only its own provider's map folder, and provider and collection IDs in the directory must be plain names. Limits per network (IPv4 /24, IPv6 /48) are advice in [edge/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/README.md) and are not built. Web Bot Auth is recommended in the report and is not built. Under block the edge refuses a declared bot's folder page too, because the redirect map lists only files. A bot that follows links finds nothing to be redirected, so the redirect under block helps only bots that already know file URLs.
+
+#### Open question: the channel's limit for bots without a token
+
+The channel limits requests without a token to 5 r/s per address, burst 20 (`edge/channel/channel.conf`). That works against the redirect. In S6 a crawler that takes the whole of `open-data` gets 21 of 39 files from the channel, then 429 for the rest. The copy exists to take exactly this load off the origin. What rate should a channel give bots that do not check in, and per what key? A lower limit protects the channel; a higher one makes the redirect worth following. The channel operator decides, as the origin decides its edge rule.
+
+#### Open question: should redirects count against the repository's limit?
+
+In the PoC they are not counted (see "Edge config" above). A 302 is cheap, but the repository still answers one request per file, and at crawler scale the number of requests costs connections, TLS and log lines. Counting them in a separate, generous zone would protect the repository. It would also slow bots down exactly when they are sent to the cheaper copy. Decide after the traffic-split measurement shows how much of the load is declared bots fetching files the channel has, and how much is pages ([09](09-target-architecture.md#how-a-bot-meets-dab-robotstxt-and-the-edge)).
+
+#### P9, reduced (licence per item)
+
+Every file the origin serves carries `Link: <licence URL>; rel="license"` with that item's own licence, and the channel sends the same link next to `rel="canonical"`. This `Link rel="license"` per item is a PoC addition: RSL 1.0 gives the licence of a collection and not of an item. The licence comes from the metadata index. A script after the fixtures job turns the indexes into an nginx map from path to licence (`licences.map`), so the DataverseNL snapshot is covered too. The harvest already took an item only if its own licence is on the list of licences that allow copying (`MIRRORABLE_LICENCES`). So an item with another licence is excluded from the channel and from the redirect map, even in a collection that is open. In the toy fixtures `open-data-0038` has CC BY-NC, so `open-data` has 39 files on the channel. An item without a licence gets no link. This is not the per-item collections model: terms, directory and RSL still work per collection. The licence list is one fixed set; a provider cannot add to it. About 4,600 of the 8,900 DataverseNL datasets have custom terms. The channel would still have to read those to know whether it may copy them.
 
 ## Demo script (about 15 minutes)
 
@@ -245,7 +265,7 @@ Each paragraph is what a pilot would have to fix. The PoC ran without these.
 3. **The redirect.** The same bot follows the origin's 302 to the channel copy without knowing it. The origin serves only the file the channel does not hold, and the provider sees the channel's count under a name nobody verified. (S6)
 4. **The good path.** The crawler reads the RSL, checks in within seconds, gets a token and pulls the snapshot from the bulk channel. The origin's request count barely moves. (S1)
 5. **Give-back.** The pipeline commits a contribution. The ledger and the statement show it. (S2)
-6. **Not everything can be mirrored.** Green open access stays at the origin, where the token gets the files on the token lane. (S4)
+6. **Not everything can be mirrored.** Green open access stays at the origin, where the token gets the files by the token route. (S4)
 7. **Terms change.** The provider prohibits commercial training, and token renewal waits for re-acceptance. (S5)
 8. **Failures.** F1–F5, with the disguised bot (F2) as the honest limit.
 9. **Numbers.**
@@ -268,7 +288,7 @@ Each paragraph is what a pilot would have to fix. The PoC ran without these.
 | Terms that could not be expressed in RSL | Input for the RSL vs. ODRL question ([RSL terms](../research/solutions/technical/usage-signals/rsl-terms.md)) |
 | Traffic split at a real repository: share of requests and bytes from declared AI bots, search engines, other bots and browsers, to files and to pages | Sizes the load that DAB can move to a copy |
 
-To take the traffic split, a repository operator runs Peil (`just peil`) on their own access logs. The steps are in [edge/peil/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md), how the code works in [Peil code](../peil/code.md). The report holds only aggregated network prefixes, never a full IP address. A User-Agent is a claim, so disguised bots count as browsers: the bot share is a lower bound.
+To take the traffic split, a repository operator runs Peil (`just peil`) on their own access logs. The steps are in [edge/peil/README.md](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md), how the code works in [Peil code](../peil/code.md). The report contains only aggregated network prefixes, never a full IP address. A User-Agent is a claim, so disguised bots count as browsers: the bot share is a lower bound.
 
 ### Measured
 
@@ -282,11 +302,11 @@ From one `just demo` run on 2026-10-19, one laptop (macOS, Docker Desktop), on a
 | Origin load under allow | 10 of 10 files, 84.1 kB | S3 |
 | Under throttle | 5 of 10 files (44.0 kB), then 429 | S3 |
 | Under block | No files: the folder page was refused (403), pointing to the RSL document and the directory. 0.9 kB | S3 |
-| Redirect, declared bot under allow | 39 of 40 files answered with a 302; 1 file served at the origin (`open-data-0038`, CC BY-NC, not on the channel); 21 files from the channel, then 18 × 429 from the channel's own limit | S6 |
+| Redirect, declared bot under allow | 39 of 40 files answered with a 302; 1 file served at the origin (`open-data-0038`, CC BY-NC and not on the channel); 21 files from the channel, then 18 × 429 from the channel's own limit | S6 |
 | What the provider sees of it | 21 files for `GPTBot` in `GET /reports`, kept apart as unverified | S6 |
 | Disguised bot under block | 5 of 40 files (93.7 kB), then 429. Only the rate limit stops it; the provider's reports never list it | F2 |
 | Zero to first token | 5 requests, 0.02 s | S1 |
-| Lines of edge config | 157 (nginx, all three rules, both lanes and the redirect) | N2 |
+| Lines of edge config | 157 (nginx, all three rules, both routes and the redirect) | N2 |
 | Lines of verifier code | 135, plus 283 lines of token and proof checks shared with the bulk channel | N2 |
 | Offline token check | 0.22 ms | N1 |
 | A file at the edge, with a token | 1.88 ms, against 1.22 ms without one (medians of 15) | N1 |

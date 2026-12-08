@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: stated
 acts_on: []
 openness: [availability]
-scenarios: []
+outcomes: []
 side_effects: high
 ---
 # Compute to data

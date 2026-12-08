@@ -5,7 +5,7 @@ step: followed-by-bots
 effect: undocumented
 acts_on: [polite, disguised]
 openness: []
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Web Bot Auth (signed requests)

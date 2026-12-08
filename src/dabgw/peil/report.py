@@ -10,13 +10,13 @@ Prints one JSON report to stdout and writes no files.
 
 What it counts:
 
-- ``classes``: successful GETs (2xx) per class (``ai``, ``search``, ``other-bot``,
-  ``browser``) and path kind (``oai`` for an OAI-PMH request, ``file`` if the
+- ``classes``: successful GETs (2xx) per class (``ai-training``, ``ai-search``,
+  ``ai-user``, ``ai-unstated``, ``search``, ``other-bot``, ``browser``) and path kind (``oai`` for an OAI-PMH request, ``file`` if the
   path matches ``--files``, else ``page``): requests, bytes and, for peil
   lines, milliseconds. Metadata harvesters have no class of their own, as their
   User-Agents are not published; their OAI-PMH requests show under ``oai``.
 - ``days``: the same successful GETs per UTC date (``YYYY-MM-DD``) and class, as
-  requests only: ``{"2026-10-02": {"ai": 12, "search": 3, "other-bot": 0, "browser": 80}}``.
+  requests only: ``{"2026-10-02": {"ai-training": 12, "search": 3, ...}}``.
   Dates run in order and only days with at least one counted request appear; a
   reader that draws a time line reads a missing day as 0.
 - ``bots``: every request per named bot, whatever its method or status. A
@@ -58,9 +58,17 @@ from urllib.robotparser import RobotFileParser
 
 from dabgw.peil.ranges import Ranges
 
-FORMAT = "dabgw-peil/1"
+FORMAT = "dabgw-peil/2"
 DEFAULT_FILES = r"^/api/access/datafile/|/bitstreams?/|/download/"
-CLASSES = ("ai", "search", "other-bot", "browser")
+CLASSES = (
+    "ai-training",
+    "ai-search",
+    "ai-user",
+    "ai-unstated",
+    "search",
+    "other-bot",
+    "browser",
+)
 KINDS = ("oai", "file", "page")
 # An OAI-PMH request names one of the protocol's six verbs in its query string.
 _OAI = re.compile(
@@ -68,22 +76,23 @@ _OAI = re.compile(
 )
 TOP = 10
 
-# Bots that name themselves as AI crawlers or AI fetchers. A copy of
-# dabgw.spec.agents (without the PoC's demo bot) plus OpenAI's search and user
-# agents, kept here so the kit stands alone. Extend it from ai.robots.txt.
-AI_BOTS = (
-    "GPTBot",
-    "OAI-SearchBot",
-    "ChatGPT-User",
-    "ClaudeBot",
-    "CCBot",
-    "Google-Extended",
-    "PerplexityBot",
-    "Bytespider",
-    "meta-externalagent",
-    "Amazonbot",
-    "Applebot-Extended",
-)
+# Bots that name themselves as AI crawlers or AI fetchers, with the class of their use.
+# Based on dabgw.spec.agents (without the PoC's demo bot and the robots.txt-only tokens
+# Google-Extended and Applebot-Extended) plus OpenAI's search and user agents, kept here so
+# the kit stands alone. Extend it from ai.robots.txt.
+# A bot is in ai-training, ai-search or ai-user where its operator's own page states that
+# one use, or by a judgement noted in docs/peil/code.md. Otherwise it is ai-unstated.
+AI_BOTS = {
+    "GPTBot": "ai-training",
+    "OAI-SearchBot": "ai-search",
+    "ChatGPT-User": "ai-user",
+    "ClaudeBot": "ai-training",
+    "CCBot": "ai-unstated",
+    "PerplexityBot": "ai-search",
+    "Bytespider": "ai-unstated",
+    "meta-externalagent": "ai-training",
+    "Amazonbot": "ai-unstated",
+}
 SEARCH_BOTS = ("Googlebot", "bingbot", "Applebot", "YandexBot", "Baiduspider", "DuckDuckBot")
 
 _AI = re.compile("|".join(re.escape(name) for name in AI_BOTS), re.IGNORECASE)
@@ -162,12 +171,16 @@ def parse(line: str) -> Request | None:
 
 
 def classify(user_agent: str) -> tuple[str, str]:
-    """Class and bot name a User-Agent claims, first match wins: ai, search, other-bot, browser."""
-    for group, pattern, names in (("ai", _AI, AI_BOTS), ("search", _SEARCH, SEARCH_BOTS)):
-        match = pattern.search(user_agent)
-        if match:
-            found = match.group(0).lower()
-            return group, next(name for name in names if name.lower() == found)
+    """Class and bot name a User-Agent claims, first match wins: AI bots, search, other-bot, browser."""
+    match = _AI.search(user_agent)
+    if match:
+        found = match.group(0).lower()
+        name = next(name for name in AI_BOTS if name.lower() == found)
+        return AI_BOTS[name], name
+    match = _SEARCH.search(user_agent)
+    if match:
+        found = match.group(0).lower()
+        return "search", next(name for name in SEARCH_BOTS if name.lower() == found)
     if user_agent in ("", "-"):
         return "other-bot", "(empty)"
     match = _GENERIC.search(user_agent)

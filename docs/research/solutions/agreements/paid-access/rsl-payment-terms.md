@@ -5,7 +5,7 @@ step: built
 effect: undocumented
 acts_on: []
 openness: [rights]
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # RSL payment terms

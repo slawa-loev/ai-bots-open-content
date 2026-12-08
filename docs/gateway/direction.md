@@ -1,12 +1,12 @@
 # Direction tracker
 
-Date updated: 2026-10-08
+Date updated: 2026-12-08
 
 This page tracks how the direction of the gateway and its PoC changed, what was built and what was not. It replaces the earlier direction log and code plan.
 
 ## The direction in one sentence
 
-DAB governs the service bots get, not whether they may read. It moves load to a copy and makes the cooperative lane cheap.
+DAB governs the service bots get. The licence and the provider's terms set the rights to use the content. DAB publishes those terms in RSL and does not decide whether a bot may read ([09](09-target-architecture.md#design-principles), P2 and P6). It moves load to a copy and makes the cooperative lane cheap.
 
 Three parts:
 
@@ -14,7 +14,7 @@ Three parts:
 2. **The bulk channel and a redirect** at the repository's edge for items that may be copied.
 3. **Check-in with a key, a local edge check and the ledger.** A bot is checked in or not. Give-back is recorded in the ledger. It earns nothing technical.
 
-Decisions: 26 became 17 (W1–W4, W6, a reduced W7, G1–G7, L1–L4). The next step is a traffic-split measurement at one real repository. Peil (`just peil`, see [Peil code](../peil/code.md)) is the tool for the traffic-split measurement: it reads a host's access logs offline and splits by bot class and by file versus page. The measurement also needs search and API apart from other pages, because the redirect covers only files and crawlers may mostly want pages ([09](09-target-architecture.md#how-a-bot-meets-dab-robotstxt-and-the-edge)).
+Decisions: 26 became 17 (W1–W4, W6, a reduced W7, G1–G7, L1–L4). The next step is the Peil pilot that the [report](../report/report.md#5-how-to-test-them) proposes. Its first step covers three repositories: DANS Data Stations, DataverseNL and 4TU.ResearchData. Peil (`just peil`, see [Peil code](../peil/code.md)) reads a host's access logs offline and divides requests by bot class and by file versus page. The measurement also needs search and API apart from other pages, because the redirect covers only files and crawlers may mostly want pages ([09](09-target-architecture.md#how-a-bot-meets-dab-robotstxt-and-the-edge)).
 
 ## Items
 

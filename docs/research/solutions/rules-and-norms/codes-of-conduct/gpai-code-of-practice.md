@@ -5,7 +5,7 @@ step: followed-by-bots
 effect: undocumented
 acts_on: [polite]
 openness: [rights]
-scenarios: [law]
+outcomes: [legal-rules]
 side_effects: low
 ---
 # GPAI Code of Practice, copyright chapter

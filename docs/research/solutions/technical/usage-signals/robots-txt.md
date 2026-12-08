@@ -5,7 +5,7 @@ step: followed-by-bots
 effect: stated
 acts_on: [polite]
 openness: [rights, service]
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # robots.txt and AI crawler names

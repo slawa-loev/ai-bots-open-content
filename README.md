@@ -1,35 +1,17 @@
-# DAB gateway PoC
+# AI bots and open content
 
-This repository started as a proof of concept for the DAB gateway. It now holds four parts for the working group on bot and AI access to Dutch academic output. The [docs map](docs/README.md) has reading paths per audience.
+This repository supports the working group on the challenges bots pose to open content and open science practices in the Netherlands. It has four parts. The [docs map](docs/README.md) gives reading paths per audience.
 
-1. **Report.** The report for the working group and the [directions](docs/report/directions.md) it compares. In [docs/report/](docs/report/).
-2. **Research.** The problems bots cause for repositories of open content, the solutions that exist and who uses them. In [docs/research/](docs/research/README.md).
-3. **Peil.** A kit that repository teams run on their own access logs to see which bots visit and how they behave. Docs in [docs/peil/](docs/peil/README.md), the guide for repository teams in [edge/peil/](edge/peil/README.md).
-4. **Gateway.** The design and proof of concept below. Built, on hold. Docs in [docs/gateway/](docs/gateway/README.md).
+1. **Report.** The report for the working group and the seven directions it compares. In [docs/report/report.md](docs/report/report.md).
+2. **Research.** The problems bots cause for repositories, the solutions that exist and who uses them. In [docs/research/](docs/research/README.md).
+3. **Peil.** A tool that repository teams run on their own access logs to see which bots visit and how they behave. Docs in [docs/peil/](docs/peil/README.md), the guide for repository teams in [edge/peil/](edge/peil/README.md).
+4. **Gateway.** The DAB gateway proof of concept. Built, on hold. Docs in [docs/gateway/](docs/gateway/README.md).
 
 ## The gateway
 
-The **DAB gateway** is a lean service that lets AI bots and other crawlers use open research output well, while they carry their share of the load and give something back.
+The **DAB gateway** is a lean service that lets AI bots and other crawlers use open research output well, while they carry their share of the load and give something back. A bot checks in for free with its own key, receives a licence token bound to that key, downloads in bulk from a bulk channel (a stand-in for SURF's) and leaves a usage record. The repository's edge (nginx) checks tokens itself and applies the repository's own rule to bots without one: allow, throttle or block.
 
-A bot is checked in or it is not. A bot that checks in:
-
-1. finds the provider's terms (robots.txt `License:` line → RSL file);
-2. checks in for free, with its own key;
-3. gets a licence token (RSL Open License Protocol), bound to its key. It is one token for the whole network, valid for 4 hours, and it opens only its own provider's collections;
-4. downloads in bulk from a bulk channel (a stand-in for SURF's) instead of crawling the repository;
-5. leaves a usage record.
-
-The repository's edge (nginx) checks tokens itself. For bots without a token it applies the repository's own rule: allow, throttle or block. A declared AI bot without a token that asks for a file the channel holds is redirected (302) to the channel's copy. The channel serves single files without a token, rate limited by its own nginx proxy. Give-back is recorded in the ledger; it earns nothing technical.
-
-The design and the reasons behind it are in [docs/gateway/](docs/gateway/README.md). Start with [09 · Target architecture](docs/gateway/09-target-architecture.md) and [10 · PoC path](docs/gateway/10-poc-path.md).
-
-What is built now: [docs/gateway/architecture.md](docs/gateway/architecture.md) (components, ports, edge rules, redirect, keys, code layout) and [docs/gateway/flows.md](docs/gateway/flows.md) (each step's inputs, outputs and failures).
-
-What changed in the direction, and what is built, on hold or dropped, is in [docs/gateway/direction.md](docs/gateway/direction.md).
-
-## Status
-
-Milestones M0–M7 of [doc 10](docs/gateway/10-poc-path.md#milestones) are done, one branch per part, as are the network token and the redirect to the channel. What the PoC showed is in [doc 14](docs/gateway/14-poc-findings.md); the numbers are in [doc 10, "Measured"](docs/gateway/10-poc-path.md#measured).
+The PoC covers milestones M0 to M7 of [doc 10](docs/gateway/10-poc-path.md#milestones), the network token and the redirect to the channel. [Architecture](docs/gateway/architecture.md) describes what is built: components, ports, edge rules, redirect, keys and code layout. The [gateway README](docs/gateway/README.md) lists the design docs, the flows, the findings and the direction tracker. The numbers are in [doc 10, "Measured"](docs/gateway/10-poc-path.md#measured).
 
 This is a demo for a laptop. It is not production code: it uses HTTP inside a Docker network, in-memory stores and throwaway keys.
 
@@ -70,7 +52,7 @@ Local ports once the stack is up:
 |------|---------|
 | 8100 | Gateway: RSL terms, check-in, issuer JWKS, OLP licence server (`/olp/{provider}/`), directory (`/directory`), usage reports (`/reports`) |
 | 8001 | Edge verifier (nginx calls it; open for debugging) |
-| 8080, 8081, 8082 | Toy origin under the allow, throttle and block edge rules. Declared AI bots without a token get a 302 to the channel copy of files it holds |
+| 8080, 8081, 8082 | Toy origin under the allow, throttle and block edge rules. Declared AI bots without a token get a 302 to the channel's copy of files the channel has |
 | 8090 | Bulk channel (service `bulk` is an nginx proxy in front of `bulk-app`): manifests and single files open, requests without a token limited to 5 r/s per address, change feeds need a token |
 
 Inside the Docker network, `crawler-site` serves the crawler bot's public keys as `http://crawler.example.org/jwks.json`. The `crawler` and `harvest` services run only through `just crawl` and `just harvest`. `just up` runs one harvest once the stack is ready. The harvest writes the redirect maps, and `just up` and `just harvest` reload the origin's nginx so it reads them.
@@ -85,7 +67,7 @@ The files are a fixed snapshot taken from DataverseNL on 2026-10-02. Nothing fet
 
 ## Layout
 
-| Path | What it holds |
+| Path | Contents |
 |------|---------------|
 | `src/dabgw/` | Python package: gateway, verifier, bulk channel, bot client, and Peil (`dabgw.peil`) |
 | `edge/` | nginx config for the toy origin's edge and the channel's proxy ([edge kit readme](edge/README.md)) |

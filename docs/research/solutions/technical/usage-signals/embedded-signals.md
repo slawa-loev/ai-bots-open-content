@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: []
 openness: [rights]
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Signals embedded in the file (IPTC and C2PA/CAWG)

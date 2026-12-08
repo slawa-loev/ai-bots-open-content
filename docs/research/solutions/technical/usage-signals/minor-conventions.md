@@ -5,7 +5,7 @@ step: used-by-hosts
 effect: undocumented
 acts_on: [polite]
 openness: [rights]
-scenarios: []
+outcomes: []
 side_effects: low
 ---
 # Minor conventions: ai.txt, llms.txt, noai tags and opt-out registries

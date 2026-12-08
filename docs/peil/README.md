@@ -2,13 +2,13 @@
 kind: tool
 control: host
 effort: service
-scenarios: [shared-defence]
+outcomes: [shared-defence]
 ---
 # Peil
 
 Date updated: 2026-12-03
 
-Peil is a kit that a host runs on its own access logs. It prints an aggregated report: which bots visit, how much they take, whether they sign requests, whether they keep to robots.txt, and whether their claimed name matches the addresses their operator publishes. It reads logs offline and changes nothing for visitors. The name comes from the Dutch *peilen*, to gauge, and from NAP, the shared reference level: reports from several hosts can be pooled against the same scale.
+Peil is a kit that a host runs on its own access logs. It prints an aggregated report: which bots visit, how much they take, whether they sign requests, whether they keep to robots.txt, and whether their claimed name matches the addresses their operator publishes. It reads logs offline and has no effect on visitors. The name comes from the Dutch *peilen*, to gauge, and from NAP, the shared reference level: reports from several hosts can be pooled against the same scale.
 
 ## Status
 
