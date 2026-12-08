@@ -49,6 +49,7 @@ Openness: service. The server answers only up to a set number of requests, for b
 - **Dataverse tiers.** `:RateLimitingDefaultCapacityTiers` sets a capacity per tier (tier 0 is guest, tier 1 and up are logged in). `:RateLimitingCapacityByTierAndAction` sets a capacity per command. A set of credentials can be given its own tier through configuration alone, with no new Dataverse code (Dataverse guide[^dataverse-rate]).
 - **Dataverse signed URLs.** Short-lived and scoped to one action[^dataverse-tools], made for external tools.
 - **Zenodo.** 30 requests/min on search, page size 25 anonymous or 100 authenticated. Before the limits, some automated clients made up to 500 requests per second (November 2025 post[^zenodo-limits]). It points bulk users to OAI-PMH (50 records per page, same 30/min limit) or the monthly metadata dumps. A cap of 10,000 records per query is in earlier notes but not in these posts: unverified.
+- **Wikimedia.** On 2 March 2026 Wikimedia announced that from early April "higher limits will be applied to identified traffic, including authenticated requests". It gave the share of unidentified requests to its APIs as around 33% and said it needed to reduce that share.[^wm-api-limits]
 - **Side effects:** a researcher's batch script hits the same limit as a bot.
 - **Counters per server.** nginx `limit_req` counts in each server's own memory. Several servers need a shared counter store or the CDN's own rate limiting. Per-IP keys miss bots that rotate addresses, so a key per IP prefix is sometimes used.
 
@@ -66,4 +67,5 @@ Openness: service. The server answers only up to a set number of requests, for b
 [^dataverse-rate]: [Rate Limiting (Dataverse guides)](https://guides.dataverse.org/en/latest/admin/rate-limiting.html). Primary. Checked 2026-10-02, not rechecked.
 [^zenodo-limits]: [Zenodo: new rate-limits to Search API](https://blog.zenodo.org/2025/11/25/2025-11-14-search-api-updates/). Primary. Checked 2026-10-22.
 [^zenodo-jan]: [Zenodo: planned improvements and support expectations](https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/). Primary. Checked 2026-10-22.
+[^wm-api-limits]: [T418997 Add support for new global API limits (Wikimedia Phabricator; copy of a Wikitech-l post of 2 March 2026)](https://phabricator.wikimedia.org/T418997). Primary. Checked 2026-12-08.
 [^dataverse-tools]: [Building External Tools (Dataverse guides)](https://guides.dataverse.org/en/latest/api/external-tools.html). Primary. Checked 2026-10-02, not rechecked.
