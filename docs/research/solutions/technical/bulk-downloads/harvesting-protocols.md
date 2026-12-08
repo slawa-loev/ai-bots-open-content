@@ -1,10 +1,11 @@
 ---
+summary: "Protocols such as OAI-PMH and ResourceSync let a harvester copy a repository's records or files in an orderly way instead of crawling pages."
 control: needs-bots
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {availability: adds}
 outcomes: [shared-defence]
 side_effects: low
 ---
@@ -33,11 +34,11 @@ Protocols that let a harvester copy a repository's records or files in an orderl
 
 ## Effect
 
-**Undocumented.** No evidence on bot load found. Searched 2026-10-22. The only data is on speed: in tests over 357 repositories OAI-PMH harvested 30-520 records/s and ResourceSync about 4 records/s with existing code (CORE, 2018, full paper not found).[^core-dumps]
+**Untested.** No evidence on bot load found. Searched 2026-10-22. The only data is on speed: in tests over 357 repositories OAI-PMH harvested 30-520 records/s and ResourceSync about 4 records/s with existing code (CORE, 2018, full paper not found).[^core-dumps]
 
 Acts on: polite bots. OAI-PMH is used by aggregators. Whether AI crawlers use any of these protocols: not found.
 
-Openness: none. These protocols add a route to the content and limit nothing.
+Openness: adds availability. These protocols add a route to the content and limit nothing.
 
 ## Incentives
 

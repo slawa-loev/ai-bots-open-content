@@ -1,10 +1,11 @@
 ---
+summary: "A bot registry is a list of known bots with their names, user agents, operators and blocking rules, which a host uses to cross-check who a request claims to be."
 control: host
-effort: service
+effort: run-service
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite, disguised]
-openness: []
+openness: {}
 outcomes: [shared-defence]
 side_effects: low
 ---
@@ -37,7 +38,7 @@ Two registries are in use:
 
 ## Effect
 
-**Undocumented.** No measurement of how accurate either list is. Searched 2026-10-22.
+**Untested.** No measurement of how accurate either list is. Searched 2026-10-22.
 
 Acts on: polite bots and bots that disguise themselves. A host cross-checks a claimed identity against the list, so it can tell a bot that says who it is from an impostor using a listed bot's name. A list of names says nothing about behaviour.
 

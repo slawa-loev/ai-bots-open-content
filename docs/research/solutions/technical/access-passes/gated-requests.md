@@ -1,10 +1,11 @@
 ---
+summary: "A request, review and download flow in which a person asks for restricted data and a download opens only after approval."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [people]
-openness: [service]
+openness: {service: restricts}
 outcomes: []
 side_effects: medium
 ---
@@ -45,11 +46,11 @@ CLARIAH-NL, the Dutch part of CLARIN, uses the same SURFconext and SRAM login ra
 
 ## Effect
 
-**Undocumented.** Searched 2026-10-22.
+**Untested.** Searched 2026-10-22.
 
 Acts on: people. A person fills in a form and waits for approval before the download opens.
 
-Openness: service. A person fills in a form and waits for approval, so the repository answers only after approval. Rights and availability stay as they are.
+Openness: restricts service. A person fills in a form and waits for approval, so the repository answers only after approval. Rights and availability stay as they are.
 
 None of these hands out machine tokens. They all assume a human fills in a form. Approval opens a download for that person, not a credential a program can present.
 

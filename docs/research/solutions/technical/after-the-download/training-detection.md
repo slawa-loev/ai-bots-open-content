@@ -1,10 +1,11 @@
 ---
+summary: "Methods that try to show after the fact that a model was trained on a given document or collection."
 control: host
-effort: service
+effort: run-service
 step: built
 effect: no-effect
 acts_on: []
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---

@@ -289,9 +289,7 @@ def test_build_page_view_switch_names_readers_with_their_question(tmp_path: Path
     assert (
         '<a href="#working-group">Working group<small>background for deciding</small></a>' in html
     )
-    assert (
-        '<a href="#follow-up-projects">Follow-up projects<small>what to do next</small></a>' in html
-    )
+    assert 'href="#follow-up-projects"' not in html
 
 
 def test_build_problem_evidence_tag_embeds_key_label_reason_date_and_stale(tmp_path: Path) -> None:
@@ -600,6 +598,7 @@ def test_build_page_solutions_table_shows_openness_with_tooltips(tmp_path: Path)
     # Assert
     assert 'th("Openness", "openness")' in html
     assert 'term(label(o), "Openness", o)' in html
+    assert "kinds(s.openness).flatMap(" in html
 
 
 def test_build_page_openness_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path: Path) -> None:
@@ -611,7 +610,7 @@ def test_build_page_openness_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path
 
     # Assert
     assert 'chips("Openness", [...OPENNESS, "none"], "openness"' in html
-    assert '!filter.openness || (filter.openness === "none" ? !s.openness.length' in html
+    assert '!filter.openness || (filter.openness === "none" ? !kinds(s.openness).length' in html
 
 
 def test_build_page_outcome_filter_and_column_link_each_outcome_heading(
@@ -627,7 +626,7 @@ def test_build_page_outcome_filter_and_column_link_each_outcome_heading(
     assert 'chips("Outcome", OUTCOMES, "outcome"' in html
     assert 'th("Outcome", "outcomes")' in html
     assert 'h("a", {href: D.outcomes + "#" + n}, G.Outcomes[n][0])' in html
-    assert '"Openness", "Outcomes", "Documented"]' in html
+    assert '"Openness", "Direction", "Outcomes", "Documented"]' in html
 
 
 def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_path: Path) -> None:
@@ -638,7 +637,7 @@ def test_build_page_overview_stacks_effect_in_one_bar_with_share_in_text(tmp_pat
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'const EFFECTS = ["shown", "stated", "no-effect", "undocumented"]' in html
+    assert 'const EFFECTS = ["shown", "stated", "no-effect", "untested"]' in html
     assert "const effectBar = " in html
     assert '" of " + total + " (" + Math.round(100 * n / total) + "%)"' in html
     assert (
@@ -673,7 +672,7 @@ def test_build_page_overview_gives_each_openness_kind_its_own_bar_out_of_all(
     # Assert
     assert 'const OPENNESS = ["rights", "availability", "service"]' in html
     assert "Proposed solutions by what they limit" in html
-    assert "none, they only measure, describe or add a route" in html
+    assert "none, they only measure or describe" in html
 
 
 def test_build_page_solutions_table_shows_empty_acts_on_as_muted_none(tmp_path: Path) -> None:
@@ -774,7 +773,7 @@ def test_build_page_effect_tag_has_no_native_title_and_no_underline(tmp_path: Pa
     assert ".eff .term{border-bottom:0}" in html
 
 
-def test_build_page_effect_key_note_lists_three_tags_and_says_no_tag_is_undocumented(
+def test_build_page_effect_key_note_lists_three_tags_and_says_no_tag_is_untested(
     tmp_path: Path,
 ) -> None:
     # Arrange
@@ -792,8 +791,8 @@ def test_build_page_effect_key_note_lists_three_tags_and_says_no_tag_is_undocume
     assert 'effectTag("shown"), " to help"' in html
     assert 'effectTag("stated"), " to help"' in html
     assert 'h("span", {}, effectTag("no-effect"))' in html
-    assert 'effectTag("undocumented")' not in html
-    assert '" No tag: effect undocumented."' in html
+    assert 'effectTag("untested")' not in html
+    assert '" No tag: effect untested."' in html
 
 
 def test_build_page_effect_tag_label_says_no_effect_with_a_space(tmp_path: Path) -> None:
@@ -834,7 +833,7 @@ def test_build_base_url_links_follow_up_sources_to_the_docs(tmp_path: Path) -> N
     assert links["gateway"] == f"{BASE}docs/gateway/direction.md#items"
 
 
-def test_build_page_follow_up_hash_shows_the_follow_up_view(tmp_path: Path) -> None:
+def test_build_page_follow_up_hash_is_hidden_until_find_out_and_act(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -842,8 +841,7 @@ def test_build_page_follow_up_hash_shows_the_follow_up_view(tmp_path: Path) -> N
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert '"#follow-up-projects": followUpLens' in html
-    assert "function followUpLens()" in html
+    assert '"#follow-up-projects": followUpLens' not in html
 
 
 def test_build_page_follow_up_view_draws_effect_bar_per_end_state_with_numbers_in_text(
@@ -857,7 +855,7 @@ def test_build_page_follow_up_view_draws_effect_bar_per_end_state_with_numbers_i
 
     # Assert
     assert "effectBar(sols)" in html
-    assert 'cell("Undocumented"' in html
+    assert 'cell("Untested"' in html
 
 
 def test_build_page_view_switch_wraps_instead_of_scrolling(tmp_path: Path) -> None:
@@ -869,3 +867,15 @@ def test_build_page_view_switch_wraps_instead_of_scrolling(tmp_path: Path) -> No
 
     # Assert
     assert ".seg{display:inline-flex;flex-wrap:wrap;gap:1px;" in html
+
+
+def test_build_page_effort_follows_the_verb_phrase_keys(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'const EFFORT = ["add-header", "change-config", "run-service", "sign-contract"]' in html
+    assert 'term(label(s.effort), "Effort", s.effort)' in html

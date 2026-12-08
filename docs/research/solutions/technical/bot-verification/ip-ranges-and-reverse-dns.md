@@ -1,10 +1,11 @@
 ---
+summary: "A host checks a request that claims to come from a known crawler against the address ranges the operator publishes and against the name that reverse DNS gives for the address."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
 effect: stated
 acts_on: [polite, disguised]
-openness: []
+openness: {}
 outcomes: [fortress, shared-defence]
 side_effects: medium
 ---

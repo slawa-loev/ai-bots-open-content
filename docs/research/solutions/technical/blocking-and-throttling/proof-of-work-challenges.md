@@ -1,10 +1,11 @@
 ---
+summary: "A visitor's browser must solve a small computing puzzle before the site answers, which costs a scraper that sends thousands of requests far more than a person."
 control: host
-effort: service
+effort: run-service
 step: used-by-hosts
 effect: stated
 acts_on: [naive, people]
-openness: [service]
+openness: {service: restricts}
 outcomes: [fortress]
 side_effects: medium
 ---
@@ -36,7 +37,7 @@ Before the site answers, the visitor's browser must solve a small computing puzz
 
 Acts on: naive bots and people. Simple scrapers stop, but operators that run full browsers can pay the cost, so disguised bots are not stopped. People with cookies disabled, low-power devices, RSS readers and assistive tools are caught.
 
-Openness: service. A client must finish a computing task before the server answers it. Rights and availability stay as they are.
+Openness: restricts service. A client must finish a computing task before the server answers it. Rights and availability stay as they are.
 
 ## Incentives
 

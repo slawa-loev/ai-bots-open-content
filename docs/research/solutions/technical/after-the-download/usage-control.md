@@ -1,10 +1,11 @@
 ---
+summary: "Mechanisms that try to enforce rules on data while it is in use on someone else's machines."
 control: needs-bots
-effort: service
+effort: run-service
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [rights]
+openness: {rights: restricts}
 outcomes: []
 side_effects: medium
 ---
@@ -34,11 +35,11 @@ Usage control tries to enforce rules while data is in use on someone else's mach
 
 ## Effect
 
-**Undocumented.** We found no written source showing that it gets rules followed, and it does not apply to an unwilling trainer. Review finds no agreed enforceable policy patterns in EDC.[^edc-patterns]
+**Untested.** We found no written source showing that it gets rules followed, and it does not apply to an unwilling trainer. Review finds no agreed enforceable policy patterns in EDC.[^edc-patterns]
 
 Acts on: polite bots. The stack enforces the rules, and only where the consumer runs it, so it applies to cooperating parties that agree to run it.
 
-Openness: rights. The stack enforces usage rules where the consumer runs it, so the rules limit what the consumer may do with the data. The server still answers as before.
+Openness: restricts rights. The stack enforces usage rules where the consumer runs it, so the rules limit what the consumer may do with the data. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a way to release restricted data to a partner and still check what environment it goes into. Cost and uptake: Not found.

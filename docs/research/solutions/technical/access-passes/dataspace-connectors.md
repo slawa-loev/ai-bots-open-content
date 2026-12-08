@@ -1,10 +1,11 @@
 ---
+summary: "A set of protocols and open-source connectors with which two parties agree terms and then transfer data under a signed agreement that the provider checks."
 control: needs-bots
-effort: service
+effort: run-service
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights, service]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts, service: restricts}
 outcomes: []
 side_effects: medium
 ---
@@ -62,11 +63,11 @@ It is built for business-to-business sharing, not for bots.
 
 ## Effect
 
-**Undocumented.** Searched 2026-10-22.
+**Untested.** Searched 2026-10-22.
 
-Acts on: no visitor. Two parties agree terms and the provider checks a signed agreement at transfer. It is built for business-to-business sharing, so it does not stop or change anyone who visits a repository.
+Acts on: polite bots, if their operators choose to follow it. Two parties agree terms and the provider checks a signed agreement at transfer. Only a bot operator that runs a connector takes part, because the protocol is built for business-to-business sharing. It does not stop or change any other visitor to a repository.
 
-Openness: rights and service. Rights: the two parties agree terms for the data. Service: the provider checks a signed agreement before it transfers the data. Availability stays as it is.
+Openness: restricts rights and service. Rights: the two parties agree terms for the data. Service: the provider checks a signed agreement before it transfers the data. Availability stays as it is.
 
 ## Incentives
 

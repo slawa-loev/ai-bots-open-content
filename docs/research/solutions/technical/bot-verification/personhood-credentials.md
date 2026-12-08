@@ -1,10 +1,11 @@
 ---
+summary: "A personhood credential proves that a visitor is a person, so that a repository can admit people by credential and set limits per person instead of per IP address."
 control: host
-effort: service
+effort: run-service
 step: specified
-effect: undocumented
+effect: untested
 acts_on: [naive, disguised, people]
-openness: []
+openness: {service: restricts}
 outcomes: []
 side_effects: high
 ---
@@ -48,11 +49,11 @@ It does not close [gap 3](../../../gap-analysis.md#the-gaps) on its own, because
 
 ## Effect
 
-**Undocumented.** No use was found, so there is no result to report.
+**Untested.** No use was found, so there is no result to report.
 
 Acts on naive and disguised bots, which cannot get a credential, and on people, who meet a step before they read.
 
-Openness: none. It only checks that a user is a person. Any limit comes from the blocking rule that uses the check.
+Openness: restricts service. A repository that admits people by credential refuses bots that cannot get one, so its server answers fewer clients. Any further limit comes from the blocking rule that uses the check.
 
 ## Incentives
 

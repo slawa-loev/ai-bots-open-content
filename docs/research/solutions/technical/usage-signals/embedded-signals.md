@@ -1,10 +1,11 @@
 ---
+summary: Usage signals written inside a file, in IPTC image metadata or a signed C2PA manifest, so that they travel with every copy.
 control: needs-bots
-effort: service
+effort: run-service
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -36,11 +37,11 @@ Signals written inside the file, not at the server. They travel with a copy.
 
 ## Effect
 
-**Undocumented.** No source shows an effect.
+**Untested.** No source shows an effect.
 
-Acts on: none. No bot was found that reads the signals inside a file, and Common Crawl says it does not currently detect C2PA.
+Acts on: polite bots, if their operators choose to follow them. No bot was found that reads the signals inside a file, and Common Crawl says it does not currently detect C2PA.
 
-Openness: rights. It states inside a file what use of the content is allowed. The server still answers as before.
+Openness: restricts rights. It states inside a file what use of the content is allowed. The server still answers as before.
 
 ## Incentives
 

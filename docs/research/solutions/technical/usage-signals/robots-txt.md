@@ -1,10 +1,11 @@
 ---
+summary: The robots.txt file of RFC 9309, in which a host lists the crawlers, by user agent name, that may fetch which paths.
 control: needs-bots
-effort: header
+effort: add-header
 step: followed-by-bots
 effect: stated
 acts_on: [polite]
-openness: [rights, service]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -61,9 +62,9 @@ Google's page[^google-crawlers] calls `Google-Extended` "a standalone product to
 
 **Stated.** It stops the crawlers that read it and does not stop the others.
 
-Acts on: polite bots. Every crawler page read for this research names robots.txt user agents as the control, so the bots that say who they are and follow the rules are the ones it changes.
+Acts on: polite bots, if their operators choose to follow it. Every crawler page read for this research names robots.txt user agents as the control, so the bots that say who they are and follow the rules are the ones it changes.
 
-Openness: rights and service. Rights: the file states which crawlers the owner allows to use the content. Service: it asks crawlers that read it to stay away from paths, though the server still answers those that do not. Availability stays as it is.
+Openness: restricts rights. The file states which crawlers the owner allows to use the content. It asks crawlers that read it to stay away from paths, but the server still answers every request. Availability and service stay as they are.
 
 ## Incentives
 

@@ -1,10 +1,11 @@
 ---
+summary: "The public pages in which bot operators say which signals their crawlers follow."
 control: needs-bots
-effort: header
+effort: add-header
 step: followed-by-bots
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -50,7 +51,7 @@ Others in the same check:
 
 ## Effect
 
-**Undocumented.** Not found beyond the study, which finds that AI crawlers follow robots.txt inconsistently.[^arxiv-robots]
+**Untested.** Not found beyond the study, which finds that AI crawlers follow robots.txt inconsistently.[^arxiv-robots]
 
 Acts on: polite bots. An operator that publishes a policy says who its crawlers are and which rules they follow.
 

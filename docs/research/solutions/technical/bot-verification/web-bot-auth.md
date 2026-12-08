@@ -1,10 +1,11 @@
 ---
+summary: "With Web Bot Auth a bot signs each HTTP request with a key whose public half the operator publishes, so that a site can check which operator sent the request."
 control: needs-bots
-effort: service
+effort: run-service
 step: followed-by-bots
-effect: undocumented
+effect: untested
 acts_on: [polite, disguised]
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -50,7 +51,7 @@ It does not address the other parts of that problem. See Limits.
 
 ## Effect
 
-**Undocumented.** No measurement of false accepts or rejects, or of spoofing against it, was found. Searched 2026-10-22.
+**Untested.** No measurement of false accepts or rejects, or of spoofing against it, was found. Searched 2026-10-22.
 
 Acts on: polite bots and bots that disguise themselves. A signing crawler proves it is the real one, so a host can tell it from an imitator. A key and a domain cost nothing, so a signature alone earns no trust, and it says who a bot is, not whether it behaves.
 

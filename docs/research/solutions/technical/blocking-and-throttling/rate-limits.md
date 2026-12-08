@@ -1,10 +1,11 @@
 ---
+summary: "A host caps how many requests a client may make in a time window."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
 effect: stated
 acts_on: [polite, naive, people]
-openness: [service]
+openness: {service: restricts}
 outcomes: [shared-defence]
 side_effects: medium
 ---
@@ -37,7 +38,7 @@ A host caps how many requests a client may make in a time window. Platforms ship
 
 Acts on: polite bots, naive bots and people. Zenodo's limit applies to everyone, and a researcher's batch script hits the same limit as a bot. Honest users are caught too. Bots that rotate addresses stay under the cap, so disguised bots are not stopped.
 
-Openness: service. The server answers only up to a set number of requests, for bots and people alike. Rights and availability stay as they are.
+Openness: restricts service. The server answers only up to a set number of requests, for bots and people alike. Rights and availability stay as they are.
 
 ## Incentives
 

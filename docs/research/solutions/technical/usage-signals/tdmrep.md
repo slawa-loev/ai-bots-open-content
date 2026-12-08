@@ -1,10 +1,11 @@
 ---
+summary: The W3C TDM Reservation Protocol, which lets a rightsholder reserve text and data mining rights in an HTML tag, an HTTP header or a well-known file.
 control: needs-bots
-effort: header
+effort: add-header
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: [vendor-rules, legal-rules]
 side_effects: low
 ---
@@ -48,11 +49,11 @@ It can sit in HTML `<meta>`, in HTTP headers, in a robots-style file or in `/.we
 
 ## Effect
 
-**Undocumented.** Not shown for bots. The EUIPO Executive Briefing, 2025[^euipo] (p. 8) says "no single opt-out mechanism has emerged as the sole standard used by rights holders" and that "none of them support the actual enforcement of TDM reservation expressed". It names TDM reservation protocols among the technical measures.
+**Untested.** Not shown for bots. The EUIPO Executive Briefing, 2025[^euipo] (p. 8) says "no single opt-out mechanism has emerged as the sole standard used by rights holders" and that "none of them support the actual enforcement of TDM reservation expressed". It names TDM reservation protocols among the technical measures.
 
-Acts on: none. No crawler operator was found that says it reads TDMRep.
+Acts on: polite bots, if their operators choose to follow TDMRep. No crawler operator was found that says it reads TDMRep.
 
-Openness: rights. It states a reservation of text and data mining rights. The server still answers as before.
+Openness: restricts rights. It states a reservation of text and data mining rights. The server still answers as before.
 
 ## Incentives
 

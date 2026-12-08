@@ -1,10 +1,11 @@
 ---
+summary: "Some operators run separate user agents for fetches that a person asked for, so that a host can tell these fetches from mass crawls."
 control: needs-bots
-effort: header
+effort: add-header
 step: followed-by-bots
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -44,7 +45,7 @@ The operator pages are Anthropic[^anthropic-bots], OpenAI[^openai-bots] and Perp
 
 ## Effect
 
-**Undocumented.** No proof exists.
+**Untested.** No proof exists.
 
 Acts on: polite bots. Four operators publish separate user agents for fetches made for a user, so a host can tell these agents from crawlers. No protocol proves that a human asked for a given fetch.
 

@@ -1,10 +1,11 @@
 ---
+summary: "A crawl-to-refer ratio is the number of pages a platform's crawlers fetch for each visit the platform sends back."
 control: vendor
-effort: service
+effort: run-service
 step: built
-effect: undocumented
+effect: untested
 acts_on: []
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -45,7 +46,7 @@ Later 2026 figures circulate on SEO and tech blogs. Their periods and values dis
 
 ## Effect
 
-**Undocumented.** It describes the problem; it does not reduce it.
+**Untested.** It describes the problem; it does not reduce it.
 
 Acts on: no visitors. A ratio is a published measure, and it stops or changes no request.
 

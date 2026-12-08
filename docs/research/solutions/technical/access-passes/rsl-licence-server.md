@@ -1,10 +1,11 @@
 ---
+summary: "A licence server that gives a crawler a short-lived token after it authenticates, which the content server then checks before it answers."
 control: needs-bots
-effort: service
+effort: run-service
 step: built
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [rights, service]
+openness: {rights: restricts, service: restricts}
 outcomes: [sector-front-door]
 side_effects: medium
 ---
@@ -41,11 +42,11 @@ The content server expects `Authorization: License <token>`. It answers `401` (n
 
 ## Effect
 
-**Undocumented.** The only direct evidence would be logs from a real host with an RSL file and a `License:` line, showing which crawlers fetch the file or call `/token`.
+**Untested.** The only direct evidence would be logs from a real host with an RSL file and a `License:` line, showing which crawlers fetch the file or call `/token`.
 
 Acts on: polite bots. Where a token is required, only a bot that says who it is and follows the rules will fetch one. A bot that ignores RSL meets no gate unless a CDN enforces one at the edge.
 
-Openness: rights and service. Rights: the licence terms say what a bot may do with the content. Service: where a token is required, the server answers only a bot that has fetched one. Availability stays as it is.
+Openness: restricts rights and service. Rights: the licence terms say what a bot may do with the content. Service: where a token is required, the server answers only a bot that has fetched one. Availability stays as it is.
 
 ## Incentives
 

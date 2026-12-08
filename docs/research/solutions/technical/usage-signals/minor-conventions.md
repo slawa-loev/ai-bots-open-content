@@ -1,10 +1,11 @@
 ---
+summary: A set of community conventions with no standards body behind them (ai.txt, llms.txt, noai tags, Bing meta tags, opt-out registries) that state wishes about AI use of the content.
 control: needs-bots
-effort: header
+effort: add-header
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [rights]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -40,11 +41,11 @@ Community conventions with no standard body behind them.
 
 ## Effect
 
-**Undocumented.** No source shows an effect.
+**Untested.** No source shows an effect.
 
-Acts on: polite bots. Support for `noai` varies by crawler, so some bots that say who they are may follow it. For the other conventions no bot was found that reads them.
+Acts on: polite bots, if their operators choose to follow a convention. Support for `noai` varies by crawler, so some bots that say who they are may follow it. For the other conventions no bot was found that reads them.
 
-Openness: rights. Conventions such as `noai` state a reservation on use of the content. The server still answers as before.
+Openness: restricts rights. Conventions such as `noai` state a reservation on use of the content. The server still answers as before.
 
 ## Incentives
 

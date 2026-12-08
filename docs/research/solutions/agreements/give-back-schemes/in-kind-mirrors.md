@@ -1,10 +1,11 @@
 ---
+summary: A user gives back bandwidth and hosting by running a mirror of the data, as volunteers do for the Wikimedia dumps.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {availability: adds}
 outcomes: []
 side_effects: low
 ---
@@ -30,11 +31,11 @@ A user gives back bandwidth and hosting in kind, by running a mirror of the data
 
 ## Effect
 
-**Undocumented.** Not found: some mirrors are stale (Clarkson: "may have stale data as of 2026-03-13", per the mirrors page[^wmf-dumps]).
+**Untested.** Not found: some mirrors are stale (Clarkson: "may have stale data as of 2026-03-13", per the mirrors page[^wmf-dumps]).
 
-Acts on: no visitor. A mirror is a second copy of the data on independent servers, and the page says nothing about it changing what any group of visitors does.
+Acts on: polite bots, if their operators choose to follow it. Here that means running a mirror. A mirror is a second copy of the data on independent servers, and the page does not report that it changes what any group of visitors does.
 
-Openness: none. A mirror adds a second copy of the data on independent servers and limits nothing.
+Openness: adds availability. A mirror makes the data available in a second place, on independent servers.
 
 ## Incentives
 - **Hosts:** less download load on their own servers, and a copy that survives them.

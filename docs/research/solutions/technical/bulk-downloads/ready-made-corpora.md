@@ -1,10 +1,11 @@
 ---
+summary: "Training corpora built from public domain, openly licensed or vetted text give a bot operator the content without a crawl of the repository."
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: built
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {availability: adds}
 outcomes: []
 side_effects: low
 ---
@@ -31,11 +32,11 @@ Researchers and non-profits have already built training corpora from text that i
 
 ## Effect
 
-**Undocumented.** Searched 2026-10-22.
+**Untested.** Searched 2026-10-22.
 
-Acts on: no visitor. A bot operator who takes one of these corpora does not need to crawl a repository, but we found no evidence on whether AI developers prefer them to crawling.
+Acts on: polite bots, if their operators choose to use a corpus. A bot operator who takes one of these corpora does not need to crawl a repository, but we found no evidence on whether AI developers prefer them to crawling.
 
-Openness: none. A corpus adds a route to the content and limits nothing.
+Openness: adds availability. A corpus adds a route to the content and limits nothing.
 
 ## Incentives
 

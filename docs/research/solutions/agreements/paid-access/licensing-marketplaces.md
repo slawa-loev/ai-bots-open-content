@@ -1,10 +1,11 @@
 ---
+summary: "Companies that sit between publishers and AI developers, meter the developers' use of content and pay the publishers."
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: followed-by-bots
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [rights]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -29,11 +30,11 @@ Companies that sit between publishers and AI developers, meter use and pay publi
 
 ## Effect
 
-**Undocumented.** Not found: no independent figures on payments made.
+**Untested.** Not found: no independent figures on payments made.
 
 Acts on: bots that pay. Microsoft Copilot is the first buyer on PCM, and ProRata pays publishers by their share of contribution to answers.
 
-Openness: rights. A buyer pays for the use of the content, so payment is the condition on what it may do with it. The server still answers as before.
+Openness: restricts rights. A buyer pays for the use of the content, so payment is the condition on what it may do with it. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a way to be paid without a deal of their own.

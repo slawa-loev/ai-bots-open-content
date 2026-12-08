@@ -1,10 +1,11 @@
 ---
+summary: A Content-Signal line in robots.txt, introduced by Cloudflare, that states whether a bot may use the content for search, as AI input or for AI training.
 control: needs-bots
-effort: header
+effort: add-header
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: [vendor-rules]
 side_effects: low
 ---
@@ -44,11 +45,11 @@ Only the site-wide form is documented. The policy text[^cf-signals] says the sig
 
 ## Effect
 
-**Undocumented.** No source shows an effect.
+**Untested.** No source shows an effect.
 
-Acts on: none. No crawler operator was found that says it reads the line, and Cloudflare itself says "Some companies might simply ignore them".
+Acts on: polite bots, if their operators choose to follow the line. No crawler operator was found that says it reads the line, and Cloudflare itself says "Some companies might simply ignore them".
 
-Openness: rights. It states in a line which uses of the content the owner allows. The server still answers as before.
+Openness: restricts rights. It states in a line which uses of the content the owner allows. The server still answers as before.
 
 ## Incentives
 

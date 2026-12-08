@@ -1,10 +1,11 @@
 ---
+summary: "Fields on scholarly records, such as DataCite rights and Crossref license_ref, that say under which licence a work or dataset is shared."
 control: needs-bots
-effort: config
+effort: change-config
 step: used-by-hosts
 effect: no-effect
-acts_on: []
-openness: []
+acts_on: [polite]
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -42,7 +43,7 @@ Fields on records that say under which licence a work or dataset is shared. A to
 
 **No effect.** GLAM-E Lab[^glame] (June 2025) found no sign that bots behave differently for openly licensed collections. The Data Provenance Initiative[^dpi-nature] found licence metadata deeply inconsistent across more than 1,800 text datasets ([language resource licences](language-resource-licences.md)).
 
-Acts on: no visitor. No source says an AI crawler reads these fields, and the fields give a human reader the answer without stopping anyone.
+Acts on: polite bots, if their operators choose to read the fields. No source says an AI crawler reads these fields, and the fields give a human reader the answer without stopping anyone.
 
 Openness: none. The fields tell a reader which licence applies and add no limit of their own.
 

@@ -1,10 +1,11 @@
 ---
+summary: "Organisation credentials, from research federations or verifiable credentials, would let a host tie a bot to the organisation and person that answer for it."
 control: needs-bots
-effort: service
+effort: run-service
 step: built
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {}
 outcomes: [sector-front-door]
 side_effects: low
 ---
@@ -37,7 +38,7 @@ Claims that matter legally and would ideally be checked by machine include: "thi
 
 ## Effect
 
-**Undocumented.** Not found for bots. Searched 2026-10-22.
+**Untested.** Not found for bots. Searched 2026-10-22.
 
 Acts on: polite bots. A checked organisation lets a host tie a bot to an accountable party, but only a bot that holds a credential can be checked. Nobody issues credentials for a machine client today.
 

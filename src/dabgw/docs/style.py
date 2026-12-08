@@ -88,7 +88,7 @@ SIGNPOST = ("signpost", "error", r"\bthis (?:section|document|doc|page|chapter)\
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
 LONG_SENTENCE = 40
 # Claim labels the research files use; the others are not allowed to start a paragraph.
-CLAIM_LABELS = ("Undocumented", "Stated", "Shown", "No effect")
+CLAIM_LABELS = ("Untested", "Stated", "Shown", "No effect")
 
 BOLD_LABEL = re.compile(r"\*\*([^*]+)[.:]\*\*\s*\S")
 COMMENT = re.compile(r"<!--.*?-->", re.S)

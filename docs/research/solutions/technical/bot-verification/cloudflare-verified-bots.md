@@ -1,10 +1,11 @@
 ---
+summary: "Cloudflare's verified bots programme puts an operator on a global allowlist when it identifies itself honestly and behaves, so that Cloudflare customers can treat it by rule."
 control: vendor
-effort: config
+effort: change-config
 step: followed-by-bots
-effect: undocumented
+effect: untested
 acts_on: [polite, disguised]
-openness: []
+openness: {}
 outcomes: [vendor-rules]
 side_effects: medium
 ---
@@ -45,7 +46,7 @@ Site owners classify verified bots by behaviour (for example Search, Agent, Trai
 
 ## Effect
 
-**Undocumented.** No independent measurement of how well the listing separates good from bad bots. Searched 2026-10-22.
+**Untested.** No independent measurement of how well the listing separates good from bad bots. Searched 2026-10-22.
 
 Acts on: polite bots and bots that disguise themselves. Operators that meet the two bars are listed and let through, and a breach removes a service from the allowlist, for example an IP set not used only by the service. Verification confirms the operator, not each end user.
 

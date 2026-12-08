@@ -1,10 +1,11 @@
 ---
+summary: "FAIR Signposting adds typed HTTP Link headers to a landing page so that a harvester finds the licence, the metadata and the files without parsing HTML."
 control: needs-bots
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -33,7 +34,7 @@ Typed HTTP `Link` headers on a landing page: `license`, `describedby`, `cite-as`
 
 ## Effect
 
-**Undocumented.** For the licence terms nothing in writing shows an effect: it points to a licence and metadata and does not say what use is allowed. For findability, the KonsortSWD report gives a rise of the GESIS FAIR score from 43% to 88%.[^konsortswd]
+**Untested.** For the licence terms nothing in writing shows an effect: it points to a licence and metadata and does not say what use is allowed. For findability, the KonsortSWD report gives a rise of the GESIS FAIR score from 43% to 88%.[^konsortswd]
 
 Acts on: polite bots. It is built for harvesters, which read the headers to find the licence, the metadata and the files. No source says an AI crawler reads it.
 

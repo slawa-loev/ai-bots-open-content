@@ -1,10 +1,11 @@
 ---
+summary: Two IETF drafts that define a Content-Usage rule, for robots.txt or an HTTP header, which states whether AI training, AI input and search may use the content.
 control: needs-bots
-effort: header
+effort: add-header
 step: specified
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: [legal-rules]
 side_effects: low
 ---
@@ -55,11 +56,11 @@ Content-Usage: train-ai=n
 
 ## Effect
 
-**Undocumented.** No source shows an effect.
+**Untested.** No source shows an effect.
 
-Acts on: none. No crawler was found that reads `Content-Usage`, so no visitor is stopped or changed by it yet.
+Acts on: polite bots, if their operators choose to follow Content-Usage. No crawler was found that reads `Content-Usage`, so no visitor is stopped or changed by it yet.
 
-Openness: rights. The `Content-Usage` header states what use of the content is allowed. The server still answers as before.
+Openness: restricts rights. The `Content-Usage` header states what use of the content is allowed. The server still answers as before.
 
 ## Incentives
 

@@ -1,10 +1,11 @@
 ---
+summary: "What libraries and their bodies, such as LIBER and the KB, have said about AI access to their content and AI clauses in licences."
 control: host
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: []
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -34,7 +35,7 @@ What libraries and their bodies have said about AI access to their content and a
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it helps with setting the rules.
+**Untested.** We found no written source on whether it helps with setting the rules.
 
 Acts on: no visitors. It is a position on what libraries accept, and it stops or changes no request by itself.
 

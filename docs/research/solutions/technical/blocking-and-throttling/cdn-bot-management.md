@@ -1,10 +1,11 @@
 ---
+summary: "A content delivery network or web application firewall in front of the site decides which requests get through and blocks known AI crawlers."
 control: vendor
-effort: service
+effort: run-service
 step: used-by-hosts
 effect: shown
 acts_on: [polite, naive]
-openness: [service]
+openness: {service: restricts}
 outcomes: [vendor-rules]
 side_effects: high
 ---
@@ -38,7 +39,7 @@ A content delivery network (CDN) or web application firewall sits in front of th
 
 Acts on: polite bots and naive bots. Declared crawlers get blocked unless the host allow-lists them, and undeclared ones are caught by scoring. Residential proxies weaken scoring, so disguised bots are not reliably stopped.
 
-Openness: service. The edge blocks declared AI crawlers and bots caught by scoring, so the server answers fewer clients. Rights and availability stay as they are.
+Openness: restricts service. The edge blocks declared AI crawlers and bots caught by scoring, so the server answers fewer clients. Rights and availability stay as they are.
 
 ## Incentives
 

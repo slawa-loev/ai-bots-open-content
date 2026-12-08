@@ -1,10 +1,11 @@
 ---
+summary: "COUNTER's best practice on AI usage adds an optional access method for reporting content that AI systems accessed."
 control: host
-effort: service
+effort: run-service
 step: specified
-effect: undocumented
+effect: untested
 acts_on: []
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -33,7 +34,7 @@ IRUS, the usage statistics service of Jisc for UK repositories, has a policy on 
 
 ## Effect
 
-**Undocumented.** Searched 2026-10-22.
+**Untested.** Searched 2026-10-22.
 
 Acts on: no visitors. It is the host's own reporting, and it counts agent use without stopping or changing any request.
 

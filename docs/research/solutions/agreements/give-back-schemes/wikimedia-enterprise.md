@@ -1,10 +1,11 @@
 ---
+summary: A paid service from the Wikimedia Foundation that gives large users of Wikipedia data a service level and high volume.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: followed-by-bots
 effect: stated
 acts_on: [polite]
-openness: [service]
+openness: {service: shifts}
 outcomes: []
 side_effects: low
 ---
@@ -35,7 +36,7 @@ A paid service from the Wikimedia Foundation for big users of Wikipedia data. Th
 
 Acts on: bots that take the paid service. The nine named partners pay for the API, and the Foundation urges AI firms to stop scraping and use it. Whether scrapers that do not pay behave differently is not reported.
 
-Openness: service. Heavy machine use goes to a paid API, so who pays for the server's answers changes. Rights and availability stay as they are.
+Openness: shifts service. Heavy machine use goes to a paid API, so who pays for the server's answers changes. Rights and availability stay as they are.
 
 ## Incentives
 - **Hosts:** money for the largest users, free access for everyone else.

@@ -165,7 +165,7 @@ details.key summary{cursor:pointer;font-weight:600;padding:4px 0}
 <p class="lead"><a id="home" href="#">← All docs</a></p>
 <h1>AI, Bots and Open Access: Problems and Potential (Technical) Solutions</h1>
 <p class="lead">How Dutch repositories, from university repositories to the national library, can respond to bots and AI crawlers while keeping their content open.</p>
-<nav class="seg" aria-label="Lens"><a href="#repository-teams">Repository teams<small>what you can do now</small></a><a href="#working-group">Working group<small>background for deciding</small></a><a href="#follow-up-projects">Follow-up projects<small>what to do next</small></a></nav>
+<nav class="seg" aria-label="Lens"><a href="#repository-teams">Repository teams<small>what you can do now</small></a><a href="#working-group">Working group<small>background for deciding</small></a></nav>
 <p class="legend" id="legend"></p>
 <main id="view"></main>
 <section id="glossary"></section>
@@ -179,20 +179,22 @@ const D = JSON.parse(document.getElementById("data").textContent);
 const G = D.glossary;
 document.getElementById("home").href = D.home;
 const STEPS = ["specified", "built", "used-by-hosts", "followed-by-bots"];
-const EFFORT = ["header", "config", "service", "contract"];
+const EFFORT = ["add-header", "change-config", "run-service", "sign-contract"];
 const CONTROLS = ["host", "vendor", "needs-bots"];
 // Strongest evidence first; the README glossary defines each value.
-const EFFECTS = ["shown", "stated", "no-effect", "undocumented"];
+const EFFECTS = ["shown", "stated", "no-effect", "untested"];
 const ACTS_ON = ["polite", "naive", "disguised", "people"];
 const OPENNESS = ["rights", "availability", "service"];
 const OUTCOMES = Object.keys(G.Outcomes);
-const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Adoption", "Side effects", "Effect", "Acts on", "Openness", "Outcomes", "Documented"];
+const ORDER = ["Problems", "Problem groups", "Fields", "Control", "Effort", "Adoption", "Side effects", "Effect", "Acts on", "Openness", "Direction", "Outcomes", "Documented"];
 // Effect values that count as evidence it helps, strongest first, and how sentences and legends say each value.
 const HELPS = ["shown", "stated"];
-// Effect values that get a tag in the matrix, strongest first; undocumented gets none.
+// Effect values that get a tag in the matrix, strongest first; untested gets none.
 const TAGGED = ["shown", "stated", "no-effect"];
-const EFFECT_TEXT = {shown: "shown to help", stated: "stated to help", "no-effect": "found no effect", undocumented: "undocumented"};
+const EFFECT_TEXT = {shown: "shown to help", stated: "stated to help", "no-effect": "found no effect", untested: "untested"};
 const label = s => s.replace(/-/g, " ");
+// A list field as it is, or the keys of a mapping such as openness (kind -> direction).
+const kinds = x => Array.isArray(x) ? x : Object.keys(x);
 // The problem whose row "How to read this" shows, and a note per marked part, in marker order.
 const SAMPLE = "cost";
 const KEY_NOTES = {
@@ -200,7 +202,7 @@ const KEY_NOTES = {
   documented: () => "Where the problem is written down. Press it for the reason and the date it was last checked.",
   step: () => ["The bars: adoption, how far the family's furthest proposed solution has got. Each adoption step adds a bar:", h("span", {class: "steps-key"}, STEPS.map(s => stepBadge(s)))],
   na: () => [h("span", {class: "ex"}, stepBadge("used-by-hosts", ["followed-by-bots"], true)), " An orange pip: that adoption step does not apply to the proposed solution."],
-  effect: () => ["The tags: effect, when a proposed solution in this family is aimed at this problem. Effect is judged against the first problem a proposed solution lists; the strongest evidence shows:", h("span", {class: "steps-key"}, h("span", {}, effectTag("shown"), " to help"), h("span", {}, effectTag("stated"), " to help"), h("span", {}, effectTag("no-effect"))), " No tag: effect undocumented."],
+  effect: () => ["The tags: effect, when a proposed solution in this family is aimed at this problem. Effect is judged against the first problem a proposed solution lists; the strongest evidence shows:", h("span", {class: "steps-key"}, h("span", {}, effectTag("shown"), " to help"), h("span", {}, effectTag("stated"), " to help"), h("span", {}, effectTag("no-effect"))), " No tag: effect untested."],
   none: () => [h("span", {class: "ex"}, h("span", {class: "nopair"})), " An orange block: the family does not address this problem."],
 };
 const solutions = D.solutions.filter(s => s.kind === "solution");
@@ -251,8 +253,8 @@ const stepBar = (counts, noun, name, pick, digits) => {
 // "8 of 60 (13%)": a count with its total and share, for titles and screen readers.
 const share = (n, total) => n + " of " + total + " (" + Math.round(100 * n / total) + "%)";
 // Effect colours: evidence that it helps in the step blues (shown darkest), no effect in the warning
-// colours, undocumented in the grey of an empty pip. Digits in the second token.
-const EFFECT_COLOURS = {shown: ["st3", "sti"], stated: ["st1", "ink"], "no-effect": ["warn-bg", "warn"], undocumented: ["pip", "ink"]};
+// colours, untested in the grey of an empty pip. Digits in the second token.
+const EFFECT_COLOURS = {shown: ["st3", "sti"], stated: ["st1", "ink"], "no-effect": ["warn-bg", "warn"], untested: ["pip", "ink"]};
 const effectStyle = e => { const [bg, fg] = EFFECT_COLOURS[e]; return "background:var(--" + bg + ");color:var(--" + fg + ")"; };
 // One stacked bar: a segment per effect value, as wide as its count, with the count inside.
 const effectBar = (sols = solutions) => {
@@ -326,7 +328,7 @@ const cell = (name, content, cls) => h("td", {"data-label": name, ...(cls && {cl
 
 function hostLens() {
   const inView = solutions.filter(s => (!filter.problem || s.problems.includes(filter.problem)) && (!filter.control || s.control === filter.control)
-    && (!filter.openness || (filter.openness === "none" ? !s.openness.length : s.openness.includes(filter.openness)))
+    && (!filter.openness || (filter.openness === "none" ? !kinds(s.openness).length : kinds(s.openness).includes(filter.openness)))
     && (!filter.outcome || s.outcomes.includes(filter.outcome)));
   const counts = stepCounts(inView);
   if (filter.step && !counts[STEPS.indexOf(filter.step)]) filter.step = null;
@@ -337,7 +339,7 @@ function hostLens() {
     ...tool.map(t => h("section", {class: "start"}, h("h2", {style: "margin-top:0"}, "Start by measuring"),
       h("p", {}, link(t), ": a kit that reads your own access logs and reports which bots visit and what they take. ",
         h("a", {href: t.href.replace(/index\.html$/, "browser.html").replace(/README\.md$/, "browser.md")}, "Try it in your browser"), ": nothing is uploaded."),
-      h("p", {class: "tag"}, term("Control", "Fields", "control"), " ", h("b", {}, term(label(t.control), "Control", t.control)), ", ", term("effort", "Fields", "effort"), " ", h("b", {}, term(t.effort, "Effort", t.effort))))),
+      h("p", {class: "tag"}, term("Control", "Fields", "control"), " ", h("b", {}, term(label(t.control), "Control", t.control)), ", ", term("effort", "Fields", "effort"), " ", h("b", {}, term(label(t.effort), "Effort", t.effort))))),
     h("h2", {}, "Proposed solutions, lowest effort first"),
     h("div", {class: "filters"}, problemChips(), chips("Control", CONTROLS, "control", c => ({text: label(c), group: "Control", key: c})),
       chips("Openness", [...OPENNESS, "none"], "openness", o => o === "none" ? {text: "none"} : {text: label(o), group: "Openness", key: o}),
@@ -348,9 +350,9 @@ function hostLens() {
         return {pressed: on, hint: on ? "Press to show all." : "Press to show only these.", press: () => { filter.step = on ? null : step; render(); }}; }), stepLegend(counts)),
     h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Proposed solution"), th("Family"), th("Problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Openness", "openness"), th("Outcome", "outcomes"), th("Last checked"))),
       h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, link(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
-        cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(s.effort, "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)),
+        cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(label(s.effort), "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)),
         cell("Effect", term(label(s.effect), "Effect", s.effect)), cell("Acts on", s.acts_on.length ? s.acts_on.flatMap((a, i) => [i ? ", " : "", term(label(a), "Acts on", a)]) : h("span", {class: "tag"}, "none")),
-        cell("Openness", s.openness.length ? s.openness.flatMap((o, i) => [i ? ", " : "", term(label(o), "Openness", o)]) : h("span", {class: "tag"}, "none")),
+        cell("Openness", kinds(s.openness).length ? kinds(s.openness).flatMap((o, i) => [i ? ", " : "", term(label(o), "Openness", o)]) : h("span", {class: "tag"}, "none")),
         cell("Outcome", s.outcomes.length ? s.outcomes.flatMap((n, i) => [i ? ", " : "", h("a", {href: D.outcomes + "#" + n}, G.Outcomes[n][0])]) : h("span", {class: "tag", title: "No outcome depends on it"}, "–")),
         cell("Last checked", date(s))))))),
     rows.length ? null : unaddressed
@@ -433,8 +435,8 @@ function groupLens() {
   // sized against the largest control, with the total after it; then the effect, acts-on and openness bars.
   // One bar per value of a list field, each out of all proposed solutions, then one for those with an empty list.
   const shareBars = (field, group, values, noneText) =>
-    [...values.map(v => [term(label(v), group, v), label(v), solutions.filter(s => s[field].includes(v)).length]),
-      ["none", noneText, solutions.filter(s => !s[field].length).length]].map(([name, text, n]) =>
+    [...values.map(v => [term(label(v), group, v), label(v), solutions.filter(s => kinds(s[field]).includes(v)).length]),
+      ["none", noneText, solutions.filter(s => !kinds(s[field]).length).length]].map(([name, text, n]) =>
       h("div", {class: "crow"}, name, h("div", {style: "width:" + 100 * n / solutions.length + "%"},
         h("div", {class: "bar"}, h("span", {role: "img", title: text + ": " + share(n, solutions.length), "aria-label": text + ": " + share(n, solutions.length), style: "background:var(--st2)"}))),
         h("b", {class: "n"}, String(n))));
@@ -465,10 +467,10 @@ function groupLens() {
       h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e)))),
       h("h3", {style: "margin-top:14px"}, "Proposed solutions by who they act on"),
       h("p", {}, "Each bar is out of all " + total + " proposed solutions. A proposed solution can act on several groups, so the bars add up to more."),
-      shareBars("acts_on", "Acts on", ACTS_ON, "none, such as contracts and licence terms"),
+      shareBars("acts_on", "Acts on", ACTS_ON, "none, such as traffic measurements"),
       h("h3", {style: "margin-top:14px"}, "Proposed solutions by what they limit"),
-      h("p", {}, "Each bar is out of all " + total + " proposed solutions. A proposed solution can limit more than one ", term("kind of openness", "Fields", "openness"), ", so the bars add up to more."),
-      shareBars("openness", "Openness", OPENNESS, "none, they only measure, describe or add a route"),
+      h("p", {}, "Each bar is out of all " + total + " proposed solutions. A proposed solution can change more than one ", term("kind of openness", "Fields", "openness"), ", so the bars add up to more."),
+      shareBars("openness", "Openness", OPENNESS, "none, they only measure or describe"),
       h("p", {}, "Control, adoption, acts on and openness are the author's ", term("judgement", "Fields", "judgement"), "."));
   };
   const noSolution = id => best(id) < 0 ? h("span", {class: "badge"}, h("span", {class: "gap"}, "no proposed solution")) : null;
@@ -520,12 +522,12 @@ function followUpLens() {
       h("p", {class: "tag"}, "The docs describe this project in prose only, so the tables below leave it out."))),
     h("h2", {}, "Find out: evidence behind each outcome"),
     h("p", {class: "lead"}, "An outcome is where things could end up, depending on what the working group decides, which bots cause the load and whether an incentive makes bots follow a repository's terms. Each proposed solution lists the outcomes that need it, and its ",
-      term("effect", "Fields", "effect"), " says what the evidence shows. Where an outcome rests on undocumented proposed solutions, finding evidence for them is a project. Where no proposed solution serves an outcome, the project is to find out what would."),
+      term("effect", "Fields", "effect"), " says what the evidence shows. Where an outcome rests on untested proposed solutions, finding evidence for them is a project. Where no proposed solution serves an outcome, the project is to find out what would."),
     h("div", {class: "chart"}, h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e))))),
-    table(["Outcome", "Proposed solutions by effect", "Undocumented"], byOutcome.map(([n, sols]) => h("tr", {},
+    table(["Outcome", "Proposed solutions by effect", "Untested"], byOutcome.map(([n, sols]) => h("tr", {},
       h("td", {}, h("a", {href: D.outcomes + "#" + n}, G.Outcomes[n][0])),
       cell("By effect", sols.length ? h("div", {style: "width:" + 100 * sols.length / most + "%"}, effectBar(sols)) : h("span", {class: "gap"}, "no proposed solution")),
-      cell("Undocumented", list(sols.filter(s => s.effect === "undocumented").map(link), sols.length ? "none" : "–"))))),
+      cell("Untested", list(sols.filter(s => s.effect === "untested").map(link), sols.length ? "none" : "–"))))),
     h("h2", {}, "Find out: claims to check"),
     h("p", {class: "lead"}, F.claims.length + " claims in the research and review docs are open or only partly checked, from ", h("a", {href: L.claims}, "claims not yet verified"), ". Each says what was found so far or how to check."),
     table(["Claim", "Status", "Found so far, or how to check"], F.claims.map(r => row(r, "claim", "How to check", "check"))),
@@ -542,7 +544,8 @@ function followUpLens() {
 }
 
 // The view in the hash; any other hash shows the repository teams view.
-const VIEWS = {"#repository-teams": hostLens, "#working-group": groupLens, "#follow-up-projects": followUpLens};
+// followUpLens is hidden until its Find out → Act rebuild goes live.
+const VIEWS = {"#repository-teams": hostLens, "#working-group": groupLens};
 function render() {
   hideTip();
   const view = VIEWS[location.hash] ? location.hash : "#repository-teams";

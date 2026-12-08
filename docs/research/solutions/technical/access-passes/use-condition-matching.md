@@ -1,10 +1,11 @@
 ---
+summary: "A way for software to match a dataset's use conditions against signed claims about the requester, with no person in the loop."
 control: needs-bots
-effort: service
+effort: run-service
 step: used-by-hosts
 effect: stated
-acts_on: []
-openness: [rights, service]
+acts_on: [polite]
+openness: {rights: restricts, service: restricts}
 outcomes: []
 side_effects: medium
 ---
@@ -42,9 +43,9 @@ The DUO paper[^duo] (2021) says DUO is used to annotate over 200,000 datasets wo
 
 **Stated.** A Broad Institute study structured 118 of 123 data use letters (96%) with DUO terms (DUO paper[^duo]). That is a count of how much of the vocabulary fits real letters. It gives no figure for how often conditions are broken or checked. No measure of automatic matching in production.
 
-Acts on: no visitor on the open web. It matches a dataset's conditions against Visas held by researchers and projects, and it does not look at crawlers.
+Acts on: polite bots, if their operators choose to follow it. It matches a dataset's conditions against Visas held by researchers and projects. A bot operator that carried Visas would be matched the same way, but no such use was found.
 
-Openness: rights and service. Rights: the conditions on a dataset limit what each approved researcher or project may do with the data. Service: the match decides who gets access. Availability stays as it is.
+Openness: restricts rights and service. Rights: the conditions on a dataset limit what each approved researcher or project may do with the data. Service: the match decides who gets access. Availability stays as it is.
 
 ## Incentives
 

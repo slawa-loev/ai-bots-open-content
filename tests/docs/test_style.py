@@ -41,7 +41,7 @@ def test_check_bold_label_in_list_item_returns_nothing(tmp_path: Path) -> None:
     assert run(tmp_path, "- **Label.** text\n1. **Step.** text\n") == []
 
 
-@pytest.mark.parametrize("label", ["Undocumented", "Stated", "Shown", "No effect"])
+@pytest.mark.parametrize("label", ["Untested", "Stated", "Shown", "No effect"])
 def test_check_claim_label_returns_nothing(tmp_path: Path, label: str) -> None:
     assert run(tmp_path, f"**{label}.** Not found.\n") == []
 

@@ -3,7 +3,9 @@
 Run as ``python -m dabgw.docs.solutions docs``. A file is read when it starts with a ``---``
 YAML block. The block holds only judgements (``control``, ``effort``, ``step``, ``side_effects``,
 ``effect``, ``acts_on``, ``openness``, ``outcomes`` and ``kind: tool`` for tools such as Peil).
-``acts_on``, ``openness`` and ``outcomes`` are lists that may be empty. ``outcomes.py`` checks
+``acts_on`` and ``outcomes`` are lists that may be empty. ``openness`` maps each kind of
+openness the solution changes to a direction (``restricts``, ``adds``, ``shifts``) and may be
+empty. ``outcomes.py`` checks
 the outcome names against the outcomes doc. Facts come from the body: the ``# `` title, the
 "Family:" link, the "Last checked:" (or "Date updated:") date and the problem links under
 "Problems it addresses" (anchors into ``research/problems.md``).
@@ -14,6 +16,11 @@ beyond the furthest row whose State does not start with "No" (so "Not found" row
 reached). A row whose State starts with "Not applicable" is skipped: it is listed in
 ``not_applicable``, never blocks a later row, and ``step`` may not name it. Between the two
 bounds the author judges.
+
+``summary`` is required for a solution: one hand-written sentence that ends in a full stop.
+
+A solution with ``control: needs-bots`` must list ``polite`` in ``acts_on``: it works only for
+bots whose operators choose to follow it.
 """
 
 import re
@@ -27,10 +34,10 @@ import yaml
 
 CHOICES = {
     "control": ("host", "vendor", "needs-bots"),
-    "effort": ("header", "config", "service", "contract"),
+    "effort": ("add-header", "change-config", "run-service", "sign-contract"),
     "step": ("specified", "built", "used-by-hosts", "followed-by-bots", "none"),
     "side_effects": ("low", "medium", "high"),
-    "effect": ("undocumented", "stated", "shown", "no-effect"),
+    "effect": ("untested", "stated", "shown", "no-effect"),
     "acts_on": ("polite", "naive", "disguised", "people"),
     "openness": ("rights", "availability", "service"),
     "outcomes": (
@@ -57,7 +64,10 @@ REQUIRED = {
     ),
     "tool": ("control", "effort"),
 }
-LISTS = ("acts_on", "openness", "outcomes")
+LISTS = ("acts_on", "outcomes")
+MAPS = ("openness",)
+DIRECTIONS = ("restricts", "adds", "shifts")
+TEXTS = ("summary",)
 # Glossary group per field where it is not the field name capitalised.
 GROUPS = {"step": "Adoption"}
 ROWS = {
@@ -89,8 +99,9 @@ class Solution:
     side_effects: str = ""
     effect: str = ""
     acts_on: list[str] = field(default_factory=list)
-    openness: list[str] = field(default_factory=list)
+    openness: dict[str, str] = field(default_factory=dict)
     outcomes: list[str] = field(default_factory=list)
+    summary: str = ""
     not_applicable: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
@@ -258,7 +269,9 @@ def _read(rel: str, text: str, gloss: Glossary) -> Solution | None:
     for k, v in front.items():
         if k in LISTS:
             setattr(s, k, [str(a) for a in v] if isinstance(v, list) else [])
-        elif k in CHOICES:
+        elif k in MAPS:
+            setattr(s, k, {str(a): str(b) for a, b in v.items()} if isinstance(v, dict) else {})
+        elif k in CHOICES or k in TEXTS:
             setattr(s, k, str(v))
     rows, problem_lines = _facts(s, body, offset)
     s.problems = [a for _, a in problem_lines]
@@ -266,6 +279,16 @@ def _read(rel: str, text: str, gloss: Glossary) -> Solution | None:
     s.errors = _errors(rel, s, front, keys, rows, problem_lines, gloss["Problems"])
     s.errors += _gloss_errors(rel, s, keys, gloss)
     return s
+
+
+def _summary_errors(
+    rel: str, kind: str, front: dict[str, object], keys: dict[str, int]
+) -> list[str]:
+    if "summary" not in front:
+        return [f"{rel}:1: summary: missing"] if kind == "solution" else []
+    if not _one_sentence(front["summary"]):
+        return [f"{rel}:{keys['summary']}: summary: must be one sentence that ends in a full stop"]
+    return []
 
 
 def _errors(
@@ -277,7 +300,9 @@ def _errors(
     problem_lines: list[tuple[int, str]],
     names: Terms,
 ) -> list[str]:
-    errors = [f"{rel}:{keys.get(k, 1)}: {k}: unknown field" for k in front if k not in CHOICES]
+    known = (*CHOICES, *TEXTS)
+    errors = [f"{rel}:{keys.get(k, 1)}: {k}: unknown field" for k in front if k not in known]
+    errors += _summary_errors(rel, s.kind, front, keys)
     if s.kind not in CHOICES["kind"]:
         return errors + [f"{rel}:{keys['kind']}: kind: {s.kind!r} is not one of solution, tool"]
     for name in REQUIRED[s.kind]:
@@ -285,17 +310,26 @@ def _errors(
             errors.append(f"{rel}:1: {name}: missing")
         elif name in LISTS:
             errors += _list_errors(rel, name, front[name], keys[name])
+        elif name in MAPS:
+            errors += _map_errors(rel, name, front[name], keys[name])
         elif (value := getattr(s, name)) not in CHOICES[name]:
             allowed = ", ".join(CHOICES[name])
             errors.append(f"{rel}:{keys[name]}: {name}: {value!r} is not one of {allowed}")
     if s.kind == "solution":
         errors += _step_errors(rel, s, keys, rows)
+        if s.control == "needs-bots" and "acts_on" in keys and "polite" not in s.acts_on:
+            msg = "acts_on: control is needs-bots, so it must include polite"
+            errors.append(f"{rel}:{keys['acts_on']}: {msg}")
     errors += [
         f"{rel}:{n}: problem {a!r} is not in problems.md"
         for n, a in problem_lines
         if a not in names
     ]
     return errors
+
+
+def _one_sentence(value: object) -> bool:
+    return isinstance(value, str) and value.endswith(".") and ". " not in value
 
 
 def _list_errors(rel: str, name: str, value: object, line: int) -> list[str]:
@@ -309,16 +343,33 @@ def _list_errors(rel: str, name: str, value: object, line: int) -> list[str]:
     ]
 
 
+def _map_errors(rel: str, name: str, value: object, line: int) -> list[str]:
+    if not isinstance(value, dict):
+        return [f"{rel}:{line}: {name}: {value!r} is not a mapping of kind to direction"]
+    allowed = ", ".join(DIRECTIONS)
+    return _list_errors(rel, name, list(value), line) + [
+        f"{rel}:{line}: {name}: {k}: {d!r} is not one of {allowed}"
+        for k, d in value.items()
+        if d not in DIRECTIONS
+    ]
+
+
 def _gloss_errors(rel: str, s: Solution, keys: dict[str, int], gloss: Glossary) -> list[str]:
     errors = []
     for f in REQUIRED.get(s.kind, ()):
         known = gloss.get(GROUPS.get(f, f.replace("_", " ").capitalize()), {})
-        values = getattr(s, f) if f in LISTS else [getattr(s, f)]
+        values = list(getattr(s, f)) if f in LISTS + MAPS else [getattr(s, f)]
         errors += [
             f"{rel}:{keys[f]}: {f}: {v!r} has no glossary entry"
             for v in values
             if v in CHOICES[f] and v not in known
         ]
+    directions = gloss.get("Direction", {})
+    errors += [
+        f"{rel}:{keys['openness']}: openness: {k}: {d!r} has no glossary entry"
+        for k, d in s.openness.items()
+        if d in DIRECTIONS and d not in directions
+    ]
     return errors
 
 

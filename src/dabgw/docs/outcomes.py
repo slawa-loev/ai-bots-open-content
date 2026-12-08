@@ -3,8 +3,10 @@
 Run as ``python -m dabgw.docs.outcomes docs`` to check, or add ``--list`` to print the solutions
 per outcome for review. The outcomes doc gives each outcome heading its id
 (``### Fortress {#fortress}``), and each row of its table "What each outcome
-changes" links to that id and names the kinds of openness the outcome changes. A solution lists
-the outcomes that need it, so its ``openness`` may only hold kinds those outcomes change.
+changes" links to that id and names the kinds of openness the outcome narrows or moves. A solution
+lists the outcomes that need it, so each kind its ``openness`` restricts or shifts must be one those
+outcomes change. A kind the solution adds is not checked, because the table does not record what
+an outcome widens (Open at Own Cost says "None" though service capacity goes up).
 """
 
 import re
@@ -38,8 +40,8 @@ def check(docs: Path) -> list[str]:
         f"{s.path}: outcomes: {n!r} leaves {kind!r} alone in {OUTCOMES_FILE}"
         for s in load(docs)
         for n in s.outcomes
-        for kind in s.openness
-        if n in rows and kind not in rows[n]
+        for kind, direction in s.openness.items()
+        if direction != "adds" and n in rows and kind not in rows[n]
     ]
 
 

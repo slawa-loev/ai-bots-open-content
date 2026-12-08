@@ -1,10 +1,11 @@
 ---
+summary: A collecting society or similar body licenses many rights holders' content for AI use in one package.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: adds}
 outcomes: []
 side_effects: low
 ---
@@ -33,11 +34,11 @@ A collecting society or similar body licenses many rights holders' content for A
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it brings something back.
+**Untested.** We found no written source on whether it brings something back.
 
-Acts on: no visitor. A collective licence is a package that an AI developer takes, and the text says nothing about it changing what any group of visitors does.
+Acts on: polite bots, if their operators choose to follow it. Here that means an AI developer that takes the licence. A collective licence is a package, and the text does not report that it changes what any group of visitors does.
 
-Openness: rights. A collective licence is a package of terms that an AI developer takes to use the content. The server still answers as before.
+Openness: adds rights. A collective licence is a package of terms that gives an AI developer the right to use the content. The server still answers as before.
 
 ## Incentives
 - **Hosts:** income without negotiating each deal.

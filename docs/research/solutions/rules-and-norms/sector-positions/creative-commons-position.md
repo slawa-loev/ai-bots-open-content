@@ -1,10 +1,11 @@
 ---
+summary: "Creative Commons asks AI developers to give attribution, contribute back and support open infrastructure."
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: specified
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -31,9 +32,9 @@ Earlier notes said CC calls restrictive licence changes "a premature overcorrect
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it helps with setting the rules.
+**Untested.** We found no written source on whether it helps with setting the rules.
 
-Acts on: no visitors. It is a position paper that asks AI developers for attribution and give-back as a norm, and it stops or changes no request.
+Acts on: polite bots, if their operators choose to follow the norm it asks for. It is a position paper that asks AI developers for attribution and give-back as a norm, and it stops or changes no request.
 
 Openness: none. It is a position paper that asks for attribution and give-back as a norm, and it sets no terms and no limits.
 

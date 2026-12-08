@@ -1,10 +1,11 @@
 ---
+summary: "Several independent operators hold copies of the same content and serve it."
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {availability: adds}
 outcomes: [shared-defence]
 side_effects: low
 ---
@@ -32,11 +33,11 @@ Several independent operators hold copies of the same content and serve it. Exis
 
 ## Effect
 
-**Undocumented.** No evidence that a mirror cut bot load on the origin. Searched 2026-10-22. Software Heritage's operator docs list scraping of a mirror by AI bots as a concern for mirror hosts (seen in a search summary, page not opened).[^swh-mirror-planning]
+**Untested.** No evidence that a mirror cut bot load on the origin. Searched 2026-10-22. Software Heritage's operator docs list scraping of a mirror by AI bots as a concern for mirror hosts (seen in a search summary, page not opened).[^swh-mirror-planning]
 
-Acts on: no visitor. Existing networks were built for preservation or for sharing open dumps, and none was built to serve bots.
+Acts on: polite bots, if their operators choose to use a mirror. Existing networks were built for preservation or for sharing open dumps, and none was built to serve bots.
 
-Openness: none. A mirror adds a route to the content and limits nothing.
+Openness: adds availability. A mirror adds a route to the content and limits nothing.
 
 ## Incentives
 

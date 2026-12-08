@@ -1,10 +1,11 @@
 ---
+summary: "A host blocks requests from the address ranges that scrapers use, most often those of large cloud providers."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [naive]
-openness: [service]
+openness: {service: restricts}
 outcomes: [fortress]
 side_effects: high
 ---
@@ -32,11 +33,11 @@ A host blocks requests from address ranges that scrapers use, most often the ran
 
 ## Effect
 
-**Undocumented.** It does not stop scrapers on residential proxies (see [README](README.md#analysis)).
+**Untested.** It does not stop scrapers on residential proxies (see [README](README.md#analysis)).
 
 Acts on: naive bots that run from cloud address ranges. Scrapers that rotate cloud addresses are caught and those that use home connections are not.
 
-Openness: service. Requests from blocked address ranges get no answer. Rights and availability stay as they are.
+Openness: restricts service. Requests from blocked address ranges get no answer. Rights and availability stay as they are.
 
 ## Incentives
 

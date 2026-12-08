@@ -1,10 +1,11 @@
 ---
+summary: A clause in a licence or service contract that bars the other party from using the content to train AI.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: [selective-supply]
 side_effects: low
 ---
@@ -29,11 +30,11 @@ A clause in a licence or service contract that bars the other party from using t
 
 ## Effect
 
-**Undocumented.** Searched 2026-10-22: no study of whether the clauses change AI use. Libraries report them spreading (for example Elsevier ScienceDirect Freedom and Springer Compact deals, per a University of Turku page[^utu-ai]).
+**Untested.** Searched 2026-10-22: no study of whether the clauses change AI use. Libraries report them spreading (for example Elsevier ScienceDirect Freedom and Springer Compact deals, per a University of Turku page[^utu-ai]).
 
-Acts on: no visitor. A clause binds only those who signed the contract, and the text does not say which group of bots that is.
+Acts on: polite bots, if their operators choose to follow it by signing the contract. A clause binds only those who signed the contract, and the text does not say which group of bots that is.
 
-Openness: rights. The clauses in a contract limit what those who signed it may do with the content with AI. The server still answers as before.
+Openness: restricts rights. The clauses in a contract limit what those who signed it may do with the content with AI. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a legal ground to act on a breach.

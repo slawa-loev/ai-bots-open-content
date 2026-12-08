@@ -1,10 +1,11 @@
 ---
+summary: "Licence schemes and helpers, such as the CLARIN categories, ELRA licences and DALICC, that label language data and text corpora with terms of use."
 control: host
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [people]
-openness: [rights]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -40,11 +41,11 @@ Licence schemes and helpers used for language data and text corpora.
 
 ## Effect
 
-**Undocumented.** No source measures what these licences change. The audit above found the metadata inconsistent on popular dataset hosting sites.[^dpi]
+**Untested.** No source measures what these licences change. The audit above found the metadata inconsistent on popular dataset hosting sites.[^dpi]
 
 Acts on: people. The categories are human-facing and give users a one-glance answer. For restricted (RES) resources, users authenticate and send an application.
 
-Openness: rights. The licence categories set what users may do with a resource, and restricted ones need an application. The server still answers as before.
+Openness: restricts rights. The licence categories set what users may do with a resource, and restricted ones need an application. The server still answers as before.
 
 ## Incentives
 

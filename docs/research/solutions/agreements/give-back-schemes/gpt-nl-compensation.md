@@ -1,10 +1,11 @@
 ---
+summary: Three tracks on which contributors to GPT-NL, a Dutch language model, choose no compensation, a share of the model's net revenue or a one-time payment.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: adds}
 outcomes: [selective-supply]
 side_effects: low
 ---
@@ -39,11 +40,11 @@ GPT-NL relies on opt-in agreements, not on the DSM Art. 3 and 4 exceptions. That
 
 ## Effect
 
-**Undocumented.** Too early: revenue sharing starts when the model earns. No revenue or payout figures found (2026-10-22).
+**Untested.** Too early: revenue sharing starts when the model earns. No revenue or payout figures found (2026-10-22).
 
-Acts on: no visitor. Contributors agree terms with one model builder, and the scheme changes nothing for other bots.
+Acts on: polite bots, if their operators choose to follow it. Here that is one model builder, which agrees terms with the contributors. The scheme has no effect on other bots.
 
-Openness: rights. Contributors grant one model builder the right to train on their content on agreed terms, with revenue shared when the model earns. The server still answers as before.
+Openness: adds rights. Contributors grant one model builder the right to train on their content on agreed terms, with revenue shared when the model earns. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a choice between no compensation, a share and a fee, plus a licence discount (the model back at a lower price).

@@ -1,10 +1,11 @@
 ---
+summary: Direct deals in which a publisher licenses its content to an AI company for training or use.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
 effect: stated
-acts_on: []
-openness: [rights]
+acts_on: [polite]
+openness: {rights: adds}
 outcomes: [selective-supply]
 side_effects: low
 ---
@@ -42,9 +43,9 @@ The reports behind the table: Inside Higher Ed on the Taylor & Francis deal[^ihe
 
 **Stated.** Wiley reports that its AI licence revenue rose from $40M to $49.1M in the year to 30 April 2026 (BusinessWire[^wiley-results], 10-K[^wiley-10k]), so the deals pay. Whether the AI company's use matches the licence: Not found.
 
-Acts on: no visitor. Each deal is a private contract between the publisher and its AI partner.
+Acts on: polite bots, if their operators choose to follow it. Each deal is a private contract between the publisher and its AI partner.
 
-Openness: rights. Each deal is a private licence that sets what the AI partner may do with the content. The server still answers as before.
+Openness: adds rights. Each deal is a private licence that gives the AI partner the right to use the content. The server still answers as before.
 
 ## Incentives
 - **Hosts (publishers):** income, in the range of tens of millions of dollars a year for the largest.

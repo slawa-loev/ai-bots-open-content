@@ -47,8 +47,8 @@ README = """# Research
 
 ### Effort
 
-- **Config.** Change a setting.
-- **Service.** Run a service.
+- **Change config.** Change a setting.
+- **Run service.** Run a service.
 
 ### Adoption
 
@@ -60,7 +60,7 @@ README = """# Research
 
 ### Effect
 
-- **Undocumented.** Nothing in writing.
+- **Untested.** Nothing in writing.
 - **Stated.** A written source says it helped.
 - **Shown.** Before and after figures.
 - **No effect.** A source found little or none.
@@ -78,6 +78,12 @@ README = """# Research
 - **Availability.** Whether the content can be had at all.
 - **Service.** How the repository answers requests.
 
+### Direction
+
+- **Restricts.** Narrows it.
+- **Adds.** Widens it.
+- **Shifts.** Moves who pays.
+
 ### Outcomes
 
 - **Shared Defence.** The sector shares the defences that work anyway.
@@ -86,7 +92,7 @@ README = """# Research
 ## How to cite
 """
 
-FRONT = "---\ncontrol: host\neffort: config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\nopenness: [service]\noutcomes: [shared-defence]\n---\n"
+FRONT = "---\ncontrol: host\neffort: change-config\nstep: built\nside_effects: low\neffect: stated\nacts_on: [naive]\nopenness: {service: restricts}\noutcomes: [shared-defence]\nsummary: Limits requests per client.\n---\n"
 
 BODY = """# Rate limits
 

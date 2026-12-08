@@ -1,10 +1,11 @@
 ---
+summary: "The host changes the site so that each crawl costs less, for example with caching, static exports and fewer crawlable URL combinations."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {availability: adds}
 outcomes: [open-at-own-cost]
 side_effects: low
 ---
@@ -39,11 +40,11 @@ Instead of keeping bots out, the host changes the site so that each crawl costs 
 
 ## Effect
 
-**Undocumented.** No measured result for these design changes found. Searched 2026-10-22. COAR's Dealing with Bots site says there is "no silver bullet".[^coar-dwb] Wikimedia's finding shows where the cost is (see Limits and side effects below).
+**Untested.** No measured result for these design changes found. Searched 2026-10-22. COAR's Dealing with Bots site says there is "no silver bullet".[^coar-dwb] Wikimedia's finding shows where the cost is (see Limits and side effects below).
 
 Acts on: polite bots. A well-behaved harvester needs fewer requests when the site offers cheaper routes. A bot that crawls HTML ignores a static export, so naive and disguised bots are not changed.
 
-Openness: none. It adds cheaper routes to the content, such as a static export, and limits nothing.
+Openness: adds availability. It adds cheaper routes to the content, such as a static export that makes the content available in a second place, and limits nothing.
 
 ## Incentives
 

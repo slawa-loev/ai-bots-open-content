@@ -1,10 +1,11 @@
 ---
+summary: Really Simple Licensing (RSL), an XML vocabulary in which a host states which uses of its content it permits or prohibits, and on what payment terms.
 control: needs-bots
-effort: header
+effort: add-header
 step: built
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: [sector-front-door]
 side_effects: low
 ---
@@ -56,11 +57,11 @@ How the terms work:
 
 ## Effect
 
-**Undocumented.** No source shows an effect.
+**Untested.** No source shows an effect.
 
-Acts on: none. No AI company is named as reading RSL or calling a licence server.
+Acts on: polite bots, if their operators choose to follow RSL. No AI company is named as reading RSL or calling a licence server.
 
-Openness: rights. It is a vocabulary for the terms of use of the content. The server still answers as before.
+Openness: restricts rights. It is a vocabulary for the terms of use of the content. The server still answers as before.
 
 ## RSL against ODRL
 

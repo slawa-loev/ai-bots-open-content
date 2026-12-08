@@ -1,10 +1,11 @@
 ---
+summary: "A voluntary code for providers of general-purpose AI models whose copyright chapter asks signatories to identify their crawlers and follow opt-outs."
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: followed-by-bots
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [rights]
+openness: {rights: restricts}
 outcomes: [legal-rules]
 side_effects: low
 ---
@@ -37,11 +38,11 @@ The code names no such "other protocol". Measure 1.3(1)(b) points to a list of "
 
 ## Effect
 
-**Undocumented.** No evidence yet.
+**Untested.** No evidence yet.
 
 Acts on: polite bots. Signatories promise to identify their crawlers and to read and respect opt-outs.
 
-Openness: rights. Signatories promise to read and respect opt-outs, which are reservations of rights. The server still answers as before.
+Openness: restricts rights. Signatories promise to read and respect opt-outs, which are reservations of rights. The server still answers as before.
 
 Signatories: the Commission's page[^gpai-signatories] lists 22 (as of 2026-10-22; it says the list is updated as signatures are confirmed): AI Studio Delta, Aleph Alpha, Almawave, Amazon, Anthropic, Black Forest Labs, Bria AI, Cohere, Domyn, Dweve, Fastweb, Google, IBM, LINAGORA, Microsoft, Mistral AI, Open Hippo, OpenAI, Pleias, Reflection AI, ServiceNow and WRITER. xAI signed only the Safety and Security chapter and must show compliance with the copyright duties by other adequate means. The page does not name providers that refused; that Meta did not sign is widely reported but unverified here. Earlier notes said "about 26"; the Commission list is the source used.
 

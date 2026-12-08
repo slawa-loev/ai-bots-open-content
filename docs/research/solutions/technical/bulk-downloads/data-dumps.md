@@ -1,10 +1,11 @@
 ---
+summary: "The host publishes the whole collection, or large parts of it, as files that anyone can download on a schedule."
 control: needs-bots
-effort: service
+effort: run-service
 step: used-by-hosts
 effect: no-effect
 acts_on: [polite]
-openness: []
+openness: {availability: adds}
 outcomes: [sector-front-door]
 side_effects: low
 ---
@@ -37,7 +38,7 @@ The host publishes the whole collection, or large parts of it, as files that any
 
 Acts on: polite bots, the ones that choose to use the dump. Bots that already crawl the human site often keep doing so (Gutenberg).
 
-Openness: none. A dump adds a route to the content and limits nothing.
+Openness: adds availability. A dump adds a route to the content and limits nothing.
 
 ## Incentives
 

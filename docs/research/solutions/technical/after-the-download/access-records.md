@@ -1,10 +1,11 @@
 ---
+summary: "Tamper-evident logs and receipts that prove later what a data holder allowed, to whom and under which terms."
 control: host
-effort: service
+effort: run-service
 step: built
-effect: undocumented
+effect: untested
 acts_on: []
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -35,7 +36,7 @@ Records that prove later what was allowed, to whom, and under which terms. They 
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it gets rules followed in this setting. In principle a record can prove what was allowed, but not what the requester did.
+**Untested.** We found no written source on whether it gets rules followed in this setting. In principle a record can prove what was allowed, but not what the requester did.
 
 Acts on: no visitor. The data holder keeps the record, and a log proves what the holder allowed and told the requester.
 

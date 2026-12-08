@@ -1,10 +1,11 @@
 ---
+summary: "Croissant is a metadata format for machine-learning datasets that extends schema.org Dataset and adds responsible-AI documentation fields."
 control: needs-bots
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -32,9 +33,9 @@ Croissant is a metadata format for machine-learning datasets. It extends schema.
 
 ## Effect
 
-**Undocumented.** Nothing in writing shows an effect.
+**Untested.** Nothing in writing shows an effect.
 
-Acts on: no visitor. We found no source that says a bot reads these fields.
+Acts on: polite bots, if their operators choose to read the fields. We found no source that says a bot reads these fields.
 
 Openness: none. It describes a dataset in fields, and it sets no terms and no limits.
 

@@ -1,10 +1,11 @@
 ---
+summary: Institutions pool money for open infrastructure through SCOSS funding calls and Invest in Open Infrastructure.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {}
 outcomes: [open-at-own-cost]
 side_effects: low
 ---
@@ -31,9 +32,9 @@ Invest in Open Infrastructure (IOI) runs coordinated funding, an annual State of
 
 ## Effect
 
-**Undocumented.** The SCOSS page lists funding targets, not amounts raised.
+**Untested.** The SCOSS page lists funding targets, not amounts raised.
 
-Acts on: no visitor. Institutions fund infrastructure, and no AI company pays into it.
+Acts on: polite bots, if their operators choose to follow it. None does so yet: institutions fund infrastructure, and no AI company pays into it.
 
 Openness: none. Institutions fund infrastructure, and the funding puts no condition on rights, availability or service.
 

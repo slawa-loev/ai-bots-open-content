@@ -1,10 +1,11 @@
 ---
+summary: "Licences written with model and dataset use in mind, such as OpenRAIL, the Montreal Data License and CDLA-Permissive-2.0."
 control: needs-bots
-effort: header
+effort: add-header
 step: used-by-hosts
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -38,11 +39,11 @@ Licences written with model and dataset use in mind.
 
 ## Effect
 
-**Undocumented.** Nothing in writing shows an effect. The clauses are not tracked: no tool checks whether behavioural-use clauses are followed.[^arxiv-behavioral-tracking]
+**Untested.** Nothing in writing shows an effect. The clauses are not tracked: no tool checks whether behavioural-use clauses are followed.[^arxiv-behavioral-tracking]
 
-Acts on: no visitor. The clauses are licence text and nothing checks them.
+Acts on: polite bots, if their operators choose to follow the clauses. The clauses are licence text and nothing checks them.
 
-Openness: rights. The licences carry behavioural-use clauses that limit what a user may do with the content. The server still answers as before.
+Openness: restricts rights. The licences carry behavioural-use clauses that limit what a user may do with the content. The server still answers as before.
 
 ## Incentives
 

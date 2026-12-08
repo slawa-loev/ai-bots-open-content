@@ -22,9 +22,60 @@ def test_load_front_matter_and_body_returns_solution_with_parsed_facts(tmp_path:
         date(2026, 10, 22),
     )
     assert s.problems == ["load"]
-    assert (s.control, s.effort, s.step, s.side_effects) == ("host", "config", "built", "low")
-    assert (s.effect, s.acts_on, s.openness) == ("stated", ["naive"], ["service"])
+    assert (s.control, s.effort, s.step, s.side_effects) == (
+        "host",
+        "change-config",
+        "built",
+        "low",
+    )
+    assert (s.effect, s.acts_on, s.openness) == ("stated", ["naive"], {"service": "restricts"})
     assert s.outcomes == ["shared-defence"]
+
+
+def test_load_summary_returns_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path)
+
+    # Act
+    [s] = load(tmp_path)
+
+    # Assert
+    assert s.summary == "Limits requests per client."
+
+
+def test_check_solution_without_summary_reports_it_missing(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("summary: Limits requests per client.\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:1: summary: missing"]
+
+
+def test_check_summary_of_two_sentences_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(
+        tmp_path, front=FRONT.replace("Limits requests per client.", "Limits requests. Per client.")
+    )
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:10: summary: must be one sentence that ends in a full stop"]
+
+
+def test_check_summary_without_full_stop_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("Limits requests per client.", "Limits requests"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:10: summary: must be one sentence that ends in a full stop"]
 
 
 def test_load_file_without_front_matter_returns_nothing(tmp_path: Path) -> None:
@@ -58,6 +109,20 @@ def test_check_unknown_value_reports_field(tmp_path: Path) -> None:
 
     # Assert
     assert errors == [f"{SOLUTION}:2: control: 'nobody' is not one of host, vendor, needs-bots"]
+
+
+def test_check_old_effort_key_reports_field(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("effort: change-config", "effort: config"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}:3: effort: 'config' is not one of "
+        "add-header, change-config, run-service, sign-contract"
+    ]
 
 
 def test_check_missing_field_reports_it(tmp_path: Path) -> None:
@@ -155,7 +220,7 @@ def test_check_unknown_effect_reports_field(tmp_path: Path) -> None:
 
     # Assert
     assert errors == [
-        f"{SOLUTION}:6: effect: 'great' is not one of undocumented, stated, shown, no-effect"
+        f"{SOLUTION}:6: effect: 'great' is not one of untested, stated, shown, no-effect"
     ]
 
 
@@ -192,6 +257,29 @@ def test_check_acts_on_several_groups_returns_no_errors(tmp_path: Path) -> None:
     assert errors == []
 
 
+def test_check_needs_bots_without_polite_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("control: host", "control: needs-bots"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:7: acts_on: control is needs-bots, so it must include polite"]
+
+
+def test_check_needs_bots_with_polite_returns_no_errors(tmp_path: Path) -> None:
+    # Arrange
+    front = FRONT.replace("control: host", "control: needs-bots").replace("[naive]", "[polite]")
+    tree(tmp_path, front=front)
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
 def test_check_acts_on_unknown_group_reports_it(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path, front=FRONT.replace("[naive]", "[naive, robots]"))
@@ -218,7 +306,7 @@ def test_check_acts_on_plain_string_reports_it_is_not_a_list(tmp_path: Path) -> 
 
 def test_check_missing_openness_reports_it(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, front=FRONT.replace("openness: [service]\n", ""))
+    tree(tmp_path, front=FRONT.replace("openness: {service: restricts}\n", ""))
 
     # Act
     errors = check(tmp_path)
@@ -229,7 +317,7 @@ def test_check_missing_openness_reports_it(tmp_path: Path) -> None:
 
 def test_check_empty_openness_returns_no_errors(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, front=FRONT.replace("[service]", "[]"))
+    tree(tmp_path, front=FRONT.replace("{service: restricts}", "{}"))
 
     # Act
     errors = check(tmp_path)
@@ -240,7 +328,7 @@ def test_check_empty_openness_returns_no_errors(tmp_path: Path) -> None:
 
 def test_check_openness_unknown_kind_reports_it(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, front=FRONT.replace("[service]", "[service, layer]"))
+    tree(tmp_path, front=FRONT.replace("{service: restricts}", "{service: restricts, layer: adds}"))
 
     # Act
     errors = check(tmp_path)
@@ -251,15 +339,39 @@ def test_check_openness_unknown_kind_reports_it(tmp_path: Path) -> None:
     ]
 
 
-def test_check_openness_plain_string_reports_it_is_not_a_list(tmp_path: Path) -> None:
+def test_check_openness_unknown_direction_reports_it(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, front=FRONT.replace("[service]", "service"))
+    tree(tmp_path, front=FRONT.replace("{service: restricts}", "{service: limits}"))
 
     # Act
     errors = check(tmp_path)
 
     # Assert
-    assert errors == [f"{SOLUTION}:8: openness: 'service' is not a list"]
+    assert errors == [
+        f"{SOLUTION}:8: openness: service: 'limits' is not one of restricts, adds, shifts"
+    ]
+
+
+def test_check_openness_list_reports_it_is_not_a_mapping(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, front=FRONT.replace("{service: restricts}", "[service]"))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:8: openness: ['service'] is not a mapping of kind to direction"]
+
+
+def test_check_openness_direction_without_glossary_entry_reports_it(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path, readme=README.replace("- **Restricts.** Narrows it.\n", ""))
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [f"{SOLUTION}:8: openness: service: 'restricts' has no glossary entry"]
 
 
 def test_check_openness_kind_without_glossary_entry_reports_it(tmp_path: Path) -> None:
@@ -331,7 +443,7 @@ def test_check_old_effect_value_reports_field(tmp_path: Path) -> None:
 
     # Assert
     assert errors == [
-        f"{SOLUTION}:6: effect: 'measured' is not one of undocumented, stated, shown, no-effect"
+        f"{SOLUTION}:6: effect: 'measured' is not one of untested, stated, shown, no-effect"
     ]
 
 
@@ -365,12 +477,12 @@ def test_check_unknown_problem_anchor_reports_line(tmp_path: Path) -> None:
     errors = check(tmp_path)
 
     # Assert
-    assert errors == [f"{SOLUTION}:17: problem 'nothing' is not in problems.md"]
+    assert errors == [f"{SOLUTION}:18: problem 'nothing' is not in problems.md"]
 
 
 def test_check_tool_with_control_and_effort_returns_no_errors(tmp_path: Path) -> None:
     # Arrange
-    front = "---\nkind: tool\ncontrol: host\neffort: service\n---\n"
+    front = "---\nkind: tool\ncontrol: host\neffort: run-service\n---\n"
     tree(tmp_path, front=front, body="# Peil\n\nDate updated: 2026-12-02\n")
 
     # Act
@@ -399,13 +511,14 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Effect",
         "Acts on",
         "Openness",
+        "Direction",
         "Outcomes",
     ]
     assert g["Problems"]["load"] == ("Load", "The service slows down. It falls over, see cost.")
     assert g["Adoption"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")
     assert g["Adoption"]["none"] == ("None", "No row reached.")
     assert g["Control"]["needs-bots"] == ("Needs bots", "Bots too.")
-    assert g["Effect"]["undocumented"] == ("Undocumented", "Nothing in writing.")
+    assert g["Effect"]["untested"] == ("Untested", "Nothing in writing.")
     assert g["Effect"]["no-effect"] == ("No effect", "A source found little or none.")
     assert g["Acts on"]["naive"] == ("Naive", "Bots that break the rules openly.")
 

@@ -1,10 +1,11 @@
 ---
+summary: "Lists of the user agents and addresses of bots let a host count bot traffic and exclude it from usage numbers."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -35,7 +36,7 @@ To count bot traffic, a host needs a list of which user agents and addresses are
 
 ## Effect
 
-**Undocumented.** Lists catch declared bots; disguised bots are outside them.
+**Untested.** Lists catch declared bots; disguised bots are outside them.
 
 Acts on: polite bots. A list matches the names bots declare, so it recognises bots that say who they are.
 

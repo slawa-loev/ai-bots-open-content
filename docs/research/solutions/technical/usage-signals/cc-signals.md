@@ -1,10 +1,11 @@
 ---
+summary: A Creative Commons proposal for four signals that a host publishes next to a licence to state what a bot should give back when it uses the content.
 control: needs-bots
-effort: header
+effort: add-header
 step: built
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -39,11 +40,11 @@ This file covers CC Signals as something a host publishes and a bot could read. 
 
 ## Effect
 
-**Undocumented.** No source shows an effect.
+**Untested.** No source shows an effect.
 
-Acts on: none. No crawler operator was found that says it reads CC Signals, and CC reports that labs treat conditional requests as a refusal.
+Acts on: polite bots, if their operators choose to follow CC Signals. No crawler operator was found that says it reads CC Signals, and CC reports that labs treat conditional requests as a refusal.
 
-Openness: rights. It states conditions on how the content may be used. The server still answers as before.
+Openness: restricts rights. It states conditions on how the content may be used. The server still answers as before.
 
 ## Incentives
 

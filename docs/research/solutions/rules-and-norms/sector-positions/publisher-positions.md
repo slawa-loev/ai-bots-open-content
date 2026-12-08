@@ -1,10 +1,11 @@
 ---
+summary: "The publishers' association STM has issued a statement against unlicensed AI use of its members' content and is drafting guidance on responsible use."
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: specified
-effect: undocumented
-acts_on: []
-openness: []
+effect: untested
+acts_on: [polite]
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -31,9 +32,9 @@ What the publishers' association STM has said about AI use of its members' conte
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it helps with setting the rules.
+**Untested.** We found no written source on whether it helps with setting the rules.
 
-Acts on: no visitors. It is a statement for licensing talks, and it stops or changes no request.
+Acts on: polite bots, if their operators choose to follow the position it states. It is a statement for licensing talks, and it stops or changes no request.
 
 Openness: none. It is a statement for licensing talks, and it sets no terms and no limits.
 

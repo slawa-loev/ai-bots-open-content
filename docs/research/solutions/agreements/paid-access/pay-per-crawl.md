@@ -1,10 +1,11 @@
 ---
+summary: "A Cloudflare service that lets a site charge AI crawlers per request and answers a crawler that has not paid with HTTP 402."
 control: vendor
-effort: service
+effort: run-service
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [service]
+openness: {service: shifts}
 outcomes: [vendor-rules]
 side_effects: medium
 ---
@@ -30,11 +31,11 @@ Cloudflare's service that lets a site charge AI crawlers per request. A crawler 
 
 ## Effect
 
-**Undocumented.** Searched 2026-10-22: no published payout totals, no count of paying AI companies and no independent measure of the effect on crawler load or publisher income. Cloudflare itself moved in July 2026 from charging per crawl to a "Pay Per Use" model, which suggests per-crawl pricing was not enough (a reading made for this research, not Cloudflare's statement[^cf-july]).
+**Untested.** Searched 2026-10-22: no published payout totals, no count of paying AI companies and no independent measure of the effect on crawler load or publisher income. Cloudflare itself moved in July 2026 from charging per crawl to a "Pay Per Use" model, which suggests per-crawl pricing was not enough (a reading made for this research, not Cloudflare's statement[^cf-july]).
 
 Acts on: bots that pay. A crawler that has not paid gets a 402 answer, so it pays or loses access to sites behind Cloudflare.
 
-Openness: service. A crawler that has not paid gets a 402 answer, so the server answers only for payment. Rights and availability stay as they are.
+Openness: shifts service. A crawler that has not paid gets a 402 answer, so the server answers only for payment and the bot operator pays for the answers. Rights and availability stay as they are.
 
 ## Incentives
 - **Hosts:** a price for each crawl, set by the host, and a block for crawlers that do not pay. From 15 September 2026, new domains were to get a default block of Training and Agent crawlers on pages that show ads (Cloudflare, 2026-07-01[^cf-july]). Cloudflare's own pages conflict on this; see Limits.

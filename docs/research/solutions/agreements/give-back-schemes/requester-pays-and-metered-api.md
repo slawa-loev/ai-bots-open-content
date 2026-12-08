@@ -1,10 +1,11 @@
 ---
+summary: "Two ways to make large users cover the cost they cause: arXiv's bulk data in a bucket where the requester pays, and OpenAlex's API billed by use."
 control: host
-effort: config
+effort: change-config
 step: used-by-hosts
-effect: undocumented
+effect: untested
 acts_on: []
-openness: [service]
+openness: {availability: adds, service: shifts}
 outcomes: []
 side_effects: medium
 ---
@@ -33,11 +34,11 @@ Two ways to make large users cover the cost they cause.
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it reduces cost.
+**Untested.** We found no written source on whether it reduces cost.
 
 Acts on: no group by behaviour. Both charge whoever takes the bulk data or uses the keyed API, and the page does not say which kind of bot that is.
 
-Openness: service. Whoever takes the bulk data or uses the keyed API pays, so the server answers on a condition of payment. Rights and availability stay as they are.
+Openness: adds availability and shifts service. The arXiv bucket makes the bulk data available in a second place. Whoever takes the bulk data or uses the keyed API pays, so the cost of the server's answers moves to the user. Rights stay as they are.
 
 ## Incentives
 - **Hosts:** the cost moves to those who cause it, and open data stays free.

@@ -1,10 +1,11 @@
 ---
+summary: A Creative Commons framework that asks users of open content to give back credit, a contribution or openness.
 control: needs-bots
-effort: contract
+effort: sign-contract
 step: built
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -30,11 +31,11 @@ A Creative Commons framework (not a licence), announced in June 2025[^cc-intro],
 
 ## Effect
 
-**Undocumented.** In May 2026 CC said the framework was still in the design phase.[^cc-may-2026]
+**Untested.** In May 2026 CC said the framework was still in the design phase.[^cc-may-2026]
 
-Acts on: no visitor. It is a framework for what a user gives back (credit, contribution, openness) and changes no bot's request.
+Acts on: polite bots, if their operators choose to follow it. It is a framework for what a user gives back (credit, contribution, openness) and changes no bot's request.
 
-Openness: rights. It sets what a user gives back (credit, contribution, openness) in return for using the content. The server still answers as before.
+Openness: restricts rights. It sets what a user gives back (credit, contribution, openness) in return for using the content. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a way to ask for credit or contribution without a payment model. The values are close to those of the open-science sector.

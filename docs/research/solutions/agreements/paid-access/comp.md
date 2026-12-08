@@ -1,10 +1,11 @@
 ---
+summary: "A protocol set from the IAB Tech Lab in which publishers state prices and AI systems pay before they get access."
 control: needs-bots
-effort: service
+effort: run-service
 step: specified
-effect: undocumented
+effect: untested
 acts_on: [polite]
-openness: [service]
+openness: {service: shifts}
 outcomes: []
 side_effects: low
 ---
@@ -29,11 +30,11 @@ A set of protocols from the IAB Tech Lab for "pay before you crawl". Publishers 
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it reduces cost.
+**Untested.** We found no written source on whether it reduces cost.
 
 Acts on: bots that pay. The spec defines the requests a licensed AI system makes to a content owner. It does not block anything.
 
-Openness: service. The spec defines the requests a licensed AI system makes to a content owner, so answers go to bots that pay. It does not block anything. Rights and availability stay as they are.
+Openness: shifts service. The spec defines the requests a licensed AI system makes to a content owner, so the bot operator pays for the answers. It does not block anything. Rights and availability stay as they are.
 
 ## Incentives
 - **Hosts:** ad-funded publishers get a price list that AI systems are meant to follow.

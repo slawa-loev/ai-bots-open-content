@@ -1,7 +1,7 @@
 ---
 kind: tool
 control: host
-effort: service
+effort: run-service
 outcomes: [shared-defence]
 ---
 # Peil

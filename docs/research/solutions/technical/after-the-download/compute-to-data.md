@@ -1,10 +1,11 @@
 ---
+summary: "A way to run a user's code where the data is, so that only checked results leave."
 control: host
-effort: service
+effort: run-service
 step: used-by-hosts
 effect: stated
 acts_on: []
-openness: [availability]
+openness: {availability: restricts}
 outcomes: []
 side_effects: high
 ---
@@ -43,7 +44,7 @@ Examples:
 
 Acts on: no group by behaviour. Whoever wants the data analyses it inside the environment the host runs, and outputs are checked before release.
 
-Openness: availability. The data stays inside the environment the repository runs and only checked outputs are released, so it cannot be had as a download. Rights and service stay as they are.
+Openness: restricts availability. The data stays inside the environment the repository runs and only checked outputs are released, so it cannot be had as a download. Rights and service stay as they are.
 
 ## Incentives
 - **Hosts:** compute-to-data suits restricted language resources and sensitive data, such as personal data or under-licensed corpora. It is overkill for CC BY publications, where training is lawful anyway and the problem is load, not rights.

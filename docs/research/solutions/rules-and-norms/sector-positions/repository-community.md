@@ -1,10 +1,11 @@
 ---
+summary: "COAR, the body of the open access repository community, surveyed bot problems and published advice on defences."
 control: host
-effort: config
+effort: change-config
 step: built
-effect: undocumented
+effect: untested
 acts_on: []
-openness: []
+openness: {}
 outcomes: []
 side_effects: low
 ---
@@ -33,7 +34,7 @@ Repositories already swap blocking rules informally, an early form of a shared b
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it reduces load.
+**Untested.** We found no written source on whether it reduces load.
 
 Acts on: no visitors. The site is advice to hosts, and it stops or changes no request by itself.
 

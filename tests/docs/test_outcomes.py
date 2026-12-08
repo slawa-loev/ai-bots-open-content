@@ -32,11 +32,47 @@ def test_check_openness_kind_the_outcome_leaves_alone_reports_it(tmp_path: Path)
     ]
 
 
+def test_check_kind_the_solution_adds_in_outcome_that_leaves_it_alone_returns_no_errors(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    front = FRONT.replace("{service: restricts}", "{availability: adds}").replace(
+        "[shared-defence]", "[open-at-own-cost]"
+    )
+    tree(tmp_path, front=front)
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
+def test_check_kind_the_solution_shifts_in_outcome_that_leaves_it_alone_reports_it(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    front = FRONT.replace("{service: restricts}", "{service: shifts}").replace(
+        "[shared-defence]", "[open-at-own-cost]"
+    )
+    tree(tmp_path, front=front)
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == [
+        f"{SOLUTION}: outcomes: 'open-at-own-cost' leaves 'service' alone in {OUTCOMES_FILE}"
+    ]
+
+
 def test_check_empty_openness_in_outcome_that_changes_none_returns_no_errors(
     tmp_path: Path,
 ) -> None:
     # Arrange
-    front = FRONT.replace("[service]", "[]").replace("[shared-defence]", "[open-at-own-cost]")
+    front = FRONT.replace("{service: restricts}", "{}").replace(
+        "[shared-defence]", "[open-at-own-cost]"
+    )
     tree(tmp_path, front=front)
 
     # Act

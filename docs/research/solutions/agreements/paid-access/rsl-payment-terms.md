@@ -1,10 +1,11 @@
 ---
+summary: "The part of RSL 1.0 in which a licence states what a bot gives in return, such as money or attribution."
 control: needs-bots
-effort: header
+effort: add-header
 step: built
-effect: undocumented
-acts_on: []
-openness: [rights]
+effect: untested
+acts_on: [polite]
+openness: {rights: restricts}
 outcomes: []
 side_effects: low
 ---
@@ -36,11 +37,11 @@ The part of RSL 1.0[^rsl] that states what a bot gives in return. A `payment` el
 
 ## Effect
 
-**Undocumented.** We found no written source on whether it brings something back.
+**Untested.** We found no written source on whether it brings something back.
 
-Acts on: no visitor. The spec has no force on its own, and it does not check whether a bot paid or gave credit.
+Acts on: polite bots, if their operators choose to follow the payment terms. The spec has no force on its own, and it does not check whether a bot paid or gave credit.
 
-Openness: rights. The spec lets a licence set payment or credit as a term of use, though it does not check whether a bot paid or gave credit. The server still answers as before.
+Openness: restricts rights. The spec lets a licence set payment or credit as a term of use, though it does not check whether a bot paid or gave credit. The server still answers as before.
 
 ## Incentives
 - **Hosts:** one file states usage, price and give-back, and CDNs back the format. Its centre of gravity is commercial media.
