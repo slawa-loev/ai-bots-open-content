@@ -1101,8 +1101,8 @@ def test_build_page_follow_up_names_are_toggletips(tmp_path: Path) -> None:
 
     # Assert
     assert 'h("td", {}, defined(r.scenario, "Scenarios", keyOf("Scenarios", r.scenario)))' in html
-    assert 'defined(l + ". " + dirs[l].name, "Directions", l.toLowerCase())' in html
+    assert 'term(l + ". " + dirs[l].name, "Directions", l.toLowerCase())' in html
     assert (
         'const outcome = o => defined(G.Outcomes[o] ? G.Outcomes[o][0] : o, "Outcomes", o);' in html
     )
-    assert 'sols.filter(s => s.effect === "untested").map(named)' in html
+    assert 'sols.filter(s => s.effect === "untested").map(link)' in html

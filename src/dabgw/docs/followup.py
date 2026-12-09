@@ -31,6 +31,10 @@ LETTER = re.compile(r"\b([A-G])\b")
 BOLD = re.compile(r"\*\*([^*]+?)\.?\*\*")
 OWNERS = ("team", "platform", "vendor", "sector")
 NO_WORK = ("stays", "n/a")
+# The kind of a state in the report's table of assumptions, by its first words: the view marks each
+# with a dot. Any other state ("Untested", "No measurement found") is open.
+SUPPORTED = re.compile(r"^(Supported|One works)")
+AGAINST = re.compile(r"^Not ")
 
 
 def _text(cell: str) -> str:
@@ -114,7 +118,10 @@ def _assumptions(docs: Path) -> list[dict[str, str]]:
     found = []
     for r in rows:
         id_, _, text = _text(r[0]).partition(" ")
-        found.append({"id": id_, "assumption": text, "state": r[3]})
+        kind = (
+            "supported" if SUPPORTED.match(r[3]) else "against" if AGAINST.match(r[3]) else "open"
+        )
+        found.append({"id": id_, "assumption": text, "state": r[3], "kind": kind})
     return found
 
 
@@ -144,7 +151,10 @@ def _grid(docs: Path) -> dict[str, list[dict[str, Any]]]:
 
 
 def _order(docs: Path) -> list[dict[str, Any]]:
-    """Return each step of the possible order with the directions it starts."""
+    """Return each step of the possible order with the directions it starts.
+
+    A step that says "only if" is conditional: it waits for a finding.
+    """
     text = (docs / DIRECTIONS_FILE).read_text()
     section = text.partition(ORDER_SECTION)[2].partition("\n## ")[0]
     steps = re.findall(r"^\d+\. (.+)$", section, re.M)
@@ -155,19 +165,28 @@ def _order(docs: Path) -> list[dict[str, Any]]:
         match = STARTS.search(step)
         if not match:
             raise ValueError(f"{DIRECTIONS_FILE}: step names no direction: {step!r}")
-        found.append({"text": _text(step), "directions": [d for d in match.groups() if d]})
+        found.append(
+            {
+                "text": _text(step),
+                "directions": [d for d in match.groups() if d],
+                "conditional": "only if" in step,
+            }
+        )
     return found
 
 
 def _ranking(docs: Path) -> list[dict[str, Any]]:
-    """Return each condition that would change the ranking, with the directions it moves."""
+    """Return each condition that would change the ranking, with the directions it moves.
+
+    A Falls cell that names no direction ("The same work") moves the directions in Rises.
+    """
     _, rows = _table((docs / DIRECTIONS_FILE).read_text(), "| Condition |", DIRECTIONS_FILE)
     return [
         {
             "condition": _text(r[0]),
             "find_out": _text(r[1]),
             "rises": LETTER.findall(r[2]),
-            "falls": LETTER.findall(r[3]),
+            "falls": LETTER.findall(r[3]) or (LETTER.findall(r[2]) if r[3] else []),
             "rises_text": _text(r[2]),
             "falls_text": _text(r[3]),
         }
@@ -188,7 +207,6 @@ def data(docs: Path, link: Callable[[str], str]) -> dict[str, Any]:
             "assumptions": link(REPORT_FILE) + "#table-4-1",
             "gateway": link(GATEWAY_FILE) + "#items",
             "measure": link(REPORT_FILE) + "#5-how-to-test-them",
-            "next_step": link(GATEWAY_FILE) + "#the-direction-in-one-sentence",
             "grid": link(REPORT_FILE) + "#where-each-scenario-leads",
             "order": link(DIRECTIONS_FILE) + "#a-possible-order",
             "ranking": link(DIRECTIONS_FILE) + "#what-would-change-the-ranking",

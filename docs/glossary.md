@@ -17,6 +17,7 @@ Every page shows the definition of such a term as a tooltip and links its first 
 - **AARC.** Authentication and Authorisation for Research Collaboration. Its community writes guidelines for the login infrastructure of research collaborations ([aarc-community.org](https://aarc-community.org/)).
 - **BMJ.** A publisher of medical journals ([www.bmj.com](https://www.bmj.com/)).
 - **CDN.** A content delivery network, a service such as Cloudflare that stands in front of a website and decides which requests get through.
+- **CJEU.** The Court of Justice of the European Union. Case C-250/25 is its first case on generative AI and text and data mining ([case law](research/context/case-law.md)).
 - **CLARIN.** A European research infrastructure for language resources and tools ([www.clarin.eu](https://www.clarin.eu/)).
 - **COAR.** The Confederation of Open Access Repositories, an international association of repositories and repository networks ([coar-repositories.org](https://coar-repositories.org/)).
 - **CORE.** An aggregator of open access research papers, run by the Open University in the UK ([core.ac.uk](https://core.ac.uk/)).
@@ -66,3 +67,6 @@ Every page shows the definition of such a term as a tooltip and links its first 
 - **gatekeeper.** The party that decides which bots and which uses a repository admits.
 - **incentive.** Something outside the repository that rewards bots for following its terms or makes ignoring them costly. The research finds three: a CDN default, a law with a penalty and a deal with money in it.
 - **proof-of-work.** A challenge in which a visitor's browser must solve a small computing puzzle before the site answers. It costs a scraper that sends thousands of requests far more than a person.
+- **residential proxy.** A network that passes traffic through ordinary home internet connections. A scraper that uses one sends its requests from many home addresses, so blocking by IP address does not stop it ([IP blocking](research/solutions/technical/blocking-and-throttling/ip-blocking.md)).
+- **TDM exception.** The exception in EU copyright law (Art. 4 of the DSM Directive) that lets anyone mine lawfully accessible works, unless the rights holder has reserved this use ([EU copyright and TDM](research/context/eu-copyright-tdm.md)).
+- **terms per use.** Terms that allow some uses and refuse others, for example allowing search indexing and research while refusing AI training ([the scenarios](report/report.md#the-scenarios)).

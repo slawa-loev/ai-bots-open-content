@@ -95,7 +95,7 @@ def test_data_practices_tables_with_different_practices_raises_value_error(
         data(tmp_path, link)
 
 
-def test_data_assumptions_reads_each_assumption_with_its_state(tmp_path: Path) -> None:
+def test_data_assumptions_reads_each_assumption_with_its_state_and_kind(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path)
 
@@ -108,11 +108,13 @@ def test_data_assumptions_reads_each_assumption_with_its_state(tmp_path: Path) -
             "id": "P1",
             "assumption": "Disguised scrapers (group 3) cause the overload",
             "state": "Plausible, not measured",
+            "kind": "open",
         },
         {
             "id": "P10",
             "assumption": "An incentive makes bots follow terms",
             "state": "One works: a vendor's CDN default",
+            "kind": "supported",
         },
     ]
 
@@ -146,7 +148,9 @@ def test_data_grid_reads_the_outcomes_per_scenario_and_column(tmp_path: Path) ->
     assert grid["rows"][1]["cells"][3]["outcomes"] == ["open-at-own-cost", "fortress"]
 
 
-def test_data_order_reads_each_step_with_the_directions_it_starts(tmp_path: Path) -> None:
+def test_data_order_reads_each_step_with_its_directions_and_whether_it_waits(
+    tmp_path: Path,
+) -> None:
     # Arrange
     tree(tmp_path)
 
@@ -155,11 +159,16 @@ def test_data_order_reads_each_step_with_the_directions_it_starts(tmp_path: Path
 
     # Assert
     assert order == [
-        {"text": "Direction A first. It is cheap.", "directions": ["A"]},
-        {"text": "Directions B and E in parallel. Both are cheap.", "directions": ["B", "E"]},
+        {"text": "Direction A first. It is cheap.", "directions": ["A"], "conditional": False},
+        {
+            "text": "Directions B and E in parallel. Both are cheap.",
+            "directions": ["B", "E"],
+            "conditional": False,
+        },
         {
             "text": "Direction D only if direction A shows small repositories cannot cope alone.",
             "directions": ["D"],
+            "conditional": True,
         },
     ]
 
@@ -185,7 +194,7 @@ def test_data_ranking_reads_each_condition_with_the_directions_it_moves(tmp_path
             "condition": "The CJEU rules in C-250/25",
             "find_out": "Watch: the judgment",
             "rises": ["E"],
-            "falls": [],
+            "falls": ["E"],
             "rises_text": "Direction E's work, with one answer",
             "falls_text": "The same work",
         },
@@ -215,7 +224,6 @@ def test_data_links_to_the_sources_through_the_link_function(tmp_path: Path) -> 
         "assumptions": "https://example.org/docs/report/report.md#table-4-1",
         "gateway": "https://example.org/docs/gateway/direction.md#items",
         "measure": "https://example.org/docs/report/report.md#5-how-to-test-them",
-        "next_step": "https://example.org/docs/gateway/direction.md#the-direction-in-one-sentence",
         "grid": "https://example.org/docs/report/report.md#where-each-scenario-leads",
         "order": "https://example.org/docs/report/directions.md#a-possible-order",
         "ranking": "https://example.org/docs/report/directions.md#what-would-change-the-ranking",

@@ -142,6 +142,19 @@ details.key summary{cursor:pointer;font-weight:600;padding:4px 0}
 .fu td:nth-child(2){min-width:12rem}
 .fu tr.moved td{background:var(--s-bg)}
 .mv{color:var(--accent)}
+.scroll:has(.fu){max-height:none}
+.asks{display:grid;gap:6px;margin:10px 0 14px}
+.asks b[title]{border-bottom:1px dotted var(--muted);cursor:help}
+.ocs{display:inline-flex;flex-wrap:wrap;gap:4px}
+.oc{display:inline-block;padding:0 7px;border-radius:999px;line-height:1.5;white-space:nowrap;background:color-mix(in oklch,oklch(.72 .13 var(--h)) 35%,var(--surface))}
+.oc .term{border-bottom:0}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:6px;background:var(--pip)}
+.dot.supported{background:var(--st2)}.dot.against{background:var(--na)}
+.fu-key .sw{width:14px;height:14px}
+.src{font-size:.75rem;color:var(--muted);border-bottom:1px dotted var(--muted);cursor:help;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.flow .fs{border:1.5px solid var(--accent);border-radius:4px;padding:2px 8px;font-weight:600}
+.flow .fs.if{border-style:dashed}
 .crow b{font-weight:600}
 @media (max-width:599.98px){.bar{height:20px}}
 @media (max-width:599.98px){
@@ -256,6 +269,16 @@ const keyOf = (group, name) => Object.keys(G[group] || {}).find(k => G[group][k]
 // A solution's name opens its one-sentence summary; one without a summary (the tool) stays a link.
 const named = s => s.summary ? tt(s.title, {"data-sol": s.path}) : link(s);
 const problem = id => term(names[id] || id, "Problems", id);
+// Free text from the docs with each glossary name in it (a scenario, outcome, organisation or term) as a dotted word.
+// Names match case-sensitively, so CORE does not mark "core"; a space in a name also matches a hyphen.
+const GLOSSED = Object.entries(G).filter(([g]) => ["Scenarios", "Outcomes", "Organisations, services and abbreviations", "Terms"].includes(g))
+  .flatMap(([g, e]) => Object.entries(e).map(([k, [name]]) => [name, g, k])).sort((a, b) => b[0].length - a[0].length);
+const flat = s => s.replace(/-/g, " ");
+const GLOSS_RE = new RegExp("(?<![\\w-])(" + GLOSSED.map(([n]) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[ -]")).join("|") + ")(?![\\w-])");
+const gloss = text => text.split(GLOSS_RE).map((part, i) => {
+  const hit = i % 2 && GLOSSED.find(([n]) => flat(n) === flat(part));
+  return hit ? term(part, hit[1], hit[2]) : part;
+});
 
 // One colour per step (--st0 .. --st4 in the tokens): one hue, OKLCH lightness steps of 0.12 to 0.2, darker for a
 // further step in light mode and lighter in dark mode (--st4 is spare). Digits on steps 0-1 are in --ink and on steps 2-3 in --sti,
@@ -561,17 +584,26 @@ function groupLens() {
 const suppose = new Set();
 function followUpLens() {
   const F = D.follow_up, L = F.links;
-  const OWNERS = {team: "Team", platform: "Platform", vendor: "Vendor", sector: "Sector"};
   const LOADS = {polite: "Polite bots", disguised: "Disguised scrapers"}, INCENTIVES = {yes: "Yes", no: "No"};
   const list = (items, empty) => items.length ? items.flatMap((x, i) => [i ? ", " : "", x]) : [h("span", {class: "tag"}, empty)];
   const table = (heads, rows, cls = "") => h("div", {class: "scroll"}, h("table", {class: "sol fu " + cls}, h("thead", {}, h("tr", {}, heads.map(t => th(t)))), h("tbody", {}, rows)));
-  const ask = (title, key, values, group) => h("div", {class: "chips", role: "group", "aria-label": title}, h("b", {}, title), Object.keys(values).map(v => chip(key, v, {text: values[v], group, key: v})));
+  const SHORT = {load: ["Load", "Where polite bots and disguised scrapers both carry a large share, the answer for disguised scrapers applies."], incentive: ["Incentive"]};
+  const ask = (title, key, values, group) => h("div", {class: "chips", role: "group", "aria-label": title},
+    h("b", SHORT[key][1] ? {title: SHORT[key][1]} : {}, SHORT[key][0]), Object.keys(values).map(v => chip(key, v, {text: values[v], group, key: v})));
   const outcome = o => defined(G.Outcomes[o] ? G.Outcomes[o][0] : o, "Outcomes", o);
+  // One colour per outcome: hues three sevenths of the circle apart in the glossary's order, so neighbours there
+  // (Fortress red, Vendor Rules green) differ most.
+  const pill = (o, kid) => h("span", {class: "oc", style: "--h:" + Math.round(360 * (3 * OUTCOMES.indexOf(o) % OUTCOMES.length) / OUTCOMES.length)}, kid);
+  const outcomeWord = o => pill(o, term(G.Outcomes[o] ? G.Outcomes[o][0] : o, "Outcomes", o));
   const dirs = Object.fromEntries(F.practices.map(d => [d.direction, d]));
   // ▲ where a supposed condition raises the direction, ▼ where one lowers it.
   const marks = l => [...suppose].flatMap(i => [F.ranking[i].rises.includes(l) ? "▲" : null, F.ranking[i].falls.includes(l) ? "▼" : null]).filter(Boolean);
-  const direction = l => h("span", {class: "dir"}, defined(l + ". " + dirs[l].name, "Directions", l.toLowerCase()),
-    marks(l).length ? h("b", {class: "mv", title: marks(l).includes("▲") ? "Rises under a condition marked as true" : "Falls under a condition marked as true"}, " " + marks(l).join("")) : null);
+  const direction = l => h("span", {class: "dir"}, term(l + ". " + dirs[l].name, "Directions", l.toLowerCase()),
+    mv(l));
+  const mv = l => marks(l).length ? h("b", {class: "mv", title: marks(l).includes("▲") ? "Rises under a condition marked as true" : "Falls under a condition marked as true"}, " " + marks(l).join("")) : null;
+  const letters = ls => ls.flatMap((l, i) => [i ? " " : "", term(l, "Directions", l.toLowerCase())]);
+  const moves = r => [r.rises.length ? h("span", {class: "mv"}, "▲ ", letters(r.rises)) : null, r.rises.length && r.falls.length ? "  " : null,
+    r.falls.length ? h("span", {class: "mv"}, "▼ ", letters(r.falls)) : null];
   const shown = F.grid.columns.map((c, i) => [c, i]).filter(([c]) => (!filter.load || c.load === filter.load) && (!filter.incentive || c.incentive === filter.incentive));
   const colName = c => LOADS[c.load] + ", " + (c.incentive === "yes" ? "incentive" : "no incentive");
   const byOutcome = OUTCOMES.map(n => [n, solutions.filter(s => s.outcomes.includes(n))]);
@@ -579,38 +611,47 @@ function followUpLens() {
   return [
     ...tool.map(t => h("section", {class: "start"}, h("h2", {style: "margin-top:0"}, "Start with the measurement"),
       h("p", {}, "A pilot that runs ", named(t), " at a few repositories, to measure which bots carry a large share of the load (",
-        h("a", {href: L.measure}, "how to test them"), "). The gateway's next step is the same kind of measurement at one real repository (", h("a", {href: L.next_step}, "direction tracker"), ")."))),
+        h("a", {href: L.measure}, "how to test them"), ")."))),
     h("h2", {}, "Find out: which bots carry a large share of the load and whether an ", term("incentive", "Terms", "incentive"), " works"),
     h("p", {class: "lead"}, "Where a scenario ends up depends on two questions. Choose an answer to each to see the outcome of each scenario (",
-      h("a", {href: L.grid}, "where each scenario leads"), "). Where polite bots and disguised scrapers both carry a large share, the answer for disguised scrapers applies."),
-    ask("Which bots carry a large share of the load?", "load", LOADS, "Acts on"),
-    ask("Does an incentive make bots follow terms?", "incentive", INCENTIVES),
+      h("a", {href: L.grid}, "where each scenario leads"), ")."),
+    h("div", {class: "asks"}, ask("Which bots carry a large share of the load?", "load", LOADS, "Acts on"),
+      ask("Does an incentive make bots follow terms?", "incentive", INCENTIVES)),
     table(["Scenario", ...shown.map(([c]) => colName(c))], F.grid.rows.map(r => h("tr", {}, h("td", {}, defined(r.scenario, "Scenarios", keyOf("Scenarios", r.scenario))),
-      shown.map(([c, i]) => cell(colName(c), [h("span", {class: "dir"}, list(r.cells[i].outcomes.map(outcome), "")),
-        shown.length === 1 ? h("div", {class: "tag"}, r.cells[i].text) : null]))))),
+      shown.map(([c, i]) => cell(colName(c), [h("span", {class: "ocs"}, r.cells[i].outcomes.map(outcomeWord)),
+        shown.length === 1 ? h("div", {class: "tag"}, gloss(r.cells[i].text)) : null]))))),
     h("h2", {}, "Find out: what the scenarios rely on"),
-    h("p", {class: "lead"}, "The report's assumptions and the state of the evidence for each (", h("a", {href: L.assumptions}, "table 4.1"), ")."),
-    table(["Assumption", "State"], F.assumptions.map(a => h("tr", {}, h("td", {}, h("b", {}, a.id), " ", a.assumption), cell("State", a.state)))),
+    h("p", {class: "lead"}, "The report's assumptions and the state of the evidence for each (", h("a", {href: L.assumptions}, "table 4.1"), "): ",
+      [["supported", "supported"], ["", "open"], ["against", "not the case"]].flatMap(([k, text], i) =>
+        [i ? ", " : "", h("span", {class: "dir"}, h("span", {class: "dot " + k}), text)]), "."),
+    table(["Assumption", "State"], F.assumptions.map(a => h("tr", {}, h("td", {}, h("b", {}, a.id), " ", gloss(a.assumption)),
+      cell("State", [h("span", {class: "dot " + a.kind, "aria-hidden": "true"}), a.state])))),
     h("h2", {}, "Find out: evidence behind each outcome"),
     h("p", {class: "lead"}, "Each outcome with the potential solutions it needs, by ", term("effect", "Fields", "effect"),
       ". Testing an untested potential solution is a possible project, and so is finding one for an outcome that has none."),
-    h("div", {class: "chart"}, h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e))))),
-    table(["Outcome", "Potential solutions by effect", "Untested"], byOutcome.map(([n, sols]) => h("tr", {},
-      h("td", {}, outcome(n)),
+    h("div", {class: "chart fu-key"}, h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e))))),
+    table(["Outcome", "Potential solutions by effect", "Untested: possible projects"], byOutcome.map(([n, sols]) => h("tr", {},
+      h("td", {}, pill(n, outcome(n))),
       cell("By effect", sols.length ? h("div", {style: "width:" + 100 * sols.length / most + "%"}, effectBar(sols)) : h("span", {class: "gap"}, "no potential solution")),
-      cell("Untested", list(sols.filter(s => s.effect === "untested").map(named), sols.length ? "none" : "–"))))),
+      cell("Untested", list(sols.filter(s => s.effect === "untested").map(link), sols.length ? "none" : "–"))))),
     h("h2", {}, "Find out: what would change the order"),
-    h("p", {class: "lead"}, "Each row is a finding that would move directions up or down the order below (", h("a", {href: L.ranking}, "what would change the ranking"),
-      "). Mark a row as true to see which steps it moves."),
-    table(["Condition", "How to find out", "Rises", "Falls"], F.ranking.map((r, i) => h("tr", {},
+    h("p", {class: "lead"}, "Each condition would move directions up (▲) or down (▼) the order below (", h("a", {href: L.ranking}, "what would change the ranking"),
+      "). Tick one to suppose it is true and see which steps move. ", h("i", {}, "measure"), " marks a finding the pilot of direction A can make, ",
+      h("i", {}, "watch"), " one that others decide."),
+    table(["Suppose true", "Moves"], F.ranking.map((r, i) => h("tr", {},
       h("td", {}, h("label", {}, h("input", {type: "checkbox", "aria-label": "Suppose: " + r.condition, ...(suppose.has(i) && {checked: ""}),
-        onchange: () => { suppose.has(i) ? suppose.delete(i) : suppose.add(i); render(); }}), " ", r.condition)), cell("How to find out", r.find_out), cell("Rises", r.rises_text || "–"), cell("Falls", r.falls_text || "–")))),
+        onchange: () => { suppose.has(i) ? suppose.delete(i) : suppose.add(i); render(); }}), " ", gloss(r.condition)), " ",
+        h("span", {class: "src", tabindex: "0", title: r.find_out}, r.find_out.split(":")[0].toLowerCase())),
+      cell("Moves", h("span", {title: [r.rises_text && "Rises: " + r.rises_text, r.falls_text && "Falls: " + r.falls_text].filter(Boolean).join(". ")},
+        r.rises.length || r.falls.length ? moves(r) : "–"))))),
     h("h2", {}, "Act: a possible order"),
-    h("p", {class: "lead"}, "The report proposes this order, and the working group decides (", h("a", {href: L.order}, "a possible order"), "). For each step, the ",
-      h("a", {href: L.practices}, "practices table"), " lists the practices that need work and who does it. For the Pure Portals, the vendor is Elsevier."),
-    table(["What to do", "Directions", ...Object.values(OWNERS)], F.order.map((s, n) => h("tr", {class: s.directions.some(l => marks(l).length) ? "moved" : null},
-      h("td", {}, (n + 1) + ". " + s.text), cell("Directions", list(s.directions.map(direction), "")),
-      Object.keys(OWNERS).map(o => cell(OWNERS[o], list([...new Set(s.directions.flatMap(l => dirs[l].needs_work[o]))], "none")))))),
+    h("p", {class: "lead"}, "The report proposes this order, and the working group decides (", h("a", {href: L.order}, "a possible order"),
+      "). A dashed step waits for a finding. The ", h("a", {href: L.practices}, "practices table"), " lists the work each direction needs and who does it."),
+    h("div", {class: "flow", role: "img", "aria-label": "Order: " + F.order.map(s => s.directions.join(" and ") + (s.conditional ? " if a finding calls for it" : "")).join(", then ")},
+      F.order.flatMap((s, n) => [n ? h("span", {class: "tag", "aria-hidden": "true"}, "→") : null,
+        h("span", {class: "fs" + (s.conditional ? " if" : ""), "aria-hidden": "true"}, s.directions.join(" + "), s.conditional ? "?" : "", s.directions.map(mv))])),
+    table(["What to do", "Directions"], F.order.map((s, n) => h("tr", {class: s.directions.some(l => marks(l).length) ? "moved" : null},
+      h("td", {}, (n + 1) + ". ", gloss(s.text)), cell("Directions", list(s.directions.map(direction), ""))))),
     h("p", {class: "tag"}, "Parts of directions B and G are built in the DAB gateway, a proof of concept that is on hold (", h("a", {href: L.gateway}, "direction tracker"), ")."),
   ];
 }
@@ -623,7 +664,8 @@ function render() {
   document.querySelectorAll(".seg a").forEach(a => a.hash === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.getElementById("view").replaceChildren(...VIEWS[view]().filter(Boolean));
 }
-document.getElementById("legend").append("Try ", term("effect", "Fields", "effect"), " or ", defined("Fortress", "Outcomes", "fortress"), ". All terms are in the ",
+document.getElementById("legend").append(term("effect", "Fields", "effect"), " (dotted): hover or tap for the meaning. ", defined("Fortress", "Outcomes", "fortress"),
+  " (with +): click for a summary and a link. All terms are in the ",
   h("a", {href: "#glossary", onclick: e => { e.preventDefault(); document.getElementById("glossary").scrollIntoView(); }}, "glossary"), " at the bottom.");
 document.getElementById("glossary").append(h("h2", {}, "Glossary"), ...[...ORDER, ...Object.keys(G).filter(g => !ORDER.includes(g))].filter(g => G[g]).flatMap(g =>
   [h("h3", {}, g), h("dl", {}, Object.values(G[g]).flatMap(([name, text, href]) => [h("dt", {}, h("a", {href}, name)), h("dd", {}, text)]))]));

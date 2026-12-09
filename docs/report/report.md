@@ -148,13 +148,10 @@ Table 3.3. What each outcome changes, and for whom
 | **Fortress** | Service; availability for bots with no other route | Each repository, in practice the platform's defaults |
 | **Vendor Rules** | Service and rights | The vendor |
 | **Legal Rules** | Rights | The law |
-| **Sector Front Door** | Service and rights | A sector organisation: SURF, [UKB](#ukb) or COAR |
+| **Sector Front Door** | Service and rights | A sector organisation: SURF, UKB or COAR |
 | **Shared Defence** | Service | The sector, with a sector organisation running the shared parts |
 | **Selective Supply** | Rights and availability | Whoever signs the agreements or runs the login |
 | **Open at Own Cost** | None | Each repository, as now |
-
-UKB is the partnership of the 13 Dutch university libraries and the KB (the national library).[^ukb]
-{: #ukb }
 
 The cost of each outcome and who is blocked by mistake are in [table 2 of the outcomes document](outcomes.md#table-2).
 
@@ -265,5 +262,4 @@ A gateway was built as a design sketch and tested with bots written for the purp
 [^digiday-ilc]: [Yahoo becomes first licensee of Spotify-like collective AI content licensing model (Digiday, 12 November 2026)](https://digiday.com/media/yahoo-becomes-first-licensee-of-spotify-like-collective-ai-content-licensing-model/). Secondary. Checked 2026-12-07.
 [^ukb-gptnl]: [UKB scenarios inzake GPT-NL, deel 2 (UKB Werkgroep Auteursrecht, 16 December 2025)](https://ukb.nl/wp-content/uploads/2026/02/UKB-scenarios-inzake-GPT-NL-deel-2-publieksversie.pdf). Primary. Checked 2026-12-07 (pp. 5–6 and 11); read via a text extract.
 [^breyer]: [Judgment of the Court in Case C-582/14, Breyer v Bundesrepublik Deutschland, 19 October 2016 (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62014CJ0582), para. 49 and point 1 of the ruling. Primary. Checked 2026-12-08.
-[^ukb]: [UKB participating members](https://ukb.nl/en/about-ukb/participating-members/). Primary. Checked 2026-10-03.
 [^auteurswet]: [Auteurswet (wetten.overheid.nl), art. 15n, 15o and 25fa](https://wetten.overheid.nl/BWBR0001886/). Primary. Checked 2026-10-22.
