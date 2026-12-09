@@ -1,4 +1,4 @@
-site_name: AI bots and open content
+site_name: AI, Bots and Open Access
 docs_dir: docs
 site_dir: var/site/mkdocs
 use_directory_urls: false
@@ -16,6 +16,7 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
+    - content.tooltips
     - navigation.sections
     - navigation.top
     - search.suggest

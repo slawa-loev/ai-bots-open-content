@@ -224,6 +224,7 @@ Each problem in [problems.md](problems.md) carries one of these tags in its line
 - **Observations** with no URL say what was checked and when, and link to where the results are recorded, for example `[^probes]: Robots.txt and response headers, a few requests per host, 2026-10-03. Observation. Recorded in [the Netherlands](…).`
 - **Not found** goes in the sentence, with the search date: "No library using one was found (searched 2026-10-22)." or "not found by 2026-10-22". Link to the file that records the search. It is not a footnote kind. See [gap-analysis.md](gap-analysis.md).
 - **Links between docs** stay inline links, not footnotes.
+- **Sites that were tested** may be linked inline with their host as the link text, `[research.vu.nl](https://research.vu.nl/)`. Such a link identifies the site. It is not a source, so the footnote that records the test is still needed.
 - **Further reading** lists sources that are relevant but not behind a specific claim, as a plain list with inline links.
 - **Unverified claims** say so in the text ("unverified") and go on the list in [claims.md](claims.md).
 - Numbers and dates carry the source's date. Say "as of" when a figure will change.

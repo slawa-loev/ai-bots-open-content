@@ -7,6 +7,7 @@ embedded as JSON in ``site.html``, which holds the styles and the script.
 
 import argparse
 import json
+import posixpath
 import re
 from dataclasses import asdict
 from datetime import date
@@ -14,8 +15,15 @@ from pathlib import Path
 
 from dabgw.docs import followup
 from dabgw.docs.evidence import load as evidence
-from dabgw.docs.outcomes import OUTCOMES_FILE
-from dabgw.docs.solutions import PROBLEMS_FILE, glossary, load, problem_groups
+from dabgw.docs.solutions import (
+    ORGS,
+    OUTCOMES_FILE,
+    PROBLEMS_FILE,
+    Glossary,
+    glossary,
+    load,
+    problem_groups,
+)
 
 TEMPLATE = Path(__file__).with_name("site.html")
 STALE_DAYS = 183
@@ -23,6 +31,12 @@ CATEGORY = re.compile(r"^Category: \[([^\]]+)\]", re.M)
 CATEGORY_ROW = re.compile(r"^\| \[([^\]]+)\]\(", re.M)
 SOLUTIONS_README = "research/solutions/README.md"
 REPLAY = "gateway/replay.html"
+# Glossary groups whose terms are names; the first mention per page links to the definition.
+# The field values (Low, Service, None) are also ordinary words and get only the tooltip.
+NAMES = ("Problems", "Problem groups", "Outcomes", "Scenarios", "Directions", ORGS)
+SOLUTIONS = "Solutions"
+# A link or heading tag, or an abbreviation with its text (see link_first).
+MARKUP = re.compile(r"<(/?)(a|h[1-6])\b[^>]*>|<abbr\b[^>]*>([^<]+)</abbr>")
 
 
 def _page(path: str) -> str:
@@ -34,8 +48,10 @@ def _page(path: str) -> str:
 
 
 def _link(base: str | None, path: str) -> str:
-    """Return the link to a doc: under ``base`` + docs/ if given, else its MkDocs page."""
-    return f"{base.rstrip('/')}/docs/{path}" if base else _page(path)
+    """Return the link to a doc (and #anchor): under ``base`` + docs/ if given, else its MkDocs page."""
+    path, _, anchor = path.partition("#")
+    url = f"{base.rstrip('/')}/docs/{path}" if base else _page(path)
+    return f"{url}#{anchor}" if anchor else url
 
 
 def _category(docs: Path, path: str) -> str:
@@ -66,7 +82,10 @@ def _data(docs: Path, base: str | None, today: date) -> dict[str, object]:
         "home": _link(base, "README.md"),
         # The replay runs only on the docs site (hooks/site.py publishes its viewer page).
         "replay": None if base else REPLAY,
-        "glossary": glossary(docs),
+        "glossary": {
+            group: {k: (name, text, _link(base, href)) for k, (name, text, href) in items.items()}
+            for group, items in glossary(docs).items()
+        },
         "evidence": {
             k: [key, value, reason, checked.isoformat(), (today - checked).days > STALE_DAYS]
             for k, (key, value, reason, checked) in evidence(docs).items()
@@ -93,11 +112,57 @@ def build(docs: Path, out: Path, today: date, base_url: str | None) -> Path:
     return target
 
 
-def abbreviations(docs: Path, target: Path) -> Path:
-    """Write the glossary as ``*[Term]: definition`` lines, for the MkDocs abbr extension."""
-    lines = [
-        f"*[{name}]: {text}" for group in glossary(docs).values() for name, text in group.values()
+def _entries(docs: Path, groups: tuple[str, ...] | None = None) -> list[tuple[str, str, str]]:
+    """Return (name, definition, doc path#anchor) for the glossary and the potential solutions.
+
+    A solution's name is its title and its definition its summary. A name that starts in lower
+    case ("direction A") comes twice, the second time capitalised as at the start of a sentence.
+    """
+    found: Glossary = glossary(docs)
+    found[SOLUTIONS] = {s.path: (s.title, s.summary, s.path) for s in load(docs) if s.summary}
+    entries = [
+        entry
+        for group, items in found.items()
+        if groups is None or group in groups
+        for entry in items.values()
     ]
+    return entries + [(n[0].upper() + n[1:], t, h) for n, t, h in entries if n[:1].islower()]
+
+
+def term_links(docs: Path) -> dict[str, str]:
+    """Return name -> doc path#anchor of its definition, for the names in ``NAMES`` and the solutions."""
+    return {name: href for name, _, href in _entries(docs, (*NAMES, SOLUTIONS))}
+
+
+def link_first(html: str, here: str, links: dict[str, str]) -> str:
+    """Link the first mention of each term on the page of doc ``here`` to its definition.
+
+    A mention is an ``<abbr>`` whose text is in ``links``. Mentions in headings are skipped, and a
+    mention inside a link counts as linked. A definition on this page gets no link.
+    """
+    seen: set[str] = set()
+    inside = {"a": 0, "h": 0}  # open links and open headings
+
+    def visit(m: re.Match[str]) -> str:
+        if m[2]:
+            inside[m[2][0]] += -1 if m[1] else 1
+            return m[0]
+        href = links.get(m[3])
+        if not href or href in seen or inside["h"]:
+            return m[0]
+        seen.add(href)
+        path, _, anchor = href.partition("#")
+        if inside["a"] or path == here:
+            return m[0]
+        url = posixpath.relpath(_page(path), posixpath.dirname(_page(here)) or ".")
+        return f'<a href="{url}{"#" + anchor if anchor else ""}">{m[0]}</a>'
+
+    return MARKUP.sub(visit, html)
+
+
+def abbreviations(docs: Path, target: Path) -> Path:
+    """Write the glossary and solutions as ``*[Term]: definition`` lines, for the abbr extension."""
+    lines = [f"*[{name}]: {text}" for name, text, _ in _entries(docs)]
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(lines) + "\n")
     return target

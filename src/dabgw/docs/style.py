@@ -1,7 +1,7 @@
 """Check the writing-style rules of AGENTS.md in the docs.
 
-Run as ``python -m dabgw.docs.style docs``. Errors (exit 1): em dash, a bold label starting a
-paragraph, words that are never right, contractions, avoided terms, vague negatives, and
+Run as ``python -m dabgw.docs.style docs``. Errors (exit 1): em dash, ``_x_`` italics (the docs
+use ``*x*``), a bold label starting a paragraph, words that are never right, contractions, avoided terms, vague negatives, and
 signposting after a doc's opening paragraph. Warnings (exit 0): words wrong only in some senses,
 "not X but Y", phrasal verbs, we and you, gateway terms outside gateway and Peil text, names not in
 Title Case or bare direction letters, ", which" and ", and that", and sentences over 40 words.
@@ -58,6 +58,7 @@ GATEWAY = ("gateway/", "peil/")
 # (rule, severity, pattern, flags, folders where the rule does not apply)
 RULES = [
     ("em-dash", "error", "—", 0, ()),
+    ("italics-marker", "error", r"(?<!\w)_(?=[^_\s])[^_]*?[^_\s]_(?!\w)", 0, ()),
     ("banned-word", "error", rf"\b(?:{BANNED})\b", re.I, ()),
     (
         "contraction",

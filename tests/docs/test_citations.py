@@ -114,6 +114,17 @@ def test_check_link_to_own_repository_in_prose_is_allowed(tmp_path: Path) -> Non
     assert errors == []
 
 
+def test_check_link_whose_text_is_its_host_is_allowed(tmp_path: Path) -> None:
+    # Arrange
+    write(tmp_path, "a.md", "Tested [research.vu.nl](https://research.vu.nl/).\n")
+
+    # Act
+    errors = check(tmp_path)
+
+    # Assert
+    assert errors == []
+
+
 def test_check_external_link_in_further_reading_is_allowed(tmp_path: Path) -> None:
     # Arrange
     write(tmp_path, "a.md", "## Further reading\n\n- [x](https://example.org/x)\n")

@@ -13,9 +13,8 @@ import re
 import sys
 from pathlib import Path
 
-from dabgw.docs.solutions import CHOICES, load
+from dabgw.docs.solutions import CHOICES, OUTCOMES_FILE, load
 
-OUTCOMES_FILE = "report/outcomes.md"
 TABLE = "What each outcome changes"
 HEADING_ID = re.compile(r"^#{2,6} .*\{#([\w-]+)\}\s*$", re.M)
 ROW = re.compile(r"^\| \[[^\]]+\]\(#([\w-]+)\) \| ([^|]+)\|", re.M)

@@ -10,20 +10,23 @@ This doc compares seven directions that could act on the [gaps](../research/gap-
 
 - **Load is the most pressing problem.** Over 90% of repositories in the COAR survey report aggressive bots.[^coar-survey] Blocking cuts the load but also excludes archives and institutional users.[^nieman-ia][^mulvany]
 - **Cooperation appears to work only where the cooperating party profits.** Agents sign their requests because signed traffic is admitted where unsigned traffic is blocked.[^cf-signed-agents] No comparable benefit was found for crawlers that read terms or fetch a licence token.[^rsl-home] One operator, Anthropic, says it recognises a "no AI training" line in robots.txt. Whether it follows that line is untested ([claims](../research/claims.md), U13 and U62).
-- **Who causes the load at Dutch repositories is not known.** The crawlers of large AI companies appear identifiable and mostly follow robots.txt.[^lwn-2026] Scrapers on residential proxies are reported as well.[^wmf-2026] Which of the two causes most load determines which direction is worth its cost.
+- **Which bots carry a large share of the load at Dutch repositories is not known.** The crawlers of large AI companies appear identifiable and mostly follow robots.txt.[^lwn-2026] Scrapers on residential proxies are reported as well.[^wmf-2026] Load from the two adds up, so both can carry a large share at the same repository. The share each carries determines which direction is worth its cost.
 - **The most to gain appears to lie in three directions.** Direction A (Measure Bots), direction B (Register Research Crawlers) and direction C (Strengthen Platforms) head the list, with direction E (Shape the Rules) alongside at low cost.
-- **Direction G rests on three premises that lack evidence:** declared bots cause much of the load, a bulk route moves bots off the site, and bots will request tokens. No crawler was found that calls a licence server.[^rsl-home] Several parts of the gateway carry over to other directions.
+- **Direction G rests on three premises that lack evidence:** declared bots carry much of the load, a bulk route moves bots off the site, and bots will request tokens. No crawler was found that calls a licence server.[^rsl-home] Several parts of the gateway carry over to other directions.
 - **Without a choice, the sector is already on three paths.** Repositories harden one by one, Elsevier sets the rules for the Pure portals, and content goes by agreement to chosen model builders. Each of them excludes some readers or bots. Which path is under way differs by type of content.
 
 ## What happens without a choice
 
 These paths are under way and needed no decision ([outcomes](outcomes.md)). The directions below are judged by what they change about these paths.
 
-- **Each repository hardens on its own.** Several Dutch repositories already deny most bots or run a challenge (a test the visitor's browser must pass before the page is served) ([the Netherlands](../research/landscape/netherlands.md)). Defences catch research crawlers and archives ([caught in the net](../research/problems.md#caught-in-the-net)). The search bots that are admitted decide who finds the content, and usage statistics do not count agents. This path changes service, and availability for bots with no other route.
+- **Each repository hardens on its own.** Several Dutch repositories already deny most bots or run a challenge (a test the visitor's browser must pass before the page is served) ([the Netherlands](../research/landscape/netherlands.md)). Defences catch research crawlers and archives ([caught in the net](../research/problems.md#caught-in-the-net)). The search bots that are admitted decide who finds the content, and usage statistics do not count agents ([losing sight](../research/problems.md#losing-sight)). This path changes service, and availability for bots with no other route.
 - **The vendor sets the rules.** Elsevier runs the servers in front of the Pure portals and sets their bot and TDM settings ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). This path changes service and rights. The libraries decide neither.
 - **Content goes by agreement.** The KB gives its royalty-free texts to GPT-NL ([stakeholders](../research/stakeholders.md#libraries-archives-and-museums)). UKB's copyright working group advised reserving rights in the terms of use and, for theses, taking them offline as one option.[^ukb-gptnl] This path changes rights, and the agreements set them. It also changes availability for everyone outside the agreements.
 
-The paths differ by type of content, and so do the directions that can act on them:
+The paths differ by type of content, and so do the directions that can act on them.
+
+Table 1. Paths under way and directions that apply, by type of content
+{: #table-1 }
 
 | Content | Who runs the servers in front of the site | Path under way | Directions that apply directly |
 |---|---|---|---|
@@ -31,7 +34,9 @@ The paths differ by type of content, and so do the directions that can act on th
 | Research data (DANS Data Stations, DataverseNL, 4TU.ResearchData) | DANS on SURF's infrastructure; TU Delft Library for 4TU | Each hardens on its own | A, B, C, D |
 | Heritage (Delpher, DBNL) | KB | Each hardens on its own; content by agreement | A, E, F |
 
-Most publications are CC BY, and an open licence already permits mining, so terms per use (directions E and G) have less effect there than on heritage that is still in copyright ([outcomes](outcomes.md#points-that-cut-across-the-outcomes)).
+Who runs the servers in front of each site is taken from [the Netherlands](../research/landscape/netherlands.md).
+
+Most publications are CC BY, and an open licence already permits mining, so [terms per use](report.md#terms-per-use) (directions E and G) have less effect there than on heritage that is still in copyright ([outcomes](outcomes.md#points-that-cut-across-the-outcomes)).
 
 ## How directions are judged
 
@@ -39,7 +44,7 @@ Each direction is rated on the five criteria that head the columns of the [compa
 
 1. **Harm:** how large the underlying problem is, and how well evidenced, for open-access repositories and research.
 2. **Incentive fit:** whether the party that must change its behaviour gains from doing so. The evidence in the [gap analysis](../research/gap-analysis.md#incentives) suggests this criterion predicts uptake best: tools that need nothing from bots are used, and tools that ask bots for something unrewarded are not.
-3. **Position:** whether SURF or the Dutch research and education sector is well placed to act.
+3. **Position:** whether a sector organisation such as SURF, or the Dutch research and education sector as a whole, is well placed to act.
 4. **Left open:** how much of the problem other parties leave open, that is, whether CDNs (content delivery networks, services such as Cloudflare that stand in front of websites), the law or sector bodies are unlikely to close the gap anyway.
 5. **Cost:** the effort and money to act, and how hard the step is to reverse. A rating of L means cheap.
 
@@ -51,9 +56,9 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 ### A. Measure Bots
 
-- **What.** Divide the traffic at a few Dutch repositories (DANS Data Stations, DataverseNL and 4TU.ResearchData) by bot class and request type. The questions are which bots cause load, on which paths, and whether they declare themselves. Ask the same repository teams what serving bots costs them, so that the Stay Open scenario and paying for the load can be priced.
+- **What.** Measure which bots visit a few Dutch repositories and what serving them costs. Divide the traffic at these repositories (DANS Data Stations, DataverseNL and 4TU.ResearchData) by bot class and request type. The questions are which bots cause load, on which paths, and whether they declare themselves. Ask the same repository teams what serving bots costs them, so that the Stay Open scenario and paying for the load can be priced.
 
-- **Scenario.** None of the [scenarios](report.md#the-scenarios). Direction A serves choosing between them, because who causes the load and what staying open costs decide where each scenario leads.
+- **Scenario.** None of the [scenarios](report.md#the-scenarios). Direction A serves choosing between them, because which bots carry a large share of the load and what staying open costs decide where each scenario leads.
 
 - **Gaps.** 2 directly; it decides the weight of 1, 3, 5 and 6.
 
@@ -65,7 +70,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 ### B. Register Research Crawlers
 
-- **What.** Let a researcher or institution register a crawler or pipeline as a machine client, under the research federation (SURF Research Access Management, SRAM, and eduGAIN, which links the research and education federations of many countries) and tied to the institution's ROR ID (its identifier in the Research Organization Registry), with a Web Bot Auth key (a key with which a bot signs each request). Repository teams and CDN rules can then let such clients through challenges and blocks.
+- **What.** Give research crawlers a registered identity that repositories can admit. A researcher or institution registers a crawler or pipeline as a machine client under the research federation (SURF Research Access Management, SRAM, and eduGAIN, the link between the research and education federations of many countries). The client is tied to the institution's ROR ID (its identifier in the Research Organization Registry) and has a Web Bot Auth key (a key with which a bot signs each request). Repository teams and CDN rules can then let such clients through challenges and blocks.
 
 - **Scenario.** [Machine Channel](report.md#the-scenarios). Direction B gives research crawlers and pipelines that sign their requests a separate way in. People continue to read without a login.
 
@@ -79,7 +84,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 ### C. Strengthen Platforms
 
-- **What.** Change the defaults of the platforms Dutch repositories run (Dataverse, DSpace, OJS, Djehuty, Pure): cache the long tail of pages, where bots cost most, cap faceted search, and offer bulk routes: machine endpoints, dumps and ResourceSync feeds. Make the changes in the platforms' own code, with the people who build them, so the repositories that run them benefit. This lets a repository stay open and carry the load itself. The costs found under direction A show whether funders need to pay for more capacity.
+- **What.** Change the defaults of the platforms Dutch repositories run (Dataverse, DSpace, OJS, Djehuty, Pure; [the Netherlands](../research/landscape/netherlands.md)), so that serving bots costs the repositories less. The changes are to cache the long tail of pages, where bots cost most, cap faceted search, and offer bulk routes: machine endpoints, dumps and ResourceSync feeds. Make the changes in the platforms' own code, with the people who build them, so the repositories that run them benefit. This lets a repository stay open and carry the load itself. The costs found under direction A show whether funders need to pay for more capacity.
 
 - **Scenario.** [Stay Open](report.md#the-scenarios), because the platforms carry the load themselves. The machine endpoints and dumps of direction C can also be the bulk routes of the Machine Channel scenario.
 
@@ -93,7 +98,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 ### D. Defend Together
 
-- **What.** A defence that a national operator such as SURF could run in front of Dutch repositories. It cuts scraper load and admits research reusers (combined with direction B).
+- **What.** A defence that a sector organisation could run in front of Dutch repositories. It cuts scraper load and admits research reusers (combined with direction B).
 
 - **Scenario.** [Access on Conditions and Machine Channel](report.md#the-scenarios). Both scenarios lead to the Shared Defence outcome ([where each scenario leads](report.md#where-each-scenario-leads)) where bots ignore terms or disguise themselves. Direction D is the shared monitoring and the shared servers in front of the repositories that this outcome asks for.
 
@@ -101,15 +106,15 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Evidence.** Blocking AI crawlers cut Read the Docs' download bandwidth by 75%.[^rtd] Eleven Dutch Pure portals are already behind Elsevier's Cloudflare account.[^nl-observation] The account admits only Cloudflare-verified bots.[^pure-ai-bots] Whether small repositories have the staff to tune defences has not been measured. Direction A can measure it.
 
-- **Risks.** SURF becomes a gatekeeper for the sector's open content. Cost is high and hard to reverse. Whether it is needed depends on direction A.
+- **Risks.** A sector organisation becomes a gatekeeper for the sector's open content. Cost is high and hard to reverse. Whether it is needed depends on direction A.
 
 - **Carries over from the PoC.** The edge kit and the nginx rules.
 
 ### E. Shape the Rules
 
-- **What.** Take part where the rules are set: the Commission's list of opt-out protocols, the IETF aipref group, AARC guidelines for machine identities, COUNTER agent metrics, and a sector statement on AI reuse of open content. Where this work leads to reservations, it changes the rights to use the content, and so what open access means.
+- **What.** Take part where the rules for bots and AI reuse are set. These are the Commission's list of opt-out protocols, the IETF aipref group, AARC guidelines for machine identities, COUNTER agent metrics, and a sector statement on AI reuse of open content. Where this work leads to reservations, it changes the rights to use the content, and so what open access means.
 
-- **Scenario.** [Access on Conditions](report.md#the-scenarios). Its terms per use have effect only where an incentive exists: something outside the repository, such as the law, that gives bots a reason to follow terms. The AARC work of direction E prepares direction B, and so the Machine Channel scenario. A sector statement on AI crawlers could also create an incentive. That would change which column of the report's table applies ([what decides the column](report.md#what-decides-the-column-and-how-to-find-out)).
+- **Scenario.** [Access on Conditions](report.md#the-scenarios). Its terms per use have effect only where an incentive exists: something outside the repository, such as the law, that gives bots a reason to follow terms. The AARC work of direction E prepares direction B, and so the Machine Channel scenario. A sector statement on AI crawlers could also create an incentive. That would change which column of [table 3.2 in the report](report.md#table-3-2) applies.
 
 - **Gaps.** 4 and 7; it also prepares direction B (AARC).
 
@@ -129,7 +134,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Evidence.** Five of nine named Wikimedia Enterprise partners are AI operators.[^register] Wikimedia ties the tier to protecting its servers.[^wmf-2026] Dutch institutions already negotiate as a consortium with publishers.[^elsevier-nl][^oaf-sn] No AI company was found among SCOSS funders.[^scoss] Money has begun to move through a collective: Yahoo is the first licensee of the RSL Collective (the non-profit that runs Really Simple Licensing, RSL, a vocabulary for AI licensing terms) at an undisclosed fee. The collective is being renamed the Internet Licensing Collective. No open-access host was found among the recipients.[^digiday-ilc]
 
-- **Risks.** Operators would pay only for service, since they can already crawl open content. Research organisations may mine under DSM Art. 3, and contracts cannot override that (Art. 7), so a deal may never charge for the right.[^dsm-directive] The direction needs evidence from direction A that AI operators cause the load.
+- **Risks.** Operators would pay only for service, since they can already crawl open content. Research organisations may mine under DSM Art. 3, and contracts cannot override that (Art. 7), so a deal may never charge for the right.[^dsm-directive] The direction needs evidence from direction A that AI operators' bots carry a large share of the load.
 
 - **Carries over from the PoC.** The ledger and the give-back records.
 
@@ -143,17 +148,20 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Premises and evidence.**
 
-    1. *Declared bots cause much of the load.* Unknown for Dutch repositories (no load figures were found by 2026-10-22). Elsewhere both readings have support ([gap 2](../research/gap-analysis.md#the-gaps)).
+    1. *Declared bots carry much of the load.* Unknown for Dutch repositories (no load figures were found by 2026-10-22). Elsewhere both readings have support ([gap 2](../research/gap-analysis.md#the-gaps)).
     2. *The gateway's bulk route moves bots off the site.* No measured switch from crawling to a dump was found (searched 2026-10-22; [gap 5](../research/gap-analysis.md#the-gaps)).
     3. *Bots will request licence tokens.* No crawler was found that calls a licence server ([gap analysis](../research/gap-analysis.md#the-short-version)). No AI company is named as supporting RSL.[^rsl-home] Yahoo licenses content through the RSL Collective,[^digiday-ilc] but that is a contract with a collective and gives no evidence about crawlers fetching tokens.
 
-- **Risks.** The direction depends on a step that no crawler was found taking by 2026-10-22: requesting a licence token ([RSL licence server](../research/solutions/technical/access-passes/rsl-licence-server.md)). The gateway's licence server and DPoP binding implement that step. Built further without evidence, the gateway may serve bots that cause little load.
+- **Risks.** The direction depends on a step that no crawler was found taking by 2026-10-22: requesting a licence token ([RSL licence server](../research/solutions/technical/access-passes/rsl-licence-server.md)). The gateway's licence server and DPoP binding implement that step. Built further without evidence, the gateway may serve bots that carry little of the load.
 
 - **Carries over.** Most of the gateway is reusable: check-in and keys (direction B), the edge kit (directions B and D), the bulk channel and collection index (direction C), the terms registry (direction E), the ledger (direction F). Peil, the tool direction A uses, is separate from the gateway.
 
 ## Comparison
 
-The cells are judgements; none has been measured. The ratings H, M and L are used as in the gap analysis. The column Incentive is incentive fit. The column Left open is how much of the problem other parties leave open. The second table has the other two columns. Openness says which of the [three kinds of openness](report.md#three-kinds-of-content-openness) a direction changes: the rights to use the content, its availability, or the service a repository's server gives. Needs A says whether the direction depends on direction A.
+Tables 2 and 3 compare the directions. The cells are judgements; none has been measured.
+
+Table 2. Ratings of the directions on the five criteria
+{: #table-2 }
 
 | Direction | Harm | Incentive | Position | Left open | Cost |
 |-----------|:----:|:---------:|:--------:|:---------:|:----:|
@@ -165,6 +173,11 @@ The cells are judgements; none has been measured. The ratings H, M and L are use
 | F. Negotiate with AI Operators | M | L–M* | M | H | M |
 | G. Issue Licences | Unknown | L* | M | H | M* |
 
+The ratings H, M and L are used as in the gap analysis. The column Incentive is incentive fit. The column Left open is how much of the problem other parties leave open.
+
+Table 3. What each direction changes, and whether it depends on direction A
+{: #table-3 }
+
 | Direction | Openness | Needs A |
 |-----------|----------|:-------:|
 | A. Measure Bots | None | (is A) |
@@ -175,7 +188,9 @@ The cells are judgements; none has been measured. The ratings H, M and L are use
 | F. Negotiate with AI Operators | Service | Yes |
 | G. Issue Licences | Service and rights | Yes |
 
-Notes on the starred cells:
+Openness says which of the [three kinds of openness](report.md#three-kinds-of-content-openness) a direction changes: the rights to use the content, its availability or the service a repository's server gives. Needs A says whether the direction depends on direction A.
+
+Notes on the starred cells in tables 2 and 3:
 
 - **A:** harm is H, but indirectly. Incentive is H because repository teams want figures.
 - **B:** incentive is H because both sides profit. Position is H because SURF runs SRAM.
@@ -191,7 +206,7 @@ Notes on the starred cells:
 2. **Directions B and E in parallel.** Neither depends on the outcome of direction A to be useful, and both are cheap to start.
 3. **Direction C next,** working with the platform communities.
 4. **Direction D only if direction A shows small repositories cannot cope alone.**
-5. **Direction F after direction A,** and only if AI operators prove to cause much of the load.
+5. **Direction F after direction A,** and only if AI operators' bots prove to carry much of the load.
 6. **The gateway stays a testbed for direction G.** No further licence-server features until a bot is seen to use one.
 
 This order is a proposal; the working group decides.
@@ -200,10 +215,13 @@ This order is a proposal; the working group decides.
 
 Each row is a finding that would change the order above. Four of them can be measured at Dutch repositories. The other two depend on the European Commission and the Court of Justice of the EU (CJEU), so the working group can only watch for them.
 
+Table 4. Findings that would change the order
+{: #table-4 }
+
 | Condition | How to find out | Rises | Falls |
 |---|---|---|---|
-| Declared AI crawlers cause most load | Measure: Peil on the pilot repositories' logs (direction A) | The gateway's bulk route; direction F | |
-| Disguised or residential-proxy traffic dominates | Measure: Peil on the pilot repositories' logs, then tests of how clients behave (direction A) | Directions B, C and D | Direction G |
+| Declared AI crawlers carry a large share of the load | Measure: Peil on the pilot repositories' logs (direction A) | The gateway's bulk route; direction F | |
+| Disguised or residential-proxy traffic carries a large share of the load | Measure: Peil on the pilot repositories' logs, then tests of how clients behave (direction A) | Directions B, C and D | Direction G |
 | Research crawlers are rare at Dutch repositories | Measure: Peil on the pilot repositories' logs (direction A) | | Direction B |
 | Serving bots costs repositories little | Measure: the pilot repositories' hosting bills (direction A) | Direction C, which is then enough for the Stay Open scenario | Direction D |
 | The Commission recognises a protocol with terms per use | Watch: the Commission's list of opt-out protocols | Direction E, which moves from advocacy to implementation | |

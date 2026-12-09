@@ -3,7 +3,7 @@ from pathlib import Path
 
 from docs_tree import BODY, FRONT, README, SOLUTION, tree
 
-from dabgw.docs.solutions import check, glossary, load, problem_groups
+from dabgw.docs.solutions import ORGS, check, glossary, load, problem_groups
 
 REAL_DOCS = Path(__file__).parents[2] / "docs"
 
@@ -513,14 +513,114 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Openness",
         "Direction",
         "Outcomes",
+        "Scenarios",
+        "Directions",
+        ORGS,
     ]
-    assert g["Problems"]["load"] == ("Load", "The service slows down. It falls over, see cost.")
-    assert g["Adoption"]["used-by-hosts"] == ("Used by hosts", "Sites run it.")
-    assert g["Adoption"]["none"] == ("None", "No row reached.")
-    assert g["Control"]["needs-bots"] == ("Needs bots", "Bots too.")
-    assert g["Effect"]["untested"] == ("Untested", "Nothing in writing.")
-    assert g["Effect"]["no-effect"] == ("No effect", "A source found little or none.")
-    assert g["Acts on"]["naive"] == ("Naive", "Bots that break the rules openly.")
+    assert g["Problems"]["load"] == (
+        "Load",
+        "The service slows down. It falls over, see cost.",
+        "research/problems.md#load",
+    )
+    assert g["Adoption"]["used-by-hosts"] == (
+        "Used by hosts",
+        "Sites run it.",
+        "research/README.md#the-adoption-ladder",
+    )
+    assert g["Adoption"]["none"] == ("None", "No row reached.", "research/README.md#adoption")
+    assert g["Control"]["needs-bots"] == ("Needs bots", "Bots too.", "research/README.md#control")
+    assert g["Effect"]["untested"] == (
+        "Untested",
+        "Nothing in writing.",
+        "research/README.md#effect",
+    )
+    assert g["Acts on"]["naive"] == (
+        "Naive",
+        "Bots that break the rules openly.",
+        "research/README.md#acts-on",
+    )
+
+
+def test_glossary_outcome_links_to_its_heading_in_outcomes_doc(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path)
+
+    # Act
+    g = glossary(tmp_path)
+
+    # Assert
+    assert g["Outcomes"]["shared-defence"][2] == "report/outcomes.md#shared-defence"
+
+
+def test_glossary_report_scenarios_returns_first_two_sentences_and_link(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path)
+
+    # Act
+    g = glossary(tmp_path)
+
+    # Assert
+    assert g["Scenarios"] == {
+        "no-decision": (
+            "No Decision",
+            "Repositories continue as now. Some run defences.",
+            "report/report.md#the-scenarios",
+        ),
+        "stay-open": (
+            "Stay Open",
+            "The group's scenario A. Repositories stay open.",
+            "report/report.md#the-scenarios",
+        ),
+    }
+
+
+def test_glossary_directions_returns_letter_name_first_sentence_and_link(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path)
+
+    # Act
+    g = glossary(tmp_path)
+
+    # Assert
+    assert g["Directions"] == {
+        "a": (
+            "direction A",
+            "Measure first. Count the bots at a few repositories.",
+            "report/directions.md#a-measure-first",
+        ),
+        "b": (
+            "direction B",
+            "A way in for research crawlers.",
+            "report/directions.md#b-a-way-in-for-research-crawlers",
+        ),
+    }
+
+
+def test_glossary_organisations_link_to_glossary_page(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path)
+
+    # Act
+    g = glossary(tmp_path)
+
+    # Assert
+    assert g[ORGS]["ukb"] == (
+        "UKB",
+        "The Dutch university libraries and the KB.",
+        "glossary.md#organisations-services-and-abbreviations",
+    )
+
+
+def test_glossary_real_docs_holds_five_scenarios_and_seven_directions() -> None:
+    # Arrange
+    root = REAL_DOCS
+
+    # Act
+    g = glossary(root)
+
+    # Assert
+    assert len(g["Scenarios"]) == 5
+    assert list(g["Directions"]) == list("abcdefg")
 
 
 def test_check_value_without_glossary_entry_reports_it(tmp_path: Path) -> None:
@@ -594,7 +694,11 @@ def test_glossary_group_heading_with_text_returns_it_as_group_term(tmp_path: Pat
 
     # Assert
     assert g["Problem groups"] == {
-        "shared-problems": ("Shared problems", "More than one party has them.")
+        "shared-problems": (
+            "Shared problems",
+            "More than one party has them.",
+            "research/problems.md#shared-problems",
+        )
     }
     assert list(g["Problems"]) == ["load", "cost"]
 

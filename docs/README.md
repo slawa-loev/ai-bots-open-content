@@ -11,6 +11,8 @@ This folder has four parts, in the order the working group needs them.
 | [peil/](peil/README.md) | Peil, a tool that repository teams run on their own access logs to see which bots visit and how they behave | Built in part |
 | [gateway/](gateway/README.md) | The DAB gateway: design, proof of concept and what it showed | Built, on hold |
 
+Terms show their definition as a tooltip. The [glossary](glossary.md) says where each group of terms is defined and defines the organisations, services and abbreviations the docs use.
+
 ## Who this is for
 
 The working group examines the challenges bots pose to open content and open science practices in the Netherlands. A large part of the trouble reported is bots scraping the web pages people read rather than bulk downloads of files ([problems](research/problems.md)).
@@ -27,7 +29,7 @@ What repositories do today, from open item pages and OAI-PMH to robots.txt and a
 
 ## Reading paths
 
-Working group member: the [report](report/report.md), then the [directions](report/directions.md) and the [gap analysis](research/gap-analysis.md) behind them. For one solution, start at the [research README](research/README.md).
+Working group member: the [executive summary](report/summary.md), the [report](report/report.md), then the [directions](report/directions.md) and the [gap analysis](research/gap-analysis.md) behind them. For one solution, start at the [research README](research/README.md).
 
 Repository team that wants to know which bots visit: the [Peil README](peil/README.md), then the [guide for hosts](https://github.com/slawa-loev/ai-bots-open-content/blob/main/edge/peil/README.md).
 

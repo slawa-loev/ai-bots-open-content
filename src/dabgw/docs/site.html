@@ -72,7 +72,8 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;border-top:1px solid 
 #glossary h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
 .badge{display:block;white-space:nowrap;font-weight:400;font-size:.75rem;color:var(--muted);margin-top:2px}
 .ev{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:1.5}
-.ev[data-sol]{margin-left:6px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.ev.tt{border:0;border-radius:2px;padding:0 2px;line-height:inherit}
+.ev.tt::after{color:var(--muted);font-size:.85em}
 thead th{vertical-align:bottom}
 @media (max-width:600px){#glossary dl{grid-template-columns:1fr;gap:0}#glossary dd{margin-bottom:8px}}
 .pv{display:none}
@@ -247,8 +248,13 @@ const effectTag = e => h("span", {class: "eff", style: effectStyle(e)}, term(e.r
 const stepCell = s => stepBadge(s.step, s.not_applicable);
 const date = s => s.last_checked ? h("span", {class: "n" + (s.stale ? " stale" : ""), title: s.stale ? "Checked more than 6 months before the build date" : ""}, s.last_checked, s.stale ? " (stale)" : "") : "";
 const link = s => h("a", {href: s.href}, s.title);
-// A badge after a solution's name that opens its one-sentence summary (see openAbout).
-const about = s => h("span", {class: "ev", "data-sol": s.path, role: "button", tabindex: "0", "aria-expanded": "false", "aria-controls": "why"}, "what it is");
+// A toggletip: the name itself opens a panel with its short definition and a "Read more" link (see openAbout).
+const tt = (text, attrs) => h("span", {class: "ev tt", role: "button", tabindex: "0", "aria-expanded": "false", "aria-controls": "why", ...attrs}, text);
+const defined = (text, group, key) => G[group] && G[group][key] ? tt(text, {"data-g": group, "data-k": key}) : text;
+// The glossary key of a name, for data that gives the name only.
+const keyOf = (group, name) => Object.keys(G[group] || {}).find(k => G[group][k][0] === name);
+// A solution's name opens its one-sentence summary; one without a summary (the tool) stays a link.
+const named = s => s.summary ? tt(s.title, {"data-sol": s.path}) : link(s);
 const problem = id => term(names[id] || id, "Problems", id);
 
 // One colour per step (--st0 .. --st4 in the tokens): one hue, OKLCH lightness steps of 0.12 to 0.2, darker for a
@@ -307,7 +313,7 @@ document.addEventListener("focusout", hideTip);
 document.addEventListener("keydown", e => e.key === "Escape" && hideTip());
 document.addEventListener("click", e => { const t = termOf(e); t ? showTip(t) : hideTip(); });
 // Pressing a "documented" badge opens a panel with the definition, the reason, the date and a link;
-// pressing a solution's "what it is" badge opens its summary and a link to its file.
+// pressing a toggletip name opens its short definition or summary and a link to the full one.
 // Pressing it again, Escape or a click outside closes it. The panel can hold a link, a tooltip cannot.
 const why = document.getElementById("why");
 // Tag key -> badge text and glossary key.
@@ -316,7 +322,8 @@ let whyFor = null;
 const closeWhy = () => { if (!whyFor) return; why.hidePopover(); whyFor.setAttribute("aria-expanded", "false"); whyFor = null; };
 const byPath = Object.fromEntries(D.solutions.map(s => [s.path, s]));
 function openWhy(ev) {
-  if (ev.dataset.sol) return openAbout(ev, byPath[ev.dataset.sol]);
+  if (ev.dataset.sol) { const s = byPath[ev.dataset.sol]; return openAbout(ev, s.title, s.summary, s.href); }
+  if (ev.dataset.g) return openAbout(ev, ...G[ev.dataset.g][ev.dataset.k]);
   why.setAttribute("aria-label", "Where it is documented");
   const [key, , reason, checked, stale] = D.evidence[ev.dataset.id], [name, text] = G.Documented[EVIDENCE[key][1]];
   why.replaceChildren(h("p", {}, h("b", {}, name + ". "), text), h("p", {}, reason),
@@ -325,9 +332,9 @@ function openWhy(ev) {
   hideTip(); why.showPopover(); place(why, ev);
   whyFor = ev; ev.setAttribute("aria-expanded", "true");
 }
-function openAbout(ev, s) {
-  why.setAttribute("aria-label", "What it is");
-  why.replaceChildren(h("p", {}, h("b", {}, s.title + ". "), s.summary), h("a", {href: s.href}, "Read more"));
+function openAbout(ev, name, text, href) {
+  why.setAttribute("aria-label", name);
+  why.replaceChildren(h("p", {}, h("b", {}, name + ". "), text), h("a", {href}, "Read more"));
   hideTip(); why.showPopover(); place(why, ev);
   whyFor = ev; ev.setAttribute("aria-expanded", "true");
 }
@@ -380,7 +387,7 @@ function hostLens() {
       stepBar(counts, "potential solutions", "Potential solutions in view", i => { const step = STEPS[i], on = filter.step === step;
         return {pressed: on, hint: on ? "Press to show all." : "Press to show only these.", press: () => { filter.step = on ? null : step; render(); }}; }), stepLegend(counts)),
     h("div", {class: "scroll"}, h("table", {class: "sol"}, h("thead", {}, h("tr", {}, th("Potential solution", "potential-solution"), th("Family", "family"), th("Problems", "problems"), th("Control", "Control"), th("Effort", "Effort"), th("Side effects", "side-effects"), th("Effect", "Effect"), th("Acts on", "acts-on"), th("Modifies", "modifies"), th("Outcome", "outcomes"), th("Last checked", "last-checked"))),
-      h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, link(s), about(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
+      h("tbody", {}, rows.map(s => h("tr", {}, h("td", {}, named(s), h("span", {class: "badge"}, stepCell(s))), cell("Family", s.family), cell("Problems", s.problems.flatMap((p, i) => [i ? ", " : "", problem(p)])),
         cell("Control", term(label(s.control), "Control", s.control)), cell("Effort", term(label(s.effort), "Effort", s.effort)), cell("Side effects", term(s.side_effects, "Side effects", s.side_effects)),
         cell("Effect", term(label(s.effect), "Effect", s.effect)), cell("Acts on", s.acts_on.length ? s.acts_on.flatMap((a, i) => [i ? ", " : "", term(label(a), "Acts on", a)]) : h("span", {class: "tag"}, "none")),
         cell("Modifies", kinds(s.openness).length ? Object.entries(s.openness).flatMap(([o, d], i) => [i ? ", " : "", h("span", {class: "dir"}, term(ARROW[d], "Direction", d), " ", term(label(o), "Openness", o))]) : h("span", {class: "tag"}, "none")),
@@ -419,7 +426,7 @@ function groupLens() {
   const aimed = (s, p) => s.problems[0] === p;
   const familyEffect = (m, p) => TAGGED.find(e => m.hits.some(s => aimed(s, p) && s.effect === e));
   const tag = e => e ? effectTag(e) : null;
-  const hitList = (hits, p) => hits.map(s => h("div", {class: "hit"}, h("span", {}, link(s), about(s)), h("span", {class: "hb"}, stepCell(s), aimed(s, p) && TAGGED.includes(s.effect) ? effectTag(s.effect) : null)));
+  const hitList = (hits, p) => hits.map(s => h("div", {class: "hit"}, h("span", {}, named(s)), h("span", {class: "hb"}, stepCell(s), aimed(s, p) && TAGGED.includes(s.effect) ? effectTag(s.effect) : null)));
   const closed = (m, p, small) => h("span", {class: "cl"}, stepBadge(m.top.step, m.top.not_applicable, small), tag(familyEffect(m, p)));
   const familyCell = (f, p, open = openFams.has(f.name)) => {
     const m = familyHits(f, p);
@@ -456,8 +463,7 @@ function groupLens() {
     return h("details", {class: "key", ...(open && {open: ""}), ontoggle: e => { try { localStorage.setItem("matrix-key", e.target.open ? "open" : "closed"); } catch {} }},
       h("summary", {}, "How to read this"),
       h("div", {class: "key-body"}, h("div", {class: "key-table"}, table),
-        h("ol", {class: "key-notes"}, used.map((k, i) => h("li", {}, h("span", {class: "mk"}, String(i + 1)), h("span", {}, KEY_NOTES[k]())))),
-        h("p", {}, "Control, effort and adoption are the author's ", term("judgement", "Fields", "judgement"), " from the sources, not measured.")));
+        h("ol", {class: "key-notes"}, used.map((k, i) => h("li", {}, h("span", {class: "mk"}, String(i + 1)), h("span", {}, KEY_NOTES[k]()))))));
   }
   // Phones show blocks and wider screens the matrix; scroll to whichever row is on screen.
   const goTo = id => [...document.querySelectorAll('[data-problem="' + CSS.escape(id) + '"]')].find(e => e.offsetParent)?.scrollIntoView({block: "center"});
@@ -515,7 +521,7 @@ function groupLens() {
       h("h3", {style: "margin-top:14px"}, "Potential solutions by what they modify"),
       h("p", {}, "Each bar is out of all " + total + " potential solutions, with a segment for each direction. A potential solution can modify more than one ", term("kind of openness", "Fields", "modifies"), ", so the bars add up to more."),
       modifyBars(),
-      h("p", {}, "Control, adoption, who they act on and what they modify are the author's ", term("judgement", "Fields", "judgement"), "."));
+      h("p", {}, "Control, effort, adoption, who they act on and what they modify are the author's ", term("judgement", "Fields", "judgement"), " from the sources. None has been measured."));
   };
   const noSolution = id => best(id) < 0 ? h("span", {class: "badge"}, h("span", {class: "gap"}, "no potential solution")) : null;
   // Phones: one block per problem, listing only the families that address it (the matrix is hidden below 600 px).
@@ -528,7 +534,7 @@ function groupLens() {
         open ? hitList(m.hits, p.id) : closed(m, p.id, false)); }))));
   return [
     D.replay && h("section", {class: "start"}, h("h2", {style: "margin-top:0"}, "See it work"),
-      h("p", {}, h("a", {href: D.replay}, "Replay of the gateway viewer"), ": two bots fetch the same collection, one checked in at the DAB gateway and one as AI crawlers behave today. A recording from the proof of concept, nothing live.")),
+      h("p", {}, h("a", {href: D.replay}, "Replay of the gateway viewer"), ": two bots fetch the same collection, one checked in at the DAB gateway and one that fetches pages as AI crawlers do today. A recording from the proof of concept, nothing live.")),
     h("h2", {}, "In numbers"),
     overview(),
     h("h2", {}, "Problems by potential solutions"),
@@ -559,12 +565,12 @@ function followUpLens() {
   const LOADS = {polite: "Polite bots", disguised: "Disguised scrapers"}, INCENTIVES = {yes: "Yes", no: "No"};
   const list = (items, empty) => items.length ? items.flatMap((x, i) => [i ? ", " : "", x]) : [h("span", {class: "tag"}, empty)];
   const table = (heads, rows, cls = "") => h("div", {class: "scroll"}, h("table", {class: "sol fu " + cls}, h("thead", {}, h("tr", {}, heads.map(t => th(t)))), h("tbody", {}, rows)));
-  const ask = (title, key, values) => h("div", {class: "chips", role: "group", "aria-label": title}, h("b", {}, title), Object.keys(values).map(v => chip(key, v, {text: values[v]})));
-  const outcome = o => term(G.Outcomes[o] ? G.Outcomes[o][0] : o, "Outcomes", o);
+  const ask = (title, key, values, group) => h("div", {class: "chips", role: "group", "aria-label": title}, h("b", {}, title), Object.keys(values).map(v => chip(key, v, {text: values[v], group, key: v})));
+  const outcome = o => defined(G.Outcomes[o] ? G.Outcomes[o][0] : o, "Outcomes", o);
   const dirs = Object.fromEntries(F.practices.map(d => [d.direction, d]));
   // ▲ where a supposed condition raises the direction, ▼ where one lowers it.
   const marks = l => [...suppose].flatMap(i => [F.ranking[i].rises.includes(l) ? "▲" : null, F.ranking[i].falls.includes(l) ? "▼" : null]).filter(Boolean);
-  const direction = l => h("span", {class: "dir"}, h("a", {href: dirs[l].href}, l + ". " + dirs[l].name),
+  const direction = l => h("span", {class: "dir"}, defined(l + ". " + dirs[l].name, "Directions", l.toLowerCase()),
     marks(l).length ? h("b", {class: "mv", title: marks(l).includes("▲") ? "Rises under a condition marked as true" : "Falls under a condition marked as true"}, " " + marks(l).join("")) : null);
   const shown = F.grid.columns.map((c, i) => [c, i]).filter(([c]) => (!filter.load || c.load === filter.load) && (!filter.incentive || c.incentive === filter.incentive));
   const colName = c => LOADS[c.load] + ", " + (c.incentive === "yes" ? "incentive" : "no incentive");
@@ -572,35 +578,36 @@ function followUpLens() {
   const most = Math.max(1, ...byOutcome.map(([, sols]) => sols.length));
   return [
     ...tool.map(t => h("section", {class: "start"}, h("h2", {style: "margin-top:0"}, "Start with the measurement"),
-      h("p", {}, "A pilot that runs ", link(t), ", a tool that repository teams run on their own access logs, at a few repositories, to find out which bots cause the load (",
+      h("p", {}, "A pilot that runs ", named(t), " at a few repositories, to measure which bots carry a large share of the load (",
         h("a", {href: L.measure}, "how to test them"), "). The gateway's next step is the same kind of measurement at one real repository (", h("a", {href: L.next_step}, "direction tracker"), ")."))),
-    h("h2", {}, "Find out: which bots cause the load and whether an incentive works"),
-    h("p", {class: "lead"}, "Where a scenario of the working group ends up depends on two questions: which bots cause most of the load, and whether an incentive makes bots follow a repository's terms. An incentive is something outside the repository that rewards bots for following its terms or makes ignoring them costly, such as a default at a CDN, a law with a penalty or a deal with money in it. Choose an answer to see the outcome each scenario leads to. With both answers chosen, the table shows the report's reasoning (",
-      h("a", {href: L.grid}, "where each scenario leads"), ")."),
-    ask("Which bots cause most of the load?", "load", LOADS),
+    h("h2", {}, "Find out: which bots carry a large share of the load and whether an incentive works"),
+    h("p", {class: "lead"}, "Where a scenario ends up depends on two questions. An incentive is something outside the repository that rewards bots for following its terms or makes ignoring them costly. Choose an answer to each to see the outcome of each scenario (",
+      h("a", {href: L.grid}, "where each scenario leads"), "). Where polite bots and disguised scrapers both carry a large share, the answer for disguised scrapers applies."),
+    ask("Which bots carry a large share of the load?", "load", LOADS, "Acts on"),
     ask("Does an incentive make bots follow terms?", "incentive", INCENTIVES),
-    table(["Scenario", ...shown.map(([c]) => colName(c))], F.grid.rows.map(r => h("tr", {}, h("td", {}, r.scenario),
+    table(["Scenario", ...shown.map(([c]) => colName(c))], F.grid.rows.map(r => h("tr", {}, h("td", {}, defined(r.scenario, "Scenarios", keyOf("Scenarios", r.scenario))),
       shown.map(([c, i]) => cell(colName(c), [h("span", {class: "dir"}, list(r.cells[i].outcomes.map(outcome), "")),
         shown.length === 1 ? h("div", {class: "tag"}, r.cells[i].text) : null]))))),
+    h("h2", {}, "Find out: what the scenarios rely on"),
+    h("p", {class: "lead"}, "The report's assumptions and the state of the evidence for each (", h("a", {href: L.assumptions}, "table 4.1"), ")."),
+    table(["Assumption", "State"], F.assumptions.map(a => h("tr", {}, h("td", {}, h("b", {}, a.id), " ", a.assumption), cell("State", a.state)))),
     h("h2", {}, "Find out: evidence behind each outcome"),
-    h("p", {class: "lead"}, "Each potential solution lists the outcomes that need it, and its ", term("effect", "Fields", "effect"),
-      " says what the evidence shows. Where an outcome rests on untested potential solutions, finding evidence for them is a project. Where no potential solution serves an outcome, the project is to find out what would."),
+    h("p", {class: "lead"}, "Each outcome with the potential solutions it needs, by ", term("effect", "Fields", "effect"),
+      ". Testing an untested potential solution is a possible project, and so is finding one for an outcome that has none."),
     h("div", {class: "chart"}, h("div", {class: "sl"}, EFFECTS.map(e => h("span", {}, h("i", {class: "sw", style: effectStyle(e)}), term(EFFECT_TEXT[e], "Effect", e))))),
     table(["Outcome", "Potential solutions by effect", "Untested"], byOutcome.map(([n, sols]) => h("tr", {},
-      h("td", {}, h("a", {href: D.outcomes + "#" + n}, G.Outcomes[n][0])),
+      h("td", {}, outcome(n)),
       cell("By effect", sols.length ? h("div", {style: "width:" + 100 * sols.length / most + "%"}, effectBar(sols)) : h("span", {class: "gap"}, "no potential solution")),
-      cell("Untested", list(sols.filter(s => s.effect === "untested").map(link), sols.length ? "none" : "–"))))),
-    ...F.claims.map(c => h("p", {}, "Claim ", h("a", {href: L.claims}, c.id), " is ", c.status.toLowerCase(), ": ", c.claim, ". ", c.check, ".")),
+      cell("Untested", list(sols.filter(s => s.effect === "untested").map(named), sols.length ? "none" : "–"))))),
     h("h2", {}, "Find out: what would change the order"),
     h("p", {class: "lead"}, "Each row is a finding that would move directions up or down the order below (", h("a", {href: L.ranking}, "what would change the ranking"),
-      "). Rows that start with Measure can be measured at Dutch repositories; rows that start with Watch depend on the European Commission or the Court of Justice of the EU. Mark a row as true to see which steps it moves."),
+      "). Mark a row as true to see which steps it moves."),
     table(["Condition", "How to find out", "Rises", "Falls"], F.ranking.map((r, i) => h("tr", {},
       h("td", {}, h("label", {}, h("input", {type: "checkbox", "aria-label": "Suppose: " + r.condition, ...(suppose.has(i) && {checked: ""}),
         onchange: () => { suppose.has(i) ? suppose.delete(i) : suppose.add(i); render(); }}), " ", r.condition)), cell("How to find out", r.find_out), cell("Rises", r.rises_text || "–"), cell("Falls", r.falls_text || "–")))),
     h("h2", {}, "Act: a possible order"),
-    h("p", {class: "lead"}, "A direction is something SURF could do to carry out one of the working group's decisions. The report proposes this order, and the working group decides (",
-      h("a", {href: L.order}, "a possible order"), "). Under each step, the ", h("a", {href: L.practices}, "practices table"),
-      " gives the practices that need work and who does it: the repository team, the people who build the platform, the vendor (Elsevier for the Pure Portals), or SURF or the sector as a whole."),
+    h("p", {class: "lead"}, "The report proposes this order, and the working group decides (", h("a", {href: L.order}, "a possible order"), "). For each step, the ",
+      h("a", {href: L.practices}, "practices table"), " lists the practices that need work and who does it. For the Pure Portals, the vendor is Elsevier."),
     table(["What to do", "Directions", ...Object.values(OWNERS)], F.order.map((s, n) => h("tr", {class: s.directions.some(l => marks(l).length) ? "moved" : null},
       h("td", {}, (n + 1) + ". " + s.text), cell("Directions", list(s.directions.map(direction), "")),
       Object.keys(OWNERS).map(o => cell(OWNERS[o], list([...new Set(s.directions.flatMap(l => dirs[l].needs_work[o]))], "none")))))),
@@ -616,10 +623,10 @@ function render() {
   document.querySelectorAll(".seg a").forEach(a => a.hash === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.getElementById("view").replaceChildren(...VIEWS[view]().filter(Boolean));
 }
-document.getElementById("legend").append("Hover or tap a dotted word for its meaning, or see the ",
+document.getElementById("legend").append("Try ", term("effect", "Fields", "effect"), " or ", defined("Fortress", "Outcomes", "fortress"), ". All terms are in the ",
   h("a", {href: "#glossary", onclick: e => { e.preventDefault(); document.getElementById("glossary").scrollIntoView(); }}, "glossary"), " at the bottom.");
 document.getElementById("glossary").append(h("h2", {}, "Glossary"), ...[...ORDER, ...Object.keys(G).filter(g => !ORDER.includes(g))].filter(g => G[g]).flatMap(g =>
-  [h("h3", {}, g), h("dl", {}, Object.values(G[g]).flatMap(([name, text]) => [h("dt", {}, name), h("dd", {}, text)]))]));
+  [h("h3", {}, g), h("dl", {}, Object.values(G[g]).flatMap(([name, text, href]) => [h("dt", {}, h("a", {href}, name)), h("dd", {}, text)]))]));
 document.getElementById("foot").textContent = "Built " + D.built + ". Generated from docs/; edit the docs, not this page.";
 // Theme: follows the viewer's setting until the button is used; then light or dark, remembered per browser.
 const root = document.documentElement;

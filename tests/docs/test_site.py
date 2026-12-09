@@ -8,8 +8,8 @@ from typing import Any
 
 from docs_tree import SOLUTION, tree
 
-from dabgw.docs.site import abbreviations, build
-from dabgw.docs.solutions import load
+from dabgw.docs.site import abbreviations, build, link_first, term_links
+from dabgw.docs.solutions import ORGS, load
 
 BASE = "https://example.org/blob/main/"
 REAL_DOCS = Path(__file__).parents[2] / "docs"
@@ -146,6 +146,72 @@ def test_abbreviations_docs_tree_lists_each_glossary_term_on_one_line(tmp_path: 
     assert "*[Judgement]: Drafted by the author." in lines
 
 
+def test_abbreviations_docs_tree_adds_solutions_and_capitalised_names(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = abbreviations(tmp_path / "docs", tmp_path / "abbr.md")
+
+    # Assert
+    lines = out.read_text().splitlines()
+    assert "*[Rate limits]: Limits requests per client." in lines
+    assert "*[direction A]: Measure first. Count the bots at a few repositories." in lines
+    assert "*[Direction A]: Measure first. Count the bots at a few repositories." in lines
+
+
+def test_term_links_docs_tree_links_names_and_leaves_field_values_out(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    links = term_links(tmp_path / "docs")
+
+    # Assert
+    assert links["Shared Defence"] == "report/outcomes.md#shared-defence"
+    assert links["Direction A"] == "report/directions.md#a-measure-first"
+    assert links["Rate limits"] == SOLUTION
+    assert "Low" not in links
+
+
+ABBR = '<abbr title="t">Fortress</abbr>'
+LINKS = {"Fortress": "report/outcomes.md#fortress"}
+
+
+def test_link_first_second_mention_links_only_the_first_outside_headings() -> None:
+    # Arrange
+    html = f"<h2>{ABBR}</h2><p>{ABBR} and {ABBR}</p>"
+
+    # Act
+    out = link_first(html, "research/problems.md", LINKS)
+
+    # Assert
+    linked = f'<a href="../report/outcomes.html#fortress">{ABBR}</a>'
+    assert out == f"<h2>{ABBR}</h2><p>{linked} and {ABBR}</p>"
+
+
+def test_link_first_mention_inside_a_link_counts_as_linked() -> None:
+    # Arrange
+    html = f'<p><a href="x.html">{ABBR}</a> and {ABBR}</p>'
+
+    # Act
+    out = link_first(html, "report/report.md", LINKS)
+
+    # Assert
+    assert out == html
+
+
+def test_link_first_on_the_defining_page_adds_no_link() -> None:
+    # Arrange
+    html = f"<p>{ABBR}</p>"
+
+    # Act
+    out = link_first(html, "report/outcomes.md", LINKS)
+
+    # Assert
+    assert out == html
+
+
 def test_build_docs_tree_embeds_glossary_from_docs(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
@@ -155,8 +221,24 @@ def test_build_docs_tree_embeds_glossary_from_docs(tmp_path: Path) -> None:
 
     # Assert
     gloss = embedded(out.read_text())["glossary"]
-    assert gloss["Problems"]["load"] == ["Load", "The service slows down. It falls over, see cost."]
-    assert gloss["Fields"]["judgement"] == ["Judgement", "Drafted by the author."]
+    assert gloss["Problems"]["load"] == [
+        "Load",
+        "The service slows down. It falls over, see cost.",
+        f"{BASE}docs/research/problems.md#load",
+    ]
+
+
+def test_build_no_base_url_glossary_links_to_page_and_anchor(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    out = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), None)
+
+    # Assert
+    gloss = embedded(out.read_text())["glossary"]
+    assert gloss["Outcomes"]["shared-defence"][2] == "report/outcomes.html#shared-defence"
+    assert gloss[ORGS]["ukb"][2] == "glossary.html#organisations-services-and-abbreviations"
 
 
 def test_build_recent_check_date_is_not_flagged_stale(tmp_path: Path) -> None:
@@ -738,6 +820,39 @@ def test_nav_hook_labels_first_link_problems_and_solutions() -> None:
     assert (nav.items[0].title, nav.items[0].url) == ("Problems and Solutions", "overview.html")
 
 
+def test_nav_hook_report_section_gets_label_and_short_page_titles_in_reading_order() -> None:
+    # Arrange
+    spec = importlib.util.spec_from_file_location(
+        "site_hook", Path(__file__).parents[2] / "hooks" / "site.py"
+    )
+    assert spec and spec.loader
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    pages = [
+        SimpleNamespace(is_section=False, file=SimpleNamespace(src_uri=f"report/{name}.md"))
+        for name in ("directions", "outcomes", "practices", "report")
+    ]
+    research = SimpleNamespace(is_section=True, title="Research", children=[])
+    report = SimpleNamespace(is_section=True, title="Report", children=pages)
+    nav = SimpleNamespace(items=[research, report])
+
+    # Act
+    hook.on_nav(nav, None, None)
+
+    # Assert
+    assert [item.title for item in nav.items] == [
+        "Problems and Solutions",
+        "Report: AI, Bots and Open Access",
+        "Research",
+    ]
+    assert [page.title for page in report.children] == [
+        "Main report",
+        "Directions",
+        "Practices",
+        "Outcomes",
+    ]
+
+
 def test_build_page_phone_block_family_name_is_a_button_that_toggles_the_family(
     tmp_path: Path,
 ) -> None:
@@ -821,9 +936,8 @@ def test_build_no_base_url_embeds_follow_up_projects_linked_to_html_pages(tmp_pa
 
     # Assert
     follow_up = embedded(out.read_text())["follow_up"]
-    assert [c["id"] for c in follow_up["claims"]] == ["U62"]
+    assert [a["id"] for a in follow_up["assumptions"]] == ["P1", "P10"]
     assert follow_up["grid"]["rows"][0]["scenario"] == "No Decision"
-    assert follow_up["practices"][0]["href"] == "report/directions.html#a-measure-first"
     assert follow_up["links"]["order"] == "report/directions.html#a-possible-order"
 
 
@@ -859,11 +973,13 @@ def test_build_page_follow_up_view_goes_from_find_out_to_act(tmp_path: Path) -> 
 
     # Assert
     assert (
-        'h("h2", {}, "Find out: which bots cause the load and whether an incentive works")' in html
+        'h("h2", {}, "Find out: which bots carry a large share of the load and whether an incentive works")'
+        in html
     )
+    assert 'h("h2", {}, "Find out: what the scenarios rely on")' in html
     assert 'h("h2", {}, "Find out: what would change the order")' in html
     assert 'h("h2", {}, "Act: a possible order")' in html
-    assert 'ask("Which bots cause most of the load?", "load", LOADS)' in html
+    assert 'ask("Which bots carry a large share of the load?", "load", LOADS, "Acts on")' in html
     assert 'ask("Does an incentive make bots follow terms?", "incentive", INCENTIVES)' in html
     assert "suppose.has(i)" in html
     assert "F.gateway" not in html
@@ -953,7 +1069,7 @@ def test_build_page_column_headers_and_filter_headings_have_tooltips(tmp_path: P
     )
 
 
-def test_build_page_solution_names_have_a_toggletip_with_their_summary(tmp_path: Path) -> None:
+def test_build_page_solution_names_are_toggletips_with_their_summary(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -961,6 +1077,23 @@ def test_build_page_solution_names_have_a_toggletip_with_their_summary(tmp_path:
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'const about = s => h("span", {class: "ev", "data-sol": s.path' in html
-    assert 'h("p", {}, h("b", {}, s.title + ". "), s.summary)' in html
-    assert "link(s), about(s)" in html
+    assert 'const named = s => s.summary ? tt(s.title, {"data-sol": s.path}) : link(s);' in html
+    assert 'h("p", {}, h("b", {}, name + ". "), text), h("a", {href}, "Read more")' in html
+    assert 'h("td", {}, named(s), h("span", {class: "badge"}' in html
+    assert "what it is" not in html
+
+
+def test_build_page_follow_up_names_are_toggletips(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'h("td", {}, defined(r.scenario, "Scenarios", keyOf("Scenarios", r.scenario)))' in html
+    assert 'defined(l + ". " + dirs[l].name, "Directions", l.toLowerCase())' in html
+    assert (
+        'const outcome = o => defined(G.Outcomes[o] ? G.Outcomes[o][0] : o, "Outcomes", o);' in html
+    )
+    assert 'sols.filter(s => s.effect === "untested").map(named)' in html

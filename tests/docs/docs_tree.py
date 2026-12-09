@@ -150,6 +150,8 @@ DIRECTIONS = """# Directions
 
 ### A. Measure first
 
+- **What.** Count the bots at a few repositories. Ask what it costs.
+
 ### B. A way in for research crawlers
 
 ## A possible order
@@ -170,6 +172,11 @@ This order is a proposal.
 
 REPORT = """# Report
 
+### The scenarios
+
+- **No Decision.** Repositories continue as now. Some run defences. A third sentence.
+- **Stay Open.** The group's scenario A. Repositories stay open.
+
 ### Where each scenario leads
 
 | Scenario | Polite, incentive | Polite, no incentive | Disguised, incentive | Disguised, no incentive |
@@ -178,18 +185,25 @@ REPORT = """# Report
 | **Stay Open** | **Open at Own Cost.** No terms. | **Open at Own Cost.** | **Open at Own Cost.** | **Open at Own Cost**, changing to **Fortress**. |
 
 Read across a row.
+
+## 4. What the scenarios rely on
+
+| Assumption | Question | Evidence | State |
+|---|---|---|---|
+| **P1** Disguised scrapers (group 3) cause the overload | Behaviour | No source gives a share ([gap 2](g.md)). | Plausible, not measured |
+| **P10** An incentive makes bots follow terms | Use | Cloudflare writes signals.[^cf] | One works: a vendor's CDN default |
 """
 
 PRACTICES = """# Practices
 
 ## Practices under each direction
 
-| Practice | A |
+| Practice | A Measure first |
 |---|---|
 | Rate limits | stays |
 | Allow-lists | n/a |
 
-| Practice | B |
+| Practice | B A way in for research crawlers |
 |---|---|
 | Rate limits | team, sector |
 | Allow-lists | team |
@@ -222,6 +236,13 @@ GATEWAY = """# Direction tracker
 | P10 | Item records | On hold | Wait for the measurement |
 """
 
+GLOSSARY = """# Glossary
+
+## Organisations, services and abbreviations
+
+- **UKB.** The Dutch university libraries and the KB ([ukb.nl](https://ukb.nl/)).
+"""
+
 
 def write(root: Path, name: str, text: str) -> None:
     path = root / name
@@ -245,3 +266,4 @@ def tree(
     write(root, "research/claims.md", CLAIMS)
     write(root, "gateway/direction.md", GATEWAY)
     write(root, "report/report.md", REPORT)
+    write(root, "glossary.md", GLOSSARY)

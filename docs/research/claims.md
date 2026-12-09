@@ -1,6 +1,6 @@
 # Claims not yet verified
 
-Date updated: 2026-12-08
+Date updated: 2026-12-09
 
 This list contains the claims in the research and review docs that are not yet checked, or were checked and changed. Check the open ones before the report is final. Until 2026-12-01 the list was part of [doc 11](../gateway/11-open-questions-risks-and-decisions.md). U-numbers stay the same, because other docs refer to them. Some numbers are missing: those rows made claims about named organisations that no public source could confirm, and were removed.
 
@@ -62,6 +62,7 @@ This list contains the claims in the research and review docs that are not yet c
 | U65 | No count of research crawlers (directions, direction B) | Checked | report, 16 | 2026-12-08: web search (six queries, such as "number of academic research crawlers visiting repositories survey COAR bots" and "text and data mining harvesters repositories how many crawlers identified user agents"). No count of research crawlers, or of their share of bot traffic, was found. The COAR survey counts the repositories that responded and gives no count of crawlers |
 | U66 | No source that AI agents prefer JSON endpoints (report, P5) | Checked | report | 2026-12-08: web search (four queries, such as "AI agents prefer JSON API over HTML study crawler llms.txt markdown fetch rates"). No source on JSON endpoints was found. Two measurements of how often agents ask for Markdown copies were found; they are in [making the site cheaper to crawl](solutions/technical/blocking-and-throttling/site-design.md#limits-and-side-effects) |
 | U67 | No case of a bot registering with a repository for higher limits (report, P7) | Checked | report | 2026-12-08: web search (nine queries, such as "NCBI E-utilities API key rate limit", "Crossref polite pool percentage of requests" and "Cloudflare pay per crawl number of AI crawlers registered Web Bot Auth"). Some services offer higher limits to clients that identify themselves or register: Zenodo and Wikimedia ([rate limits](solutions/technical/blocking-and-throttling/rate-limits.md)), and OpenAlex requires a free key (U28). No source was found that counts the clients that registered. No AI crawler was found that obtains a key, token or licence from a site in order to crawl it |
+| U68 | Most open publications are CC BY | Open | report, 16, outcomes | Find a count of open-access publications by licence, worldwide and for Dutch repositories |
 
 [^cf-block-ai]: [Block AI bots (Cloudflare docs)](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots). Primary. Checked 2026-12-01.
 [^engadget-cf]: [Cloudflare will filter out web crawlers that serve AI companies (Engadget)](https://engadget.com/2207360/cloudflare-will-filter-out-web-crawlers-that-serve-ai-companies). Secondary. Checked 2026-12-01.

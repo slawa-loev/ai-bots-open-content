@@ -61,7 +61,7 @@ Even a crawler that could keep the state needs a reason to. Dutch academic repos
 
 ## The four groups
 
-The [report](../report/report.md#kinds-of-bots) sorts bots in a different way, and the other docs use its terms. It sorts them by kind (crawlers, harvesters, scrapers, agents) and, as a separate question, by behaviour (polite, naive, disguised). The groups below combine kind and behaviour: group B, for example, covers every scraper that is aggressive or disguised. The letters A to D of the groups are not the letters of the directions in the report.
+The [report](../report/report.md#types-of-bots) sorts bots in a different way, and the other docs use its terms. It sorts them by type (crawlers, harvesters, scrapers, agents) and, as a separate question, by behaviour (polite, naive, disguised). The groups below combine type and behaviour: group B, for example, covers every scraper that is aggressive or disguised. The letters A to D of the groups are not the letters of the directions in the report.
 
 ### A. Polite mass crawlers
 

@@ -1,4 +1,4 @@
-# AI bots and open content
+# AI, Bots and Open Access
 
 This repository supports the working group on the challenges bots pose to open content and open science practices in the Netherlands. It has four parts. The [docs map](docs/README.md) gives reading paths per audience.
 

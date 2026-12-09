@@ -81,6 +81,11 @@ PROBLEM_LINK = re.compile(r"\]\([./]*problems\.md#([\w-]+)\)")
 FAMILY = re.compile(r"^Family: \[([^\]]+)\]")
 DATE = re.compile(r"(?:Last checked|Date updated): (\d{4}-\d{2}-\d{2})")
 PROBLEMS_FILE = "research/problems.md"
+REPORT_FILE = "report/report.md"
+OUTCOMES_FILE = "report/outcomes.md"
+DIRECTIONS_FILE = "report/directions.md"
+GLOSSARY_FILE = "glossary.md"
+ORGS = "Organisations, services and abbreviations"  # heading in GLOSSARY_FILE and glossary group
 
 
 @dataclass
@@ -106,9 +111,15 @@ class Solution:
     errors: list[str] = field(default_factory=list)
 
 
-Terms = dict[str, tuple[str, str]]
+# key -> (term, definition, doc path#anchor of the definition)
+Terms = dict[str, tuple[str, str, str]]
 Glossary = dict[str, Terms]
 TERM = re.compile(r"^(?:\d+\.|-) \*\*(.+?)\.\*\* (.+)$")
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])")
+# A homepage link at the end of an item, such as " ([ukb.nl](https://ukb.nl/))": not shown in tooltips
+HOMEPAGE = re.compile(r" \(\[[^\]]+\]\(https?://[^)]+\)\)(?=\.$)")
+# A direction heading in directions.md and the first sentence of its "What." item, if any.
+DIRECTION = re.compile(r"^### ([A-G])\. (.+)\n+(?:- \*\*What\.\*\* (.+))?", re.M)
 NOISE = re.compile(r"\[\^[\w.-]+\]|\[([^\]]*)\]\([^)]*\)")
 README_FILE = "research/README.md"
 
@@ -120,6 +131,15 @@ def _key(term: str) -> str:
 def _plain(text: str) -> str:
     """Strip footnote references and turn Markdown links into their text."""
     return NOISE.sub(lambda m: m.group(1) or "", text).replace("  ", " ").strip()
+
+
+def _sentences(text: str, n: int) -> str:
+    """Return the first ``n`` sentences of ``text``."""
+    return " ".join(SENTENCE_END.split(text)[:n])
+
+
+def _read_doc(docs: Path, path: str) -> str:
+    return (docs / path).read_text() if (docs / path).exists() else ""
 
 
 def _is_group(heading: str) -> bool:
@@ -156,13 +176,19 @@ def _definitions(docs: Path) -> list[tuple[str, str]]:
 
 def _problems(docs: Path) -> Terms:
     """Return anchor -> (name, definition): the first prose paragraph under each problem heading."""
-    return {_key(name): (name, text) for name, text in _definitions(docs) if not _is_group(name)}
+    return {
+        _key(name): (name, text, f"{PROBLEMS_FILE}#{_key(name)}")
+        for name, text in _definitions(docs)
+        if not _is_group(name)
+    }
 
 
 def _groups(docs: Path) -> Terms:
     """Return key -> (heading, definition) for the group headings that have a definition."""
     return {
-        _key(name): (name, text) for name, text in _definitions(docs) if _is_group(name) and text
+        _key(name): (name, text, f"{PROBLEMS_FILE}#{_key(name)}")
+        for name, text in _definitions(docs)
+        if _is_group(name) and text
     }
 
 
@@ -187,27 +213,66 @@ def _blank(line: str) -> bool:
     return not line.strip()
 
 
-def terms(text: str, heading: str, default: str) -> Glossary:
-    """Return group -> {key: (term, text)} for the ``**Term.** text`` items under ``## heading``.
+def terms(text: str, heading: str, default: str, path: str = README_FILE) -> Glossary:
+    """Return group -> {key: (term, text, link)} for the ``**Term.** text`` items under ``## heading``.
 
-    A ``### `` heading starts a new group; items before one go to ``default``.
+    A ``### `` heading starts a new group; items before one go to ``default``. The link is
+    ``path`` and the anchor of the nearest heading above the item.
     """
     found: Glossary = {}
     group = default
     inside = False
+    anchor = ""
     for line in text.splitlines():
         if line.startswith("## "):
             inside = line[3:].strip() == heading
+            anchor = _key(line[3:].strip())
         elif inside and line.startswith("### "):
             group = line[4:].strip()
+            anchor = _key(group)
         elif inside and (m := TERM.match(line)):
-            found.setdefault(group, {})[_key(m.group(1))] = (m.group(1), _plain(m.group(2)))
+            found.setdefault(group, {})[_key(m[1])] = (m[1], _plain(m[2]), f"{path}#{anchor}")
     return found
 
 
+def _items(text: str, heading: str, path: str, sentences: int = 0) -> Terms:
+    """Return key -> (term, text, link) for the ``**Term.** text`` items under ``heading``.
+
+    The heading may be of any level, and the items end at the next heading. With
+    ``sentences``, the text is cut to that many sentences.
+    """
+    found: Terms = {}
+    inside = False
+    for line in text.splitlines():
+        if line.startswith("#"):
+            inside = line.lstrip("#").strip() == heading
+        elif inside and (m := TERM.match(line)):
+            definition = _plain(HOMEPAGE.sub("", m[2]))
+            definition = _sentences(definition, sentences) if sentences else definition
+            found[_key(m[1])] = (m[1], definition, f"{path}#{_key(heading)}")
+    return found
+
+
+def _directions(docs: Path) -> Terms:
+    """Return letter -> ("direction X", name and first sentence of its "What." item, link)."""
+    return {
+        letter.lower(): (
+            f"direction {letter}",
+            f"{name}. {_sentences(_plain(what), 1)}" if what else f"{name}.",
+            f"{DIRECTIONS_FILE}#{_key(f'{letter}. {name}')}",
+        )
+        for letter, name, what in DIRECTION.findall(_read_doc(docs, DIRECTIONS_FILE))
+    }
+
+
 def glossary(docs: Path) -> Glossary:
-    """Return every definition the docs hold, by group: problems, steps and the field values."""
-    readme = (docs / README_FILE).read_text() if (docs / README_FILE).exists() else ""
+    """Return every definition the docs hold, by group.
+
+    The groups are the problems, the steps, the field values, the scenarios, the directions
+    and the organisations. Each term links to where the docs define it; an outcome links to
+    its heading in the outcomes doc.
+    """
+    readme = _read_doc(docs, README_FILE)
     found: Glossary = {"Problems": _problems(docs), "Problem groups": _groups(docs)}
     for part in (
         terms(readme, "The adoption ladder", "Adoption"),
@@ -215,6 +280,11 @@ def glossary(docs: Path) -> Glossary:
     ):
         for group, items in part.items():
             found.setdefault(group, {}).update(items)
+    for key, (name, text, _) in found.get("Outcomes", {}).items():
+        found["Outcomes"][key] = (name, text, f"{OUTCOMES_FILE}#{key}")
+    found["Scenarios"] = _items(_read_doc(docs, REPORT_FILE), "The scenarios", REPORT_FILE, 2)
+    found["Directions"] = _directions(docs)
+    found[ORGS] = _items(_read_doc(docs, GLOSSARY_FILE), ORGS, GLOSSARY_FILE)
     return found
 
 

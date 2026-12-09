@@ -3,7 +3,8 @@ from pathlib import Path
 import pytest
 from docs_tree import BODY, FRONT, OUTCOMES, SOLUTION, tree, write
 
-from dabgw.docs.outcomes import OUTCOMES_FILE, check, listing
+from dabgw.docs.outcomes import check, listing
+from dabgw.docs.solutions import OUTCOMES_FILE
 
 REAL_DOCS = Path(__file__).parents[2] / "docs"
 

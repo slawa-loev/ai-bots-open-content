@@ -8,7 +8,7 @@ evidence per outcome from the solutions themselves; this module adds these sourc
 - the conditions that would change the ranking of the directions, and which directions they move;
 - the possible order of the directions;
 - per direction and owner, the practices that need work in the practices table;
-- the rows of the claims list that the view names (``FIND_OUT_CLAIMS``).
+- the report's assumptions with their state.
 
 ``link`` turns a doc path into the href the page uses for it.
 """
@@ -18,13 +18,10 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from dabgw.docs.solutions import _key, _plain
+from dabgw.docs.solutions import DIRECTIONS_FILE, REPORT_FILE, _key, _plain
 
-DIRECTIONS_FILE = "report/directions.md"
 PRACTICES_FILE = "report/practices.md"
-CLAIMS_FILE = "research/claims.md"
 GATEWAY_FILE = "gateway/direction.md"
-REPORT_FILE = "report/report.md"
 PRACTICES_SECTION = "\n## Practices under each direction\n"
 ORDER_SECTION = "\n## A possible order\n"
 DIRECTION = re.compile(r"^### ([A-Z])\. (.+)$", re.M)
@@ -32,8 +29,6 @@ DIRECTION = re.compile(r"^### ([A-Z])\. (.+)$", re.M)
 STARTS = re.compile(r"[Dd]irections? ([A-G])(?: and ([A-G]))?")
 LETTER = re.compile(r"\b([A-G])\b")
 BOLD = re.compile(r"\*\*([^*]+?)\.?\*\*")
-# Claims the view shows under Find out; the rest stay in the claims list.
-FIND_OUT_CLAIMS = ("U62",)
 OWNERS = ("team", "platform", "vendor", "sector")
 NO_WORK = ("stays", "n/a")
 
@@ -77,11 +72,11 @@ def _owners(value: str, practice: str) -> list[str]:
     return owners
 
 
-def _practices(docs: Path, link: Callable[[str], str]) -> list[dict[str, object]]:
+def _practices(docs: Path) -> list[dict[str, object]]:
     """Return per direction and owner the practices that need work.
 
-    The section can hold several tables, each with some of the directions as columns; they are
-    joined on the practice name and must list the same practices.
+    The section can hold several tables, each with some of the directions as columns, headed by
+    letter and name; they are joined on the practice name and must list the same practices.
     """
     names = dict(DIRECTION.findall((docs / DIRECTIONS_FILE).read_text()))
     text = (docs / PRACTICES_FILE).read_text()
@@ -92,19 +87,18 @@ def _practices(docs: Path, link: Callable[[str], str]) -> list[dict[str, object]
     for header, rows in tables:
         if sorted(r[0] for r in rows) != sorted(practices):
             raise ValueError(f"{PRACTICES_FILE}: the tables list different practices")
-        for column, letter in enumerate(header[1:], 1):
-            columns[letter] = {r[0]: r[column] for r in rows}
+        for column, cell in enumerate(header[1:], 1):
+            # A header is the direction's letter and name, "A Measure Bots".
+            columns[cell.split()[0]] = {r[0]: r[column] for r in rows}
     found = []
     for letter, values in columns.items():
         if letter not in names:
             raise ValueError(f"{DIRECTIONS_FILE}: no heading '### {letter}. ...'")
-        heading = f"{letter}. {names[letter]}"
         owners = {p: _owners(values[p], p) for p in practices}
         found.append(
             {
                 "direction": letter,
                 "name": names[letter],
-                "href": link(DIRECTIONS_FILE) + f"#{_key(heading)}",
                 "needs_work": {o: [p for p in practices if o in owners[p]] for o in OWNERS},
             }
         )
@@ -114,13 +108,14 @@ def _practices(docs: Path, link: Callable[[str], str]) -> list[dict[str, object]
     return found
 
 
-def _claims(docs: Path) -> list[dict[str, str]]:
-    _, rows = _table((docs / CLAIMS_FILE).read_text(), "| # | Claim |", CLAIMS_FILE)
-    return [
-        {"id": r[0], "claim": _text(r[1]), "status": r[2], "check": _text(r[4])}
-        for r in rows
-        if r[0] in FIND_OUT_CLAIMS
-    ]
+def _assumptions(docs: Path) -> list[dict[str, str]]:
+    """Return each assumption of the report, split into its id and text, with its state."""
+    _, rows = _table((docs / REPORT_FILE).read_text(), "| Assumption |", REPORT_FILE)
+    found = []
+    for r in rows:
+        id_, _, text = _text(r[0]).partition(" ")
+        found.append({"id": id_, "assumption": text, "state": r[3]})
+    return found
 
 
 def _grid(docs: Path) -> dict[str, list[dict[str, Any]]]:
@@ -181,16 +176,16 @@ def _ranking(docs: Path) -> list[dict[str, Any]]:
 
 
 def data(docs: Path, link: Callable[[str], str]) -> dict[str, Any]:
-    """Return the grid, ranking, order, practices and claims, and links to their sources."""
+    """Return the grid, ranking, order, practices and assumptions, and links to their sources."""
     return {
         "grid": _grid(docs),
         "ranking": _ranking(docs),
         "order": _order(docs),
-        "practices": _practices(docs, link),
-        "claims": _claims(docs),
+        "practices": _practices(docs),
+        "assumptions": _assumptions(docs),
         "links": {
             "practices": link(PRACTICES_FILE) + "#practices-under-each-direction",
-            "claims": link(CLAIMS_FILE),
+            "assumptions": link(REPORT_FILE) + "#table-4-1",
             "gateway": link(GATEWAY_FILE) + "#items",
             "measure": link(REPORT_FILE) + "#5-how-to-test-them",
             "next_step": link(GATEWAY_FILE) + "#the-direction-in-one-sentence",

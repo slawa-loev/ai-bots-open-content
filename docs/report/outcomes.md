@@ -14,20 +14,23 @@ Five dimensions on which outcomes differ:
 2. **Who sets the rules at those servers:** each host, the sector (SURF, COAR (Confederation of Open Access Repositories) or UKB, the partnership of the 13 Dutch university libraries and the KB, the national library), a vendor (Cloudflare, Elsevier) or the law.
 3. **What tells wanted from unwanted traffic:** nothing, behaviour, declared identity, or a verified organisation plus purpose (Art. 3 of the EU copyright directive on research mining versus Art. 4 on general mining; see [EU copyright and TDM](../research/context/eu-copyright-tdm.md)).
 4. **What comes back:** nothing, attribution and figures, recovered cost, or money.
-5. **Which route content takes:** the website only, bulk routes, or curated supply to chosen model builders (as the KB does with GPT-NL, a Dutch language model).
+5. **Which route content takes:** the website only, bulk routes, or curated supply to chosen model builders (as the KB does with GPT-NL, a Dutch language model; [stakeholders](../research/stakeholders.md#libraries-archives-and-museums)).
 
 Two questions largely decide which outcome follows. The research answers neither:
 
-- **Who causes the load: declared crawlers or undeclared scrapers** ([gap analysis, gap 2](../research/gap-analysis.md#the-gaps)). LWN finds declared bots mostly identifiable, but Wikimedia reports scrapers on residential proxies.
+- **Which bots carry a large share of the load: declared crawlers, undeclared scrapers or both** ([gap analysis, gap 2](../research/gap-analysis.md#the-gaps)). LWN finds declared bots mostly identifiable, but Wikimedia reports scrapers on residential proxies. Load from different bots adds up, so both can carry a large share at the same repository.
 - **Whether an incentive makes bots cooperate.** An incentive is something outside the repository that rewards bots for following its terms or makes ignoring them costly. The research finds three: a CDN default, a law with a penalty, and a deal with money in it. The research found no measurement of any bot following an opt-out other than robots.txt, and no crawler that calls an RSL (Really Simple Licensing) licence server (searched 2026-10-22; [gap analysis, short version](../research/gap-analysis.md#the-short-version)).
 
 ## Lens: three kinds of openness
 
-The outcomes differ in which of three kinds of openness they change: rights, availability or service. [Three kinds of content openness](report.md#three-kinds-of-content-openness) in the report defines them. After the outcomes, a table shows [which kind each one changes](#what-each-outcome-changes).
+The outcomes differ in which of three kinds of openness they change: rights, availability or service. [Three kinds of content openness](report.md#three-kinds-of-content-openness) in the report defines them. [Table 2](#table-2), after the outcomes, shows which kind each outcome changes.
 
 ## Four core outcomes
 
-Crossing "does the sector coordinate" with "do bots cooperate" gives four outcomes:
+Crossing "does the sector coordinate" with "do bots cooperate" gives four outcomes.
+
+Table 1. Four core outcomes
+{: #table-1 }
 
 | | **Bots do not cooperate** (scrapers dominate, no incentive) | **Bots cooperate** (an incentive makes it pay) |
 |---|---|---|
@@ -38,7 +41,7 @@ Crossing "does the sector coordinate" with "do bots cooperate" gives four outcom
 
 In the Fortress outcome, each repository adds defences on its own: proof of work, deny by default, and allow-lists for Google and Bing. The licence still allows reuse, but bots can no longer get the content. Several Dutch repositories already run such defences ([the Netherlands](../research/landscape/netherlands.md)).
 
-The outcome has costs. Research crawlers and archives are [blocked along with other bots](../research/problems.md#caught-in-the-net). Google decides in practice who gets in, because allow-lists admit its crawler and few others. Usage statistics also do not count the pages that AI agents fetch for people.
+The outcome has costs. Research crawlers and archives are [blocked along with other bots](../research/problems.md#caught-in-the-net). Google decides in practice who gets in, because allow-lists admit its crawler and few others ([the Netherlands](../research/landscape/netherlands.md#research-data)). Usage statistics also do not count the pages that AI agents fetch for people ([losing sight](../research/problems.md#losing-sight)).
 
 Fortress needs no decision. In the report's table, the No Decision scenario leads to the Fortress outcome in three of the four columns ([where each scenario leads](report.md#where-each-scenario-leads)). In the fourth, where an incentive makes polite bots follow terms, it leads to the Vendor Rules outcome, or to the Legal Rules outcome once the law is enforced. Where bots disguise themselves and an incentive exists, Fortress runs under Vendor Rules wherever a vendor runs the servers in front of the site. It is a weak, uncoordinated form of the default described under the first dimension: open to people and closed to machines.
 
@@ -48,7 +51,7 @@ A single repository cannot make bots cooperate, because no crawler registers or 
 
 #### Vendor Rules {#vendor-rules}
 
-Cloudflare, a web infrastructure company, and Elsevier set the rules through defaults: verified bots, Content Signals (a line in robots.txt that states for which uses the content may be taken) and pay per crawl (which charges AI crawlers per request). The Pure Portals of eleven universities, the research portals Elsevier runs for them, follow whatever Elsevier configures ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). Commercial publishers receive payments through these defaults. No AI company was found paying open-access repositories through pay per crawl or TollBit (a company that meters AI use and pays publishers) (searched 2026-10-22; [integrated offerings](../research/landscape/integrated-offerings.md), [stakeholders](../research/stakeholders.md)). The sector has made no decision about this, and the vendors' defaults set the rules for the repositories behind them.
+Cloudflare, a web infrastructure company, and Elsevier set the rules through defaults: verified bots, Content Signals (a line in robots.txt that states for which uses the content may be taken) and pay per crawl (which charges AI crawlers per request) ([integrated offerings](../research/landscape/integrated-offerings.md#cloudflare)). The Pure Portals of eleven universities, the research portals Elsevier runs for them, follow whatever Elsevier configures ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)). Commercial publishers receive payments through these defaults. No AI company was found paying open-access repositories through pay per crawl or TollBit (a company that meters AI use and pays publishers) (searched 2026-10-22; [integrated offerings](../research/landscape/integrated-offerings.md), [stakeholders](../research/stakeholders.md)). The sector has made no decision about this, and the vendors' defaults set the rules for the repositories behind them.
 
 This incentive already operates at scale, because Cloudflare writes Content Signals into more than 3.8 million domains by default ([gap analysis](../research/gap-analysis.md#do-they-just-exist-or-are-they-used)).
 
@@ -66,9 +69,9 @@ This incentive is not yet shown to work. On 2026-12-07:
 
 ### Sector Front Door {#sector-front-door}
 
-In the Sector Front Door outcome, SURF, UKB or COAR run shared identity for research crawlers, machine-readable terms that allow some uses and refuse others, bulk routes and measurement. Load moves to the bulk routes, and researchers who mine content for research under Art. 3 of the EU copyright directive get a separate way in.
+In the Sector Front Door outcome, a sector organisation such as SURF, UKB or COAR runs shared identity for research crawlers, machine-readable terms that allow some uses and refuse others, bulk routes and measurement. Load moves to the bulk routes, and researchers who mine content for research under Art. 3 of the EU copyright directive get a separate way in.
 
-This works only if declared crawlers cause most of the load and an incentive rewards them for registering. The research has no evidence that either condition is met: no crawler calls an RSL licence server ([gap analysis, short version](../research/gap-analysis.md#the-short-version)), and no switch from crawling to a dump has been measured (both searched 2026-10-22; [gap 5](../research/gap-analysis.md#the-gaps)). Admission can test only behaviour, such as request rate, robots.txt and use of the bulk route, as seen at the servers in front of the site. What a bot does with content after the download cannot be tested, because tests of whether a document was used in training do barely better than chance ([problems](../research/problems.md#getting-rules-followed)).
+This works only if declared crawlers carry most of the load and an incentive rewards them for registering. The research has no evidence that either condition is met: no crawler calls an RSL licence server ([gap analysis, short version](../research/gap-analysis.md#the-short-version)), and no switch from crawling to a dump has been measured (both searched 2026-10-22; [gap 5](../research/gap-analysis.md#the-gaps)). Admission can test only behaviour, such as request rate, robots.txt and use of the bulk route, as seen at the servers in front of the site. What a bot does with content after the download cannot be tested, because tests of whether a document was used in training do barely better than chance ([problems](../research/problems.md#getting-rules-followed)).
 
 ### Shared Defence {#shared-defence}
 
@@ -88,13 +91,16 @@ AI is treated as another reader. Repositories add caching, static rendering and 
 
 ## What each outcome changes
 
+Table 2. What each outcome changes
+{: #table-2 }
+
 | Outcome | Openness changed | Who sets the rules | Cost and who pays | Who gets caught ([P3](report.md#4-what-the-scenarios-rely-on)) | Comment |
 |---|---|---|---|---|---|
-| [Fortress](#fortress) | Service, availability | Each repository, in practice the platform's defaults; Google becomes the de facto gatekeeper through allow-lists | Each repository pays for its own defences | Research harvesters, archives, and people who fail a challenge (about 12 a week at Duke) | Changes service for bots, and availability for bots with no other route. |
+| [Fortress](#fortress) | Service, availability | Each repository, in practice the platform's defaults; Google becomes the de facto gatekeeper through allow-lists | Each repository pays for its own defences | Research harvesters, archives, and people who fail a challenge (about 12 a week at Duke; [caught in the net](../research/problems.md#caught-in-the-net)) | Changes service for bots, and availability for bots with no other route. |
 | [Vendor Rules](#vendor-rules) | Service, rights | The vendor: Elsevier for the Pure Portals, Cloudflare at the servers it runs in front of sites | Part of the vendor contract. Commercial publishers receive payments. By 2026-12-07 no open-access repository was found receiving any | Any bot the vendor has not verified | The vendor sets service, and rights statements too (the Pure TDMRep (W3C TDM Reservation Protocol) header and footer). |
-| [Legal Rules](#legal-rules) | Rights | The law (the Commission's list, the CJEU) | Each repository publishes a recognised opt-out | Few at the website itself. The AI Act's duties cover only providers of general-purpose AI models, so other scrapers are not covered | Opt-outs the law recognises. |
-| [Sector Front Door](#sector-front-door) | Service, rights | SURF, UKB or COAR | The sector runs the shared way in | Bots that do not register, and so meet the website's own defences | Service through a separate way in for bots, plus terms per use. |
-| [Shared Defence](#shared-defence) | Service | The sector pools bot lists, a configuration for the servers in front of the sites, and measurement; SURF would run them | Shared by the repositories | Fewer: known harvesters are allow-listed, unknown research crawlers can still be caught | Rights and availability stay as they are. |
+| [Legal Rules](#legal-rules) | Rights | The law (the Commission's list, the CJEU) | Each repository publishes a recognised opt-out | Few at the website itself. The [AI Act's duties](../research/context/ai-act.md) cover only providers of general-purpose AI models, so other scrapers are not covered | Opt-outs the law recognises. |
+| [Sector Front Door](#sector-front-door) | Service, rights | A sector organisation: SURF, UKB or COAR | The sector runs the shared way in | Bots that do not register, and so meet the website's own defences | Service through a separate way in for bots, plus terms per use. |
+| [Shared Defence](#shared-defence) | Service | The sector pools bot lists, a configuration for the servers in front of the sites, and measurement; a sector organisation would run them | Shared by the repositories | Fewer: known harvesters are allow-listed, unknown research crawlers can still be caught | Rights and availability stay as they are. |
 | [Selective Supply](#selective-supply) | Rights, availability | Whoever signs the agreements or runs the login: SURF (SURFconext) under the Federation Login scenario, the KB for GPT-NL | The protected environment and the agreements | Readers who cannot log in through the federation, and every bot outside an agreement | Rights set by the agreements. Availability is lost for everyone outside them. |
 | [Open at Own Cost](#open-at-own-cost) | None | Each repository, as now | The repository or its funder pays for capacity; the amount is unknown | Nobody | Service capacity goes up. Nothing is removed. |
 
@@ -102,14 +108,15 @@ The UKB working group's GPT-NL advice (see [signs](#signs-that-tell-the-outcomes
 
 ## Points that cut across the outcomes
 
-- **For CC BY content, a repository can control access but not use.** So the outcomes built on terms per use (Vendor Rules, Legal Rules, Sector Front Door) have less effect on open publications than on in-copyright heritage. The evidence is in assumption P9 of [What the scenarios rely on](report.md#4-what-the-scenarios-rely-on).
-- **The outcome will probably differ by content type.** Each repository knows what kind of content it keeps and who has the rights to it, and these two facts decide which outcome applies. For publications in Pure, the Pure Portals of eleven universities are behind servers that Elsevier runs, so the No Decision scenario has already led to the Vendor Rules outcome there. Research data at DANS, DataverseNL and 4TU.ResearchData is under the sector's control. SURF runs the infrastructure of DANS and DataverseNL, so SURF can still choose a scenario for them, and the Shared Defence or Sector Front Door outcome can happen there. Heritage at the KB is in copyright, so terms per use would have effect there. The KB's agreement with GPT-NL is already a case of the Selective Supply outcome, and Delpher's and DBNL's allow-lists already exclude every other bot, as in the Fortress outcome. A single national outcome would therefore not describe the situation.
-- **A sector operator is a gatekeeper too.** The Sector Front Door and Shared Defence outcomes move control from Cloudflare to SURF. The governance and neutrality questions apply to SURF as well ([open legal questions](../research/context/open-legal-questions.md), question 7, on data-intermediary status).
+- **For CC BY content, a repository can control access but not use.** So the outcomes built on [terms per use](report.md#terms-per-use) (Vendor Rules, Legal Rules, Sector Front Door) have less effect on open publications than on in-copyright heritage. The evidence is in assumption P9 of [What the scenarios rely on](report.md#4-what-the-scenarios-rely-on).
+- **The outcome will probably differ by content type.** Each repository knows what kind of content it keeps and who has the rights to it, and these two facts decide which outcome applies. For publications in Pure, the Pure Portals of eleven universities are behind servers that Elsevier runs ([the Netherlands](../research/landscape/netherlands.md#what-this-means-for-gating)), so the No Decision scenario has already led to the Vendor Rules outcome there. Research data at DANS, DataverseNL and 4TU.ResearchData is under the sector's control. SURF runs the infrastructure of DANS and DataverseNL ([the Netherlands](../research/landscape/netherlands.md#research-data)), so SURF can still choose a scenario for them, and the Shared Defence or Sector Front Door outcome can happen there. Heritage at the KB is in copyright, so terms per use would have effect there. The KB's agreement with GPT-NL is already a case of the Selective Supply outcome, and Delpher's and DBNL's allow-lists already exclude every other bot ([the Netherlands](../research/landscape/netherlands.md#heritage)), as in the Fortress outcome. A single national outcome would therefore not describe the situation.
+- **A sector operator is a gatekeeper too.** The Sector Front Door and Shared Defence outcomes move control from Cloudflare to a sector organisation. The governance and neutrality questions apply to that organisation as well ([open legal questions](../research/context/open-legal-questions.md), question 7, on data-intermediary status).
 - **A login for people, with a separate route for bots.** One way to keep bots off a website is to ask people to show a credential. A credential can be an institutional login or, in future, a digital proof that the holder is a person. Bots get a route of their own, such as a bulk download or an API. The Fortress, Sector Front Door and Shared Defence outcomes could each use this arrangement. Of the three kinds of openness, the arrangement changes only service. The content therefore stays open access as long as three conditions are met: the licence stays open, machines still have a route to the content, and most readers never see a login. Two statements of what open access means are consistent with this. The Budapest Open Access Initiative includes use by machines and allows no technical barriers beyond access to the internet.[^boai] Plan S, the open-access plan of a group of research funders, strongly recommends that repositories keep access free of barriers for most users.[^plan-s-advice] So a login asked only of heavy or bulk users fits open access, and a login asked of every reader does not. [Personhood credentials](../research/solutions/technical/bot-verification/personhood-credentials.md) covers which credentials could prove someone is a person, and what limits each has.
 
 ## Signs that tell the outcomes apart
 
-The state column is as checked on 2026-12-07.
+Table 3. Signs that tell the outcomes apart
+{: #table-3 }
 
 | Sign | Points to outcome | State |
 |------|-----------|-------|
@@ -118,11 +125,13 @@ The state column is as checked on 2026-12-07.
 | AI money paid to open-access hosts | Vendor Rules, Sector Front Door | Yahoo pays the RSL Collective.[^digiday-ilc] No open-access repository was found among recipients |
 | Elsevier changing the Pure bot or TDMRep settings | Vendor Rules | Settings are vendor-only. Only Cloudflare-verified bots pass[^pure-ai-bots] |
 | A Dutch sector statement on AI crawlers | Sector Front Door, Shared Defence | None from UKB, Universiteiten van Nederland or SURF found by 2026-12-07 (searched in English and Dutch). UKB's copyright working group advised on GPT-NL (16 December 2025): no permission except for public-domain content, rights reserved in the terms of use, and for theses one option is taking them offline. That advice leans towards the Selective Supply and Fortress outcomes and does not address crawlers. The sources do not state whether the plenary adopted it.[^ukb-gptnl] |
-| SRAM adding machine clients | Sector Front Door, Shared Defence | No announcement found by 2026-12-07; the SRAM (SURF Research Access Management) tokens documented (TU Delft) are personal |
+| SRAM adding machine clients | Sector Front Door, Shared Defence | No announcement found by 2026-12-07; none of the SRAM (SURF Research Access Management) token types registers a machine client ([organisation credentials](../research/solutions/technical/bot-verification/organisation-credentials.md#adoption)) |
 | Commission list of opt-out protocols; AI Act copyright enforcement | Legal Rules | Neither yet[^ec-optout-faq][^iapp-rfi] |
 | C-250/25 judgment | Legal Rules | Advocate General's Opinion only (3 November 2026)[^curia-c250-25] |
 | An anonymous "is a person" credential, for example in the EU wallets | Fortress, Sector Front Door, Shared Defence (a strict gate becomes possible) | None found by 2026-12-07. The Dutch wallet has no launch date.[^nl-wallet] A strict gate is an option for 2028 at the earliest, if the wallets offer such a credential ([personhood credentials](../research/solutions/technical/bot-verification/personhood-credentials.md)) |
 | Repositories publishing what crawlers cost them | Open at Own Cost | Not found by 2026-12-07 |
+
+The State column is as checked on 2026-12-07.
 
 [^pure-ai-bots]: [AI bots and the Pure Portal (Elsevier Pure help, 19 October 2026)](https://pure.helpjuice.com/what-is-shown-on-the-portal/ai-bots-and-the-pure-portal). Primary. Checked 2026-12-07. The page also says Cloudflare lets human traffic pass.
 [^digiday-ilc]: [Yahoo becomes first licensee of Spotify-like collective AI content licensing model (Digiday, 12 November 2026)](https://digiday.com/media/yahoo-becomes-first-licensee-of-spotify-like-collective-ai-content-licensing-model/). Secondary. Checked 2026-12-07.

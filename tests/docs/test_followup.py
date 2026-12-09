@@ -24,13 +24,11 @@ def test_data_practices_lists_needs_work_per_direction_and_owner(tmp_path: Path)
         {
             "direction": "A",
             "name": "Measure first",
-            "href": "https://example.org/docs/report/directions.md#a-measure-first",
             "needs_work": {"team": [], "platform": [], "vendor": [], "sector": []},
         },
         {
             "direction": "B",
             "name": "A way in for research crawlers",
-            "href": "https://example.org/docs/report/directions.md#b-a-way-in-for-research-crawlers",
             "needs_work": {
                 "team": ["Rate limits", "Allow-lists"],
                 "platform": [],
@@ -67,7 +65,7 @@ def test_data_practices_column_without_direction_heading_raises_value_error(
     tmp_path: Path,
 ) -> None:
     # Arrange
-    tree(tmp_path, practices=PRACTICES.replace("| Practice | B |", "| Practice | Z |"))
+    tree(tmp_path, practices=PRACTICES.replace("| Practice | B A way", "| Practice | Z A way"))
 
     # Act / Assert
     with pytest.raises(ValueError, match="Z"):
@@ -76,7 +74,7 @@ def test_data_practices_column_without_direction_heading_raises_value_error(
 
 def test_data_practices_direction_without_column_raises_value_error(tmp_path: Path) -> None:
     # Arrange
-    tree(tmp_path, practices=PRACTICES.partition("\n| Practice | B |")[0] + "\n## Notes\n")
+    tree(tmp_path, practices=PRACTICES.partition("\n| Practice | B ")[0] + "\n## Notes\n")
 
     # Act / Assert
     with pytest.raises(ValueError, match="no column for B"):
@@ -97,21 +95,25 @@ def test_data_practices_tables_with_different_practices_raises_value_error(
         data(tmp_path, link)
 
 
-def test_data_claims_keeps_only_the_find_out_claims_as_plain_text(tmp_path: Path) -> None:
+def test_data_assumptions_reads_each_assumption_with_its_state(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path)
 
     # Act
-    claims = data(tmp_path, link)["claims"]
+    assumptions = data(tmp_path, link)["assumptions"]
 
     # Assert
-    assert claims == [
+    assert assumptions == [
         {
-            "id": "U62",
-            "claim": "Operators follow the signals they say they follow (robots.txt)",
-            "status": "Open",
-            "check": "Access logs can test it (measuring)",
-        }
+            "id": "P1",
+            "assumption": "Disguised scrapers (group 3) cause the overload",
+            "state": "Plausible, not measured",
+        },
+        {
+            "id": "P10",
+            "assumption": "An incentive makes bots follow terms",
+            "state": "One works: a vendor's CDN default",
+        },
     ]
 
 
@@ -210,7 +212,7 @@ def test_data_links_to_the_sources_through_the_link_function(tmp_path: Path) -> 
     # Assert
     assert found["links"] == {
         "practices": "https://example.org/docs/report/practices.md#practices-under-each-direction",
-        "claims": "https://example.org/docs/research/claims.md",
+        "assumptions": "https://example.org/docs/report/report.md#table-4-1",
         "gateway": "https://example.org/docs/gateway/direction.md#items",
         "measure": "https://example.org/docs/report/report.md#5-how-to-test-them",
         "next_step": "https://example.org/docs/gateway/direction.md#the-direction-in-one-sentence",
@@ -245,4 +247,4 @@ def test_data_real_docs_has_every_direction_scenario_step_and_condition() -> Non
         ["G"],
     ]
     assert len(found["ranking"]) == 6
-    assert [c["id"] for c in found["claims"]] == ["U62"]
+    assert [a["id"] for a in found["assumptions"]] == [f"P{n}" for n in range(1, 11)]
