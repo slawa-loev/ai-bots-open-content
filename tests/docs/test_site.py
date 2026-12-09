@@ -171,6 +171,7 @@ def test_term_links_docs_tree_links_names_and_leaves_field_values_out(tmp_path: 
     assert links["Shared Defence"] == "report/outcomes.md#shared-defence"
     assert links["Direction A"] == "report/directions.md#a-measure-first"
     assert links["Rate limits"] == SOLUTION
+    assert links["incentive"] == "glossary.md#terms"
     assert "Low" not in links
 
 
@@ -803,7 +804,7 @@ def test_build_page_numbers_heading_is_in_numbers(tmp_path: Path) -> None:
     assert 'h("h2", {}, "Overview")' not in html
 
 
-def test_nav_hook_labels_first_link_problems_and_solutions() -> None:
+def test_nav_hook_links_overview_after_report_section() -> None:
     # Arrange
     spec = importlib.util.spec_from_file_location(
         "site_hook", Path(__file__).parents[2] / "hooks" / "site.py"
@@ -811,13 +812,21 @@ def test_nav_hook_labels_first_link_problems_and_solutions() -> None:
     assert spec and spec.loader
     hook = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hook)
-    nav = SimpleNamespace(items=[])
+    nav = SimpleNamespace(
+        items=[
+            SimpleNamespace(is_section=True, title="Research", children=[]),
+            SimpleNamespace(is_section=True, title="Report", children=[]),
+        ]
+    )
 
     # Act
     hook.on_nav(nav, None, None)
 
     # Assert
-    assert (nav.items[0].title, nav.items[0].url) == ("Problems and Solutions", "overview.html")
+    assert (nav.items[1].title, nav.items[1].url) == (
+        "Problems and Solutions overview",
+        "overview.html",
+    )
 
 
 def test_nav_hook_report_section_gets_label_and_short_page_titles_in_reading_order() -> None:
@@ -841,8 +850,8 @@ def test_nav_hook_report_section_gets_label_and_short_page_titles_in_reading_ord
 
     # Assert
     assert [item.title for item in nav.items] == [
-        "Problems and Solutions",
         "Report: AI, Bots and Open Access",
+        "Problems and Solutions overview",
         "Research",
     ]
     assert [page.title for page in report.children] == [
@@ -973,8 +982,8 @@ def test_build_page_follow_up_view_goes_from_find_out_to_act(tmp_path: Path) -> 
 
     # Assert
     assert (
-        'h("h2", {}, "Find out: which bots carry a large share of the load and whether an incentive works")'
-        in html
+        'h("h2", {}, "Find out: which bots carry a large share of the load and whether an ", '
+        'term("incentive", "Terms", "incentive"), " works")' in html
     )
     assert 'h("h2", {}, "Find out: what the scenarios rely on")' in html
     assert 'h("h2", {}, "Find out: what would change the order")' in html

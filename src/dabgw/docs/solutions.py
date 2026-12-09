@@ -86,6 +86,7 @@ OUTCOMES_FILE = "report/outcomes.md"
 DIRECTIONS_FILE = "report/directions.md"
 GLOSSARY_FILE = "glossary.md"
 ORGS = "Organisations, services and abbreviations"  # heading in GLOSSARY_FILE and glossary group
+TERMS = "Terms"  # heading in GLOSSARY_FILE for terms the docs use without a home of their own
 
 
 @dataclass
@@ -268,8 +269,8 @@ def _directions(docs: Path) -> Terms:
 def glossary(docs: Path) -> Glossary:
     """Return every definition the docs hold, by group.
 
-    The groups are the problems, the steps, the field values, the scenarios, the directions
-    and the organisations. Each term links to where the docs define it; an outcome links to
+    The groups are the problems, the steps, the field values, the scenarios, the directions,
+    the organisations and the other terms of the glossary page. Each term links to where the docs define it; an outcome links to
     its heading in the outcomes doc.
     """
     readme = _read_doc(docs, README_FILE)
@@ -284,7 +285,8 @@ def glossary(docs: Path) -> Glossary:
         found["Outcomes"][key] = (name, text, f"{OUTCOMES_FILE}#{key}")
     found["Scenarios"] = _items(_read_doc(docs, REPORT_FILE), "The scenarios", REPORT_FILE, 2)
     found["Directions"] = _directions(docs)
-    found[ORGS] = _items(_read_doc(docs, GLOSSARY_FILE), ORGS, GLOSSARY_FILE)
+    for heading in (ORGS, TERMS):
+        found[heading] = _items(_read_doc(docs, GLOSSARY_FILE), heading, GLOSSARY_FILE)
     return found
 
 

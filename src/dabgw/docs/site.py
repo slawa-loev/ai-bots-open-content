@@ -19,6 +19,7 @@ from dabgw.docs.solutions import (
     ORGS,
     OUTCOMES_FILE,
     PROBLEMS_FILE,
+    TERMS,
     Glossary,
     glossary,
     load,
@@ -33,7 +34,7 @@ SOLUTIONS_README = "research/solutions/README.md"
 REPLAY = "gateway/replay.html"
 # Glossary groups whose terms are names; the first mention per page links to the definition.
 # The field values (Low, Service, None) are also ordinary words and get only the tooltip.
-NAMES = ("Problems", "Problem groups", "Outcomes", "Scenarios", "Directions", ORGS)
+NAMES = ("Problems", "Problem groups", "Outcomes", "Scenarios", "Directions", ORGS, TERMS)
 SOLUTIONS = "Solutions"
 # A link or heading tag, or an abbreviation with its text (see link_first).
 MARKUP = re.compile(r"<(/?)(a|h[1-6])\b[^>]*>|<abbr\b[^>]*>([^<]+)</abbr>")

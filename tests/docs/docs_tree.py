@@ -241,6 +241,10 @@ GLOSSARY = """# Glossary
 ## Organisations, services and abbreviations
 
 - **UKB.** The Dutch university libraries and the KB ([ukb.nl](https://ukb.nl/)).
+
+## Terms
+
+- **incentive.** A reason for bots to follow terms.
 """
 
 

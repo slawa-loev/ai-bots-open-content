@@ -25,7 +25,7 @@ Two questions largely decide which outcome follows. The research answers neither
 
 The outcomes differ in which of three kinds of openness they change: rights, availability or service. [Three kinds of content openness](report.md#three-kinds-of-content-openness) in the report defines them. [Table 2](#table-2), after the outcomes, shows which kind each outcome changes.
 
-## Four core outcomes
+## Five outcomes in the grid
 
 Crossing "does the sector coordinate" with "do bots cooperate" gives four outcomes.
 
@@ -77,7 +77,7 @@ This works only if declared crawlers carry most of the load and an incentive rew
 
 In the Shared Defence outcome, the sector shares the defences that work whether bots cooperate or not. These are shared bot lists, a shared configuration for the servers in front of the sites and shared measurement ([Peil](../peil/README.md), a tool that repositories run on their access logs). Research gets a way in by allow-listing known institutional harvesters, without a token protocol. Bulk mirrors serve known partners (OpenAIRE, CORE, GPT-NL). Terms are published so that the sector has a legal record of them, without expecting bots to follow them.
 
-Of the four core outcomes, Shared Defence rests on the fewest assumptions that are not yet shown to be right.
+Of the five outcomes in the grid, Shared Defence rests on the fewest assumptions that are not yet shown to be right.
 
 ## Two outcomes outside the grid
 

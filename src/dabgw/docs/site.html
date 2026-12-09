@@ -61,7 +61,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;border-top:1px solid 
 @media (prefers-reduced-motion:no-preference){button.chip,.seg a{transition:background-color .12s}}
 .term{border-bottom:1px dotted var(--muted);cursor:help}
 .ev{cursor:pointer}
-.ev::after{content:" +"}.ev[aria-expanded="true"]::after{content:" \2212"}
+.ev::after{content:"\a0+"}.ev[aria-expanded="true"]::after{content:"\a0\2212"}
 .ev:hover,.ev:focus-within,.ev[aria-expanded="true"]{background:var(--line);color:var(--ink)}
 #why{position:fixed;inset:auto;margin:0;max-width:min(22rem,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgb(0 0 0/.15);padding:8px 10px;font-size:.85rem;line-height:1.4}
 #why p{margin:0 0 6px}#why .n{display:block;margin-bottom:6px}
@@ -580,8 +580,8 @@ function followUpLens() {
     ...tool.map(t => h("section", {class: "start"}, h("h2", {style: "margin-top:0"}, "Start with the measurement"),
       h("p", {}, "A pilot that runs ", named(t), " at a few repositories, to measure which bots carry a large share of the load (",
         h("a", {href: L.measure}, "how to test them"), "). The gateway's next step is the same kind of measurement at one real repository (", h("a", {href: L.next_step}, "direction tracker"), ")."))),
-    h("h2", {}, "Find out: which bots carry a large share of the load and whether an incentive works"),
-    h("p", {class: "lead"}, "Where a scenario ends up depends on two questions. An incentive is something outside the repository that rewards bots for following its terms or makes ignoring them costly. Choose an answer to each to see the outcome of each scenario (",
+    h("h2", {}, "Find out: which bots carry a large share of the load and whether an ", term("incentive", "Terms", "incentive"), " works"),
+    h("p", {class: "lead"}, "Where a scenario ends up depends on two questions. Choose an answer to each to see the outcome of each scenario (",
       h("a", {href: L.grid}, "where each scenario leads"), "). Where polite bots and disguised scrapers both carry a large share, the answer for disguised scrapers applies."),
     ask("Which bots carry a large share of the load?", "load", LOADS, "Acts on"),
     ask("Does an incentive make bots follow terms?", "incentive", INCENTIVES),

@@ -10,12 +10,13 @@ The docs define most terms where they explain them:
 - the problems in [problems](research/problems.md);
 - the values of the solution fields in the [research README](research/README.md#fields-the-site-reads).
 
-Every page shows the definition of such a term as a tooltip and links its first mention to the definition. The glossary also defines the organisations, services and abbreviations the docs use.
+Every page shows the definition of such a term as a tooltip and links its first mention to the definition. The glossary also defines the organisations, services and abbreviations the docs use, and terms that several documents use.
 
 ## Organisations, services and abbreviations
 
 - **AARC.** Authentication and Authorisation for Research Collaboration. Its community writes guidelines for the login infrastructure of research collaborations ([aarc-community.org](https://aarc-community.org/)).
 - **BMJ.** A publisher of medical journals ([www.bmj.com](https://www.bmj.com/)).
+- **CDN.** A content delivery network, a service such as Cloudflare that stands in front of a website and decides which requests get through.
 - **CLARIN.** A European research infrastructure for language resources and tools ([www.clarin.eu](https://www.clarin.eu/)).
 - **COAR.** The Confederation of Open Access Repositories, an international association of repositories and repository networks ([coar-repositories.org](https://coar-repositories.org/)).
 - **CORE.** An aggregator of open access research papers, run by the Open University in the UK ([core.ac.uk](https://core.ac.uk/)).
@@ -48,6 +49,7 @@ Every page shows the definition of such a term as a tooltip and links its first 
 - **OpenAIRE.** A European organisation that collects information on open research output, such as publications and datasets, from repositories across Europe ([www.openaire.eu](https://www.openaire.eu/)).
 - **OUP.** Oxford University Press, the publisher of the University of Oxford ([global.oup.com](https://global.oup.com/)).
 - **ROR.** The Research Organization Registry. It gives each research organisation a persistent identifier ([ror.org](https://ror.org/)).
+- **RSL.** Really Simple Licensing, an XML vocabulary in which a host states which uses of its content it permits or prohibits, and on what payment terms ([rslstandard.org](https://rslstandard.org/)).
 - **SCOSS.** The Global Sustainability Coalition for Open Science Services. It runs funding calls in which institutions fund open science services ([scoss.org](https://scoss.org/)).
 - **SRAM.** SURF Research Access Management. Research collaborations use it to manage who can access their services ([sram.surf.nl](https://sram.surf.nl/)).
 - **STM.** The International Association of Scientific, Technical and Medical Publishers ([www.stm-assoc.org](https://www.stm-assoc.org/)).
@@ -57,3 +59,10 @@ Every page shows the definition of such a term as a tooltip and links its first 
 - **UNL.** Universities of the Netherlands, the association of the Dutch research universities ([www.universiteitenvannederland.nl](https://www.universiteitenvannederland.nl/)).
 - **W3C.** The World Wide Web Consortium. It develops web standards ([www.w3.org](https://www.w3.org/)).
 - **WUR.** Wageningen University & Research ([www.wur.nl](https://www.wur.nl/)).
+
+## Terms
+
+- **data-intermediary status.** Registration as a data intermediation service under the EU Data Governance Act, for a go-between that connects data holders and data users. Registration brings duties of neutrality and no own use of the data.
+- **gatekeeper.** The party that decides which bots and which uses a repository admits.
+- **incentive.** Something outside the repository that rewards bots for following its terms or makes ignoring them costly. The research finds three: a CDN default, a law with a penalty and a deal with money in it.
+- **proof-of-work.** A challenge in which a visitor's browser must solve a small computing puzzle before the site answers. It costs a scraper that sends thousands of requests far more than a person.

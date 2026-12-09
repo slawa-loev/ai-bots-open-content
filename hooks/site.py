@@ -1,6 +1,6 @@
 """MkDocs hooks for the docs site (see `just docs-build`).
 
-- Put a link to overview.html, labelled "Problems and Solutions" (written after the build), first in the nav.
+- Put a link to overview.html, labelled "Problems and Solutions overview" (written after the build), after the Report section.
 - Order the part sections as docs/README.md does: report, research, peil, gateway, then the rest.
 - Label the report section and give its pages short sidebar labels, in reading order.
 - Point relative folder links (`solutions/`, as GitHub renders them) at the folder's
@@ -40,7 +40,6 @@ REPORT_PAGES = {
 
 
 def on_nav(nav, config, files):  # type: ignore[no-untyped-def]
-    nav.items.insert(0, Link("Problems and Solutions", "overview.html"))
     # Pages and links first, then the four parts, then the other sections (archive, guides)
     nav.items.sort(
         key=lambda item: (
@@ -48,6 +47,8 @@ def on_nav(nav, config, files):  # type: ignore[no-untyped-def]
             PART_ORDER.index(item.title) if item.title in PART_ORDER else len(PART_ORDER),
         )
     )
+    report = next((i for i, item in enumerate(nav.items) if item.title == "Report"), -1)
+    nav.items.insert(report + 1, Link("Problems and Solutions overview", "overview.html"))
     for section in (item for item in nav.items if item.is_section and item.title == "Report"):
         section.title = REPORT_LABEL
         section.children.sort(key=lambda child: list(REPORT_PAGES).index(child.file.src_uri))

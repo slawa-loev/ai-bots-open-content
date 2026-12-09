@@ -3,7 +3,7 @@ from pathlib import Path
 
 from docs_tree import BODY, FRONT, README, SOLUTION, tree
 
-from dabgw.docs.solutions import ORGS, check, glossary, load, problem_groups
+from dabgw.docs.solutions import ORGS, TERMS, check, glossary, load, problem_groups
 
 REAL_DOCS = Path(__file__).parents[2] / "docs"
 
@@ -516,6 +516,7 @@ def test_glossary_docs_tree_returns_problems_then_field_groups(tmp_path: Path) -
         "Scenarios",
         "Directions",
         ORGS,
+        TERMS,
     ]
     assert g["Problems"]["load"] == (
         "Load",
@@ -608,6 +609,23 @@ def test_glossary_organisations_link_to_glossary_page(tmp_path: Path) -> None:
         "UKB",
         "The Dutch university libraries and the KB.",
         "glossary.md#organisations-services-and-abbreviations",
+    )
+
+
+def test_glossary_terms_section_returns_terms_group_linked_to_glossary_page(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path)
+
+    # Act
+    g = glossary(tmp_path)
+
+    # Assert
+    assert g[TERMS]["incentive"] == (
+        "incentive",
+        "A reason for bots to follow terms.",
+        "glossary.md#terms",
     )
 
 

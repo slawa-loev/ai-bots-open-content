@@ -270,6 +270,8 @@ def test_check_underscore_italics_reports_error(tmp_path: Path) -> None:
     assert hit == "a.md:1: error: italics-marker: _Trainen van AI_"
 
 
-@pytest.mark.parametrize("text", ["The *Peil* tool.", "A snake_case_name here.", "The __init__ file."])
+@pytest.mark.parametrize(
+    "text", ["The *Peil* tool.", "A snake_case_name here.", "The __init__ file."]
+)
 def test_check_star_italics_or_snake_case_returns_nothing(tmp_path: Path, text: str) -> None:
     assert run(tmp_path, f"{text}\n") == []

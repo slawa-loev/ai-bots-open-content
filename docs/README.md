@@ -1,6 +1,15 @@
 # Docs
 
-Date updated: 2026-12-08
+Date updated: 2026-12-09
+
+## Start here
+
+For a working group member, in this order:
+
+- [Executive summary](report/summary.md): the situation, the choice and what the report proposes, on one page.
+- <a href="overview.html">Problems and Solutions overview</a>: the problems bots cause and the potential solutions, in tables to filter.
+- [Peil in the browser](peil/browser.md): a report on an access log, run in the browser without installing anything.
+- [Gateway replay demo](gateway/replay.md): a recorded run of the gateway that shows how a bot is checked in and served.
 
 This folder has four parts, in the order the working group needs them.
 

@@ -30,7 +30,7 @@ Table 1. Paths under way and directions that apply, by type of content
 
 | Content | Who runs the servers in front of the site | Path under way | Directions that apply directly |
 |---|---|---|---|
-| Publications (Pure portals, DSpace, OJS) | Elsevier for Pure; the university or its host for DSpace and OJS | The vendor sets the rules | A, with Elsevier filling in the report; C in the platforms' own code, and through UKB for Pure; E |
+| Publications (Pure portals, DSpace, OJS) | Elsevier for Pure; the university or its host for DSpace and OJS | The vendor sets the rules | A, with Elsevier supplying the figures for the Pure Portals; C in the platforms' own code, and through UKB for Pure; E |
 | Research data (DANS Data Stations, DataverseNL, 4TU.ResearchData) | DANS on SURF's infrastructure; TU Delft Library for 4TU | Each hardens on its own | A, B, C, D |
 | Heritage (Delpher, DBNL) | KB | Each hardens on its own; content by agreement | A, E, F |
 
@@ -50,6 +50,18 @@ Each direction is rated on the five criteria that head the columns of the [compa
 
 Whether others already cover a problem has no column of its own, because every gap is a problem that stays unaddressed for someone.
 
+The Gaps line under each direction lists the gaps it addresses, by their number in the [gap analysis](../research/gap-analysis.md#the-gaps):
+
+1. Load is cut only by defences that also exclude wanted users.
+2. Which bots cause the load is not known per repository.
+3. Research reusers cannot show who they are, so repository teams cannot admit them.
+4. Hosts cannot say "yes for research, on terms for training" in a form bots act on.
+5. Bulk routes do not draw scrapers off the site.
+6. Non-commercial hosts get nothing back from AI use.
+7. Usage figures hide agent use.
+8. Hosts depend on vendors for the servers in front of their site and for the list of good bots.
+9. Open data with personal data in it carries no machine-readable data-protection condition.
+
 ## The directions
 
 The [report](report.md#the-scenarios) sets out five scenarios the working group can choose from: No Decision, Stay Open, Access on Conditions, Machine Channel and Federation Login. Each direction serves one or more of these scenarios. Direction A is the exception: it serves the choice between them. No direction serves the Federation Login scenario or the No Decision scenario. The No Decision scenario is there to compare the others with.
@@ -66,7 +78,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 - **Risks.** IP addresses in logs can be personal data,[^breyer] so access needs a legal basis and a retention limit. A few repositories may not represent the sector.
 
-- **Carries over from the PoC.** [Peil](../peil/README.md) and its [design](../peil/design.md), with the pilot plan in [15](../gateway/15-bot-groups-and-crawl-scale.md#what-to-measure-in-a-pilot).
+- **Carries over from the PoC.** [Peil](../peil/README.md) and its [design](../peil/design.md), with the [pilot plan](../gateway/15-bot-groups-and-crawl-scale.md#what-to-measure-in-a-pilot).
 
 ### B. Register Research Crawlers
 
@@ -140,7 +152,7 @@ The [report](report.md#the-scenarios) sets out five scenarios the working group 
 
 ### G. Issue Licences
 
-- **What.** The repository publishes its terms per use in machine-readable form (RSL). A bot that accepts the terms gets a licence token and sends it with each request, and the servers in front of the site check the token. The gateway built in the PoC is one implementation: a terms registry with RSL output, bot check-in, a licence server with DPoP-bound tokens (DPoP binds a token to the bot's key, so a copied token is of no use), a directory, a ledger, an edge kit and a bulk channel ([09](../gateway/09-target-architecture.md)). The token changes the service a bot gets. The terms per use that the gateway publishes are the provider's own (design principles P2 and P6 in [09](../gateway/09-target-architecture.md#design-principles)). Where those terms reserve uses, they change the rights to use the content, and so what open access means.
+- **What.** The repository publishes its terms per use in machine-readable form (RSL). A bot that accepts the terms gets a licence token and sends it with each request, and the servers in front of the site check the token. The gateway built in the PoC is one implementation: a terms registry with RSL output, bot check-in, a licence server with DPoP-bound tokens (DPoP binds a token to the bot's key, so a copied token is of no use), a directory, a ledger, an edge kit and a bulk channel ([gateway design](../gateway/09-target-architecture.md)). The token changes the service a bot gets. The terms per use that the gateway publishes are the provider's own (design principles P2 and P6 in the [gateway design](../gateway/09-target-architecture.md#design-principles)). Where those terms reserve uses, they change the rights to use the content, and so what open access means.
 
 - **Scenario.** [Machine Channel and Access on Conditions](report.md#the-scenarios). Direction G gives bots that sign their requests and accept the terms in RSL a separate way in. Licence headers and keys tie each request to the terms.
 
