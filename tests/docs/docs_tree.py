@@ -151,6 +151,33 @@ DIRECTIONS = """# Directions
 ### A. Measure first
 
 ### B. A way in for research crawlers
+
+## A possible order
+
+1. **Direction A first.** It is cheap.
+2. **Directions B and E in parallel.** Both are cheap.
+3. **Direction D only if direction A shows small repositories cannot cope alone.**
+
+This order is a proposal.
+
+## What would change the ranking
+
+| Condition | How to find out | Rises | Falls |
+|---|---|---|---|
+| Disguised traffic dominates | Measure: Peil on the logs (direction A) | Directions B, C and D | Direction G |
+| The CJEU rules in C-250/25 | Watch: the judgment | Direction E's work, with one answer | The same work |
+"""
+
+REPORT = """# Report
+
+### Where each scenario leads
+
+| Scenario | Polite, incentive | Polite, no incentive | Disguised, incentive | Disguised, no incentive |
+|---|---|---|---|---|
+| **No Decision** | **Vendor Rules**, or **Legal Rules** once enforced. | **Fortress.** Bots obey. | **Fortress.** | **Fortress.** On its own. |
+| **Stay Open** | **Open at Own Cost.** No terms. | **Open at Own Cost.** | **Open at Own Cost.** | **Open at Own Cost**, changing to **Fortress**. |
+
+Read across a row.
 """
 
 PRACTICES = """# Practices
@@ -179,6 +206,7 @@ CLAIMS = """# Claims not yet verified
 | U1 | Cloudflare blocks `GPTBot`[^cf] | Partly checked | 04 | See [pay per crawl](x.md) |
 | U2 | COUNTER names | Checked | 05 | Found |
 | U16 | Content of the SOO note | Open | 01 | Not public |
+| U62 | Operators follow the signals they say they follow (robots.txt) | Open | not cited yet | Access logs can test it ([measuring](m.md)) |
 """
 
 GATEWAY = """# Direction tracker
@@ -216,3 +244,4 @@ def tree(
     write(root, "report/practices.md", practices)
     write(root, "research/claims.md", CLAIMS)
     write(root, "gateway/direction.md", GATEWAY)
+    write(root, "report/report.md", REPORT)

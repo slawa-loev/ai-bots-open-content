@@ -4,7 +4,7 @@ control: host
 effort: change-config
 step: used-by-hosts
 effect: untested
-acts_on: [polite]
+acts_on: []
 openness: {}
 outcomes: []
 side_effects: low
@@ -38,7 +38,7 @@ To count bot traffic, a host needs a list of which user agents and addresses are
 
 **Untested.** Lists catch declared bots; disguised bots are outside them.
 
-Acts on: polite bots. A list matches the names bots declare, so it recognises bots that say who they are.
+Acts on: no visitors. A list matches the names bots declare, so it recognises bots that say who they are, and it stops or changes no request.
 
 Openness: none. A list only helps to count bots, and it limits nothing.
 

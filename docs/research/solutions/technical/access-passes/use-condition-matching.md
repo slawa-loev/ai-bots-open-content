@@ -3,7 +3,7 @@ summary: "A way for software to match a dataset's use conditions against signed 
 control: needs-bots
 effort: run-service
 step: used-by-hosts
-effect: stated
+effect: untested
 acts_on: [polite]
 openness: {rights: restricts, service: restricts}
 outcomes: []
@@ -37,11 +37,11 @@ The DUO paper[^duo] (2021) says DUO is used to annotate over 200,000 datasets wo
 | Specified | Yes | DUO and Passports are published GA4GH standards (papers above). |
 | Built | Yes | The DUO ontology repository[^duo-repo] is public on GitHub (found in search results 2026-10-22, licence not checked). |
 | Used by hosts | Yes, by choice, in genomics. EGA is a driver project. | Over 200,000 datasets annotated as of April 2021 (see above). No use for AI terms found. |
-| Followed by bots | Not applicable. It matches people and projects, not crawlers. | |
+| Followed by bots | Not found. It matches people and projects, not crawlers, and no bot operator that carries Visas was found. | |
 
 ## Effect
 
-**Stated.** A Broad Institute study structured 118 of 123 data use letters (96%) with DUO terms (DUO paper[^duo]). That is a count of how much of the vocabulary fits real letters. It gives no figure for how often conditions are broken or checked. No measure of automatic matching in production.
+**Untested.** No source shows an effect. A Broad Institute study structured 118 of 123 data use letters (96%) with DUO terms (DUO paper[^duo]). That is a count of how much of the vocabulary fits real letters. It gives no figure for how often conditions are broken or checked. No measure of automatic matching in production.
 
 Acts on: polite bots, if their operators choose to follow it. It matches a dataset's conditions against Visas held by researchers and projects. A bot operator that carried Visas would be matched the same way, but no such use was found.
 

@@ -59,7 +59,7 @@ It is built for business-to-business sharing, not for bots.
 | Specified | Yes | DSP 2025-1 final at Eclipse (IDSA[^idsa-dsp]). ISO/IEC DIS 26450: enquiry ballot closed 30 Apr 2026, outcome not found (ISO[^iso-26450]). |
 | Built | Yes | EDC[^eclipse-edc], Apache-2.0. Datenraum Kultur's `drkultur-edc`[^drkultur-edc]. |
 | Used by hosts | Yes, by choice. In sector programmes, not in individual repositories | Datenraum Kultur. The statement that AI Factories and EOSC nodes are starting to use dataspaces to deliver training data is unverified; the EUDAT item in References mentions AI-training access at EOSC nodes. By sector programme choice, not vendor default. |
-| Followed by bots | Not applicable. Not built for AI crawlers. | |
+| Followed by bots | Not found. It is not built for AI crawlers, and no bot operator that runs a connector was found. | |
 
 ## Effect
 

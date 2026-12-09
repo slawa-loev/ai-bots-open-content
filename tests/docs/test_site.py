@@ -289,7 +289,9 @@ def test_build_page_view_switch_names_readers_with_their_question(tmp_path: Path
     assert (
         '<a href="#working-group">Working group<small>background for deciding</small></a>' in html
     )
-    assert 'href="#follow-up-projects"' not in html
+    assert (
+        '<a href="#follow-up-projects">Follow-up projects<small>what to do next</small></a>' in html
+    )
 
 
 def test_build_problem_evidence_tag_embeds_key_label_reason_date_and_stale(tmp_path: Path) -> None:
@@ -417,8 +419,8 @@ def test_build_page_groups_problem_chips_and_notes_unaddressed_problem(tmp_path:
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert '"Problem · by who has it"' in html
-    assert "No proposed solution in the research addresses this yet. " in html
+    assert 'term("Problem", "Fields", "problems"), " · by who has it"' in html
+    assert "No potential solution in the research addresses this yet. " in html
 
 
 def test_build_page_host_lens_has_pressable_step_bar_that_filters_the_table(tmp_path: Path) -> None:
@@ -444,7 +446,7 @@ def test_build_page_step_bar_states_its_numbers_in_text_and_loads_no_library(
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert "proposed solutions in view, by adoption step" in html
+    assert "potential solutions in view, by adoption step" in html
     assert "<script src" not in html
 
 
@@ -458,9 +460,9 @@ def test_build_page_overview_counts_each_problem_once_at_its_strongest_effect(
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert '"a proposed solution ", term("shown to help", "Effect", "shown")' in html
+    assert '"a potential solution ", term("shown to help", "Effect", "shown")' in html
     assert '"one ", term("stated to help", "Effect", "stated")' in html
-    assert '"only proposed solutions"' in html
+    assert '"only potential solutions"' in html
     assert "goTo(p.id)" in html
     assert '" have a solution, "' not in html
 
@@ -485,13 +487,13 @@ def test_build_page_key_and_phone_lead_say_adoption_step(tmp_path: Path) -> None
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert "The bars: adoption, how far the family's furthest proposed solution has got." in html
+    assert "The bars: adoption, how far the family's furthest potential solution has got." in html
     assert "Each adoption step adds a bar:" in html
     assert "An orange pip: that adoption step does not apply" in html
-    assert "with the adoption of each family's furthest proposed solution." in html
+    assert "with the adoption of each family's furthest potential solution." in html
 
 
-def test_build_page_calls_entries_proposed_solutions(tmp_path: Path) -> None:
+def test_build_page_calls_entries_potential_solutions(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -499,9 +501,9 @@ def test_build_page_calls_entries_proposed_solutions(tmp_path: Path) -> None:
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert "Proposed solutions, lowest effort first" in html
-    assert "Problems by proposed solutions" in html
-    assert '"no proposed solution"' in html
+    assert "Potential solutions, lowest effort first" in html
+    assert "Problems by potential solutions" in html
+    assert '"no potential solution"' in html
     assert '"Solutions, lowest effort first"' not in html
 
 
@@ -526,7 +528,7 @@ def test_build_page_overview_stacks_steps_with_counts_and_a_legend(tmp_path: Pat
 
     # Assert
     assert (
-        'stepBar(stepCounts(by[k]), "proposed solutions", label(c) + " proposed solutions", null, true)'
+        'stepBar(stepCounts(by[k]), "potential solutions", label(c) + " potential solutions", null, true)'
         in html
     )
     assert "stepLegend(null)" in html
@@ -558,7 +560,7 @@ def test_build_page_overview_has_bar_per_control_sized_against_the_largest(tmp_p
     # Assert
     assert 'const CONTROLS = ["host", "vendor", "needs-bots"]' in html
     assert '"width:" + 100 * by[k].length / most + "%"' in html
-    assert "Proposed solutions by control, by adoption step" in html
+    assert "Potential solutions by control, by adoption step" in html
 
 
 def test_build_page_steps_follow_the_adoption_ladder(tmp_path: Path) -> None:
@@ -588,7 +590,9 @@ def test_build_page_solutions_table_shows_effect_and_acts_on_with_tooltips(tmp_p
     assert 'term(label(a), "Acts on", a)' in html
 
 
-def test_build_page_solutions_table_shows_openness_with_tooltips(tmp_path: Path) -> None:
+def test_build_page_solutions_table_shows_what_it_modifies_with_arrows_and_tooltips(
+    tmp_path: Path,
+) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -596,12 +600,12 @@ def test_build_page_solutions_table_shows_openness_with_tooltips(tmp_path: Path)
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'th("Openness", "openness")' in html
-    assert 'term(label(o), "Openness", o)' in html
-    assert "kinds(s.openness).flatMap(" in html
+    assert 'th("Modifies", "modifies")' in html
+    assert 'const ARROW = {restricts: "↓", adds: "↑", shifts: "⇄"}' in html
+    assert 'term(ARROW[d], "Direction", d), " ", term(label(o), "Openness", o)' in html
 
 
-def test_build_page_openness_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path: Path) -> None:
+def test_build_page_modifies_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -609,7 +613,7 @@ def test_build_page_openness_filter_has_a_chip_per_kind_and_a_none_chip(tmp_path
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert 'chips("Openness", [...OPENNESS, "none"], "openness"' in html
+    assert 'chips("Modifies", [...OPENNESS, "none"], "openness"' in html
     assert '!filter.openness || (filter.openness === "none" ? !kinds(s.openness).length' in html
 
 
@@ -656,11 +660,11 @@ def test_build_page_overview_gives_each_acts_on_group_its_own_bar_out_of_all(
 
     # Assert
     assert 'const ACTS_ON = ["polite", "naive", "disguised", "people"]' in html
-    assert "A proposed solution can act on several groups" in html
+    assert "A potential solution can act on several groups" in html
     assert "Solutions by effect and by who they act on" not in html
 
 
-def test_build_page_overview_gives_each_openness_kind_its_own_bar_out_of_all(
+def test_build_page_overview_splits_each_openness_kind_bar_by_direction(
     tmp_path: Path,
 ) -> None:
     # Arrange
@@ -671,7 +675,9 @@ def test_build_page_overview_gives_each_openness_kind_its_own_bar_out_of_all(
 
     # Assert
     assert 'const OPENNESS = ["rights", "availability", "service"]' in html
-    assert "Proposed solutions by what they limit" in html
+    assert "Potential solutions by what they modify" in html
+    assert "what they limit" not in html
+    assert "const modifyBars = " in html
     assert "none, they only measure or describe" in html
 
 
@@ -744,7 +750,7 @@ def test_build_page_phone_block_family_name_is_a_button_that_toggles_the_family(
     # Assert
     assert '"data-pfam": f.name' in html
     assert 'section[data-problem="${CSS.escape(p.id)}"] [data-pfam="${CSS.escape(f.name)}"]' in html
-    assert "Press a family to list its proposed solutions" in html
+    assert "Press a family to list its potential solutions" in html
 
 
 def test_build_page_effect_tags_use_each_modes_own_tokens(tmp_path: Path) -> None:
@@ -784,8 +790,8 @@ def test_build_page_effect_key_note_lists_three_tags_and_says_no_tag_is_untested
 
     # Assert
     assert (
-        "The tags: effect, when a proposed solution in this family is aimed at this problem."
-        " Effect is judged against the first problem a proposed solution lists; the strongest evidence shows:"
+        "The tags: effect, when a potential solution in this family is aimed at this problem."
+        " Effect is judged against the first problem a potential solution lists; the strongest evidence shows:"
         in html
     )
     assert 'effectTag("shown"), " to help"' in html
@@ -815,10 +821,10 @@ def test_build_no_base_url_embeds_follow_up_projects_linked_to_html_pages(tmp_pa
 
     # Assert
     follow_up = embedded(out.read_text())["follow_up"]
-    assert [c["id"] for c in follow_up["claims"]] == ["U1", "U16"]
-    assert [g["id"] for g in follow_up["gateway"]] == ["B2", "B12", "P10"]
+    assert [c["id"] for c in follow_up["claims"]] == ["U62"]
+    assert follow_up["grid"]["rows"][0]["scenario"] == "No Decision"
     assert follow_up["practices"][0]["href"] == "report/directions.html#a-measure-first"
-    assert follow_up["links"]["claims"] == "research/claims.html"
+    assert follow_up["links"]["order"] == "report/directions.html#a-possible-order"
 
 
 def test_build_base_url_links_follow_up_sources_to_the_docs(tmp_path: Path) -> None:
@@ -833,7 +839,7 @@ def test_build_base_url_links_follow_up_sources_to_the_docs(tmp_path: Path) -> N
     assert links["gateway"] == f"{BASE}docs/gateway/direction.md#items"
 
 
-def test_build_page_follow_up_hash_is_hidden_until_find_out_and_act(tmp_path: Path) -> None:
+def test_build_page_follow_up_hash_shows_the_follow_up_view(tmp_path: Path) -> None:
     # Arrange
     tree(tmp_path / "docs")
 
@@ -841,7 +847,26 @@ def test_build_page_follow_up_hash_is_hidden_until_find_out_and_act(tmp_path: Pa
     html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
 
     # Assert
-    assert '"#follow-up-projects": followUpLens' not in html
+    assert '"#follow-up-projects": followUpLens' in html
+
+
+def test_build_page_follow_up_view_goes_from_find_out_to_act(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert (
+        'h("h2", {}, "Find out: which bots cause the load and whether an incentive works")' in html
+    )
+    assert 'h("h2", {}, "Find out: what would change the order")' in html
+    assert 'h("h2", {}, "Act: a possible order")' in html
+    assert 'ask("Which bots cause most of the load?", "load", LOADS)' in html
+    assert 'ask("Does an incentive make bots follow terms?", "incentive", INCENTIVES)' in html
+    assert "suppose.has(i)" in html
+    assert "F.gateway" not in html
 
 
 def test_build_page_follow_up_view_draws_effect_bar_per_end_state_with_numbers_in_text(
@@ -879,3 +904,63 @@ def test_build_page_effort_follows_the_verb_phrase_keys(tmp_path: Path) -> None:
     # Assert
     assert 'const EFFORT = ["add-header", "change-config", "run-service", "sign-contract"]' in html
     assert 'term(label(s.effort), "Effort", s.effort)' in html
+
+
+def test_build_page_tables_scroll_both_ways_under_a_sticky_head_and_first_column(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert ".scroll{overflow:auto;max-height:" in html
+    assert ".scroll thead{position:sticky;top:0;" in html
+    assert ".sol td:first-child,.sol thead th:first-child{position:sticky;left:0;" in html
+
+
+def test_build_real_docs_glossary_defines_every_solutions_table_column(tmp_path: Path) -> None:
+    # Arrange
+    docs = REAL_DOCS
+
+    # Act
+    fields = embedded(build(docs, tmp_path / "out", date(2026, 11, 1), BASE).read_text())[
+        "glossary"
+    ]["Fields"]
+
+    # Assert
+    assert {"potential-solution", "family", "problems", "last-checked"} <= fields.keys()
+
+
+def test_build_page_column_headers_and_filter_headings_have_tooltips(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert (
+        'th("Potential solution", "potential-solution"), th("Family", "family"), th("Problems", "problems")'
+        in html
+    )
+    assert 'th("Last checked", "last-checked")' in html
+    assert (
+        'chips("Control", CONTROLS, "control", c => ({text: label(c), group: "Control", key: c}), "control")'
+        in html
+    )
+
+
+def test_build_page_solution_names_have_a_toggletip_with_their_summary(tmp_path: Path) -> None:
+    # Arrange
+    tree(tmp_path / "docs")
+
+    # Act
+    html = build(tmp_path / "docs", tmp_path / "out", date(2026, 11, 1), BASE).read_text()
+
+    # Assert
+    assert 'const about = s => h("span", {class: "ev", "data-sol": s.path' in html
+    assert 'h("p", {}, h("b", {}, s.title + ". "), s.summary)' in html
+    assert "link(s), about(s)" in html

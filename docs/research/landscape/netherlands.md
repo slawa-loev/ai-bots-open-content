@@ -94,7 +94,7 @@ On no host checked was there:
 - Radboud journals may be moving to openjournals.nl; not checked.
 - `dspace.ou.nl` did not answer; it may be retired.
 - The platform behind Maastricht's digital collections is not confirmed.
-- Pure's OAI-PMH path (`/ws/oai`) is from documentation, not tested.[^pure-oai]
+- Pure's OAI-PMH path (`/ws/oai`) is from documentation.[^pure-oai] On 2026-12-09 one `Identify` request was sent to each of five portals (U37).[^pure-oai-probe] research.vu.nl and pure.eur.nl answered with an OAI-PMH response. research.rug.nl and research.tudelft.nl answered 404, and research.tue.nl redirected to `/p/ws/oai`. No request was blocked. The other six portals were not asked.
 - Web Bot Auth adoption figures come from vendors. See [Web Bot Auth](../solutions/technical/bot-verification/web-bot-auth.md).
 - The "browser user agent gets the challenge, bot user agent does not" observation on Anubis comes from a few requests, not a test.
 - A single look on one day. Edges change; re-check before quoting.
@@ -135,4 +135,5 @@ The ones still open are listed in [claims.md](../claims.md).
 [^tudelft-launch]: [Launch of the new TU Delft Repository](https://www.tudelft.nl/en/2024/library/launch-of-the-new-tu-delft-repository). Primary. Checked 2026-10-03.
 [^radboud-atmire]: [Radboud repository upgraded to DSpace 6, Atmire](https://www.atmire.com/articles/detail/highly-integrated-radboud-repository-upgraded-to-dspace-6). Secondary. Checked 2026-10-03.
 [^pure-oai]: [Pure OAI-PMH interface, Elsevier help](https://helpcenter.pure.elsevier.com/en_US/web-service/pure-oai-interface). Primary. Checked 2026-10-03.
+[^pure-oai-probe]: `GET https://<host>/ws/oai?verb=Identify` for research.vu.nl, pure.eur.nl, research.rug.nl, research.tudelft.nl and research.tue.nl, one request each, 2026-12-09. Observation.
 [^openjournals]: [openjournals.nl launch (DANS)](https://dans.knaw.nl/en/news/open-access-platform-for-dutch-academic-journals-launched/). Primary. Listed also under Further reading, without a check date.

@@ -123,6 +123,10 @@ The front matter of a solution file has eight fields that the generated site pag
 
 ### Fields
 
+- **Potential solution.** An existing measure that might help with one or more of the problems. Its Effect says whether there is evidence that it does.
+- **Family.** A group of potential solutions that work in the same way. Each folder under [solutions/](solutions/README.md) is one family.
+- **Problems.** The problems from [problems.md](problems.md) that the solution addresses. The first is the one it targets, and its Effect is judged against that one.
+- **Last checked.** The date on which the file's sources were last checked. The page marks it stale when it is more than six months before the build date.
 - **Judgement.** The author drafted this field from the file's text; the sources do not state it, and it is still to be reviewed.
 - **Summary.** One sentence, written by hand, that says what the solution is.
 - **Control.** Who has to act for the solution to work.
@@ -131,7 +135,7 @@ The front matter of a solution file has eight fields that the generated site pag
 - **Side effects.** The harm the solution does to honest users, such as researchers' scripts.
 - **Effect.** Whether there is evidence that the solution reduces the problem it targets.
 - **Acts on.** Which visitors the solution stops or changes.
-- **Openness.** Which [kinds of openness](problems.md#kinds-of-openness-a-lens-not-a-problem) the solution changes, each with its Direction for the bots the solution acts on. A bulk route adds availability. Empty when the solution only measures or describes.
+- **Modifies.** Which [kinds of openness](problems.md#kinds-of-openness-a-lens-not-a-problem) the solution changes, from the front matter field `openness`, each with its Direction for the bots the solution acts on. A bulk route adds availability. Empty when the solution only measures or describes.
 - **Outcomes.** The outcomes in [outcomes inferred from the research](../report/outcomes.md) that need the solution. An outcome is where the repositories could end up, depending on the working group's decisions, which bots cause the load and whether an incentive makes bots follow a repository's terms. An outcome needs a solution when it cannot come about without it. A solution that could play a part in an outcome but is not needed there is left out. An outcome may only need solutions whose Openness it changes. A kind that a solution adds does not count here, because the outcomes doc lists only the kinds an outcome narrows or moves.
 
 ### Control
@@ -163,7 +167,7 @@ The problem a solution targets is the first one listed under its "Problems it ad
 
 Who says it does not matter; what the evidence shows does.
 
-- **Untested.** Nothing is written down. Something said only in meetings or in conversation does not count, though the text may mention it.
+- **Untested.** No written source says whether it helps or not. Something said only in meetings or in conversation does not count, though the text may mention it.
 - **Stated.** A written source says it helped, or counts what it blocked, but gives no figures for the problem itself. A count of blocked requests shows the solution is active, not how much load it took away. The working group's own document is a written source.
 - **Shown.** There are figures for the problem itself, such as bandwidth, requests or server load, from before and after. Anyone may have taken them, the operator included, because nobody else sees a repository's traffic.
 - **No effect.** A source looked and found little or no effect.
@@ -185,7 +189,7 @@ The groups are defined by behaviour. Whether a visitor is welcome is a judgement
 
 ### Direction
 
-Each kind of openness in the Openness field has one direction. The direction is a judgement, like the kinds themselves.
+Each kind of openness that a solution modifies has one direction. The direction is a judgement, like the kinds themselves.
 
 - **Restricts.** Shown as ↓. The solution narrows that kind of openness, for example by refusing a use or a client.
 - **Adds.** Shown as ↑. The solution widens that kind of openness, for example with a bulk route that makes the content available in a second place.

@@ -3,7 +3,7 @@ summary: "A way to run a user's code where the data is, so that only checked res
 control: host
 effort: run-service
 step: used-by-hosts
-effect: stated
+effect: untested
 acts_on: []
 openness: {availability: restricts}
 outcomes: []
@@ -40,7 +40,7 @@ Examples:
 
 ## Effect
 
-**Stated.** For access control, yes. For trained models, open problems: models can reproduce training text verbatim, and exporting a model is a leak path.[^tre-model-release]
+**Untested.** No source shows that it keeps AI training within the rules. The SACRO-ML paper names open problems for trained models: models can reproduce training text verbatim, and exporting a model is a leak path.[^tre-model-release]
 
 Acts on: no group by behaviour. Whoever wants the data analyses it inside the environment the host runs, and outputs are checked before release.
 

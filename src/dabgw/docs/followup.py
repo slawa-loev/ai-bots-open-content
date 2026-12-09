@@ -1,12 +1,14 @@
-"""Collect candidate follow-up projects from the docs, for the Follow-up projects view.
+"""Collect what the Follow-up projects view needs to find out and to act, from the docs.
 
 ``dabgw.docs.site`` embeds the result in the overview, next to the solutions. The view takes the
-evidence per end state from the solutions themselves; this module adds three sources, and raises
+evidence per outcome from the solutions themselves; this module adds these sources, and raises
 ``ValueError`` when a table it reads is missing:
 
+- the report's grid of the outcome each scenario leads to, per answer to the two questions;
+- the conditions that would change the ranking of the directions, and which directions they move;
+- the possible order of the directions;
 - per direction and owner, the practices that need work in the practices table;
-- the rows of the claims list that are open or partly checked;
-- the items of the gateway direction tracker that are recommended in the report, advice or on hold.
+- the rows of the claims list that the view names (``FIND_OUT_CLAIMS``).
 
 ``link`` turns a doc path into the href the page uses for it.
 """
@@ -24,15 +26,20 @@ CLAIMS_FILE = "research/claims.md"
 GATEWAY_FILE = "gateway/direction.md"
 REPORT_FILE = "report/report.md"
 PRACTICES_SECTION = "\n## Practices under each direction\n"
+ORDER_SECTION = "\n## A possible order\n"
 DIRECTION = re.compile(r"^### ([A-Z])\. (.+)$", re.M)
-OPEN_CLAIMS = ("Open", "Partly checked")
-OPEN_ITEMS = ("Report", "Advice", "On hold")
+# The first "Direction X" or "Directions X and Y" of a step: the directions it starts.
+STARTS = re.compile(r"[Dd]irections? ([A-G])(?: and ([A-G]))?")
+LETTER = re.compile(r"\b([A-G])\b")
+BOLD = re.compile(r"\*\*([^*]+?)\.?\*\*")
+# Claims the view shows under Find out; the rest stay in the claims list.
+FIND_OUT_CLAIMS = ("U62",)
 OWNERS = ("team", "platform", "vendor", "sector")
 NO_WORK = ("stays", "n/a")
 
 
 def _text(cell: str) -> str:
-    return _plain(cell).replace("`", "")
+    return _plain(cell).replace("`", "").replace("**", "")
 
 
 def _cells(line: str) -> list[str]:
@@ -112,30 +119,83 @@ def _claims(docs: Path) -> list[dict[str, str]]:
     return [
         {"id": r[0], "claim": _text(r[1]), "status": r[2], "check": _text(r[4])}
         for r in rows
-        if r[2] in OPEN_CLAIMS
+        if r[0] in FIND_OUT_CLAIMS
     ]
 
 
-def _gateway(docs: Path) -> list[dict[str, str]]:
-    _, rows = _table((docs / GATEWAY_FILE).read_text(), "| # | Item |", GATEWAY_FILE)
+def _grid(docs: Path) -> dict[str, list[dict[str, Any]]]:
+    """Return the scenario grid: a column per answer to the two questions, a row per scenario.
+
+    Each cell keeps its text and the outcome keys of its bold names (``vendor-rules``).
+    """
+    header, rows = _table((docs / REPORT_FILE).read_text(), "| Scenario |", REPORT_FILE)
+    columns = []
+    for name in header[1:]:
+        load, incentive = (part.strip().lower() for part in name.split(","))
+        columns.append({"load": load, "incentive": "no" if incentive.startswith("no") else "yes"})
+    return {
+        "columns": columns,
+        "rows": [
+            {
+                "scenario": _text(r[0]),
+                "cells": [
+                    {"outcomes": [_key(n) for n in BOLD.findall(c)], "text": _text(c)}
+                    for c in r[1:]
+                ],
+            }
+            for r in rows
+        ],
+    }
+
+
+def _order(docs: Path) -> list[dict[str, Any]]:
+    """Return each step of the possible order with the directions it starts."""
+    text = (docs / DIRECTIONS_FILE).read_text()
+    section = text.partition(ORDER_SECTION)[2].partition("\n## ")[0]
+    steps = re.findall(r"^\d+\. (.+)$", section, re.M)
+    if not steps:
+        raise ValueError(f"{DIRECTIONS_FILE}: no numbered list under {ORDER_SECTION.strip()!r}")
+    found = []
+    for step in steps:
+        match = STARTS.search(step)
+        if not match:
+            raise ValueError(f"{DIRECTIONS_FILE}: step names no direction: {step!r}")
+        found.append({"text": _text(step), "directions": [d for d in match.groups() if d]})
+    return found
+
+
+def _ranking(docs: Path) -> list[dict[str, Any]]:
+    """Return each condition that would change the ranking, with the directions it moves."""
+    _, rows = _table((docs / DIRECTIONS_FILE).read_text(), "| Condition |", DIRECTIONS_FILE)
     return [
-        {"id": r[0], "item": _text(r[1]), "status": r[2], "reason": _text(r[3])}
+        {
+            "condition": _text(r[0]),
+            "find_out": _text(r[1]),
+            "rises": LETTER.findall(r[2]),
+            "falls": LETTER.findall(r[3]),
+            "rises_text": _text(r[2]),
+            "falls_text": _text(r[3]),
+        }
         for r in rows
-        if any(s in r[2] for s in OPEN_ITEMS)
     ]
 
 
 def data(docs: Path, link: Callable[[str], str]) -> dict[str, Any]:
-    """Return the practices, claims and gateway items, and links to their sources."""
+    """Return the grid, ranking, order, practices and claims, and links to their sources."""
     return {
+        "grid": _grid(docs),
+        "ranking": _ranking(docs),
+        "order": _order(docs),
         "practices": _practices(docs, link),
         "claims": _claims(docs),
-        "gateway": _gateway(docs),
         "links": {
             "practices": link(PRACTICES_FILE) + "#practices-under-each-direction",
             "claims": link(CLAIMS_FILE),
             "gateway": link(GATEWAY_FILE) + "#items",
             "measure": link(REPORT_FILE) + "#5-how-to-test-them",
             "next_step": link(GATEWAY_FILE) + "#the-direction-in-one-sentence",
+            "grid": link(REPORT_FILE) + "#where-each-scenario-leads",
+            "order": link(DIRECTIONS_FILE) + "#a-possible-order",
+            "ranking": link(DIRECTIONS_FILE) + "#what-would-change-the-ranking",
         },
     }

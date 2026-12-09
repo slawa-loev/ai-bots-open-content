@@ -3,9 +3,9 @@ summary: "Companies that sit between publishers and AI developers, meter the dev
 control: needs-bots
 effort: sign-contract
 step: followed-by-bots
-effect: untested
+effect: stated
 acts_on: [polite]
-openness: {rights: restricts}
+openness: {rights: adds}
 outcomes: []
 side_effects: low
 ---
@@ -30,11 +30,11 @@ Companies that sit between publishers and AI developers, meter use and pay publi
 
 ## Effect
 
-**Untested.** Not found: no independent figures on payments made.
+**Stated.** TollBit counts what its network caught in the first half of 2026: 22 billion AI bot scrapes detected and 2.6 billion bots sent to its bot paywall.[^tollbit] That shows the paywall is active, not how much load it took away. No figures on payments made were found.
 
 Acts on: bots that pay. Microsoft Copilot is the first buyer on PCM, and ProRata pays publishers by their share of contribution to answers.
 
-Openness: restricts rights. A buyer pays for the use of the content, so payment is the condition on what it may do with it. The server still answers as before.
+Openness: adds rights. A marketplace licenses publishers' content to AI developers, so a buyer gets the right to use content and pays for it. The server still answers as before.
 
 ## Incentives
 - **Hosts:** a way to be paid without a deal of their own.

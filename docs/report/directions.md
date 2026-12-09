@@ -198,12 +198,16 @@ This order is a proposal; the working group decides.
 
 ## What would change the ranking
 
-- **Declared AI crawlers cause most load:** the gateway's bulk route and direction F rise.
-- **Disguised or residential-proxy traffic dominates:** directions B, C and D rise; direction G falls.
-- **Research crawlers are rare at Dutch repositories:** direction B falls.
-- **Serving bots costs repositories little:** the Stay Open scenario through direction C is enough, and direction D falls.
-- **The Commission recognises a protocol with terms per use:** direction E moves from advocacy to implementation.
-- **The CJEU rules in C-250/25 on training and the TDM exception:** direction E's work on reservations gains or loses weight with the answer.
+Each row is a finding that would change the order above. Four of them can be measured at Dutch repositories. The other two depend on the European Commission and the Court of Justice of the EU (CJEU), so the working group can only watch for them.
+
+| Condition | How to find out | Rises | Falls |
+|---|---|---|---|
+| Declared AI crawlers cause most load | Measure: Peil on the pilot repositories' logs (direction A) | The gateway's bulk route; direction F | |
+| Disguised or residential-proxy traffic dominates | Measure: Peil on the pilot repositories' logs, then tests of how clients behave (direction A) | Directions B, C and D | Direction G |
+| Research crawlers are rare at Dutch repositories | Measure: Peil on the pilot repositories' logs (direction A) | | Direction B |
+| Serving bots costs repositories little | Measure: the pilot repositories' hosting bills (direction A) | Direction C, which is then enough for the Stay Open scenario | Direction D |
+| The Commission recognises a protocol with terms per use | Watch: the Commission's list of opt-out protocols | Direction E, which moves from advocacy to implementation | |
+| The CJEU rules in C-250/25 on training and the TDM exception | Watch: the judgment in C-250/25 | Direction E's work on reservations, with one answer | The same work, with the other answer |
 
 The gaps with a good incentive fit (gaps 1, 3 and 7 in the [gap analysis](../research/gap-analysis.md#the-gaps)) are those where the party asked to act gains access, figures or relief it lacks today.
 
